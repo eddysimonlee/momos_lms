@@ -35,6 +35,26 @@ CHECK_BASIS = 'trainer-2026-10-30'  # 10/30: 체크·완료는 관리자(LMS관�
 # 교육 내용 삭제·삽입·분리 시 체크를 한 번만 옮긴다. None은 새 칸이다.
 # {교육 id: (표시, 예전 항목 수, 새 순서대로 예전 번호[, 이전 기록 보존·재확인 정책])}
 KP_MOVES = {
+    'marine-op2-restock': ('kp-2026-11-30-marine-op2-restock', 3, [None, 1, 2], {
+        'checkBasis': CHECK_BASIS, 'markNew': True,
+        'checkMetadata': ['teacherBranch'], 'completionMetadata': ['completedBranch'],
+        'previousTitle': 'OP2 원두·재료·리테일 상품 보충',
+        'previousChecks': ['원두와 음료 베이스 재료의 보충 기준을 확인한다.',
+                           '리테일 상품과 포장 자재를 기준표에 맞춰 보충한다.',
+                           '재고가 부족하면 원본의 요청·공유 절차를 따른다.'],
+    }),
+    'marine-open-leave': ('kp-2026-11-30-marine-open-leave', 5, [None, 1, None, None, None], {
+        'checkBasis': CHECK_BASIS, 'markNew': True,
+        'checkMetadata': ['teacherBranch'], 'completionMetadata': ['completedBranch'],
+        'previousTitle': 'OP2 퇴근 전 점검·보충·인계',
+        'previousChecks': [
+            'OP2는 식사 복귀 후(11:00 이후) 퇴근 준비를 시작해 15:00 퇴근 전까지 보충을 마치고, OP1이 최종 확인한다. 수요일은 장보기 발주를 함께 한다.',
+            '사전 전체 점검 → 원두·음료 베이스 보충 → 판매 상품 보충 → 유제품·추가 소진 품목 최종 보충 → 택배 정리·공유 순서로 움직인다.',
+            '보충은 OP2가 단독으로 하고, 다른 근무자는 필요한 물품의 수량과 위치를 OP2에게 전달한다. 바 내부 재고를 기준과 비교해 필요한 품목·수량을 먼저 정리한다.',
+            '창고는 휴게동 2층 원두방 → 베이커리실 좌측 흰 캐비닛 → 3차 보관 장소 순으로 들른다(3차 장소는 원본 확인 필요). 빈 우유 크레이트로 물품을 옮기지 않는다.',
+            '택배는 수취인별로 처리해 보관 위치나 사진을 웍스에 공유하고, 보충하지 못한 품목과 후속 조치를 OP1에게 전달한다.',
+        ],
+    }),
     'marine-open-overview': ('kp-2026-11-26-marine-open-roles', 2, [None] * 8 + [1], {
         'checkBasis': CHECK_BASIS, 'markNew': True,
         'previousChecks': ['담당별 업무를 구분하고 공통 준비를 마친다.', '오픈 준비 중 안전 및 확인 사항을 지킨다.'],
@@ -504,7 +524,7 @@ def fit(learner):
                             if key in r:
                                 dest[key] = copy.deepcopy(r[key])
                         dest.update(checkBasis=move[3]['checkBasis'], history=[copy.deepcopy(previous)], kpMoves=[move[0]])
-                    for key in ('self', 'teacher', 'selfAt', 'teacherAt', 'selfBy', 'teacherBy', 'teacherName', 'teacherWhen'):
+                    for key in ('self', 'teacher', 'selfAt', 'teacherAt', 'selfBy', 'teacherBy', 'teacherName', 'teacherWhen') + tuple(move[3].get('checkMetadata') or []):
                         if key in r and (len(r[key]) == move[1] or move[3].get('archiveAnyLength')):
                             empty = False if key in ('self', 'teacher') else None
                             r[key] = [empty if i is None else r[key][i] for i in move[2]]
@@ -519,7 +539,7 @@ def fit(learner):
                                 r.setdefault(key, [empty] * len(move[2]))[int(position)] = copy.deepcopy(prior[key][index])
                     if r.get('status') in ('done', 'review') and not move[3].get('preserveCompletion'):
                         r.update(status='practice', done=None, request=None)
-                        for key in ('completedBy', 'completedByName', 'trainedBy'):
+                        for key in ('completedBy', 'completedByName', 'trainedBy') + tuple(move[3].get('completionMetadata') or []):
                             r.pop(key, None)
                     if move[3].get('mergeChecks') and r.get('status') == 'ready' and any(r.get('teacher') or []):
                         r['status'] = 'practice'
@@ -1099,6 +1119,7 @@ class Service:
                 add('assign:'+target+':'+assigned['at'],name+' · 교육 배정',
                     '교육 시작 기준일과 담당자를 확인하세요.',assigned['date'],target=target,view='home')
             for ident,r in l['records'].items():
+                if ident not in STEPS:continue  # 11/27 교육과정에서 빠진 교육의 기록은 알림에서 뺀다(기록은 그대로 둔다)
                 title=STEPS[ident]['title'];attempt=str(r['attempt'])
                 if trainer and r['status']=='review':
                     add('review:'+target+':'+ident+':'+attempt,name+' · '+title+' 확인 요청',

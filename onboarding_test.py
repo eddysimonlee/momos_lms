@@ -546,6 +546,18 @@ class EducationTests(unittest.TestCase):
         self.assertEqual(result['learner']['records'][monday], before[monday])
         self.assertEqual(result['learner']['records']['floor-cleaning'], before['floor-cleaning'])
 
+    def test_records_of_removed_sessions_do_not_break_loading(self):
+        # 11/27 지점 교육과정 재구성으로 빠진 교육(예: marine-grinder-kold-s)의 기록이 남아 있어도 화면을 불러온다
+        with self.store.connect() as db:
+            root=projects.Rooms.read(db,ob.ROOT)
+            entry=root['learners'][self.learner['id']]
+            doc=projects.Rooms.read(db,entry['key'])
+            doc['records']['removed-session-fixture']=dict(status='review',self=[True],teacher=[False],attempt=1,request='2026-11-27',feedback='',history=[],start=None,done=None)
+            projects.Rooms.write(db,entry['key'],doc)
+        for user in (self.learner,self.trainer):
+            self.service.get(user)
+        self.service.get(self.trainer,self.learner['id'])
+
     def test_open_roles_merge_original_checks_and_keep_retired_history(self):
         ident='marine-open-overview'
         retired=['marine-op3','marine-op4','marine-op5','marine-op6']
@@ -625,6 +637,64 @@ class EducationTests(unittest.TestCase):
         self.assertEqual(learner['records'][targets[1]],saved)
         self.assertEqual(existing['status'],'practice')
         self.assertEqual(existing['memo'],'새 세션에서 이미 기록함')
+
+    def test_marine_op2_revision_preserves_selected_checks_and_branch_history_once(self):
+        expected = {'marine-op2-restock': [None, 1, 2],
+                    'marine-open-leave': [None, 1, None, None, None]}
+        arrays = ('self', 'teacher', 'selfAt', 'teacherAt', 'selfBy', 'teacherBy',
+                  'teacherName', 'teacherWhen', 'teacherBranch')
+        for ident, order in expected.items():
+            for status in ('ready', 'practice', 'review', 'done'):
+                with self.subTest(ident=ident, status=status):
+                    n = len(order)
+                    learner = ob.blank('2026-11-27')
+                    other = copy.deepcopy(learner['records']['welcome-prep'])
+                    old = dict(status=status, self=[True]*n, teacher=[status!='ready']*n,
+                               checkBasis=ob.CHECK_BASIS, done='2026-11-29' if status=='done' else None,
+                               request='2026-11-29' if status=='review' else None,
+                               start='2026-11-27', attempt=2, memo='이전 교육 메모',
+                               history=[dict(event='keep')])
+                    for key in arrays[2:]: old[key] = [key+str(i) for i in range(n)]
+                    if status in ('done', 'review'):
+                        old.update(completedBy='old-checker', completedByName='기존 확인자',
+                                   completedBranch='marine', trainedBy={'id': 'old-checker'})
+                    before = copy.deepcopy(old)
+                    learner['records'][ident] = old
+                    r = ob.fit(learner)['records'][ident]
+                    for key in arrays:
+                        empty = False if key in ('self', 'teacher') else None
+                        self.assertEqual(r[key], [empty if i is None else before[key][i] for i in order])
+                    archived = r['history'][-1]
+                    for key, value in before.items():
+                        if key != 'history': self.assertEqual(archived[key], value)
+                    self.assertEqual(r['history'][:-1], before['history'])
+                    self.assertEqual(archived['checkTexts'], ob.KP_MOVES[ident][3]['previousChecks'])
+                    self.assertEqual(r['status'], 'practice' if status in ('done', 'review') else status)
+                    if status in ('done', 'review'):
+                        for key in ('completedBy', 'completedByName', 'completedBranch', 'trainedBy'):
+                            self.assertNotIn(key, r)
+                        self.assertIsNone(r['done']); self.assertIsNone(r['request'])
+                    self.assertEqual(learner['records']['welcome-prep'], other)
+                    # 새로 확인한 체크와 완료는 재실행으로 지우지 않는다.
+                    r.update(status='done', teacher=[True]*n, done='2026-11-30',
+                             completedBy='new-checker', completedBranch='marine')
+                    once = copy.deepcopy(learner)
+                    self.assertEqual(ob.fit(json.loads(json.dumps(learner))), once)
+
+    def test_marine_op2_revision_keeps_new_completion_and_handles_older_metadata(self):
+        learner = ob.fit(ob.blank('2026-11-30'))
+        for ident, n in [('marine-op2-restock', 3), ('marine-open-leave', 5)]:
+            learner['records'][ident].update(status='done', teacher=[True]*n,
+                done='2026-11-30', completedBy='new-checker', completedBranch='marine')
+        before = copy.deepcopy(learner)
+        self.assertEqual(ob.fit(learner), before)
+        for ident, n in [('marine-op2-restock', 3), ('marine-open-leave', 5)]:
+            old = dict(status='done', teacher=[True]*n, checkBasis=ob.CHECK_BASIS,
+                       done='2026-11-29', history=[])
+            r = ob.fit(dict(join='2026-11-27', records={ident: old}, planDates={}))['records'][ident]
+            self.assertEqual(r['status'], 'practice')
+            self.assertNotIn('teacherBranch', r)
+            self.assertEqual(r['history'][-1]['done'], '2026-11-29')
 
     def test_marine_sound_split_preserves_first_check_and_archives_completion_once(self):
         ident='marine-sound'

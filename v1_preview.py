@@ -122,7 +122,7 @@ MOCK = r'''
               room.records[target] = dest;
             }
           }
-          for (const key of ['self', 'teacher', 'selfAt', 'teacherAt', 'selfBy', 'teacherBy', 'teacherName', 'teacherWhen']) {
+          for (const key of ['self', 'teacher', 'selfAt', 'teacherAt', 'selfBy', 'teacherBy', 'teacherName', 'teacherWhen', ...(split?.checkMetadata || [])]) {
             if (!Array.isArray(r[key]) || (r[key].length !== oldCount && !split?.archiveAnyLength)) continue;
             const empty = key === 'teacher' ? !split && r.status === 'done' : key === 'self' ? false : null;
             r[key] = order.map(i => i === null ? empty : r[key][i]);
@@ -139,7 +139,7 @@ MOCK = r'''
             }
             if (['done', 'review'].includes(r.status) && !split.preserveCompletion) {
               Object.assign(r, {status: 'practice', done: null, request: null});
-              for (const key of ['completedBy', 'completedByName', 'trainedBy']) delete r[key];
+              for (const key of ['completedBy', 'completedByName', 'trainedBy', ...(split.completionMetadata || [])]) delete r[key];
             }
             if (split.mergeChecks && r.status === 'ready' && r.teacher?.some(Boolean)) r.status = 'practice';
           }
