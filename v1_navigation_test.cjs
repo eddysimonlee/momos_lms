@@ -139,6 +139,38 @@ test('preview splits Marine sound tasks without copying completion and preserves
   ctx.fit(fresh);assert.equal(fresh.records['marine-sound'].status,'done');assert.deepEqual(fresh.records['marine-sound'].teacher,Array(8).fill(true));
 });
 
+test('preview OP2 revision retains approved checks and branch metadata without losing completion history', () => {
+  const preview = readFileSync(join(__dirname, 'v1_preview.py'), 'utf8');
+  const helper = preview.split('// >>> preview-kp-moves')[1].split('// <<< preview-kp-moves')[0];
+  const moves = JSON.parse(execFileSync('python3', ['-c', 'import json,onboarding;print(json.dumps(onboarding.KP_MOVES))'], {cwd: __dirname, encoding: 'utf8'}));
+  const ctx = vm.createContext({KP_MOVES: moves});
+  vm.runInContext(helper + ';globalThis.fit = fitMovedChecks;', ctx);
+  const expected = {'marine-op2-restock': [null, 1, 2], 'marine-open-leave': [null, 1, null, null, null]};
+  const arrays = ['self', 'teacher', 'selfAt', 'teacherAt', 'selfBy', 'teacherBy', 'teacherName', 'teacherWhen', 'teacherBranch'];
+  for (const [id, order] of Object.entries(expected)) for (const status of ['ready', 'practice', 'review', 'done']) {
+    const n = order.length, r = {status, teacher: Array(n).fill(status !== 'ready'), self: Array(n).fill(true),
+      checkBasis: moves[id][3].checkBasis, start: '2026-11-27', done: status === 'done' ? '2026-11-29' : null,
+      request: status === 'review' ? '2026-11-29' : null, history: [{event: 'keep'}], memo: 'keep'};
+    for (const key of arrays.slice(2)) r[key] = Array.from({length: n}, (_, i) => key + i);
+    if (['done', 'review'].includes(status)) Object.assign(r, {completedBy: 'old-checker', completedByName: '기존 확인자', completedBranch: 'marine', trainedBy: {id: 'old-checker'}});
+    const before = structuredClone(r), other = {status: 'done', teacher: [true], history: []}, room = {records: {[id]: r, other}};
+    ctx.fit(room);
+    for (const key of arrays) assert.deepEqual(Array.from(r[key]), order.map(i => i === null ? (['self', 'teacher'].includes(key) ? false : null) : before[key][i]));
+    const archived = JSON.parse(JSON.stringify(r.history.at(-1)));
+    for (const [key, value] of Object.entries(before)) if (key !== 'history') assert.deepEqual(archived[key], value);
+    assert.deepEqual(JSON.parse(JSON.stringify(r.history.slice(0, -1))), before.history);
+    assert.equal(r.status, ['done', 'review'].includes(status) ? 'practice' : status);
+    if (['done', 'review'].includes(status)) for (const key of ['completedBy', 'completedByName', 'completedBranch', 'trainedBy']) assert.equal(r[key], undefined);
+    assert.equal(room.records.other, other);
+    Object.assign(r, {status: 'done', teacher: Array(n).fill(true), done: '2026-11-30', completedBy: 'new-checker', completedBranch: 'marine'});
+    const once = JSON.stringify(room); ctx.fit(room); assert.equal(JSON.stringify(room), once);
+  }
+  const fresh = JSON.parse(execFileSync('python3', ['-c', 'import json,onboarding;print(json.dumps(onboarding.blank("2026-11-30")))'], {cwd: __dirname, encoding: 'utf8'}));
+  ctx.fit(fresh);  // 다른 교육의 기존 이관 표식도 적용한 뒤 새 OP2 완료의 재실행을 검증한다.
+  for (const [id, order] of Object.entries(expected)) Object.assign(fresh.records[id], {status: 'done', teacher: Array(order.length).fill(true), done: '2026-11-30', completedBy: 'new-checker', completedBranch: 'marine'});
+  const once = JSON.stringify(fresh); ctx.fit(fresh); assert.equal(JSON.stringify(fresh), once);
+});
+
 test('preview archives split OP1 checks and completion without copying them into four new topics', () => {
   const preview = readFileSync(join(__dirname, 'v1_preview.py'), 'utf8');
   const helper = preview.split('// >>> preview-kp-moves')[1].split('// <<< preview-kp-moves')[0];

@@ -14710,10 +14710,6 @@
           "cites": [
             [
               "marine-doc-restock",
-              "3.1"
-            ],
-            [
-              "marine-doc-restock",
               "3.2"
             ]
           ]
@@ -14745,10 +14741,6 @@
         {
           "text": "원두와 음료 베이스 재료의 보충 기준을 확인한다.",
           "cites": [
-            [
-              "marine-doc-restock",
-              "3.1"
-            ],
             [
               "marine-doc-restock",
               "3.2"
@@ -31739,14 +31731,14 @@
     },
     "marine-open-leave": {
       "title": "OP2 퇴근 전 점검·보충·인계",
-      "purpose": "OP2가 식사 복귀 후 전체 재고를 확인하고 정해진 동선으로 보충한 뒤, 택배를 정리하고 OP1에게 확인받을 수 있다.",
+      "purpose": "OP2가 재고를 점검하고 품목별 기준에 따라 보충·택배 정리·공유를 수행할 수 있다.",
       "keyPoints": [
         {
-          "text": "OP2는 식사 복귀 후(11:00 이후) 퇴근 준비를 시작해 15:00 퇴근 전까지 보충을 마치고, OP1이 최종 확인한다. 수요일은 장보기 발주를 함께 한다.",
+          "text": "OP2는 식사 복귀 후 재고를 확인하고 부족분을 단독으로 보충한다.",
           "cites": [
             [
-              "marine-doc-open-leave",
-              "5.1"
+              "marine-doc-restock",
+              "3.1"
             ]
           ]
         },
@@ -31754,80 +31746,98 @@
           "text": "사전 전체 점검 → 원두·음료 베이스 보충 → 판매 상품 보충 → 유제품·추가 소진 품목 최종 보충 → 택배 정리·공유 순서로 움직인다.",
           "cites": [
             [
-              "marine-doc-open-leave",
-              "5.2"
+              "marine-doc-restock",
+              "3.1"
             ]
           ]
         },
         {
-          "text": "보충은 OP2가 단독으로 하고, 다른 근무자는 필요한 물품의 수량과 위치를 OP2에게 전달한다. 바 내부 재고를 기준과 비교해 필요한 품목·수량을 먼저 정리한다.",
+          "text": "매장과 창고의 재고를 확인하고, 창고 이동 전 쓰레기 정리 상태를 점검한다.",
           "cites": [
             [
-              "marine-doc-open-leave",
-              "5.3"
-            ],
-            [
-              "marine-doc-open-leave",
-              "5.3.1"
+              "marine-doc-restock",
+              "3.1.1"
             ]
           ]
         },
         {
-          "text": "창고는 휴게동 2층 원두방 → 베이커리실 좌측 흰 캐비닛 → 3차 보관 장소 순으로 들른다(3차 장소는 원본 확인 필요). 빈 우유 크레이트로 물품을 옮기지 않는다.",
+          "text": "유제품·소모품·비품을 품목별 보충 기준에 맞춰 채운다.",
           "cites": [
             [
-              "marine-doc-open-leave",
-              "5.3.2"
-            ],
-            [
-              "marine-doc-open-leave",
-              "5.3.4"
+              "marine-doc-restock",
+              "3.6"
             ]
           ]
         },
         {
-          "text": "택배는 수취인별로 처리해 보관 위치나 사진을 웍스에 공유하고, 보충하지 못한 품목과 후속 조치를 OP1에게 전달한다.",
+          "text": "택배를 수취인별로 처리하고 미완료 사항을 공유하며, 마감 근무자의 최종 확인 기준을 확인한다.",
           "cites": [
             [
-              "marine-doc-open-leave",
-              "5.4"
+              "marine-doc-restock",
+              "3.7"
             ],
             [
-              "marine-doc-open-leave",
-              "5.5"
+              "marine-doc-restock",
+              "3.1.1"
+            ],
+            [
+              "marine-doc-restock",
+              "4"
             ]
           ]
         }
       ],
       "checks": [
         {
-          "text": "사전 점검 후 정해진 동선으로 보충했다",
+          "text": "OP2는 식사 복귀 후 재고를 확인하고 부족분을 단독으로 보충한다.",
           "cites": [
             [
-              "marine-doc-open-leave",
-              "5.2"
+              "marine-doc-restock",
+              "3.1"
+            ]
+          ]
+        },
+        {
+          "text": "사전 전체 점검 → 원두·음료 베이스 보충 → 판매 상품 보충 → 유제품·추가 소진 품목 최종 보충 → 택배 정리·공유 순서로 움직인다.",
+          "cites": [
+            [
+              "marine-doc-restock",
+              "3.1"
+            ]
+          ]
+        },
+        {
+          "text": "매장과 창고의 재고를 확인하고, 창고 이동 전 쓰레기 정리 상태를 점검한다.",
+          "cites": [
+            [
+              "marine-doc-restock",
+              "3.1.1"
+            ]
+          ]
+        },
+        {
+          "text": "유제품·소모품·비품을 품목별 보충 기준에 맞춰 채운다.",
+          "cites": [
+            [
+              "marine-doc-restock",
+              "3.6"
+            ]
+          ]
+        },
+        {
+          "text": "택배를 수취인별로 처리하고 미완료 사항을 공유하며, 마감 근무자의 최종 확인 기준을 확인한다.",
+          "cites": [
+            [
+              "marine-doc-restock",
+              "3.7"
             ],
             [
-              "marine-doc-open-leave",
-              "5.3.2"
-            ]
-          ]
-        },
-        {
-          "text": "택배를 수취인별로 처리해 공유했다",
-          "cites": [
+              "marine-doc-restock",
+              "3.1.1"
+            ],
             [
-              "marine-doc-open-leave",
-              "5.4"
-            ]
-          ]
-        },
-        {
-          "text": "미보충 품목과 후속 조치를 OP1에게 전달했다",
-          "cites": [
-            [
-              "marine-doc-open-leave",
-              "5.5"
+              "marine-doc-restock",
+              "4"
             ]
           ]
         }
