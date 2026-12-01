@@ -11,6 +11,3267 @@
   ],
   "entries": [
     {
+      "id": "2026-12-01-alpha-eight-stage-curriculum",
+      "at": "2026-12-01T15:39:34+09:00",
+      "approvedBy": "채수민",
+      "tickets": [],
+      "title": "4개 지점 8단계 교육 재편·역할 확정·이수 이력 보존",
+      "basis": {
+        "kind": "알파 작업",
+        "at": "2026-12-01",
+        "origin": "8단계 AS-IS/TO-BE 승인 및 지점 역할·실사 삭제·신입 장비 마감·발주 판단 확정",
+        "range": "본점·마린시티·영도·도모헌 전체 교육과정"
+      },
+      "work": [
+        "6단계를 8단계로 재배치. 기존 교육 ID 전부 유지, 혼합 역할의 독립 업무만 추가 교육으로 분리.",
+        "1~4단계 2개월, 메이킹 3개월 차·브루잉 4개월 차·에스프레소 5개월 차·메인 6개월 차 목표 안내. 기존 계획·이수일·평가 기록 유지.",
+        "마린 MD3; 도모헌 일반일 MD1 전산·CL1 최종 확인/토요일 CL3 전산·CL4 최종 확인; 도모헌도 에스프레소 합격을 공통 메인 자격으로 적용.",
+        "영도 미확정 실물 재고 실사 안내 삭제, 파손 기록 유지. 신입도 브루잉 마감·머신 관리 교육 후 수행, 발주 판단은 메인 책임.",
+        "동일 문항의 교육 간 이동은 확인 근거 1:1 이관, 세분화된 새 확인은 미체크. 과거 완료·확인자·시각·지점 이력을 보존. 기존 중복 39개 이관 정책 유지.",
+        "2단계 첫 단원의 비체크 개요에 OP→MD→CL 전체 흐름·지점별 전산 담당·최종 확인자·신입/메인 경계를 표시. 역할 안내를 위해 중복 체크를 만들지 않음.",
+        "월별 목표·평가 선행 조건은 각 단계 첫 단원의 기존 안내 영역에도 표시. 저장된 일정·완료일 및 로그인·체크 권한은 변경하지 않음.",
+        "신규 교육의 권장 일차: 1단계 1~14일(첫날 OJT 1일), 2~4단계 1~60일, 5단계 61~90일, 6단계 91~120일, 7단계 121~150일, 8단계 151~180일. 신규 평가 기본 목표는 3·4·5개월. 기존 저장 일정·응시·합격·완료 기록은 fit에서 그대로 유지."
+      ],
+      "curriculum": [
+        {
+          "branch": "oncheon",
+          "id": "welcome-prep",
+          "asis": 1,
+          "tobe": 1
+        },
+        {
+          "branch": "oncheon",
+          "id": "welcome-orientation",
+          "asis": 1,
+          "tobe": 1
+        },
+        {
+          "branch": "oncheon",
+          "id": "welcome-culture",
+          "asis": 1,
+          "tobe": 1
+        },
+        {
+          "branch": "oncheon",
+          "id": "safety-call",
+          "asis": 1,
+          "tobe": 1
+        },
+        {
+          "branch": "oncheon",
+          "id": "safety-greet",
+          "asis": 1,
+          "tobe": 1
+        },
+        {
+          "branch": "oncheon",
+          "id": "safety-report",
+          "asis": 1,
+          "tobe": 1
+        },
+        {
+          "branch": "oncheon",
+          "id": "space-walk",
+          "asis": 1,
+          "tobe": 1
+        },
+        {
+          "branch": "oncheon",
+          "id": "space-storage",
+          "asis": 1,
+          "tobe": 1
+        },
+        {
+          "branch": "oncheon",
+          "id": "welcome-tasting",
+          "asis": 1,
+          "tobe": 1
+        },
+        {
+          "branch": "oncheon",
+          "id": "welcome-manual",
+          "asis": 1,
+          "tobe": 1
+        },
+        {
+          "branch": "oncheon",
+          "id": "welcome-ojt",
+          "asis": 1,
+          "tobe": 1
+        },
+        {
+          "branch": "oncheon",
+          "id": "shift-overview",
+          "asis": null,
+          "tobe": 2
+        },
+        {
+          "branch": "oncheon",
+          "id": "daily-role",
+          "asis": 2,
+          "tobe": 2
+        },
+        {
+          "branch": "oncheon",
+          "id": "daily-handover",
+          "asis": 2,
+          "tobe": 2
+        },
+        {
+          "branch": "oncheon",
+          "id": "daily-closing",
+          "asis": 2,
+          "tobe": 2
+        },
+        {
+          "branch": "oncheon",
+          "id": "op3-role",
+          "asis": 2,
+          "tobe": 2
+        },
+        {
+          "branch": "oncheon",
+          "id": "daily-open-form",
+          "asis": 2,
+          "tobe": 2
+        },
+        {
+          "branch": "oncheon",
+          "id": "daily-handover-full",
+          "asis": 2,
+          "tobe": 2
+        },
+        {
+          "branch": "oncheon",
+          "id": "md-start",
+          "asis": 2,
+          "tobe": 2
+        },
+        {
+          "branch": "oncheon",
+          "id": "cl-start",
+          "asis": 2,
+          "tobe": 2
+        },
+        {
+          "branch": "oncheon",
+          "id": "cl4-close",
+          "asis": 2,
+          "tobe": 2
+        },
+        {
+          "branch": "oncheon",
+          "id": "materials-common",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "oncheon",
+          "id": "materials-label",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "oncheon",
+          "id": "materials-product-0",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "oncheon",
+          "id": "materials-product-1",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "oncheon",
+          "id": "materials-product-2",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "oncheon",
+          "id": "materials-product-3",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "oncheon",
+          "id": "materials-product-4",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "oncheon",
+          "id": "materials-product-5",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "oncheon",
+          "id": "floor-round",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "oncheon",
+          "id": "welcome-hygiene",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "oncheon",
+          "id": "floor-tools",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "oncheon",
+          "id": "bar-supply",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "oncheon",
+          "id": "supplies-op2",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "oncheon",
+          "id": "supplies-op3",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "oncheon",
+          "id": "stock-count",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "oncheon",
+          "id": "stock-order",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "oncheon",
+          "id": "floor-weekly",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "oncheon",
+          "id": "floor-weekly-tue",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "oncheon",
+          "id": "floor-weekly-wed",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "oncheon",
+          "id": "floor-weekly-thu",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "oncheon",
+          "id": "floor-weekly-fri",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "oncheon",
+          "id": "floor-weekly-sat",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "oncheon",
+          "id": "floor-weekly-sun",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "oncheon",
+          "id": "floor-cleaning",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "oncheon",
+          "id": "floor-facility",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "oncheon",
+          "id": "ice-machine",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "oncheon",
+          "id": "water-filter",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "oncheon",
+          "id": "qa-report",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "oncheon",
+          "id": "black-eagle-daily",
+          "asis": 6,
+          "tobe": 3
+        },
+        {
+          "branch": "oncheon",
+          "id": "tamper-daily",
+          "asis": 6,
+          "tobe": 3
+        },
+        {
+          "branch": "oncheon",
+          "id": "menu-recipe",
+          "asis": 3,
+          "tobe": 4
+        },
+        {
+          "branch": "oncheon",
+          "id": "menu-glass",
+          "asis": 3,
+          "tobe": 4
+        },
+        {
+          "branch": "oncheon",
+          "id": "orders-pos",
+          "asis": 3,
+          "tobe": 4
+        },
+        {
+          "branch": "oncheon",
+          "id": "orders-payment",
+          "asis": 3,
+          "tobe": 4
+        },
+        {
+          "branch": "oncheon",
+          "id": "orders-smart",
+          "asis": 3,
+          "tobe": 4
+        },
+        {
+          "branch": "oncheon",
+          "id": "orders-courier",
+          "asis": 3,
+          "tobe": 4
+        },
+        {
+          "branch": "oncheon",
+          "id": "orders-cake",
+          "asis": 3,
+          "tobe": 4
+        },
+        {
+          "branch": "oncheon",
+          "id": "orders-greeter",
+          "asis": 4,
+          "tobe": 4
+        },
+        {
+          "branch": "oncheon",
+          "id": "pickup-bakery",
+          "asis": 2,
+          "tobe": 4
+        },
+        {
+          "branch": "oncheon",
+          "id": "bakery-prep",
+          "asis": 2,
+          "tobe": 4
+        },
+        {
+          "branch": "oncheon",
+          "id": "bakery-showcase",
+          "asis": 2,
+          "tobe": 4
+        },
+        {
+          "branch": "oncheon",
+          "id": "pickup-tools",
+          "asis": 3,
+          "tobe": 4
+        },
+        {
+          "branch": "oncheon",
+          "id": "pickup-layout",
+          "asis": 3,
+          "tobe": 4
+        },
+        {
+          "branch": "oncheon",
+          "id": "pickup-cup",
+          "asis": 3,
+          "tobe": 4
+        },
+        {
+          "branch": "oncheon",
+          "id": "pickup-final",
+          "asis": 3,
+          "tobe": 4
+        },
+        {
+          "branch": "oncheon",
+          "id": "pickup-check",
+          "asis": 3,
+          "tobe": 4
+        },
+        {
+          "branch": "oncheon",
+          "id": "orders-retail",
+          "asis": 5,
+          "tobe": 4
+        },
+        {
+          "branch": "oncheon",
+          "id": "retail-display",
+          "asis": 5,
+          "tobe": 4
+        },
+        {
+          "branch": "oncheon",
+          "id": "tasting-coffee",
+          "asis": 5,
+          "tobe": 4
+        },
+        {
+          "branch": "oncheon",
+          "id": "customer-complaint",
+          "asis": 3,
+          "tobe": 4
+        },
+        {
+          "branch": "oncheon",
+          "id": "customer-story",
+          "asis": 3,
+          "tobe": 4
+        },
+        {
+          "branch": "oncheon",
+          "id": "making-basic",
+          "asis": 4,
+          "tobe": 5
+        },
+        {
+          "branch": "oncheon",
+          "id": "menu-sequence",
+          "asis": 4,
+          "tobe": 5
+        },
+        {
+          "branch": "oncheon",
+          "id": "making-station",
+          "asis": 4,
+          "tobe": 5
+        },
+        {
+          "branch": "oncheon",
+          "id": "steaming",
+          "asis": 4,
+          "tobe": 5
+        },
+        {
+          "branch": "oncheon",
+          "id": "latte-art",
+          "asis": 4,
+          "tobe": 5
+        },
+        {
+          "branch": "oncheon",
+          "id": "menu-noncoffee",
+          "asis": 4,
+          "tobe": 5
+        },
+        {
+          "branch": "oncheon",
+          "id": "menu-signature",
+          "asis": 4,
+          "tobe": 5
+        },
+        {
+          "branch": "oncheon",
+          "id": "menu-coffee",
+          "asis": 4,
+          "tobe": 5
+        },
+        {
+          "branch": "oncheon",
+          "id": "making-test",
+          "asis": 4,
+          "tobe": 5
+        },
+        {
+          "branch": "oncheon",
+          "id": "brewing-team",
+          "asis": 5,
+          "tobe": 6
+        },
+        {
+          "branch": "oncheon",
+          "id": "bean-flavor",
+          "asis": 5,
+          "tobe": 6
+        },
+        {
+          "branch": "oncheon",
+          "id": "brewing-theory",
+          "asis": 5,
+          "tobe": 6
+        },
+        {
+          "branch": "oncheon",
+          "id": "refractometer",
+          "asis": 5,
+          "tobe": 6
+        },
+        {
+          "branch": "oncheon",
+          "id": "brewing-test",
+          "asis": 5,
+          "tobe": 6
+        },
+        {
+          "branch": "oncheon",
+          "id": "esp-team",
+          "asis": 6,
+          "tobe": 7
+        },
+        {
+          "branch": "oncheon",
+          "id": "esp-theory",
+          "asis": 6,
+          "tobe": 7
+        },
+        {
+          "branch": "oncheon",
+          "id": "esp-tools",
+          "asis": 6,
+          "tobe": 7
+        },
+        {
+          "branch": "oncheon",
+          "id": "esp-shot",
+          "asis": 6,
+          "tobe": 7
+        },
+        {
+          "branch": "oncheon",
+          "id": "esp-calibration",
+          "asis": 6,
+          "tobe": 7
+        },
+        {
+          "branch": "oncheon",
+          "id": "grinder-blade",
+          "asis": 6,
+          "tobe": 7
+        },
+        {
+          "branch": "oncheon",
+          "id": "grinder-blade-robur-s",
+          "asis": 6,
+          "tobe": 7
+        },
+        {
+          "branch": "oncheon",
+          "id": "grinder-blade-major-vp",
+          "asis": 6,
+          "tobe": 7
+        },
+        {
+          "branch": "oncheon",
+          "id": "autocomb-clean",
+          "asis": 6,
+          "tobe": 7
+        },
+        {
+          "branch": "oncheon",
+          "id": "esp-test",
+          "asis": 6,
+          "tobe": 7
+        },
+        {
+          "branch": "oncheon",
+          "id": "esp-shift",
+          "asis": 6,
+          "tobe": 8
+        },
+        {
+          "branch": "oncheon",
+          "id": "md-main-operations",
+          "asis": null,
+          "tobe": 8
+        },
+        {
+          "branch": "oncheon",
+          "id": "cl1-handover",
+          "asis": null,
+          "tobe": 8
+        },
+        {
+          "branch": "oncheon",
+          "id": "main-final-check",
+          "asis": null,
+          "tobe": 8
+        },
+        {
+          "branch": "oncheon",
+          "id": "stock-beans",
+          "asis": 5,
+          "tobe": 8
+        },
+        {
+          "branch": "oncheon",
+          "id": "stock-ecount",
+          "asis": 6,
+          "tobe": 8
+        },
+        {
+          "branch": "oncheon",
+          "id": "main-ordering",
+          "asis": null,
+          "tobe": 8
+        },
+        {
+          "branch": "marine",
+          "id": "marine-hygiene",
+          "asis": 1,
+          "tobe": 1
+        },
+        {
+          "branch": "marine",
+          "id": "marine-orientation",
+          "asis": 1,
+          "tobe": 1
+        },
+        {
+          "branch": "marine",
+          "id": "welcome-culture",
+          "asis": 1,
+          "tobe": 1
+        },
+        {
+          "branch": "marine",
+          "id": "marine-safety-call",
+          "asis": 1,
+          "tobe": 1
+        },
+        {
+          "branch": "marine",
+          "id": "safety-greet",
+          "asis": 1,
+          "tobe": 1
+        },
+        {
+          "branch": "marine",
+          "id": "marine-safety-report",
+          "asis": 1,
+          "tobe": 1
+        },
+        {
+          "branch": "marine",
+          "id": "marine-space",
+          "asis": 1,
+          "tobe": 1
+        },
+        {
+          "branch": "marine",
+          "id": "marine-welcome-tasting",
+          "asis": 1,
+          "tobe": 1
+        },
+        {
+          "branch": "marine",
+          "id": "welcome-manual",
+          "asis": 1,
+          "tobe": 1
+        },
+        {
+          "branch": "marine",
+          "id": "marine-firstday",
+          "asis": 1,
+          "tobe": 1
+        },
+        {
+          "branch": "marine",
+          "id": "marine-open-overview",
+          "asis": 2,
+          "tobe": 2
+        },
+        {
+          "branch": "marine",
+          "id": "marine-op-parttime",
+          "asis": 2,
+          "tobe": 2
+        },
+        {
+          "branch": "marine",
+          "id": "marine-op2",
+          "asis": 2,
+          "tobe": 2
+        },
+        {
+          "branch": "marine",
+          "id": "marine-open-leave",
+          "asis": 2,
+          "tobe": 2
+        },
+        {
+          "branch": "marine",
+          "id": "marine-op3-role",
+          "asis": 2,
+          "tobe": 2
+        },
+        {
+          "branch": "marine",
+          "id": "marine-md-shift",
+          "asis": 2,
+          "tobe": 2
+        },
+        {
+          "branch": "marine",
+          "id": "marine-close-shift",
+          "asis": 2,
+          "tobe": 2
+        },
+        {
+          "branch": "marine",
+          "id": "marine-materials-common",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "marine",
+          "id": "marine-material-7",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "marine",
+          "id": "marine-material-8",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "marine",
+          "id": "marine-material-1",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "marine",
+          "id": "marine-material-2",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "marine",
+          "id": "marine-material-3",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "marine",
+          "id": "marine-material-4",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "marine",
+          "id": "marine-material-5",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "marine",
+          "id": "marine-material-6",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "marine",
+          "id": "marine-materials-other",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "marine",
+          "id": "marine-hall-round",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "marine",
+          "id": "marine-round-check",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "marine",
+          "id": "marine-welcome-hygiene",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "marine",
+          "id": "marine-hall-back",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "marine",
+          "id": "marine-bar-supply",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "marine",
+          "id": "marine-op2-restock",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "marine",
+          "id": "marine-stock-count",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "marine",
+          "id": "marine-ordering",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "marine",
+          "id": "marine-floor-weekly-mon",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "marine",
+          "id": "marine-floor-weekly-tue",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "marine",
+          "id": "marine-floor-weekly-wed",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "marine",
+          "id": "marine-floor-weekly-thu",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "marine",
+          "id": "marine-floor-weekly-fri",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "marine",
+          "id": "marine-floor-weekly-sat",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "marine",
+          "id": "marine-floor-weekly-sun",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "marine",
+          "id": "marine-cleaning",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "marine",
+          "id": "marine-furniture",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "marine",
+          "id": "marine-facilities",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "marine",
+          "id": "marine-automatic-door",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "marine",
+          "id": "marine-folding-door",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "marine",
+          "id": "marine-flood-barrier",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "marine",
+          "id": "marine-open-rain",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "marine",
+          "id": "marine-water",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "marine",
+          "id": "marine-sound",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "marine",
+          "id": "marine-phone",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "marine",
+          "id": "ice-machine",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "marine",
+          "id": "water-filter",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "marine",
+          "id": "marine-facility-report",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "marine",
+          "id": "marine-linea",
+          "asis": 6,
+          "tobe": 3
+        },
+        {
+          "branch": "marine",
+          "id": "marine-tamper",
+          "asis": 6,
+          "tobe": 3
+        },
+        {
+          "branch": "marine",
+          "id": "marine-menu-recipe",
+          "asis": 3,
+          "tobe": 4
+        },
+        {
+          "branch": "marine",
+          "id": "marine-menu-glass",
+          "asis": 3,
+          "tobe": 4
+        },
+        {
+          "branch": "marine",
+          "id": "marine-pos",
+          "asis": 3,
+          "tobe": 4
+        },
+        {
+          "branch": "marine",
+          "id": "orders-payment",
+          "asis": 3,
+          "tobe": 4
+        },
+        {
+          "branch": "marine",
+          "id": "marine-orders-smart",
+          "asis": 3,
+          "tobe": 4
+        },
+        {
+          "branch": "marine",
+          "id": "orders-courier",
+          "asis": 3,
+          "tobe": 4
+        },
+        {
+          "branch": "marine",
+          "id": "orders-cake",
+          "asis": 3,
+          "tobe": 4
+        },
+        {
+          "branch": "marine",
+          "id": "marine-orders-greeter",
+          "asis": 4,
+          "tobe": 4
+        },
+        {
+          "branch": "marine",
+          "id": "marine-bread",
+          "asis": 2,
+          "tobe": 4
+        },
+        {
+          "branch": "marine",
+          "id": "marine-bakery-showcase",
+          "asis": 2,
+          "tobe": 4
+        },
+        {
+          "branch": "marine",
+          "id": "marine-pickup",
+          "asis": 3,
+          "tobe": 4
+        },
+        {
+          "branch": "marine",
+          "id": "marine-retail",
+          "asis": 5,
+          "tobe": 4
+        },
+        {
+          "branch": "marine",
+          "id": "marine-tasting",
+          "asis": 5,
+          "tobe": 4
+        },
+        {
+          "branch": "marine",
+          "id": "customer-complaint",
+          "asis": 3,
+          "tobe": 4
+        },
+        {
+          "branch": "marine",
+          "id": "marine-customer-story",
+          "asis": 3,
+          "tobe": 4
+        },
+        {
+          "branch": "marine",
+          "id": "marine-making",
+          "asis": 4,
+          "tobe": 5
+        },
+        {
+          "branch": "marine",
+          "id": "marine-steaming",
+          "asis": 4,
+          "tobe": 5
+        },
+        {
+          "branch": "marine",
+          "id": "latte-art",
+          "asis": 4,
+          "tobe": 5
+        },
+        {
+          "branch": "marine",
+          "id": "marine-noncoffee-recipes",
+          "asis": 4,
+          "tobe": 5
+        },
+        {
+          "branch": "marine",
+          "id": "marine-signature-recipes",
+          "asis": 4,
+          "tobe": 5
+        },
+        {
+          "branch": "marine",
+          "id": "marine-coffee-recipes",
+          "asis": 4,
+          "tobe": 5
+        },
+        {
+          "branch": "marine",
+          "id": "making-test",
+          "asis": 4,
+          "tobe": 5
+        },
+        {
+          "branch": "marine",
+          "id": "marine-brewing",
+          "asis": 5,
+          "tobe": 6
+        },
+        {
+          "branch": "marine",
+          "id": "marine-bean-flavor",
+          "asis": 5,
+          "tobe": 6
+        },
+        {
+          "branch": "marine",
+          "id": "marine-brewing-recipes",
+          "asis": 5,
+          "tobe": 6
+        },
+        {
+          "branch": "marine",
+          "id": "refractometer",
+          "asis": 5,
+          "tobe": 6
+        },
+        {
+          "branch": "marine",
+          "id": "brewing-test",
+          "asis": 5,
+          "tobe": 6
+        },
+        {
+          "branch": "marine",
+          "id": "marine-espresso",
+          "asis": 6,
+          "tobe": 7
+        },
+        {
+          "branch": "marine",
+          "id": "esp-theory",
+          "asis": 6,
+          "tobe": 7
+        },
+        {
+          "branch": "marine",
+          "id": "marine-esp-calibration",
+          "asis": 6,
+          "tobe": 7
+        },
+        {
+          "branch": "marine",
+          "id": "grinder-blade",
+          "asis": 6,
+          "tobe": 7
+        },
+        {
+          "branch": "marine",
+          "id": "grinder-blade-robur-s",
+          "asis": 6,
+          "tobe": 7
+        },
+        {
+          "branch": "marine",
+          "id": "autocomb-clean",
+          "asis": 6,
+          "tobe": 7
+        },
+        {
+          "branch": "marine",
+          "id": "esp-test",
+          "asis": 6,
+          "tobe": 7
+        },
+        {
+          "branch": "marine",
+          "id": "marine-op1",
+          "asis": 2,
+          "tobe": 8
+        },
+        {
+          "branch": "marine",
+          "id": "marine-esp-shift",
+          "asis": 6,
+          "tobe": 8
+        },
+        {
+          "branch": "marine",
+          "id": "marine-cl1-final",
+          "asis": null,
+          "tobe": 8
+        },
+        {
+          "branch": "marine",
+          "id": "marine-stock-beans",
+          "asis": 5,
+          "tobe": 8
+        },
+        {
+          "branch": "marine",
+          "id": "marine-ecount",
+          "asis": 6,
+          "tobe": 8
+        },
+        {
+          "branch": "marine",
+          "id": "marine-md-ecount",
+          "asis": 6,
+          "tobe": 8
+        },
+        {
+          "branch": "marine",
+          "id": "marine-main-ordering",
+          "asis": null,
+          "tobe": 8
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-welcome-prep",
+          "asis": 1,
+          "tobe": 1
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-welcome-orientation",
+          "asis": 1,
+          "tobe": 1
+        },
+        {
+          "branch": "yeongdo",
+          "id": "welcome-culture",
+          "asis": 1,
+          "tobe": 1
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-safety-call",
+          "asis": 1,
+          "tobe": 1
+        },
+        {
+          "branch": "yeongdo",
+          "id": "safety-greet",
+          "asis": 1,
+          "tobe": 1
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-safety-report",
+          "asis": 1,
+          "tobe": 1
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-space-walk",
+          "asis": 1,
+          "tobe": 1
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-space-storage",
+          "asis": 1,
+          "tobe": 1
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-welcome-tasting",
+          "asis": 1,
+          "tobe": 1
+        },
+        {
+          "branch": "yeongdo",
+          "id": "welcome-manual",
+          "asis": 1,
+          "tobe": 1
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-welcome-ojt",
+          "asis": 1,
+          "tobe": 1
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-shift-overview",
+          "asis": null,
+          "tobe": 2
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-op-parttime",
+          "asis": 2,
+          "tobe": 2
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-daily-role",
+          "asis": 2,
+          "tobe": 2
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-daily-handover",
+          "asis": 2,
+          "tobe": 2
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-daily-closing",
+          "asis": 2,
+          "tobe": 2
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-op3-role",
+          "asis": 2,
+          "tobe": 2
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-daily-open-form",
+          "asis": 2,
+          "tobe": 2
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-md-start",
+          "asis": 2,
+          "tobe": 2
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-cl2-close",
+          "asis": 2,
+          "tobe": 2
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-cl34-close",
+          "asis": 2,
+          "tobe": 2
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-materials-common",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-materials-label",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-material-candy",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-material-cooltime",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-material-matcha",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-material-tea",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-floor-round",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-welcome-hygiene",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-floor-tools",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-bar-supply",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-supplies-op2",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-stock-count",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-stock-order",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-stock-beans",
+          "asis": 5,
+          "tobe": 3
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-floor-weekly-mon",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-floor-weekly-tue",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-floor-weekly-wed",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-floor-weekly-thu",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-floor-weekly-fri",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-floor-weekly-sat",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-floor-weekly-sun",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-floor-cleaning",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-floor-facility",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-open-rain",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "yeongdo",
+          "id": "ice-machine",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "yeongdo",
+          "id": "water-filter",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-qa-report",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-moai",
+          "asis": 6,
+          "tobe": 3
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-puqpress",
+          "asis": 6,
+          "tobe": 3
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-menu-recipe",
+          "asis": 3,
+          "tobe": 4
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-menu-glass",
+          "asis": 3,
+          "tobe": 4
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-orders-pos",
+          "asis": 3,
+          "tobe": 4
+        },
+        {
+          "branch": "yeongdo",
+          "id": "orders-payment",
+          "asis": 3,
+          "tobe": 4
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-orders-smart",
+          "asis": 3,
+          "tobe": 4
+        },
+        {
+          "branch": "yeongdo",
+          "id": "orders-courier",
+          "asis": 3,
+          "tobe": 4
+        },
+        {
+          "branch": "yeongdo",
+          "id": "orders-cake",
+          "asis": 3,
+          "tobe": 4
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-orders-greeter",
+          "asis": 4,
+          "tobe": 4
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-pickup-bakery",
+          "asis": 2,
+          "tobe": 4
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-bakery-prep",
+          "asis": 2,
+          "tobe": 4
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-bakery-showcase",
+          "asis": 2,
+          "tobe": 4
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-pickup-tools",
+          "asis": 3,
+          "tobe": 4
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-pickup-layout",
+          "asis": 3,
+          "tobe": 4
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-pickup-cup",
+          "asis": 3,
+          "tobe": 4
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-pickup-final",
+          "asis": 3,
+          "tobe": 4
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-pickup-check",
+          "asis": 3,
+          "tobe": 4
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-orders-retail",
+          "asis": 5,
+          "tobe": 4
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-retail-display",
+          "asis": 5,
+          "tobe": 4
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-tasting-coffee",
+          "asis": 5,
+          "tobe": 4
+        },
+        {
+          "branch": "yeongdo",
+          "id": "customer-complaint",
+          "asis": 3,
+          "tobe": 4
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-customer-story",
+          "asis": 3,
+          "tobe": 4
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-making-basic",
+          "asis": 4,
+          "tobe": 5
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-menu-sequence",
+          "asis": 4,
+          "tobe": 5
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-making-station",
+          "asis": 4,
+          "tobe": 5
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-steaming",
+          "asis": 4,
+          "tobe": 5
+        },
+        {
+          "branch": "yeongdo",
+          "id": "latte-art",
+          "asis": 4,
+          "tobe": 5
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-menu-noncoffee",
+          "asis": 4,
+          "tobe": 5
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-menu-signature",
+          "asis": 4,
+          "tobe": 5
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-menu-coffee",
+          "asis": 4,
+          "tobe": 5
+        },
+        {
+          "branch": "yeongdo",
+          "id": "making-test",
+          "asis": 4,
+          "tobe": 5
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-brewing-team",
+          "asis": 5,
+          "tobe": 6
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-bean-flavor",
+          "asis": 5,
+          "tobe": 6
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-brewing-theory",
+          "asis": 5,
+          "tobe": 6
+        },
+        {
+          "branch": "yeongdo",
+          "id": "refractometer",
+          "asis": 5,
+          "tobe": 6
+        },
+        {
+          "branch": "yeongdo",
+          "id": "brewing-test",
+          "asis": 5,
+          "tobe": 6
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-esp-team",
+          "asis": 6,
+          "tobe": 7
+        },
+        {
+          "branch": "yeongdo",
+          "id": "esp-theory",
+          "asis": 6,
+          "tobe": 7
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-esp-tools",
+          "asis": 6,
+          "tobe": 7
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-esp-shot",
+          "asis": 6,
+          "tobe": 7
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-esp-calibration",
+          "asis": 6,
+          "tobe": 7
+        },
+        {
+          "branch": "yeongdo",
+          "id": "grinder-blade",
+          "asis": 6,
+          "tobe": 7
+        },
+        {
+          "branch": "yeongdo",
+          "id": "grinder-blade-robur-s",
+          "asis": 6,
+          "tobe": 7
+        },
+        {
+          "branch": "yeongdo",
+          "id": "grinder-blade-major-vp",
+          "asis": 6,
+          "tobe": 7
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-grinder-e80",
+          "asis": 6,
+          "tobe": 7
+        },
+        {
+          "branch": "yeongdo",
+          "id": "autocomb-clean",
+          "asis": 6,
+          "tobe": 7
+        },
+        {
+          "branch": "yeongdo",
+          "id": "esp-test",
+          "asis": 6,
+          "tobe": 7
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-op1",
+          "asis": 2,
+          "tobe": 8
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-esp-shift",
+          "asis": 6,
+          "tobe": 8
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-cl1-close",
+          "asis": 2,
+          "tobe": 8
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-stock-ecount",
+          "asis": 6,
+          "tobe": 8
+        },
+        {
+          "branch": "yeongdo",
+          "id": "yeongdo-main-ordering",
+          "asis": null,
+          "tobe": 8
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-welcome-prep",
+          "asis": 1,
+          "tobe": 1
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-welcome-orientation",
+          "asis": 1,
+          "tobe": 1
+        },
+        {
+          "branch": "domoheon",
+          "id": "welcome-culture",
+          "asis": 1,
+          "tobe": 1
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-safety-call",
+          "asis": 1,
+          "tobe": 1
+        },
+        {
+          "branch": "domoheon",
+          "id": "safety-greet",
+          "asis": 1,
+          "tobe": 1
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-safety-report",
+          "asis": 1,
+          "tobe": 1
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-space-walk",
+          "asis": 1,
+          "tobe": 1
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-space-storage",
+          "asis": 1,
+          "tobe": 1
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-welcome-tasting",
+          "asis": 1,
+          "tobe": 1
+        },
+        {
+          "branch": "domoheon",
+          "id": "welcome-manual",
+          "asis": 1,
+          "tobe": 1
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-welcome-ojt",
+          "asis": 1,
+          "tobe": 1
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-roles",
+          "asis": 2,
+          "tobe": 2
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-daily-role",
+          "asis": 2,
+          "tobe": 2
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-daily-handover",
+          "asis": 2,
+          "tobe": 2
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-daily-closing",
+          "asis": 2,
+          "tobe": 2
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-op3-role",
+          "asis": 2,
+          "tobe": 2
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-daily-open-form",
+          "asis": 2,
+          "tobe": 2
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-daily-handover-full",
+          "asis": 2,
+          "tobe": 2
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-md-start",
+          "asis": 2,
+          "tobe": 2
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-cl-start",
+          "asis": 2,
+          "tobe": 2
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-cl4-close",
+          "asis": 2,
+          "tobe": 2
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-materials-common",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-materials-label",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-material-milk",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-material-sujeonggwa",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-material-buckwheat",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-material-matcha",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-material-icetea",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-floor-round",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-welcome-hygiene",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-floor-tools",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-bar-supply",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-supplies-op2",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-supplies-op3",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-stock-count",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-stock-order",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-stock-beans",
+          "asis": 5,
+          "tobe": 3
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-floor-weekly-tue",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-floor-weekly-wed",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-floor-weekly-thu",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-floor-weekly-fri",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-floor-weekly-sat",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-floor-weekly-sun",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-floor-cleaning",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-floor-facility",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "domoheon",
+          "id": "ice-machine",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "domoheon",
+          "id": "water-filter",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-qa-report",
+          "asis": 2,
+          "tobe": 3
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-menu-recipe",
+          "asis": 3,
+          "tobe": 4
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-menu-glass",
+          "asis": 3,
+          "tobe": 4
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-orders-pos",
+          "asis": 3,
+          "tobe": 4
+        },
+        {
+          "branch": "domoheon",
+          "id": "orders-payment",
+          "asis": 3,
+          "tobe": 4
+        },
+        {
+          "branch": "domoheon",
+          "id": "orders-courier",
+          "asis": 3,
+          "tobe": 4
+        },
+        {
+          "branch": "domoheon",
+          "id": "orders-cake",
+          "asis": 3,
+          "tobe": 4
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-orders-greeter",
+          "asis": 4,
+          "tobe": 4
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-pickup-bakery",
+          "asis": 2,
+          "tobe": 4
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-bakery-prep",
+          "asis": 2,
+          "tobe": 4
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-bakery-showcase",
+          "asis": 2,
+          "tobe": 4
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-pickup-tools",
+          "asis": 3,
+          "tobe": 4
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-pickup-layout",
+          "asis": 3,
+          "tobe": 4
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-pickup-cup",
+          "asis": 3,
+          "tobe": 4
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-pickup-final",
+          "asis": 3,
+          "tobe": 4
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-pickup-check",
+          "asis": 3,
+          "tobe": 4
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-orders-retail",
+          "asis": 5,
+          "tobe": 4
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-retail-display",
+          "asis": 5,
+          "tobe": 4
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-tasting-coffee",
+          "asis": 5,
+          "tobe": 4
+        },
+        {
+          "branch": "domoheon",
+          "id": "customer-complaint",
+          "asis": 3,
+          "tobe": 4
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-customer-story",
+          "asis": 3,
+          "tobe": 4
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-making-basic",
+          "asis": 4,
+          "tobe": 5
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-menu-sequence",
+          "asis": 4,
+          "tobe": 5
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-making-station",
+          "asis": 4,
+          "tobe": 5
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-steaming",
+          "asis": 4,
+          "tobe": 5
+        },
+        {
+          "branch": "domoheon",
+          "id": "latte-art",
+          "asis": 4,
+          "tobe": 5
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-menu-noncoffee",
+          "asis": 4,
+          "tobe": 5
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-menu-signature",
+          "asis": 4,
+          "tobe": 5
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-menu-coffee",
+          "asis": 4,
+          "tobe": 5
+        },
+        {
+          "branch": "domoheon",
+          "id": "making-test",
+          "asis": 4,
+          "tobe": 5
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-brewing-team",
+          "asis": 5,
+          "tobe": 6
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-bean-flavor",
+          "asis": 5,
+          "tobe": 6
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-brewing-theory",
+          "asis": 5,
+          "tobe": 6
+        },
+        {
+          "branch": "domoheon",
+          "id": "refractometer",
+          "asis": 5,
+          "tobe": 6
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-batch",
+          "asis": 5,
+          "tobe": 6
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-batch-support",
+          "asis": 5,
+          "tobe": 6
+        },
+        {
+          "branch": "domoheon",
+          "id": "brewing-test",
+          "asis": 5,
+          "tobe": 6
+        },
+        {
+          "branch": "domoheon",
+          "id": "esp-theory",
+          "asis": 6,
+          "tobe": 7
+        },
+        {
+          "branch": "domoheon",
+          "id": "grinder-blade",
+          "asis": 6,
+          "tobe": 7
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-grinder-zm",
+          "asis": 6,
+          "tobe": 7
+        },
+        {
+          "branch": "domoheon",
+          "id": "esp-test",
+          "asis": 6,
+          "tobe": 7
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-open",
+          "asis": 2,
+          "tobe": 8
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-cl-final",
+          "asis": null,
+          "tobe": 8
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-stock-ecount",
+          "asis": 6,
+          "tobe": 8
+        },
+        {
+          "branch": "domoheon",
+          "id": "domoheon-main-ordering",
+          "asis": null,
+          "tobe": 8
+        }
+      ],
+      "roleAssignments": [
+        {
+          "id": "stock-ecount",
+          "performer": "MD7",
+          "verifier": "메인 바리스타/매니저",
+          "administrator": "마스터 권한이 필요한 수정·조정"
+        },
+        {
+          "id": "marine-ecount",
+          "performer": "MD3",
+          "verifier": "메인 바리스타/매니저",
+          "administrator": "마스터 권한이 필요한 수정·조정"
+        },
+        {
+          "id": "yeongdo-stock-ecount",
+          "performer": "MD2",
+          "verifier": "메인 바리스타/매니저",
+          "administrator": "마스터 권한이 필요한 수정·조정"
+        },
+        {
+          "id": "domoheon-stock-ecount",
+          "performer": "일반일 MD1·토요일 CL3",
+          "verifier": "메인 바리스타/매니저",
+          "administrator": "마스터 권한이 필요한 수정·조정"
+        }
+      ],
+      "lessons": [
+        {
+          "no": 102,
+          "branch": "oncheon",
+          "id": "stock-ecount",
+          "title": "재고 전산 처리",
+          "changes": [
+            {
+              "item": "교육 내용·목적·안내",
+              "asis": "재고 전산 처리\n전수조사 결과와 입고 수량을 받아 ECOUNT에 구매입력·창고이동·자가사용을 처리하고, 재고 차이와 미처리 내역을 정해진 대로 보고·인계할 수 있다.\n1. 전수조사는 MD6(부재 시 MD5)가 17:00~17:30에 실제 수량을 ECOUNT 단위로 세어 「[바리스타팀] 온천 본점」에 공유한다. 재고 0개 상품도 적는다.\n2. MD7은 17:30부터 구매입력한다. 물류팀이 바리스타팀 앞으로 발행한 판매전표의 품목·수량을 실제 도착 수량과 대조해, 일치하면 그대로 구매전표에 반영하고 불일치하면 임의로 완료하지 않고 메인 바리스타 또는 관리자에게 확인을 요청한다. 마감 때 공유받는 딜리버리 품목 구매입력 전표도 함께 처리한다.\n3. 전환 원두는 「온천장 매장 → 온천장 음료용」 창고이동, 음료로 쓴 원두와 당일 판매 상품은 자가사용(적요 \"음료용\"/\"판매\")으로 입력한다. 딜리버리 출고 상품은 POS 판매 수량과 딜리버리 차트를 확인해 일반 판매 상품과 함께 자가사용 처리하고, 별도 전표로 중복 입력하지 않는다.\n4. 전수조사와 ECOUNT 재고가 다르면 다시 세어 상품명·수량·차이·원인을 보고하고, 조정은 관리자 확인 후 한다. 18:30까지 연결되지 않으면 임의로 조정하지 않고 미처리로 남긴다.\n5. 마친 뒤 전산 처리 완료 확인으로 점검한다: 판매전표와 실제 입고가 맞고 딜리버리 구매입력까지 했는지, 전환 원두 창고이동, 음료용 원두 자가사용, 일반 판매·딜리버리 출고 자가사용, 최종 전산 재고 이상 여부. 매장·음료용 창고의 최종 재고에 음수나 비정상 수량이 있으면 메인 바리스타 또는 관리자에게 확인한 뒤 처리한다.",
+              "tobe": "재고 전산 처리\nMD7 담당자는 지점 전산 절차를 수행하고 확인자·관리자의 권한 경계를 지킨다.\n1. 전수조사는 MD6(부재 시 MD5)가 17:00~17:30에 실제 수량을 ECOUNT 단위로 세어 「[바리스타팀] 온천 본점」에 공유한다. 재고 0개 상품도 적는다.\n2. MD7은 17:30부터 구매입력한다. 물류팀이 바리스타팀 앞으로 발행한 판매전표의 품목·수량을 실제 도착 수량과 대조해, 일치하면 그대로 구매전표에 반영하고 불일치하면 임의로 완료하지 않고 메인 바리스타 또는 관리자에게 확인을 요청한다. 마감 때 공유받는 딜리버리 품목 구매입력 전표도 함께 처리한다.\n3. 전환 원두는 「온천장 매장 → 온천장 음료용」 창고이동, 음료로 쓴 원두와 당일 판매 상품은 자가사용(적요 \"음료용\"/\"판매\")으로 입력한다. 딜리버리 출고 상품은 POS 판매 수량과 딜리버리 차트를 확인해 일반 판매 상품과 함께 자가사용 처리하고, 별도 전표로 중복 입력하지 않는다.\n4. 전수조사와 ECOUNT 재고가 다르면 다시 세어 상품명·수량·차이·원인을 보고하고, 조정은 관리자 확인 후 한다. 18:30까지 연결되지 않으면 임의로 조정하지 않고 미처리로 남긴다.\n5. 마친 뒤 전산 처리 완료 확인으로 점검한다: 판매전표와 실제 입고가 맞고 딜리버리 구매입력까지 했는지, 전환 원두 창고이동, 음료용 원두 자가사용, 일반 판매·딜리버리 출고 자가사용, 최종 전산 재고 이상 여부. 매장·음료용 창고의 최종 재고에 음수나 비정상 수량이 있으면 메인 바리스타 또는 관리자에게 확인한 뒤 처리한다.\n2026-12-01 채수민 확정 운영 기준\n수행자: MD7 — 전표·실물 대조와 지정 전산 처리. 확인자: 메인 바리스타/매니저 — 담당 조정·불일치·수정 필요 사항 확인. 관리자: 마스터 권한이 필요한 수정·조정 처리. 수행자는 관리자 확인이 필요한 수정을 임의로 처리하지 않습니다.",
+              "note": "기존 ID 유지. 역할 변경은 채수민 확정 운영 기준; 원본 파일은 수정하지 않음."
+            }
+          ]
+        },
+        {
+          "no": 19,
+          "branch": "oncheon",
+          "id": "md-start",
+          "title": "MD 출근 준비·라운딩·포지션 인계",
+          "changes": [
+            {
+              "item": "교육 내용·목적·안내",
+              "asis": "MD 출근 직후 업무와 포지션 인계\nMD 담당별 출근 직후 업무 순서를 알고, 출근 라운딩 후 기존 근무자에게 포지션을 인계받을 수 있다.\n1. 출근하면 당일 네이버웍스 전달 사항과 OP 근무조의 요청 물품을 확인하고, 요청받은 원두 등 물품을 준비한다.\n2. MD1은 출근 라운딩 없이 OP1에게 업무를 인계받아 메인 포지션에 바로 투입한다.\n3. MD2~MD7은 출근 라운딩으로 매장 위생·컨디션을 점검하고 필요한 정리·비품 보충을 한 뒤, 기존 근무자와 포지션을 인계하고 업무에 투입한다. 세부 점검 기준은 「라운딩 점검 기준」을 따른다.\n4. MD7은 전날 미처리 재고 조정과 판매용 원두의 전환 누락 여부를 확인해 누락 원두는 바로 전환하고, 리테일 상품(원두·드립백·기타 판매 상품)을 진열대·캐비닛에 보유 재고 범위에서 최대한 보충한다. 업무가 겹치면 메인 바리스타가 우선순위를 정한다.\n5. 포지션 인계는 직전 근무조가 식사하러 가기 전에 OP → MD → CL 순으로 한다. 인계자는 진행 중인 주문·고객 요청·미완료 업무·이상 사항을 전달하고, 인수자는 전달 내용을 되짚어 확인한다.",
+              "tobe": "MD 출근 준비·라운딩·포지션 인계\nMD 담당별 출근 직후 업무 순서를 알고, 출근 라운딩 후 기존 근무자에게 포지션을 인계받을 수 있다.\n1. 출근하면 당일 네이버웍스 전달 사항과 OP 근무조의 요청 물품을 확인하고, 요청받은 원두 등 물품을 준비한다.\n2. MD2~MD7은 출근 라운딩으로 매장 위생·컨디션을 점검하고 필요한 정리·비품 보충을 한 뒤, 기존 근무자와 포지션을 인계하고 업무에 투입한다. 세부 점검 기준은 「라운딩 점검 기준」을 따른다.\n3. 포지션 인계는 직전 근무조가 식사하러 가기 전에 OP → MD → CL 순으로 한다. 인계자는 진행 중인 주문·고객 요청·미완료 업무·이상 사항을 전달하고, 인수자는 전달 내용을 되짚어 확인한다.",
+              "note": "기존 ID 유지. 역할 변경은 채수민 확정 운영 기준; 원본 파일은 수정하지 않음."
+            }
+          ]
+        },
+        {
+          "no": 20,
+          "branch": "oncheon",
+          "id": "cl-start",
+          "title": "CL2·CL3·CL4 출근 준비·보충·라운딩",
+          "changes": [
+            {
+              "item": "교육 내용·목적·안내",
+              "asis": "CL 출근 직후 업무\nCL 담당별 출근 직후 업무를 알고, 기존 근무자와 협의해 포지션을 정해 업무에 투입할 수 있다.\n1. 출근하면 매출관리·데일리 차트, 베이커리 재고 시트와 웍스 「본점 마감 체크리스트」를 확인한다.\n2. CL1은 바 내부 업무에 바로 투입해 OP1과 메이킹 업무를 하며 에스프레소 세팅을 칼리브레이션하고, 필요하면 업무를 배분한다.\n3. CL2는 바 내부 업무에 바로 투입해 기존 근무자와 협의한 뒤 포지션을 정한다.\n4. CL3는 유제품 정리·바 내부 우유 보충과 진열장 상품 보충을 한 뒤, 기존 근무자와 협의해 포지션을 정하고 업무에 투입한다.\n5. CL4는 1·2·3동과 야외 전체를 라운딩한다(화병 물 교체·시든 부분 정리, 매장 컨디션·화장실 비품·청결, 서비스테이블 보충·정돈). 꽃 상태를 발주자에게 공유하고, 여름철에는 모든 화병에 락스 1방울을 넣는다. 이후 기존 근무자와 협의해 포지션을 정한다.",
+              "tobe": "CL2·CL3·CL4 출근 준비·보충·라운딩\nCL 담당별 출근 직후 업무를 알고, 기존 근무자와 협의해 포지션을 정해 업무에 투입할 수 있다.\n1. 출근하면 매출관리·데일리 차트, 베이커리 재고 시트와 웍스 「본점 마감 체크리스트」를 확인한다.\n2. CL2는 바 내부 업무에 바로 투입해 기존 근무자와 협의한 뒤 포지션을 정한다.\n3. CL3는 유제품 정리·바 내부 우유 보충과 진열장 상품 보충을 한 뒤, 기존 근무자와 협의해 포지션을 정하고 업무에 투입한다.\n4. CL4는 1·2·3동과 야외 전체를 라운딩한다(화병 물 교체·시든 부분 정리, 매장 컨디션·화장실 비품·청결, 서비스테이블 보충·정돈). 꽃 상태를 발주자에게 공유하고, 여름철에는 모든 화병에 락스 1방울을 넣는다. 이후 기존 근무자와 협의해 포지션을 정한다.",
+              "note": "기존 ID 유지. 역할 변경은 채수민 확정 운영 기준; 원본 파일은 수정하지 않음."
+            }
+          ]
+        },
+        {
+          "no": 11,
+          "branch": "marine",
+          "id": "marine-open-overview",
+          "title": "오픈 담당 역할과 공통 준비",
+          "changes": [
+            {
+              "item": "교육 내용·목적·안내",
+              "asis": "오픈 담당 역할과 공통 준비\n오픈 담당별 업무 범위와 공통 준비·안전 기준을 확인할 수 있다.\n1. OP1의 오픈 세팅·최종 점검·우천 대응 총괄 역할을 확인한다.\n2. OP2의 매장 점검·비품 보충·퇴근 준비·수요일 발주 역할을 확인한다.\n3. OP3는 브루잉 포지션을 담당하고 시향돔을 진열한다.\n4. OP4는 픽업 포지션을 담당하고 퇴근 전 유제품 재고를 공유한다.\n5. OP5는 메이킹 포지션을 담당하고 이상·미완료 사항을 OP1에게 보고한다.\n6. OP6는 빵 포지션을 담당하고 이상·미완료 사항을 OP1에게 보고한다. OP7은 홀케어와 리테일 업무를 담당한다.\n7. OP 파트타이머는 설거지·주스 소분·아이스크림 소분·미장을 맡고, 담당 업무를 마치면 OP1에게 공유한다.\n8. 출근 시 당일 업무 정보를 확인하고 담당별 준비 절차를 따른다.\n9. 오픈 준비 중 안전 및 확인 사항을 지킨다.",
+              "tobe": "오픈 담당 역할과 공통 준비\n오픈 담당별 업무 범위와 공통 준비·안전 기준을 확인할 수 있다.\n1. OP1의 오픈 세팅·최종 점검·우천 대응 총괄 역할을 확인한다.\n2. OP2의 매장 점검·비품 보충·퇴근 준비와 수요일 장보기 필요 수량 보고, 메인 바리스타의 발주 판단 역할을 구분한다.\n3. OP3는 브루잉 포지션을 담당하고 시향돔을 진열한다.\n4. OP4는 픽업 포지션을 담당하고 퇴근 전 유제품 재고를 공유한다.\n5. OP5는 메이킹 포지션을 담당하고 이상·미완료 사항을 OP1에게 보고한다.\n6. OP6는 빵 포지션을 담당하고 이상·미완료 사항을 OP1에게 보고한다. OP7은 홀케어와 리테일 업무를 담당한다.\n7. OP 파트타이머는 설거지·주스 소분·아이스크림 소분·미장을 맡고, 담당 업무를 마치면 OP1에게 공유한다.\n8. 출근 시 당일 업무 정보를 확인하고 담당별 준비 절차를 따른다.\n9. 오픈 준비 중 안전 및 확인 사항을 지킨다.",
+              "note": "기존 ID 유지. 역할 변경은 채수민 확정 운영 기준; 원본 파일은 수정하지 않음."
+            }
+          ]
+        },
+        {
+          "no": 13,
+          "branch": "marine",
+          "id": "marine-op2",
+          "title": "OP2 출근·오픈 업무",
+          "changes": [
+            {
+              "item": "교육 내용·목적·안내",
+              "asis": "OP2 출근·오픈 업무\nOP2의 출근 후 준비와 담당 오픈 업무를 순서에 따라 수행할 수 있다.\n1. 네이버웍스 오픈 업무 체크리스트에 따라 매장 오픈 세팅과 완료 항목을 확인한다.\n2. 오픈 식사 복귀 후 필요한 비품을 확인하고 퇴근 전까지 보충을 완료한다.\n3. 수요일 장보기 물품을 확인하고 필요한 물품을 발주한다.",
+              "tobe": "OP2 출근·오픈 업무\nOP2의 출근 후 준비와 담당 오픈 업무를 순서에 따라 수행할 수 있다.\n1. 네이버웍스 오픈 업무 체크리스트에 따라 매장 오픈 세팅과 완료 항목을 확인한다.\n2. 오픈 식사 복귀 후 필요한 비품을 확인하고 퇴근 전까지 보충을 완료한다.",
+              "note": "기존 ID 유지. 역할 변경은 채수민 확정 운영 기준; 원본 파일은 수정하지 않음."
+            }
+          ]
+        },
+        {
+          "no": 16,
+          "branch": "marine",
+          "id": "marine-md-shift",
+          "title": "MD 출근·포지션 교대·식후 라운딩",
+          "changes": [
+            {
+              "item": "교육 내용·목적·안내",
+              "asis": "MD 출근·포지션 교대·식후 라운딩\nMD 출근 준비와 포지션 인계를 수행하고 영업 중 담당 업무 및 식후 라운딩을 확인할 수 있다.\n1. 출근 준비와 포지션 인계를 수행한다.\n2. MD 담당별 영업 중 업무를 확인하고 수행한다.\n3. 재고를 확인해 수량을 인계하고 식후 공통 라운딩을 수행한다.",
+              "tobe": "MD 출근·포지션 교대·식후 라운딩\nMD 출근 준비와 포지션 인계를 수행하고 영업 중 담당 업무 및 식후 라운딩을 확인할 수 있다.\n1. 출근 준비와 포지션 인계를 수행한다.\n2. MD2는 지정 시각에 사용 행주를 수거해 포세이돈에서 세탁·건조한다.\n3. MD 근무자는 식사 후 테이블·음악·바닥·정원 조명·화장실 상태를 확인하고 정리·보충한다.",
+              "note": "기존 ID 유지. 역할 변경은 채수민 확정 운영 기준; 원본 파일은 수정하지 않음."
+            }
+          ]
+        },
+        {
+          "no": 17,
+          "branch": "marine",
+          "id": "marine-close-shift",
+          "title": "CL2·CL3·CL4 기본 마감·머신·브루잉 정리",
+          "changes": [
+            {
+              "item": "교육 내용·목적·안내",
+              "asis": "CL 출근·영업 중 업무와 마감\nCL 출근 준비와 영업 중 업무를 수행하고 담당별 마감·퇴실 기준을 확인할 수 있다.\n1. CL 담당별 출근 업무와 유제품 정리·보충 기준을 확인한다.\n2. 마감 사전 준비 및 담당별 마감 업무를 수행한다.\n3. 분리배출과 행사 마감·베이커리 보관 기준을 지킨다.\n4. 최종 확인과 퇴실 절차 및 주의사항을 확인한다.",
+              "tobe": "CL2·CL3·CL4 기본 마감·머신·브루잉 정리\n담당 마감과 머신·브루잉 정리를 수행하고 결과·미완료 사항을 CL1에게 보고한다.\n1. CL2·CL3·CL4는 배정된 포지션을 확인하고 라운딩·행주 교체·바 재료 보충을 수행한다.\n2. 유제품 수량을 확인해 백바에서 보충하고 지정 대화방에 공유한다.\n3. 배정에 따라 머신·브루잉 스테이션 마감과 기물 세척·정리를 수행하고 CL1에게 결과를 보고한다.\n4. 고객 퇴실 후 서비스테이블·음악·폴딩도어·테라스를 마감 동선에 따라 정돈한다.\n5. 커피 퍽과 쓰레기를 구분하고 지정 분리수거장에 배출한다.\n6. 베이커리를 원본의 마감·보관 기준에 따라 정리한다.\n7. 미완료 사항을 CL1에게 보고하고 행사 담당자에게 인계할 소등·문단속 범위를 확인한다.\n2026-12-01 채수민 확정: 신입도 교육 후 머신·브루잉 마감을 수행할 수 있습니다. CL1 최종 확인·판단은 8단계로 분리합니다.",
+              "note": "기존 ID 유지. 역할 변경은 채수민 확정 운영 기준; 원본 파일은 수정하지 않음."
+            }
+          ]
+        },
+        {
+          "no": 97,
+          "branch": "marine",
+          "id": "marine-md-ecount",
+          "title": "MD3 돈마감·베이커리 재고·매출 보고",
+          "changes": [
+            {
+              "item": "교육 내용·목적·안내",
+              "asis": "MD3 전산 처리·돈마감\nMD3의 전산 처리와 돈마감 업무 순서 및 확인 사항을 확인할 수 있다.\n1. MD3의 전산 처리와 돈마감 업무를 원본 기준에 따라 확인한다.",
+              "tobe": "MD3 돈마감·베이커리 재고·매출 보고\nMD3가 현금·매출·베이커리 마감 결과를 확인하고 기록·보고한다.\n1. 18:00에 베이커리 재고를 확인하고 재고 처리·차트 기록을 마친다.\n2. 당일 현금 매출과 현금영수증 발행 상태를 확인한다.\n3. 당일 현금 매출을 분리하고 시재를 맞추며 차이 원인을 확인한다.\n4. 당일 카테고리별 매출과 품목 수량을 지정 대화방에 공유한다.\n5. 영수증을 구분해 보관하고 현금매출·베이커리 차트를 기록한다.\n2026-12-01 채수민 확정: 전산·돈마감 담당은 MD3입니다. 구판 이카운트 SOP의 MD2 표기보다 현행 MD 근무 절차와 확정 배정을 적용합니다.",
+              "note": "기존 ID 유지. 역할 변경은 채수민 확정 운영 기준; 원본 파일은 수정하지 않음."
+            }
+          ]
+        },
+        {
+          "no": 96,
+          "branch": "marine",
+          "id": "marine-ecount",
+          "title": "구매입력·창고이동·자가사용·재고 확인",
+          "changes": [
+            {
+              "item": "교육 내용·목적·안내",
+              "asis": "구매입력·창고이동·자가사용·재고 확인\n실물과 전표를 대조하고 구매입력·창고이동·자가사용 및 최종 재고 확인을 구분할 수 있다.\n1. 물류팀 전표와 실물을 대조해 구매입력을 확인한다.\n2. 음료용 전환 원두의 창고이동과 원두·판매 상품의 자가사용 처리를 구분한다.\n3. 창고별 재고와 매출 기록 및 전산 처리 완료를 확인한다.",
+              "tobe": "구매입력·창고이동·자가사용·재고 확인\nMD3 담당자는 지점 전산 절차를 수행하고 확인자·관리자의 권한 경계를 지킨다.\n1. 물류팀 전표와 실물을 대조해 구매입력을 확인한다.\n2. 음료용 전환 원두의 창고이동과 원두·판매 상품의 자가사용 처리를 구분한다.\n3. 창고별 재고와 매출 기록 및 전산 처리 완료를 확인한다.\n2026-12-01 채수민 확정 운영 기준\n수행자: MD3 — 전표·실물 대조와 지정 전산 처리. 확인자: 메인 바리스타/매니저 — 담당 조정·불일치·수정 필요 사항 확인. 관리자: 마스터 권한이 필요한 수정·조정 처리. 수행자는 관리자 확인이 필요한 수정을 임의로 처리하지 않습니다.",
+              "note": "기존 ID 유지. 역할 변경은 채수민 확정 운영 기준; 원본 파일은 수정하지 않음."
+            }
+          ]
+        },
+        {
+          "no": 12,
+          "branch": "domoheon",
+          "id": "domoheon-roles",
+          "title": "근무조별 배치와 인계 원칙",
+          "changes": [
+            {
+              "item": "교육 내용·목적·안내",
+              "asis": "근무조별 배치와 인계 원칙\n요일별 근무 배치와 OP·MD·CL 담당 업무를 구분하고, 정해진 순서로 포지션을 인계할 수 있다.\n1. 화·금은 5명(OP1·OP2·OP3·MD1·CL1), 수·목은 4명(OP1·OP2·MD1·CL1)을 배치하며, OP3는 5인 출근이 가능한 날 편성한다.\n2. OP1은 수질·배치브루·핸드드립 세팅과 바·재료·매장 준비, OP2는 부재료·논커피 베이스와 논커피 제조, OP3는 오전 설거지·베이커리 진열·라운딩을 맡는다.\n3. MD1은 리테일 상품 확인·정산·이카운트를 하고, CL3는 평일 MD1과 같은 업무를 한다. CL1·CL4는 매장 운영 마감을 맡고 최종 마감 확인자는 당일 CL1이다.\n4. 직전 근무조가 식사 전에 OP → MD → CL 순으로 포지션을 인계하고, 인수자는 전달 내용을 되짚어 확인한다.",
+              "tobe": "근무조별 배치와 인계 원칙\n요일별 근무 배치와 OP·MD·CL 담당 업무를 구분하고, 정해진 순서로 포지션을 인계할 수 있다.\n1. 화·금은 5명(OP1·OP2·OP3·MD1·CL1), 수·목은 4명(OP1·OP2·MD1·CL1)을 배치하며, OP3는 5인 출근이 가능한 날 편성한다.\n2. OP1은 수질·배치브루·핸드드립 세팅과 바·재료·매장 준비, OP2는 부재료·논커피 베이스와 논커피 제조, OP3는 오전 설거지·베이커리 진열·라운딩을 맡는다.\n3. 정산·전산은 일반일 MD1·토요일 CL3가 맡고, 최종 마감 확인은 일반일 CL1·토요일 CL4가 맡는다.\n4. 직전 근무조가 식사 전에 OP → MD → CL 순으로 포지션을 인계하고, 인수자는 전달 내용을 되짚어 확인한다.\n2026-12-01 채수민 확정: 일반일 MD1 전산·CL1 최종 확인, 토요일 CL3 전산·CL4 최종 확인. 역할을 이해하는 개요이며 메인 업무 수행 체크는 8단계에 둡니다.",
+              "note": "기존 ID 유지. 역할 변경은 채수민 확정 운영 기준; 원본 파일은 수정하지 않음."
+            }
+          ]
+        },
+        {
+          "no": 11,
+          "branch": "yeongdo",
+          "id": "yeongdo-welcome-ojt",
+          "title": "첫날 OJT 17항목·후속 조치·기록 확인",
+          "changes": [
+            {
+              "item": "교육 내용·목적·안내",
+              "asis": "첫날 OJT 체크 17항목\n교육자와 함께 1일 차 OJT 점검 항목을 확인하고, 미완료·이상 사항을 기록해 마무리할 수 있다.\n1. 영도점 신입직원은 공통 입사 절차 후 현장 OJT를 하며, HACCP 관리 시설은 출입하지 않고 위치와 역할만 안내받는다.\n2. 교육자와 입사자가 함께 1일 차 점검 17항목과 초대 채널·시트를 확인한다.\n3. 미완료·이상 사항은 조치와 담당·기한을 적고, 수행자와 확인자가 기록을 확인한다.",
+              "tobe": "첫날 OJT 17항목·후속 조치·기록 확인\n교육자와 함께 1일 차 OJT 점검 항목을 확인하고, 미완료·이상 사항을 기록해 마무리할 수 있다.\n1. 영도점 신입직원은 공통 입사 절차 후 현장 OJT를 하며, HACCP 관리 시설은 출입하지 않고 위치와 역할만 안내받는다.\n2. 근로계약서 작성 완료 (인사팀)\n3. 법정 의무교육 이수\n4. 보건증 제출 또는 발급 영수증 접수\n5. 네이버웍스 계정 생성·로그인 확인\n6. 워크 자켓·명찰 지급 및 선택 착용 안내\n7. 개인 물품 보관·탈의 장소를 안내받고 사용할 위치를 확인한다.\n8. 복장·위생 기준 안내 (근무 준비 및 위생·정돈 기준)\n9. 교육자와 지점의 매장 공간·업무 구역을 둘러본다.\n10. 지점의 창고 위치와 보관 구역을 안내받는다.\n11. 구급상자·비상 연락 체계 안내\n12. 바 구성·포지션의 역할과 투입 조건을 안내받는다.\n13. 음료·베이커리 시식 및 설명\n14. 판매용 상품 정보 제공\n15. 지정된 지점 채팅방에 초대받고 접속을 확인한다.\n16. 지정된 업무 자료·시트에 접근하고 필요한 권한을 확인한다.\n17. 통합 스케줄 확인 방법·2일 차 출근 시각 안내\n18. 입사 후 교육·평가 과정(LV 체계) 안내\n19. 미완료·이상 사항의 조치·담당·기한을 기록한다.\n20. 수행자와 확인자가 완료 시각·증빙·보완 여부를 확인한다.",
+              "note": "기존 ID 유지. 역할 변경은 채수민 확정 운영 기준; 원본 파일은 수정하지 않음."
+            }
+          ]
+        },
+        {
+          "no": 33,
+          "branch": "yeongdo",
+          "id": "yeongdo-stock-count",
+          "title": "기물 파손 확인·잔깨짐 시트 기록",
+          "changes": [
+            {
+              "item": "교육 내용·목적·안내",
+              "asis": "재고조사·수량 인계·파손 기록\n잔·접시 파손을 기록하고, 전수조사 기준이 어디까지 정해져 있는지 안다.\n1. 매장 마감 시 분리 보관한 파손 기물의 종류·상태를 확인하고 파손 기물 칠판 기록과 대조한다.\n2. 잔깨짐 시트에 파손일·기물명·수량·파손 사유·작성자를 입력하고 칠판과 다시 대조한다.\n3. 확인되지 않은 사유는 추정해 적지 않고, 파손 조각은 맨손으로 만지지 않는다.\n4. 전수조사 담당자와 수행 시간은 원본에 [확인 필요]로 남아 있다. 본점의 MD6·MD5 17:00~17:30 기준은 영도점에 적용하지 않는다.",
+              "tobe": "기물 파손 확인·잔깨짐 시트 기록\n파손 기물을 안전하게 확인하고 잔깨짐 시트와 기록을 대조한다.\n1. 매장 마감 시 분리 보관한 파손 기물의 종류·상태를 확인하고 파손 기물 칠판 기록과 대조한다.\n2. 잔깨짐 시트에 파손일·기물명·수량·파손 사유·작성자를 입력하고 칠판과 다시 대조한다.\n3. 확인되지 않은 사유는 추정해 적지 않고, 파손 조각은 맨손으로 만지지 않는다.",
+              "note": "기존 ID 유지. 역할 변경은 채수민 확정 운영 기준; 원본 파일은 수정하지 않음."
+            }
+          ]
+        },
+        {
+          "no": 100,
+          "branch": "yeongdo",
+          "id": "yeongdo-stock-ecount",
+          "title": "재고 전산 처리",
+          "changes": [
+            {
+              "item": "교육 내용·목적·안내",
+              "asis": "재고 전산 처리\n영도점 창고 기준으로 구매입력·창고이동·자가사용을 처리하고 재고를 확인하는 방법을 안다.\n1. MD2(메인 바리스타/매니저)는 17:30부터 이카운트 업무를 시작하고, 판매전표와 실제 입고를 대조해 구매입력한다.\n2. 영도점 창고명(영도매장·영도 음료용)과 담당자를 확인해 적용하고, 본점 창고명·코드를 그대로 쓰지 않는다. 접속 정보는 메인 바리스타에게 확인한다.\n3. 물류팀 판매전표를 조회해 실제 입고와 대조한 뒤 구매입력으로 불러와 저장한다.\n4. 음료용으로 전환한 원두는 영도매장 → 영도 음료용으로 창고이동하고, 음료에 쓴 원두는 영도 음료용에서 자가사용 처리한다.\n5. 당일 판매 상품은 POS 대시보드·딜리버리 차트 수량으로 영도매장에서 자가사용 처리한다.\n6. 판매현황과 구매현황 총합계를 대조하고, 창고별 재고에 음수·비정상 수량이 없는지 본 뒤 매출관리 시트에 기록한다.",
+              "tobe": "재고 전산 처리\nMD2 담당자는 지점 전산 절차를 수행하고 확인자·관리자의 권한 경계를 지킨다.\n1. MD2(메인 바리스타/매니저)는 17:30부터 이카운트 업무를 시작하고, 판매전표와 실제 입고를 대조해 구매입력한다.\n2. 영도점 창고명(영도매장·영도 음료용)과 담당자를 확인해 적용하고, 본점 창고명·코드를 그대로 쓰지 않는다. 접속 정보는 메인 바리스타에게 확인한다.\n3. 물류팀 판매전표를 조회해 실제 입고와 대조한 뒤 구매입력으로 불러와 저장한다.\n4. 음료용으로 전환한 원두는 영도매장 → 영도 음료용으로 창고이동하고, 음료에 쓴 원두는 영도 음료용에서 자가사용 처리한다.\n5. 당일 판매 상품은 POS 대시보드·딜리버리 차트 수량으로 영도매장에서 자가사용 처리한다.\n6. 판매현황과 구매현황 총합계를 대조하고, 창고별 재고에 음수·비정상 수량이 없는지 본 뒤 매출관리 시트에 기록한다.\n2026-12-01 채수민 확정 운영 기준\n수행자: MD2 — 전표·실물 대조와 지정 전산 처리. 확인자: 메인 바리스타/매니저 — 담당 조정·불일치·수정 필요 사항 확인. 관리자: 마스터 권한이 필요한 수정·조정 처리. 수행자는 관리자 확인이 필요한 수정을 임의로 처리하지 않습니다.",
+              "note": "기존 ID 유지. 역할 변경은 채수민 확정 운영 기준; 원본 파일은 수정하지 않음."
+            }
+          ]
+        },
+        {
+          "no": 11,
+          "branch": "domoheon",
+          "id": "domoheon-welcome-ojt",
+          "title": "첫날 OJT 17항목·후속 조치·기록 확인",
+          "changes": [
+            {
+              "item": "교육 내용·목적·안내",
+              "asis": "첫날 OJT 체크 17항목\n교육자와 함께 1일 차 OJT 점검 항목을 확인하고, 미완료·이상 사항을 기록해 마무리할 수 있다.\n1. 교육자와 입사자가 함께 1일 차 점검 17항목과 초대 채널·시트를 확인한다.\n2. 미완료·이상 사항은 조치와 담당·기한을 적고, 수행자와 확인자가 기록을 확인한다.",
+              "tobe": "첫날 OJT 17항목·후속 조치·기록 확인\n교육자와 함께 1일 차 OJT 점검 항목을 확인하고, 미완료·이상 사항을 기록해 마무리할 수 있다.\n1. 근로계약서 작성 완료 (인사팀)\n2. 법정 의무교육 이수\n3. 보건증 제출 또는 발급 영수증 접수\n4. 네이버웍스 계정 생성·로그인 확인\n5. 앞치마(네이비/카키)·명찰 출근 당일 지급 확인 — 매니저 사전 준비(관리팀·기획팀 협의)\n6. 개인 물품 보관·탈의 장소를 안내받고 사용할 위치를 확인한다.\n7. 복장·위생 기준 안내 (근무 준비 및 위생·정돈 기준)\n8. 교육자와 지점의 매장 공간·업무 구역을 둘러본다.\n9. 지점의 창고 위치와 보관 구역을 안내받는다.\n10. 구급상자·비상 연락 체계 안내\n11. 바 구성·포지션의 역할과 투입 조건을 안내받는다.\n12. 음료·베이커리 시식 및 설명\n13. 판매용 상품 정보 제공\n14. 지정된 지점 채팅방에 초대받고 접속을 확인한다.\n15. 지정된 업무 자료·시트에 접근하고 필요한 권한을 확인한다.\n16. 통합 스케줄 확인 방법·2일 차 출근 시각 안내\n17. 입사 후 교육·평가 과정(LV 체계) 안내\n18. 미완료·이상 사항의 조치·담당·기한을 기록한다.\n19. 수행자와 확인자가 완료 시각·증빙·보완 여부를 확인한다.",
+              "note": "기존 ID 유지. 역할 변경은 채수민 확정 운영 기준; 원본 파일은 수정하지 않음."
+            }
+          ]
+        },
+        {
+          "no": 19,
+          "branch": "domoheon",
+          "id": "domoheon-md-start",
+          "title": "MD 출근 준비·식후 라운딩·보충 루틴",
+          "changes": [
+            {
+              "item": "교육 내용·목적·안내",
+              "asis": "MD 출근 직후 업무와 포지션 인계\nMD 근무자가 출근 후 전달 사항을 확인하고, 포지션 인계와 영업 지원·식후 루틴을 할 수 있다.\n1. MD1은 매일 09:30~18:30 근무하고, MD2는 일요일·공휴일이나 행사로 방문이 많을 때 운용한다. 출근하면 웍스 전달 사항과 주간 위생 차트를 확인한다.\n2. MD1은 토요일을 제외한 영업일에 이카운트·재고 파악·정산을 맡고, 토요일에는 리테일·베이커리 확인과 라운딩 등 매장 운영을 계속한다.\n3. 모든 근무자는 식사 후 매장·테라스 라운딩, 진열·베이커리 보충, 재료·베이스 제조 등 공통 루틴을 한다.",
+              "tobe": "MD 출근 준비·식후 라운딩·보충 루틴\nMD 근무자가 출근 후 전달 사항을 확인하고, 포지션 인계와 영업 지원·식후 루틴을 할 수 있다.\n1. MD1은 매일 09:30~18:30 근무하고, MD2는 일요일·공휴일이나 행사로 방문이 많을 때 운용한다. 출근하면 웍스 전달 사항과 주간 위생 차트를 확인한다.\n2. 모든 근무자는 식사 후 매장·테라스 라운딩, 진열·베이커리 보충, 재료·베이스 제조 등 공통 루틴을 한다.",
+              "note": "기존 ID 유지. 역할 변경은 채수민 확정 운영 기준; 원본 파일은 수정하지 않음."
+            }
+          ]
+        },
+        {
+          "no": 21,
+          "branch": "domoheon",
+          "id": "domoheon-cl4-close",
+          "title": "CL1·CL4 담당 마감·장비 청소·퇴실 보고",
+          "changes": [
+            {
+              "item": "교육 내용·목적·안내",
+              "asis": "CL1·CL4 마감·최종 확인·퇴실\n주문 마감 시점부터 마감 순서대로 담당 업무를 하고, 최종 확인과 퇴실 절차를 지킬 수 있다.\n1. 주문 마감 시점(토 제외 17:30, 토 19:30)부터 마감을 시작하며, 당일 근무표로 매장 운영 마감·정산 담당과 최종 확인자를 확인한다.\n2. 위생업무 → 백바·브루잉 장비 청소 → 배치브루 팟 세척 등 마감 순서를 따르고, 요일별 분리배출 기준을 지킨다.\n3. 기물 파손 기록 입력을 확인하고, 냉난방·조명·스피커를 끄고 잠금을 확인한 뒤 퇴실한다. 미완료는 웍스 방에 공유한다.",
+              "tobe": "CL1·CL4 담당 마감·장비 청소·퇴실 보고\n담당 마감을 수행하고 결과·미완료 사항을 최종 확인자에게 보고한다.\n1. 주문 마감 시점(토 제외 17:30, 토 19:30)부터 마감을 시작하며, 당일 근무표로 매장 운영 마감·정산 담당과 최종 확인자를 확인한다.\n2. 위생업무 → 백바·브루잉 장비 청소 → 배치브루 팟 세척 등 마감 순서를 따르고, 요일별 분리배출 기준을 지킨다.\n3. 파손 기록과 전원 종료·문단속을 담당 범위에서 수행하고 미완료 사항을 최종 확인자에게 보고한다.",
+              "note": "기존 ID 유지. 역할 변경은 채수민 확정 운영 기준; 원본 파일은 수정하지 않음."
+            }
+          ]
+        },
+        {
+          "no": 91,
+          "branch": "domoheon",
+          "id": "domoheon-stock-ecount",
+          "title": "재고 전산 처리",
+          "changes": [
+            {
+              "item": "교육 내용·목적·안내",
+              "asis": "재고 전산 처리\n도모헌점 창고 기준으로 구매입력·창고이동·자가사용과 정산을 처리하는 방법을 안다.\n1. 이카운트 공통 절차를 따르되 창고는 「도모헌 상품 창고」·「도모헌 음료용 창고」를 쓰고, 딜리버리 출고도 빠뜨리지 않는다.\n2. 토 제외 MD1이 17:00경, 토요일은 CL3가 19:00에 정산을 시작하며 원두 사용량·키맵 재고·현금·이카운트를 처리한다.\n3. 당일 지정 전산 담당자가 처리하며, 접속 정보는 메인 바리스타에게 확인하고 실제 수량과 해당 일자로 입력한다.\n4. 물류팀 판매전표를 조회해 실제 입고와 대조한 뒤 입고창고 「도모헌 매장」으로 구매입력한다.\n5. 음료용 전환 원두는 도모헌 매장 → 도모헌 음료용으로 창고이동하고, 음료에 쓴 원두는 도모헌 음료용에서 자가사용 처리한다.\n6. 당일 판매 상품은 페이히어 셀러 앱 수량(딜리버리 포함)으로 자가사용 처리한다.\n7. 창고별 재고에서 실재고·이카운트·페이히어 수량을 대조하고 음수·비정상 수량이 없는지 확인한 뒤 완료 항목을 점검한다.",
+              "tobe": "재고 전산 처리\n일반일 MD1·토요일 CL3 담당자는 지점 전산 절차를 수행하고 확인자·관리자의 권한 경계를 지킨다.\n1. 이카운트 공통 절차를 따르되 창고는 「도모헌 상품 창고」·「도모헌 음료용 창고」를 쓰고, 딜리버리 출고도 빠뜨리지 않는다.\n2. 토 제외 MD1이 17:00경, 토요일은 CL3가 19:00에 정산을 시작하며 원두 사용량·키맵 재고·현금·이카운트를 처리한다.\n3. 당일 지정 전산 담당자가 처리하며, 접속 정보는 메인 바리스타에게 확인하고 실제 수량과 해당 일자로 입력한다.\n4. 물류팀 판매전표를 조회해 실제 입고와 대조한 뒤 입고창고 「도모헌 매장」으로 구매입력한다.\n5. 음료용 전환 원두는 도모헌 매장 → 도모헌 음료용으로 창고이동하고, 음료에 쓴 원두는 도모헌 음료용에서 자가사용 처리한다.\n6. 당일 판매 상품은 페이히어 셀러 앱 수량(딜리버리 포함)으로 자가사용 처리한다.\n7. 창고별 재고에서 실재고·이카운트·페이히어 수량을 대조하고 음수·비정상 수량이 없는지 확인한 뒤 완료 항목을 점검한다.\n2026-12-01 채수민 확정 운영 기준\n수행자: 일반일 MD1·토요일 CL3 — 전표·실물 대조와 지정 전산 처리. 확인자: 메인 바리스타/매니저 — 담당 조정·불일치·수정 필요 사항 확인. 관리자: 마스터 권한이 필요한 수정·조정 처리. 수행자는 관리자 확인이 필요한 수정을 임의로 처리하지 않습니다.",
+              "note": "기존 ID 유지. 역할 변경은 채수민 확정 운영 기준; 원본 파일은 수정하지 않음."
+            }
+          ]
+        },
+        {
+          "no": 34,
+          "branch": "marine",
+          "id": "marine-stock-count",
+          "title": "기물 파손 확인·기록·수량 공유",
+          "changes": [
+            {
+              "item": "교육 내용·목적·안내",
+              "asis": "재고조사·수량 인계·파손 기록\nMD3의 판매 수량 확인과 수량 인계를 알고, 마감 때 잔 파손을 기록할 수 있다.\n1. MD3는 17:30부터 이카운트·돈마감을 하고, 18:00에 베이커리 재고를 확인해 재고 0 처리한 뒤 데일리 차트에 빵 재고를 입력한다.\n2. 당일 판매 상품은 페이히어 대시보드의 판매 수량과 딜리버리 차트를 확인해 「마린시티 매장」 창고로 자가사용 입력한다.\n3. 마감 때 잔 파손을 최종 점검하고 수기와 구글 시트에 기록한 뒤 당일 전체 수량을 공유한다.",
+              "tobe": "기물 파손 확인·기록·수량 공유\n마감 때 파손 기물을 확인하고 수기·시트·공유 수량을 일치시킨다.\n1. 마감 때 잔 파손을 최종 점검하고 수기와 구글 시트에 기록한 뒤 당일 전체 수량을 공유한다.",
+              "note": "기존 ID 유지. 역할 변경은 채수민 확정 운영 기준; 원본 파일은 수정하지 않음."
+            }
+          ]
+        },
+        {
+          "no": 20,
+          "branch": "yeongdo",
+          "id": "yeongdo-cl2-close",
+          "title": "CL2 재료 수량 확인·모아이 머신 마감",
+          "changes": [
+            {
+              "item": "교육 내용·목적·안내",
+              "asis": "CL2 발주·재료·모아이 마감\nCL2의 발주와 마감 재료 확인을 수행하고 모아이 스테이션을 마감한다.\n1. 일일·주간 체크표에 따라 부족 품목을 발주하고 공유한다.\n2. 평일·주말 기준에 따라 마감 재료 수량을 확인한다.\n3. 원두를 정리하고 모아이 에스프레소 스테이션을 마감한다.",
+              "tobe": "CL2 재료 수량 확인·모아이 머신 마감\nCL2의 발주와 마감 재료 확인을 수행하고 모아이 스테이션을 마감한다.\n1. 평일·주말 기준에 따라 마감 재료 수량을 확인한다.\n2. 원두를 정리하고 모아이 에스프레소 스테이션을 마감한다.\n브루잉 마감·머신 관리는 신입도 교육 후 수행합니다. 발주 품목·수량 판단은 8단계 메인 발주 교육으로 분리했습니다.",
+              "note": "기존 ID 유지. 역할 변경은 채수민 확정 운영 기준; 원본 파일은 수정하지 않음."
+            }
+          ]
+        },
+        {
+          "no": 12,
+          "branch": "oncheon",
+          "id": "shift-overview",
+          "title": "OP·MD·CL 운영 흐름과 신입·메인 역할 경계",
+          "changes": [
+            {
+              "item": "교육 내용·목적·안내",
+              "asis": "교육 없음",
+              "tobe": "OP·MD·CL 운영 흐름과 신입·메인 역할 경계\n오픈·영업 중·마감의 흐름과 신입 실행·메인 책임 경계를 구분한다.\n1. OP1의 오픈 총괄·최종 확인과 OP2·OP3의 담당 구역 준비·보고 역할을 구분한다.\n2. MD 담당자의 영업 중 배치·실물 재고 확인과 MD7의 전산 처리 역할을 구분한다.\n3. CL2·CL3·CL4의 담당 마감과 CL1의 전체 마감 최종 확인 역할을 구분한다.",
+              "note": "기존 ID 유지. 역할 변경은 채수민 확정 운영 기준; 원본 파일은 수정하지 않음."
+            }
+          ]
+        },
+        {
+          "no": 12,
+          "branch": "yeongdo",
+          "id": "yeongdo-shift-overview",
+          "title": "OP·MD·CL 운영 흐름과 신입·메인 역할 경계",
+          "changes": [
+            {
+              "item": "교육 내용·목적·안내",
+              "asis": "교육 없음",
+              "tobe": "OP·MD·CL 운영 흐름과 신입·메인 역할 경계\n근무조별 기본 수행과 메인 바리스타의 확인·판단 책임을 구분한다.\n1. OP1의 오픈 확인, OP2의 준비·보충, OP3~OP5의 포지션 투입과 파트타이머의 준비·보고 역할을 구분한다.\n2. MD1의 입고 확인과 MD2의 전산 책임, 전체 근무자의 기본 인계·식후 라운딩을 구분한다.\n3. CL2·CL3·CL4의 담당 마감과 CL1의 정산·전체 최종 확인을 구분한다.",
+              "note": "기존 ID 유지. 역할 변경은 채수민 확정 운영 기준; 원본 파일은 수정하지 않음."
+            }
+          ]
+        },
+        {
+          "no": 98,
+          "branch": "oncheon",
+          "id": "md-main-operations",
+          "title": "MD1 메인 투입·MD7 전환 누락 확인과 운영 우선순위",
+          "changes": [
+            {
+              "item": "교육 내용·목적·안내",
+              "asis": "교육 없음",
+              "tobe": "MD1 메인 투입·MD7 전환 누락 확인과 운영 우선순위\n지정 담당자의 책임 업무와 확인·인계 기준을 수행한다.\n1. MD1은 출근 라운딩 없이 OP1에게 업무를 인계받아 메인 포지션에 바로 투입한다.\n2. MD7은 전날 미처리 재고 조정과 판매용 원두의 전환 누락 여부를 확인해 누락 원두는 바로 전환하고, 리테일 상품(원두·드립백·기타 판매 상품)을 진열대·캐비닛에 보유 재고 범위에서 최대한 보충한다. 업무가 겹치면 메인 바리스타가 우선순위를 정한다.\n기존 교육에서 동일 문항을 이동했습니다. 기존 확인자·시각·완료 이력을 1:1로 승계하며 새 업무의 완료를 추정하지 않습니다.",
+              "note": "기존 ID 유지. 역할 변경은 채수민 확정 운영 기준; 원본 파일은 수정하지 않음."
+            }
+          ]
+        },
+        {
+          "no": 99,
+          "branch": "oncheon",
+          "id": "cl1-handover",
+          "title": "CL1 교대 칼리브레이션·업무 배분",
+          "changes": [
+            {
+              "item": "교육 내용·목적·안내",
+              "asis": "교육 없음",
+              "tobe": "CL1 교대 칼리브레이션·업무 배분\n지정 담당자의 책임 업무와 확인·인계 기준을 수행한다.\n1. CL1은 바 내부 업무에 바로 투입해 OP1과 메이킹 업무를 하며 에스프레소 세팅을 칼리브레이션하고, 필요하면 업무를 배분한다.\n기존 교육에서 동일 문항을 이동했습니다. 기존 확인자·시각·완료 이력을 1:1로 승계하며 새 업무의 완료를 추정하지 않습니다.",
+              "note": "기존 ID 유지. 역할 변경은 채수민 확정 운영 기준; 원본 파일은 수정하지 않음."
+            }
+          ]
+        },
+        {
+          "no": 100,
+          "branch": "oncheon",
+          "id": "main-final-check",
+          "title": "OP1 오픈·CL1 정산·마감 최종 확인과 인계",
+          "changes": [
+            {
+              "item": "교육 내용·목적·안내",
+              "asis": "교육 없음",
+              "tobe": "OP1 오픈·CL1 정산·마감 최종 확인과 인계\nOP1·CL1이 담당자의 수행 결과와 정산·전체 완료 상태를 확인하고 후속 업무를 인계한다.\n1. OP1은 담당자별 준비 결과와 영업 시작 전 매장 컨디션을 최종 확인한다.\n2. OP1은 보고받은 이상을 현장에서 확인하고 해결 범위를 넘으면 관리자에게 보고한다.\n3. CL1은 당일 현금 매출·시재를 정산하고 영수증과 현금 기록을 맞춘다.\n4. CL1은 매출·베이커리 재고 차트를 기록하고 지정 대화방에 매출을 보고한다.\n5. CL1은 담당자·CL4 점검 뒤 전체 마감을 최종 확인하고 미완료 사항을 다음 근무자에게 인계한다.",
+              "note": "기존 ID 유지. 역할 변경은 채수민 확정 운영 기준; 원본 파일은 수정하지 않음."
+            }
+          ]
+        },
+        {
+          "no": 103,
+          "branch": "oncheon",
+          "id": "main-ordering",
+          "title": "메인 발주 판단·담당자 확인·발주 인계",
+          "changes": [
+            {
+              "item": "교육 내용·목적·안내",
+              "asis": "교육 없음",
+              "tobe": "메인 발주 판단·담당자 확인·발주 인계\n신입의 부족 수량 보고를 바탕으로 발주 필요 여부와 수량을 판단한다.\n1. 메인 바리스타는 부족 수량과 기준표를 대조해 발주 품목·수량을 판단하고, 지정 담당자와 발주·공유를 진행한다.\n2026-12-01 채수민 확정: 발주 판단은 메인 바리스타 업무. 원문에 OP2·CL2 또는 발주 담당자로 표기된 수행 배정과 구분한 현행 운영 기준입니다.",
+              "note": "기존 ID 유지. 역할 변경은 채수민 확정 운영 기준; 원본 파일은 수정하지 않음."
+            }
+          ]
+        },
+        {
+          "no": 98,
+          "branch": "marine",
+          "id": "marine-main-ordering",
+          "title": "메인 발주 판단·수요일 장보기 발주",
+          "changes": [
+            {
+              "item": "교육 내용·목적·안내",
+              "asis": "교육 없음",
+              "tobe": "메인 발주 판단·수요일 장보기 발주\n신입의 부족 수량 보고를 바탕으로 발주 필요 여부와 수량을 판단한다.\n1. 메인 바리스타는 부족 수량과 기준표를 대조해 발주 품목·수량을 판단하고, 지정 담당자와 발주·공유를 진행한다.\n2026-12-01 채수민 확정: 발주 판단은 메인 바리스타 업무. 원문에 OP2·CL2 또는 발주 담당자로 표기된 수행 배정과 구분한 현행 운영 기준입니다.",
+              "note": "기존 ID 유지. 역할 변경은 채수민 확정 운영 기준; 원본 파일은 수정하지 않음."
+            }
+          ]
+        },
+        {
+          "no": 101,
+          "branch": "yeongdo",
+          "id": "yeongdo-main-ordering",
+          "title": "메인 발주 판단·일일·주간 발주 공유",
+          "changes": [
+            {
+              "item": "교육 내용·목적·안내",
+              "asis": "교육 없음",
+              "tobe": "메인 발주 판단·일일·주간 발주 공유\n신입의 부족 수량 보고를 바탕으로 발주 필요 여부와 수량을 판단한다.\n1. 메인 바리스타는 부족 수량과 기준표를 대조해 발주 품목·수량을 판단하고, 지정 담당자와 발주·공유를 진행한다.\n2026-12-01 채수민 확정: 발주 판단은 메인 바리스타 업무. 원문에 OP2·CL2 또는 발주 담당자로 표기된 수행 배정과 구분한 현행 운영 기준입니다.",
+              "note": "기존 ID 유지. 역할 변경은 채수민 확정 운영 기준; 원본 파일은 수정하지 않음."
+            }
+          ]
+        },
+        {
+          "no": 92,
+          "branch": "domoheon",
+          "id": "domoheon-main-ordering",
+          "title": "메인 발주 판단·담당자 확인·발주 인계",
+          "changes": [
+            {
+              "item": "교육 내용·목적·안내",
+              "asis": "교육 없음",
+              "tobe": "메인 발주 판단·담당자 확인·발주 인계\n신입의 부족 수량 보고를 바탕으로 발주 필요 여부와 수량을 판단한다.\n1. 메인 바리스타는 부족 수량과 기준표를 대조해 발주 품목·수량을 판단하고, 지정 담당자와 발주·공유를 진행한다.\n2026-12-01 채수민 확정: 발주 판단은 메인 바리스타 업무. 원문에 OP2·CL2 또는 발주 담당자로 표기된 수행 배정과 구분한 현행 운영 기준입니다.",
+              "note": "기존 ID 유지. 역할 변경은 채수민 확정 운영 기준; 원본 파일은 수정하지 않음."
+            }
+          ]
+        },
+        {
+          "no": 94,
+          "branch": "marine",
+          "id": "marine-cl1-final",
+          "title": "CL1 에스프레소 QC·마감 최종 확인·후속 인계",
+          "changes": [
+            {
+              "item": "교육 내용·목적·안내",
+              "asis": "교육 없음",
+              "tobe": "CL1 에스프레소 QC·마감 최종 확인·후속 인계\nCL1이 수행자의 마감 결과를 최종 확인하고 후속 조치와 인계를 책임진다.\n1. CL1은 출근 후 에스프레소 QC를 확인하고 담당 포지션의 품질을 관리한다.\n2. CL1은 담당자별 마감 결과와 전체 정리 완료를 최종 확인하고 웍스 템플릿으로 공유한다.\n3. CL1은 이상·미완료 사항의 조치를 판단하고 후속 업무를 다음 근무자에게 인계한다.",
+              "note": "기존 ID 유지. 역할 변경은 채수민 확정 운영 기준; 원본 파일은 수정하지 않음."
+            }
+          ]
+        },
+        {
+          "no": 90,
+          "branch": "domoheon",
+          "id": "domoheon-cl-final",
+          "title": "CL1 일반일·CL4 토요일 최종 마감 확인·인계",
+          "changes": [
+            {
+              "item": "교육 내용·목적·안내",
+              "asis": "교육 없음",
+              "tobe": "CL1 일반일·CL4 토요일 최종 마감 확인·인계\n일반일 CL1·토요일 CL4가 전체 마감을 최종 확인하고 미완료 업무를 인계한다.\n1. 일반일 CL1·토요일 CL4는 담당자별 업무 완료·전원 종료·퇴실 상태와 최종 잠금을 확인한다.\n2. 최종 확인자는 이상·미완료 사항을 웍스에 공유하고 다음 담당자에게 인계한다.",
+              "note": "기존 ID 유지. 역할 변경은 채수민 확정 운영 기준; 원본 파일은 수정하지 않음."
+            }
+          ]
+        }
+      ],
+      "docs": [
+        {
+          "id": "domoheon-doc-close",
+          "folder": "ST-005_도모헌점/도모헌점_근무조별_운영",
+          "file": "도모헌점_마감조_근무_절차_SOP_261126.docx",
+          "status": "바뀐 것 없음",
+          "note": "기존 드라이브 원본 유지. 과정 재배치·사용자 확정 역할 안내와 문항 인용 범위만 정리."
+        },
+        {
+          "id": "domoheon-doc-ecount",
+          "folder": "ST-005_도모헌점/재고·전산 관리",
+          "file": "도모헌점_이카운트_전산_처리_SOP_261112.docx",
+          "status": "바뀐 것 없음",
+          "note": "기존 드라이브 원본 유지. 과정 재배치·사용자 확정 역할 안내와 문항 인용 범위만 정리."
+        },
+        {
+          "id": "domoheon-doc-md",
+          "folder": "ST-005_도모헌점/도모헌점_근무조별_운영",
+          "file": "도모헌점_MD_근무_및_영업_중_교대_절차_SOP_261119.docx",
+          "status": "바뀐 것 없음",
+          "note": "기존 드라이브 원본 유지. 과정 재배치·사용자 확정 역할 안내와 문항 인용 범위만 정리."
+        },
+        {
+          "id": "domoheon-doc-ojt",
+          "folder": "ST-005_도모헌점/입사·근무 준비",
+          "file": "도모헌점_첫날_OJT_체크리스트_FRM_261125 (1).docx",
+          "status": "바뀐 것 없음",
+          "note": "기존 드라이브 원본 유지. 과정 재배치·사용자 확정 역할 안내와 문항 인용 범위만 정리."
+        },
+        {
+          "id": "domoheon-doc-order",
+          "folder": "ST-005_도모헌점/재고·전산 관리",
+          "file": "비품_재료_발주_요청_및_안전재고_기준_GUI_261111.docx",
+          "status": "바뀐 것 없음",
+          "note": "기존 드라이브 원본 유지. 과정 재배치·사용자 확정 역할 안내와 문항 인용 범위만 정리."
+        },
+        {
+          "id": "domoheon-doc-roles",
+          "folder": "ST-005_도모헌점/도모헌점_근무조별_운영",
+          "file": "도모헌점_근무조별_역할과_업무_배정_GUI_261112.docx",
+          "status": "바뀐 것 없음",
+          "note": "기존 드라이브 원본 유지. 과정 재배치·사용자 확정 역할 안내와 문항 인용 범위만 정리."
+        },
+        {
+          "id": "marine-doc-close",
+          "folder": "ST-003_마린시티점/마린 근무조별 운영",
+          "file": "마린시티점 마감조 근무 절차(수정본).docx",
+          "status": "바뀐 것 없음",
+          "note": "기존 드라이브 원본 유지. 과정 재배치·사용자 확정 역할 안내와 문항 인용 범위만 정리."
+        },
+        {
+          "id": "marine-doc-ecount",
+          "folder": "ST-003_마린시티점/마린 재고·전산 관리",
+          "file": "마린시티점_이카운트_전산_처리_SOP_261107.docx",
+          "status": "바뀐 것 없음",
+          "note": "기존 드라이브 원본 유지. 과정 재배치·사용자 확정 역할 안내와 문항 인용 범위만 정리."
+        },
+        {
+          "id": "marine-doc-md",
+          "folder": "ST-003_마린시티점/마린 근무조별 운영",
+          "file": "마린시티점 MD 근무 절차(수정본).docx",
+          "status": "바뀐 것 없음",
+          "note": "기존 드라이브 원본 유지. 과정 재배치·사용자 확정 역할 안내와 문항 인용 범위만 정리."
+        },
+        {
+          "id": "marine-doc-open",
+          "folder": "ST-003_마린시티점/마린 근무조별 운영",
+          "file": "마린시티점_오픈조_근무_절차_SOP_261117(수정본).docx",
+          "status": "바뀐 것 없음",
+          "note": "기존 드라이브 원본 유지. 과정 재배치·사용자 확정 역할 안내와 문항 인용 범위만 정리."
+        },
+        {
+          "id": "marine-doc-order",
+          "folder": "ST-003_마린시티점/마린 재고·전산 관리",
+          "file": "마린시티점_비품_재료_발주_요청_및_안전재고_기준_GUI_261130.docx",
+          "status": "바뀐 것 없음",
+          "note": "기존 드라이브 원본 유지. 과정 재배치·사용자 확정 역할 안내와 문항 인용 범위만 정리."
+        },
+        {
+          "id": "yeongdo-doc-breakage",
+          "folder": "ST-004_영도점/근무조별 운영",
+          "file": "잔·접시_파손_기록_절차_SOP_261026.docx",
+          "status": "바뀐 것 없음",
+          "note": "기존 드라이브 원본 유지. 과정 재배치·사용자 확정 역할 안내와 문항 인용 범위만 정리."
+        },
+        {
+          "id": "yeongdo-doc-close",
+          "folder": "ST-004_영도점/근무조별 운영",
+          "file": "영도점 마감조 근무 SOP.docx",
+          "status": "바뀐 것 없음",
+          "note": "기존 드라이브 원본 유지. 과정 재배치·사용자 확정 역할 안내와 문항 인용 범위만 정리."
+        },
+        {
+          "id": "yeongdo-doc-ecount",
+          "folder": "ST-004_영도점/재고·전산 관리",
+          "file": "영도점_이카운트_전산_처리_261123_SOP.docx",
+          "status": "바뀐 것 없음",
+          "note": "기존 드라이브 원본 유지. 과정 재배치·사용자 확정 역할 안내와 문항 인용 범위만 정리."
+        },
+        {
+          "id": "yeongdo-doc-md",
+          "folder": "ST-004_영도점/근무조별 운영",
+          "file": "영도점_MD_근무_및_영업_중_교대_절차_261123_SOP.docx",
+          "status": "바뀐 것 없음",
+          "note": "기존 드라이브 원본 유지. 과정 재배치·사용자 확정 역할 안내와 문항 인용 범위만 정리."
+        },
+        {
+          "id": "yeongdo-doc-ojt",
+          "folder": "ST-004_영도점/입사·근무 준비",
+          "file": "영도점_첫날_OJT_체크리스트_261123_FRM.docx",
+          "status": "바뀐 것 없음",
+          "note": "기존 드라이브 원본 유지. 과정 재배치·사용자 확정 역할 안내와 문항 인용 범위만 정리."
+        },
+        {
+          "id": "yeongdo-doc-open",
+          "folder": "ST-004_영도점/근무조별 운영",
+          "file": "영도점_오픈조_근무_절차_261123_SOP_업무별문장정리_필수점검.docx",
+          "status": "바뀐 것 없음",
+          "note": "기존 드라이브 원본 유지. 과정 재배치·사용자 확정 역할 안내와 문항 인용 범위만 정리."
+        },
+        {
+          "id": "yeongdo-doc-order",
+          "folder": "ST-004_영도점/재고·전산 관리",
+          "file": "영도점_비품_재료_발주_요청_및_안전재고_기준_261123_GUI.docx",
+          "status": "바뀐 것 없음",
+          "note": "기존 드라이브 원본 유지. 과정 재배치·사용자 확정 역할 안내와 문항 인용 범위만 정리."
+        },
+        {
+          "id": "본점-MD-근무-및-영업-중-교대-절차",
+          "folder": "ST-002_온천본점/업무문서/근무조별 운영",
+          "file": "본점_MD_근무_및_영업_중_교대_절차_SOP_261020 (1).docx",
+          "status": "바뀐 것 없음",
+          "note": "기존 드라이브 원본 유지. 과정 재배치·사용자 확정 역할 안내와 문항 인용 범위만 정리."
+        },
+        {
+          "id": "본점-근무조별-역할과-업무-배정",
+          "folder": "ST-002_온천본점/업무문서/근무조별 운영",
+          "file": "본점_근무조별_역할과_업무_배정_GUI_261026.docx",
+          "status": "바뀐 것 없음",
+          "note": "기존 드라이브 원본 유지. 과정 재배치·사용자 확정 역할 안내와 문항 인용 범위만 정리."
+        },
+        {
+          "id": "본점-마감조-근무-절차",
+          "folder": "ST-002_온천본점/업무문서/근무조별 운영",
+          "file": "본점_마감조_근무_절차_SOP_261020.docx",
+          "status": "바뀐 것 없음",
+          "note": "기존 드라이브 원본 유지. 과정 재배치·사용자 확정 역할 안내와 문항 인용 범위만 정리."
+        },
+        {
+          "id": "비품-재료-발주-요청-및-안전재고-기준",
+          "folder": "ST-002_온천본점/업무문서/재고·전산 관리",
+          "file": "비품_재료_발주_요청_및_안전재고_기준_GUI_261023.docx",
+          "status": "바뀐 것 없음",
+          "note": "기존 드라이브 원본 유지. 과정 재배치·사용자 확정 역할 안내와 문항 인용 범위만 정리."
+        },
+        {
+          "id": "오픈조-근무-절차",
+          "folder": "ST-002_온천본점/업무문서/근무조별 운영",
+          "file": "오픈조_근무_절차_SOP_261020.docx",
+          "status": "바뀐 것 없음",
+          "note": "기존 드라이브 원본 유지. 과정 재배치·사용자 확정 역할 안내와 문항 인용 범위만 정리."
+        },
+        {
+          "id": "이카운트-전산-처리",
+          "folder": "ST-002_온천본점/업무문서/재고·전산 관리",
+          "file": "이카운트_전산_처리_SOP_261023.docx",
+          "status": "바뀐 것 없음",
+          "note": "기존 드라이브 원본 유지. 과정 재배치·사용자 확정 역할 안내와 문항 인용 범위만 정리."
+        }
+      ],
+      "removed": [],
+      "rules": [
+        "서비스 코드 변경: KP_MOVES에 8단계 재편 문항 이관 정책을 추가. DB 스키마·로그인·권한·공식 평가 결과 변경 없음.",
+        "기존 교육 기록 읽기 변경: 이전 체크·확인자·시각·지점·완료를 이력 보존하고 동일 업무 이동만 1:1 승계. 새 세분 문항은 완료 추정하지 않음.",
+        "기존 UI·WDS 카드/단원/단계 안내를 재사용. 새 UI 요소 없음. 원본 문서·manifest·사진 파일은 변경하지 않음.",
+        "기존 테스트 변경 사유: 고정된 6단계·표시 번호·교육 수 검증은 8단계 재배치와 추가 교육에 맞춰 안정 ID·범위 검증으로 조정.",
+        "서비스 코드 변경: 신규 배정의 기본 평가 예정일만 3·4·5개월로 맞춤. 기존 직원의 저장 날짜·평가 결과는 변경하지 않음."
+      ],
+      "checkMigrations": [
+        {
+          "id": "md-start",
+          "previousCount": 5,
+          "order": [
+            0,
+            2,
+            4
+          ],
+          "preserveCompletion": true,
+          "transferSteps": {
+            "md-main-operations": [
+              1,
+              3
+            ]
+          }
+        },
+        {
+          "id": "cl-start",
+          "previousCount": 5,
+          "order": [
+            0,
+            2,
+            3,
+            4
+          ],
+          "preserveCompletion": true,
+          "transferSteps": {
+            "cl1-handover": [
+              1
+            ]
+          }
+        },
+        {
+          "id": "yeongdo-stock-count",
+          "previousCount": 4,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "preserveCompletion": true,
+          "transferSteps": {}
+        },
+        {
+          "id": "marine-op2",
+          "previousCount": 3,
+          "order": [
+            0,
+            1
+          ],
+          "preserveCompletion": true,
+          "transferSteps": {}
+        },
+        {
+          "id": "marine-open-overview",
+          "previousCount": 9,
+          "order": [
+            0,
+            null,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "preserveCompletion": false,
+          "transferSteps": {}
+        },
+        {
+          "id": "yeongdo-cl2-close",
+          "previousCount": 3,
+          "order": [
+            1,
+            2
+          ],
+          "preserveCompletion": true,
+          "transferSteps": {}
+        },
+        {
+          "id": "marine-stock-count",
+          "previousCount": 3,
+          "order": [
+            2
+          ],
+          "preserveCompletion": true,
+          "transferSteps": {}
+        },
+        {
+          "id": "marine-md-ecount",
+          "previousCount": 1,
+          "order": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "preserveCompletion": false,
+          "transferSteps": {}
+        },
+        {
+          "id": "marine-md-shift",
+          "previousCount": 3,
+          "order": [
+            0,
+            null,
+            null
+          ],
+          "preserveCompletion": false,
+          "transferSteps": {}
+        },
+        {
+          "id": "marine-close-shift",
+          "previousCount": 4,
+          "order": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "preserveCompletion": false,
+          "transferSteps": {}
+        },
+        {
+          "id": "domoheon-roles",
+          "previousCount": 4,
+          "order": [
+            0,
+            1,
+            null,
+            3
+          ],
+          "preserveCompletion": false,
+          "transferSteps": {}
+        },
+        {
+          "id": "domoheon-md-start",
+          "previousCount": 3,
+          "order": [
+            0,
+            2
+          ],
+          "preserveCompletion": true,
+          "transferSteps": {}
+        },
+        {
+          "id": "domoheon-cl4-close",
+          "previousCount": 3,
+          "order": [
+            0,
+            1,
+            null
+          ],
+          "preserveCompletion": false,
+          "transferSteps": {}
+        },
+        {
+          "id": "yeongdo-welcome-ojt",
+          "previousCount": 3,
+          "order": [
+            0,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "preserveCompletion": false,
+          "transferSteps": {}
+        },
+        {
+          "id": "domoheon-welcome-ojt",
+          "previousCount": 2,
+          "order": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "preserveCompletion": false,
+          "transferSteps": {}
+        }
+      ],
+      "checks": [
+        "md-start: 5개→3개. 동일 업무·삭제 후 완료 유지, 확인 근거 이력 보존.",
+        "cl-start: 5개→4개. 동일 업무·삭제 후 완료 유지, 확인 근거 이력 보존.",
+        "yeongdo-stock-count: 4개→3개. 동일 업무·삭제 후 완료 유지, 확인 근거 이력 보존.",
+        "marine-op2: 3개→2개. 동일 업무·삭제 후 완료 유지, 확인 근거 이력 보존.",
+        "marine-open-overview: 9개→9개. 기존 완료 이력 보존, 새 세분·역할 변경 문항 미체크 및 현재 상태 재확인.",
+        "yeongdo-cl2-close: 3개→2개. 동일 업무·삭제 후 완료 유지, 확인 근거 이력 보존.",
+        "marine-stock-count: 3개→1개. 동일 업무·삭제 후 완료 유지, 확인 근거 이력 보존.",
+        "marine-md-ecount: 1개→5개. 기존 완료 이력 보존, 새 세분·역할 변경 문항 미체크 및 현재 상태 재확인.",
+        "marine-md-shift: 3개→3개. 기존 완료 이력 보존, 새 세분·역할 변경 문항 미체크 및 현재 상태 재확인.",
+        "marine-close-shift: 4개→7개. 기존 완료 이력 보존, 새 세분·역할 변경 문항 미체크 및 현재 상태 재확인.",
+        "domoheon-roles: 4개→4개. 기존 완료 이력 보존, 새 세분·역할 변경 문항 미체크 및 현재 상태 재확인.",
+        "domoheon-md-start: 3개→2개. 동일 업무·삭제 후 완료 유지, 확인 근거 이력 보존.",
+        "domoheon-cl4-close: 3개→3개. 기존 완료 이력 보존, 새 세분·역할 변경 문항 미체크 및 현재 상태 재확인.",
+        "yeongdo-welcome-ojt: 3개→20개. 기존 완료 이력 보존, 새 세분·역할 변경 문항 미체크 및 현재 상태 재확인.",
+        "domoheon-welcome-ojt: 2개→19개. 기존 완료 이력 보존, 새 세분·역할 변경 문항 미체크 및 현재 상태 재확인."
+      ],
+      "skipped": [
+        "배포·커밋·push는 이번 작업 범위에 포함하지 않음. 원본 문서의 구판 역할 표기는 수정하지 않고 현행 승인 기준과 구분하여 안내."
+      ],
+      "validation": {
+        "build": "pass",
+        "pythonTests": 161,
+        "javascriptTests": 85,
+        "targetedRegressionTests": 23,
+        "preview": "v1_preview.py 생성 및 4개 지점·모바일 화면 확인",
+        "history": "순서 이동·동일 문항 이동·새 세분 문항·퇴사한 확인자·지점 메타데이터·기존 일정·평가 기록·반복 이관 검증"
+      }
+    },
+    {
       "id": "2026-12-01-alpha-deduplicate-checks",
       "at": "2026-12-01T13:08:08+09:00",
       "approvedBy": "채수민",

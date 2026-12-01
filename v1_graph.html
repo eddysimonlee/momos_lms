@@ -21,6 +21,7 @@ body{margin:0}
   --edge:var(--border-strong); --accent:var(--text-primary); --accent-soft:var(--action-selected); --warn:var(--text-warning); --warn-soft:var(--surface-warning-subtle);
   /* wds-allow: 단계 구분색 6개는 대응 토큰이 없다(연결도 범례 전용) */
   --stage1:#4a7c8c; --stage2:#6b7f3a; --stage3:#a0622c; --stage4:#7a5a93; --stage5:#9b4a5a; --stage6:#3f5f9a;
+  --stage7:var(--text-primary); --stage8:var(--text-warning);
   --sans:Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;
   --mono:ui-monospace,Menlo,monospace;
 }
@@ -287,7 +288,7 @@ let svg = `<svg id="svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role
 svg += `<text class="colh" x="${LX + 8}" y="24" text-anchor="end">Knowledge base · 모모스 원본 문서</text>` +
   `<text class="cols" x="${LX + 8}" y="42" text-anchor="end">고객사 업무문서(10/22${later.length ? ' · ' + lastDay + ' 갱신 ' + later.length + '편' : ''}) ${G.docs.length}편 · 폴더별</text>` +
   `<text class="colh" x="${RX - 8}" y="24">LMS content · 교육항목</text>` +
-  `<text class="cols" x="${RX - 8}" y="42">원본을 근거로 만든 6단계 교육 ${G.items.length}개 · 단계별</text>` +
+  `<text class="cols" x="${RX - 8}" y="42">원본을 근거로 만든 ${stages.length}단계 교육 ${G.items.length}개 · 단계별</text>` +
   `<text class="flow" x="${(LX + RX) / 2}" y="33" text-anchor="middle">근거로 인용 →</text>` +
   `<line class="colrule" x1="16" x2="${W - 16}" y1="54" y2="54"/>`;
 for (const e of G.edges) {

@@ -20,7 +20,7 @@ test('rounding photos show their area and original alignment criteria inline wit
   const caption = alignmentCaptionHarness();
   const content = JSON.parse(readFileSync(join(__dirname, 'v1_content.json'), 'utf8'));
   const steps = content.units.flatMap(u => u.steps), step = steps.find(s => s.id === 'floor-round');
-  assert.equal(steps[11].id, step.id);
+  assert.ok(content.units.some(u => u.stage.order === 3 && u.steps.some(s => s.id === step.id)));
   const rows = content.sections['라운딩-점검-기준|6'].tables[0].rows;
   const before = JSON.stringify(content);
   const escape = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -69,7 +69,9 @@ test('preview removes duplicate checks without losing completion, checkers or ch
         representatives[id]=structuredClone(room.records[id]);
       }
       const before=structuredClone(r);ctx.fit(room);
-      for(const key of ['self','teacher','selfAt','teacherAt','selfBy','teacherBy','teacherName','teacherWhen','teacherBranch']) assert.deepEqual(Array.from(r[key]),order.map(i=>before[key][i]));
+      let finalOrder = [...order];
+      for (const later of moves[l.id][3]?.next || []) finalOrder = later[2].map(i=>i === null ? null : finalOrder[i]);
+      for(const key of ['self','teacher','selfAt','teacherAt','selfBy','teacherBy','teacherName','teacherWhen','teacherBranch']) assert.deepEqual(Array.from(r[key]),finalOrder.map(i=>i === null ? (['self','teacher'].includes(key)?false:null) : before[key][i]));
       for(const key of ['status','done','request','completedBy','completedByName','completedBranch','memo']) assert.equal(r[key],before[key]);
       assert.deepEqual(Array.from(r.history[1].teacher),before.teacher);
       assert.equal(r.history[1].splitMigration,marker);
@@ -104,6 +106,31 @@ test('preview uses server check moves and preserves inserted-topic records once'
   const fresh = {records: {'safety-greet': {status: 'ready', teacher: Array(6).fill(false)}}};
   context.fit(fresh);
   assert.deepEqual(fresh.records['safety-greet'].teacher, Array(6).fill(false));
+});
+
+test('eight-stage preview preserves evidence while leaving split or changed-role topics unchecked', () => {
+  const preview=readFileSync(join(__dirname,'v1_preview.py'),'utf8');
+  const helper=preview.split('// >>> preview-kp-moves')[1].split('// <<< preview-kp-moves')[0];
+  const {all,moves}=JSON.parse(execFileSync('python3',['-c','import json,onboarding as o;print(json.dumps(dict(all=o.KP_MOVES,moves=o._EIGHT_STAGE_MOVES)))'],{cwd:__dirname,encoding:'utf8'}));
+  const ctx=vm.createContext({KP_MOVES:all});vm.runInContext(helper+';globalThis.fit=fitMovedChecks;',ctx);
+  const fields=['self','teacher','selfAt','teacherAt','selfBy','teacherBy','teacherName','teacherWhen','teacherBranch'];
+  for(const [id,[marker,n,order,policy]] of Object.entries(moves)){
+    const prior=[all[id],...(all[id][3]?.next||[])].map(m=>m[0]).filter(m=>m!==marker);
+    const r={status:'done',self:Array(n).fill(false),teacher:Array(n).fill(true),done:'2026-11-30',
+      completedBy:'retired-checker',completedBranch:'marine',checkBasis:policy.checkBasis,kpMoves:prior,history:[]};
+    for(const key of fields.slice(2))r[key]=Array.from({length:n},(_,i)=>`${key}-${i}`);
+    const before=structuredClone(r),room={records:{[id]:r}};ctx.fit(room);
+    for(const key of fields)assert.deepEqual(Array.from(r[key]),order.map(i=>i===null?(['self','teacher'].includes(key)?false:null):before[key][i]));
+    assert.equal(r.status,policy.preserveCompletion?'done':'practice');
+    assert.equal(r.done,policy.preserveCompletion?'2026-11-30':null);
+    assert.equal(r.history.at(-1).completedBy,'retired-checker');
+    for(const [target,indices] of Object.entries(policy.transferSteps||{})){
+      const dest=room.records[target];
+      assert.deepEqual(Array.from(dest.teacherBranch),indices.map(i=>before.teacherBranch[i]));
+      assert.equal(dest.completedBranch,'marine');assert.equal(dest.done,'2026-11-30');
+    }
+    const once=JSON.stringify(room);ctx.fit(room);assert.equal(JSON.stringify(room),once);
+  }
 });
 test('merged lesson links target the correct role without restoring retired sessions to the list', () => {
   const helper=source.split('// >>> merged-lesson-links')[1].split('// <<< merged-lesson-links')[0];

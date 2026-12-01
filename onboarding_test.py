@@ -43,16 +43,19 @@ class EducationTests(unittest.TestCase):
                     before = copy.deepcopy(old)
                     learner['records'][ident] = old
                     ob.fit(learner)
-                    for key in arrays: self.assertEqual(old[key], [before[key][i] for i in order])
+                    final_order = list(order)
+                    for later in ob._check_moves(ident)[1:]:
+                        final_order = [None if i is None else final_order[i] for i in later[2]]
+                    for key in arrays: self.assertEqual(old[key], [before[key][i] for i in final_order])
                     for key in ('status','start','done','request','attempt','memo','feedback','completedBy',
                                 'completedByName','completedBranch','trainedBy'):
                         self.assertEqual(old.get(key), before.get(key))
-                    archived = old['history'][-1]
+                    archived = next(x for x in old['history'] if x.get('splitMigration') == marker)
                     for key, value in before.items():
                         if key!='history': self.assertEqual(archived[key], value)
                     self.assertEqual(archived['checkTexts'], policy['previousChecks'])
                     self.assertEqual(archived['splitMigration'], marker)
-                    self.assertEqual(old['history'][:-1], before['history'])
+                    self.assertEqual(old['history'][:len(before['history'])], before['history'])
                     for k, record in representatives.items(): self.assertEqual(learner['records'][k], record)
                     saved = copy.deepcopy(learner)
                     self.assertEqual(ob.fit(json.loads(json.dumps(learner))), saved)
@@ -67,7 +70,7 @@ class EducationTests(unittest.TestCase):
         ob.fit(learner)
         for ident, move in ob._DEDUP_CHECK_REMOVALS.items():
             r = learner['records'][ident]
-            self.assertEqual(r['teacher'], [True]*len(move[2]))
+            self.assertEqual(r['teacher'], [True]*len(ob.STEPS[ident]['checks']))
             self.assertEqual(r['status'], 'practice')
             self.assertIsNone(r['done'])
             r.update(status='done', done='2026-12-01', completedBy='new-checker', completedBranch='marine')
@@ -76,7 +79,7 @@ class EducationTests(unittest.TestCase):
         fresh = ob.fit(ob.blank('2026-12-01'))
         for ident, move in ob._DEDUP_CHECK_REMOVALS.items():
             r = fresh['records'][ident]
-            self.assertEqual(r['teacher'], [False]*len(move[2]))
+            self.assertEqual(r['teacher'], [False]*len(ob.STEPS[ident]['checks']))
             self.assertEqual(r['history'], [])
             self.assertIn(move[0], r['kpMoves'])
 
@@ -109,7 +112,7 @@ class EducationTests(unittest.TestCase):
                     self.assertEqual(old['history'][:-1], before['history'])
                     self.assertEqual(old['status'], 'practice' if status in ('done', 'review') else status)
                     for added, count in [('autocomb-clean', 5), ('yeongdo-cl1-close', 8),
-                                         ('yeongdo-cl2-close', 3), ('yeongdo-cl34-close', 6)]:
+                                         ('yeongdo-cl2-close', 2), ('yeongdo-cl34-close', 6)]:
                         self.assertEqual(learner['records'][added]['teacher'], [False]*count)
                     # 재확인 후 완료 기록은 fit 재실행으로 되돌리지 않는다.
                     old.update(status='done', teacher=[True]*len(order), done='2026-12-01', completedBy='new-checker')
@@ -424,8 +427,8 @@ class EducationTests(unittest.TestCase):
             self.assertEqual(h['Cache-Control'],'private, no-cache');self.assertEqual(req('GET','/v1_content.json',extra={'If-None-Match':h['ETag']})[0],304)
             c2,h2,_=req('GET','/v1.js',cookie=False);self.assertEqual(req('GET','/v1.js',cookie=False,extra={'If-None-Match':h2['ETag']})[0],304)
             self.assertEqual(req('GET','/assets/PretendardVariable.woff2',cookie=False)[1]['Cache-Control'],'public, max-age=2592000')
-            slice_=json.loads(b);self.assertEqual(len(slice_['units']),58)  # 12/01 공통 오토콤브 단원 추가
-            steps=[s for u in slice_['units'] for s in u['steps']];self.assertEqual(len(steps),98)
+            slice_=json.loads(b);self.assertEqual(len(slice_['units']),34)  # 12/01 공통 오토콤브 단원 추가
+            steps=[s for u in slice_['units'] for s in u['steps']];self.assertEqual(len(steps),103)
             # 홈 필터(근무조·포지션): 분류표의 값만 쓰고, 공통 교육은 비어 있다
             fl=slice_['filters'];self.assertEqual(fl['shift'],['OP','MD','CL']);self.assertEqual(len(fl['position']),10)
             for s in steps:
@@ -672,7 +675,8 @@ class EducationTests(unittest.TestCase):
                 self.assertEqual(r['teacher'],[False,False,True,False,True,True,False,False,True])
                 self.assertEqual(r['teacherBy'],[None,None,'checker-0','checker-1','checker-2','checker-3',None,None,'safety-checker'])
                 self.assertEqual(r['teacherWhen'][2:6],['time-0','time-1','time-2','time-3'])
-                self.assertEqual(r['history'][-1]['teacher'],[True,True])
+                archived = next(x for x in r['history'] if x.get('splitMigration') == 'kp-2026-11-26-marine-open-roles')
+                self.assertEqual(archived['teacher'],[True,True])
                 self.assertEqual(r['status'],'practice');self.assertIsNone(r.get('done'))
                 for k in retired:self.assertEqual(learner['records'][k],original[k])
                 r['teacher'][0]=True
@@ -682,9 +686,9 @@ class EducationTests(unittest.TestCase):
             old=dict(status='done',teacher=[True],teacherBy=['checker'],done='2026-11-25',completedBy='checker',checkBasis=ob.CHECK_BASIS,history=[])
             learner=dict(join='2026-11-23',records={ident:old},planDates={});ob.fit(learner)
             r=learner['records'][ident]
-            self.assertEqual(r['teacher'],[False]*3);self.assertEqual(r['status'],'practice')
-            self.assertEqual(r['history'][-1]['completedBy'],'checker')
-            self.assertEqual(r['history'][-1]['done'],'2026-11-25')
+            self.assertEqual(r['teacher'],[False]*len(ob.STEPS[ident]['checks']));self.assertEqual(r['status'],'practice')
+            self.assertEqual(r['history'][0]['completedBy'],'checker')
+            self.assertEqual(r['history'][0]['done'],'2026-11-25')
         fresh=ob.fit(ob.blank('2026-11-26'))
         for ident in ('marine-open-overview','marine-op1','marine-op2'):
             fresh['records'][ident].update(status='done',teacher=[True]*len(ob.STEPS[ident]['checks']),done='2026-11-26')
@@ -1211,7 +1215,7 @@ class EducationTests(unittest.TestCase):
 
     def test_calendar_end_of_month_and_course_preservation(self):
         self.assertEqual(ob.month('2026-08-31',6),'2027-02-28')
-        self.assertEqual(len(ob.branch_steps('oncheon')),128)  # 12/01 공통 오토콤브 추가. 과거 기록 범위도 유지.
+        self.assertEqual(len(ob.branch_steps('oncheon')),133)  # 8단계 추가 교육과 과거 기록 범위 모두 유지.
         before=self.erp_snapshot();self.service.get(self.learner)
         self.assertEqual(self.erp_snapshot(),before)
 

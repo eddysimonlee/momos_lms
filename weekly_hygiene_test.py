@@ -71,10 +71,10 @@ class WeeklyHygieneTests(unittest.TestCase):
     def test_weekdays_are_separate_and_each_body_contains_only_its_task_row(self):
         content = json.loads(Path(__file__).with_name('v1_content.json').read_text(encoding='utf-8'))
         steps = [s for u in content['units'] for s in u['steps']]
-        self.assertEqual(len(steps), 98)  # 12/01 오토콤브 추가, 기존 요일별 위생 교육의 순서 유지
         ids = ['floor-weekly'] + ['floor-weekly-' + day for day in ('tue', 'wed', 'thu', 'fri', 'sat', 'sun')]
-        self.assertEqual([s['id'] for s in steps[29:36]], ids)
-        for step, n, ref, day in zip(steps[29:36], (6, 8, 7, 7, 6, 4, 5), range(2, 9), '월화수목금토일'):
+        weekly = [s for s in steps if s['id'] in ids]
+        self.assertEqual([s['id'] for s in weekly], ids)
+        for step, n, ref, day in zip(weekly, (6, 8, 7, 7, 6, 4, 5), range(2, 9), '월화수목금토일'):
             self.assertEqual(step['title'], day + '요일 주간위생업무')
             self.assertNotEqual(step['lessonStatus'], 'planned')
             self.assertEqual(len(step['keyPoints']), n)
@@ -88,7 +88,7 @@ class WeeklyHygieneTests(unittest.TestCase):
                 self.assertEqual(sec['paragraphs'], [])
             self.assertIn('격주 항목은 직전 주 실시 여부를 확인한다', step['purpose'])
             self.assertEqual(step['note'], '')
-        for step, word in zip(steps[31:33], ('다음 날 원두 보충', '다음 날 내용물 보충')):
+        for step, word in zip(weekly[2:4], ('다음 날 원두 보충', '다음 날 내용물 보충')):
             self.assertTrue(any(word in kp['text'] for kp in step['keyPoints']))
 
 
