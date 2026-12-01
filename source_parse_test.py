@@ -1,13 +1,44 @@
 """원본 절과 절 안의 번호 예시를 구분한다. 실제 업무문서 없이 만든 DOCX로 확인한다."""
 import tempfile
 import unittest
+import contextlib
+import io
+import json
+import sys
 from pathlib import Path
+from unittest import mock
 
 from docx import Document
 import source_parse
 
 
 class SectionNumberTests(unittest.TestCase):
+    def test_common_file_preserves_every_manifest_document_id(self):
+        # 지점 원본 여러 편이 공통 파일 하나로 이동해도 과거 인용/티켓 ID는 그대로다.
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            folder = root / '공통'
+            folder.mkdir()
+            doc = Document()
+            doc.add_paragraph('1. 목적', 'Heading 1')
+            doc.add_paragraph('공통 준비 기준을 확인한다.')
+            doc.save(folder / '준비_GUI.docx')
+            manifest = root / 'manifest.json'
+            manifest.write_text(json.dumps(dict(updated='2026-12-01', documents=[
+                dict(id=ident, folder='공통', file='준비_GUI.docx')
+                for ident in ['original-root', 'original-marine', 'original-yeongdo', 'original-domo']
+            ])), encoding='utf-8')
+            out = root / 'index.json'
+            with mock.patch.object(sys, 'argv', ['source_parse.py', '--base', str(root),
+                                   '--manifest', str(manifest), '-o', str(out)]), contextlib.redirect_stdout(io.StringIO()):
+                source_parse.main()
+            index = json.loads(out.read_text(encoding='utf-8'))
+        self.assertEqual([d['id'] for d in index['documents']],
+                         ['original-root', 'original-marine', 'original-yeongdo', 'original-domo'])
+        self.assertEqual(len({d['file_sha1'] for d in index['documents']}), 1)
+        self.assertTrue(all(d['sections'][0]['paragraphs'] == ['공통 준비 기준을 확인한다.']
+                            for d in index['documents']))
+
     def test_toc_placeholders_do_not_start_the_body(self):
         doc = Document()
         doc.add_paragraph('목차')

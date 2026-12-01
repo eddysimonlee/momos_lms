@@ -374,7 +374,9 @@ def main():
                 if m.get('sha1') and hashlib.sha1(fh.read()).hexdigest() != m['sha1']:
                     notes.append(f"기준과 내용이 다름(원본이 바뀜): {rel}")
             files.append(found[rel]); folders[found[rel]] = nfc(m['folder'])
-            if m.get('id'): ids[found[rel]] = m['id']  # 11/09 문서 id 는 manifest 기준(파일 이름이 바뀌어도 그대로)
+            # 공통 원본으로 합쳐져 같은 파일을 인용해도 각 기존 문서 ID를 보존한다.
+            # 파일 경로를 키로 쓰면 마지막 지점의 ID가 앞 지점까지 덮어쓴다.
+            if m.get('id'): ids[len(files) - 1] = m['id']
         if notes:
             print('\n'.join(notes), file=sys.stderr)
         if any(n.startswith('없음') for n in notes):
@@ -387,11 +389,11 @@ def main():
         else:
             files.append(p)
     docs = [parse(f) for f in files]
-    for f, d in zip(files, docs):
+    for i, (f, d) in enumerate(zip(files, docs)):
         if f in folders:
             d['folder'] = folders[f]  # 기준 폴더 아래 경로(source_manifest 의 folder)
-        if f in ids:
-            d['id'] = ids[f]
+        if i in ids:
+            d['id'] = ids[i]
     out = {'generated_at': datetime.now(timezone.utc).isoformat(timespec='seconds'), 'documents': docs}
     if a.base:
         # 사람마다 같은 색인: 문서 순서 = source_manifest.json 순서, 색인 시각 = manifest 의 updated(기준 폴더를 맞춘 날)

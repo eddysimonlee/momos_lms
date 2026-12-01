@@ -18,6 +18,42 @@ import lms_store as projects
 
 
 class EducationTests(unittest.TestCase):
+    def test_common_hygiene_and_order_revision_preserves_evidence_without_completing_new_tasks(self):
+        orders = {'welcome-hygiene': [0, 1, 2, 3, None],
+                  'marine-welcome-hygiene': [0, 1, 2, None],
+                  'yeongdo-welcome-hygiene': [0, 1, 2, None, None],
+                  'domoheon-welcome-hygiene': [0, 1, None, 3, None],
+                  'marine-ordering': [0, None, 2]}
+        arrays = ('self', 'teacher', 'selfAt', 'teacherAt', 'selfBy', 'teacherBy',
+                  'teacherName', 'teacherWhen', 'teacherBranch')
+        for ident, order in orders.items():
+            for status in ('ready', 'practice', 'review', 'done'):
+                with self.subTest(ident=ident, status=status):
+                    n = ob.KP_MOVES[ident][1]
+                    old = dict(status=status, self=[True]*n, teacher=[True]*n,
+                               checkBasis=ob.CHECK_BASIS, done='2026-11-30', request='2026-11-30',
+                               completedBy='retired-checker', completedByName='퇴사한 확인자',
+                               completedBranch='yeongdo', history=[{'event': 'preserve'}])
+                    for key in arrays[2:]: old[key] = [f'{key}-{i}' for i in range(n)]
+                    before = copy.deepcopy(old)
+                    learner = dict(join='2026-11-30', records={ident: old}, planDates={})
+                    ob.fit(learner)
+                    for key in arrays:
+                        empty = False if key in ('self', 'teacher') else None
+                        self.assertEqual(old[key], [empty if i is None else before[key][i] for i in order])
+                    archived = old['history'][-1]
+                    for key, value in before.items():
+                        if key != 'history': self.assertEqual(archived[key], value)
+                    self.assertEqual(old['history'][:-1], before['history'])
+                    self.assertEqual(old['status'], 'practice' if status in ('done', 'review') else status)
+                    for added, count in [('autocomb-clean', 5), ('yeongdo-cl1-close', 8),
+                                         ('yeongdo-cl2-close', 3), ('yeongdo-cl34-close', 6)]:
+                        self.assertEqual(learner['records'][added]['teacher'], [False]*count)
+                    # 재확인 후 완료 기록은 fit 재실행으로 되돌리지 않는다.
+                    old.update(status='done', teacher=[True]*len(order), done='2026-12-01', completedBy='new-checker')
+                    saved = copy.deepcopy(learner)
+                    self.assertEqual(ob.fit(learner), saved)
+
     def test_branch_transfer_preserves_common_credit_and_local_history(self):
         common='welcome-culture'
         local='welcome-prep'
@@ -326,8 +362,8 @@ class EducationTests(unittest.TestCase):
             self.assertEqual(h['Cache-Control'],'private, no-cache');self.assertEqual(req('GET','/v1_content.json',extra={'If-None-Match':h['ETag']})[0],304)
             c2,h2,_=req('GET','/v1.js',cookie=False);self.assertEqual(req('GET','/v1.js',cookie=False,extra={'If-None-Match':h2['ETag']})[0],304)
             self.assertEqual(req('GET','/assets/PretendardVariable.woff2',cookie=False)[1]['Cache-Control'],'public, max-age=2592000')
-            slice_=json.loads(b);self.assertEqual(len(slice_['units']),57)  # curriculum.json: 6단계 57단원(2.10 OP2 / 2.11 OP3 분리, 2.12 MD / 2.13 CL 출근)
-            steps=[s for u in slice_['units'] for s in u['steps']];self.assertEqual(len(steps),97)  # REQ-33 블랙이글 데일리 청소 추가
+            slice_=json.loads(b);self.assertEqual(len(slice_['units']),58)  # 12/01 공통 오토콤브 단원 추가
+            steps=[s for u in slice_['units'] for s in u['steps']];self.assertEqual(len(steps),98)
             # 홈 필터(근무조·포지션): 분류표의 값만 쓰고, 공통 교육은 비어 있다
             fl=slice_['filters'];self.assertEqual(fl['shift'],['OP','MD','CL']);self.assertEqual(len(fl['position']),10)
             for s in steps:
@@ -1113,7 +1149,7 @@ class EducationTests(unittest.TestCase):
 
     def test_calendar_end_of_month_and_course_preservation(self):
         self.assertEqual(ob.month('2026-08-31',6),'2027-02-28')
-        self.assertEqual(len(ob.branch_steps('oncheon')),127)  # 본점의 기존 기록 범위는 마린 교육 추가와 독립적이다.
+        self.assertEqual(len(ob.branch_steps('oncheon')),128)  # 12/01 공통 오토콤브 추가. 과거 기록 범위도 유지.
         before=self.erp_snapshot();self.service.get(self.learner)
         self.assertEqual(self.erp_snapshot(),before)
 
