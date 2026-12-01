@@ -115,9 +115,9 @@ MOCK = r'''
               const n = indices.length, empty = () => Array(n).fill(null);
               const dest = {status:'ready',self:Array(n).fill(false),teacher:Array(n).fill(false),selfAt:empty(),teacherAt:empty(),
                 start:null,done:null,request:null,attempt:1,memo:'',feedback:'',history:[JSON.parse(JSON.stringify(previous))],checkBasis:split.checkBasis,kpMoves:[marker]};
-              for (const key of ['self','teacher','selfAt','teacherAt','selfBy','teacherBy','teacherName','teacherWhen'])
+              for (const key of ['self','teacher','selfAt','teacherAt','selfBy','teacherBy','teacherName','teacherWhen', ...(split.checkMetadata || [])])
                 if (Array.isArray(r[key]) && r[key].length === oldCount) dest[key] = indices.map(i => r[key][i]);
-              for (const key of ['status','start','done','request','attempt','lessonVersion','completedBy','completedByName','trainedBy'])
+              for (const key of ['status','start','done','request','attempt','lessonVersion','completedBy','completedByName','trainedBy','memo','feedback', ...(split.completionMetadata || [])])
                 if (key in r) dest[key] = JSON.parse(JSON.stringify(r[key]));
               room.records[target] = dest;
             }
