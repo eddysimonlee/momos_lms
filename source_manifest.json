@@ -2,7 +2,7 @@
   "format": "momos-lms-source-manifest",
   "note": "지금 교육 내용이 근거로 쓰는 문서(폴더·파일·개정일·파일 지문). 반영할 때마다 바뀐 문서만 갱신한다. (11/04: 기준 폴더 = ST_매장사업부, folder 는 그 아래 경로)",
   "origin": "공용 드라이브 › SOP › ST_매장사업부",
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "documents": [
     {
       "id": "고객-응대-기준",
@@ -243,12 +243,12 @@
     },
     {
       "id": "본점-근무-준비-및-위생-정돈-기준",
-      "folder": "ST-002_온천본점/업무문서/입사·근무 준비",
-      "file": "본점_근무_준비_및_위생_정돈_기준_GUI_261110.docx",
-      "revised": "2026-09-30",
-      "sha1": "b314c40b07ab22b505a707f59ffe0461558e0138",
-      "basis": "채수민 제공 개정 원본 2026-11-11 · 본문 동일·잔 취급 안내 사진 2장 추가",
-      "folderKey": "QDIwMDEwMDAwMDA1NDg5MDN8MzQ3MjYxMzc0MTk4OTE2MjI0OXxEfDA"
+      "folder": "매장사업부 공통/입사·근무 준비",
+      "file": "근무_준비_및_위생_정돈_기준_GUI_261130.docx",
+      "revised": "2026-11-30",
+      "sha1": "77a4b3325a0337b5d33e35f4368d394e63e3e3be",
+      "basis": "드라이브 sync 2026-11-30T06:54:23Z · 채수민 AS-IS/TO-BE 및 영도 CL1·CL2·CL3/4 분리 승인 2026-12-01",
+      "folderKey": "QDIwMDEwMDAwMDA1NDg5MDN8MzQ3MjYxMzc4NTc2NzYwMTkyOHxEfDA"
     },
     {
       "id": "본점-매뉴얼-이용안내",
@@ -515,12 +515,13 @@
     },
     {
       "id": "marine-doc-hygiene",
-      "folder": "ST-003_마린시티점/입사·근무 준비",
-      "file": "마린시티점_근무_준비_및_위생_정돈_기준_GUI_261117.docx",
-      "revised": "2026-11-07",
-      "sha1": "7896c25b2ce96adcba3a43336c682443c8ef28b9",
-      "folderKey": "QDIwMDEwMDAwMDA1NDg5MDN8MzQ3MjYxMzgwMzc1NDI3NzM4NXxEfDA",
-      "basis": "드라이브 원본·docs-check 확인 2026-11-25 · 채수민 마린시티점 교육 구성 승인 2026-11-26"
+      "folder": "매장사업부 공통/입사·근무 준비",
+      "file": "근무_준비_및_위생_정돈_기준_GUI_261130.docx",
+      "revised": "2026-11-30",
+      "sha1": "77a4b3325a0337b5d33e35f4368d394e63e3e3be",
+      "folderKey": "QDIwMDEwMDAwMDA1NDg5MDN8MzQ3MjYxMzc4NTc2NzYwMTkyOHxEfDA",
+      "basis": "드라이브 sync 2026-11-30T06:54:23Z · 채수민 AS-IS/TO-BE 및 영도 CL1·CL2·CL3/4 분리 승인 2026-12-01",
+      "aliasOf": "본점-근무-준비-및-위생-정돈-기준"
     },
     {
       "id": "marine-doc-facilities",
@@ -633,11 +634,11 @@
     {
       "id": "marine-doc-order",
       "folder": "ST-003_마린시티점/마린 재고·전산 관리",
-      "file": "마린시티점_비품_재료_발주_요청_및_안전재고_기준_GUI_261127.docx",
-      "revised": "2026-11-27",
-      "sha1": "61b6e943ebea210f11a3a5bfb71665bf233d6895",
+      "file": "마린시티점_비품_재료_발주_요청_및_안전재고_기준_GUI_261130.docx",
+      "revised": "2026-11-30",
+      "sha1": "240a9da334f08abc817b91b4c03ea35a9b2ed25a",
       "folderKey": "QDIwMDEwMDAwMDA1NDg5MDN8MzQ3MjYxMzgwMzc4NTMzNTMwNXxEfDA",
-      "basis": "드라이브 sync 2026-11-27(알파 동기화 2026-11-27T06:56Z) · 이재현 반영 요청 2026-11-27"
+      "basis": "드라이브 sync 2026-11-30T06:54:23Z · 채수민 AS-IS/TO-BE 및 영도 CL1·CL2·CL3/4 분리 승인 2026-12-01"
     },
     {
       "id": "marine-doc-materials",
@@ -749,12 +750,13 @@
     },
     {
       "id": "yeongdo-doc-hygiene",
-      "folder": "ST-004_영도점/입사·근무 준비",
-      "file": "영도점_근무_준비_및_위생_정돈_기준_261123_GUI.docx",
-      "revised": "2026-11-23",
-      "sha1": "2fa847d62f0060bfeccd4f5cf81f961d1cd049e2",
-      "folderKey": "QDIwMDEwMDAwMDA1NDg5MDN8MzQ3MjYxMzgwNTg3MzQxNzczNnxEfDA",
-      "basis": "드라이브 원본·docs-check 확인 2026-11-26 · 이재현 영도점 근거 문서 승인 2026-11-26"
+      "folder": "매장사업부 공통/입사·근무 준비",
+      "file": "근무_준비_및_위생_정돈_기준_GUI_261130.docx",
+      "revised": "2026-11-30",
+      "sha1": "77a4b3325a0337b5d33e35f4368d394e63e3e3be",
+      "folderKey": "QDIwMDEwMDAwMDA1NDg5MDN8MzQ3MjYxMzc4NTc2NzYwMTkyOHxEfDA",
+      "basis": "드라이브 sync 2026-11-30T06:54:23Z · 채수민 AS-IS/TO-BE 및 영도 CL1·CL2·CL3/4 분리 승인 2026-12-01",
+      "aliasOf": "본점-근무-준비-및-위생-정돈-기준"
     },
     {
       "id": "yeongdo-doc-space",
@@ -965,12 +967,13 @@
     },
     {
       "id": "domoheon-doc-hygiene",
-      "folder": "ST-005_도모헌점/입사·근무 준비",
-      "file": "도모헌점_근무_준비_및_위생_정돈_기준_GUI_261125.docx",
-      "revised": "2026-11-25",
-      "sha1": "409a6ea0d863b08e715dfb3e0c2ddde6c3d86626",
-      "folderKey": "QDIwMDEwMDAwMDA1NDg5MDN8MzQ3MjYxMzgwODI3NDM3ODUwNXxEfDA",
-      "basis": "드라이브 원본·docs-check 확인 2026-11-26 · 이재현 도모헌점 근거 문서 승인 2026-11-26"
+      "folder": "매장사업부 공통/입사·근무 준비",
+      "file": "근무_준비_및_위생_정돈_기준_GUI_261130.docx",
+      "revised": "2026-11-30",
+      "sha1": "77a4b3325a0337b5d33e35f4368d394e63e3e3be",
+      "folderKey": "QDIwMDEwMDAwMDA1NDg5MDN8MzQ3MjYxMzc4NTc2NzYwMTkyOHxEfDA",
+      "basis": "드라이브 sync 2026-11-30T06:54:23Z · 채수민 AS-IS/TO-BE 및 영도 CL1·CL2·CL3/4 분리 승인 2026-12-01",
+      "aliasOf": "본점-근무-준비-및-위생-정돈-기준"
     },
     {
       "id": "domoheon-doc-space",
@@ -1205,6 +1208,24 @@
       "sha1": "bd2f109245c38d30c575ed29e24a6116e5d21bce",
       "folderKey": "QDIwMDEwMDAwMDA1NDg5MDN8MzQ3MjYxMzgwMzc3MDg4MzMzN3xEfDA",
       "basis": "드라이브 원본 2026-11-27(알파 동기화 06:56Z) · 채수민 마린시티점 재구성 답변 2026-11-27"
+    },
+    {
+      "id": "오토콤브-디스트리뷰터-분리-및-청소",
+      "folder": "매장사업부 공통/장비 기기 관리",
+      "file": "오토콤브_디스트리뷰터_분리_및_청소_261127_SOP_수정사진반영.docx",
+      "revised": "2026-11-27",
+      "sha1": "2af6ccfa84f30d42edf668a0d9de07b7e28d93bf",
+      "folderKey": "QDIwMDEwMDAwMDA1NDg5MDN8MzQ3MjYxMzc4NTc3NTI3Mzk5M3xEfDA",
+      "basis": "드라이브 sync 2026-11-30T06:54:23Z · 채수민 AS-IS/TO-BE 및 영도 CL1·CL2·CL3/4 분리 승인 2026-12-01"
+    },
+    {
+      "id": "yeongdo-doc-close",
+      "folder": "ST-004_영도점/근무조별 운영",
+      "file": "영도점 마감조 근무 SOP.docx",
+      "revised": "2026-11-27",
+      "sha1": "baedbfe7563035f05bcb6617918c56023293daee",
+      "folderKey": "QDIwMDEwMDAwMDA1NDg5MDN8MzQ3MjYxMzgwNTkwODYwMTA5N3xEfDA",
+      "basis": "드라이브 sync 2026-11-30T06:54:23Z · 채수민 AS-IS/TO-BE 및 영도 CL1·CL2·CL3/4 분리 승인 2026-12-01"
     }
   ]
 }

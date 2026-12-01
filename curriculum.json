@@ -1485,6 +1485,20 @@
         },
         {
           "no": "6.9",
+          "title": "디스트리뷰터 분리·청소",
+          "sessions": [
+            {
+              "id": "autocomb-clean",
+              "kind": "추가",
+              "title": "오토콤브 디스트리뷰터 분리·청소",
+              "position": [
+                "에스프레소"
+              ]
+            }
+          ]
+        },
+        {
+          "no": "6.10",
           "title": "재고 전산 처리",
           "sessions": [
             {
@@ -2628,6 +2642,20 @@
             },
             {
               "no": "M6.7",
+              "title": "디스트리뷰터 분리·청소",
+              "sessions": [
+                {
+                  "id": "autocomb-clean",
+                  "kind": "추가",
+                  "title": "오토콤브 디스트리뷰터 분리·청소",
+                  "position": [
+                    "에스프레소"
+                  ]
+                }
+              ]
+            },
+            {
+              "no": "M6.8",
               "title": "재고 전산 처리",
               "sessions": [
                 {
@@ -3154,6 +3182,36 @@
             },
             {
               "no": "Y2.15",
+              "title": "CL 출근·마감 운영 실습",
+              "sessions": [
+                {
+                  "id": "yeongdo-cl1-close",
+                  "kind": "추가",
+                  "title": "CL1 출근·정산·최종 마감",
+                  "shift": [
+                    "CL"
+                  ]
+                },
+                {
+                  "id": "yeongdo-cl2-close",
+                  "kind": "추가",
+                  "title": "CL2 발주·재료·모아이 마감",
+                  "shift": [
+                    "CL"
+                  ]
+                },
+                {
+                  "id": "yeongdo-cl34-close",
+                  "kind": "추가",
+                  "title": "CL3·CL4 꽃 관리·브루잉·마감 정돈",
+                  "shift": [
+                    "CL"
+                  ]
+                }
+              ]
+            },
+            {
+              "no": "Y2.16",
               "title": "제빙기 주간 청소",
               "sessions": [
                 {
@@ -3167,7 +3225,7 @@
               ]
             },
             {
-              "no": "Y2.16",
+              "no": "Y2.17",
               "title": "정수기 관리·필터 교체",
               "sessions": [
                 {
@@ -3178,7 +3236,7 @@
               ]
             },
             {
-              "no": "Y2.17",
+              "no": "Y2.18",
               "title": "QA 보고·처리 관리",
               "sessions": [
                 {
@@ -3825,6 +3883,20 @@
             },
             {
               "no": "Y6.9",
+              "title": "디스트리뷰터 분리·청소",
+              "sessions": [
+                {
+                  "id": "autocomb-clean",
+                  "kind": "추가",
+                  "title": "오토콤브 디스트리뷰터 분리·청소",
+                  "position": [
+                    "에스프레소"
+                  ]
+                }
+              ]
+            },
+            {
+              "no": "Y6.10",
               "title": "재고 전산 처리",
               "sessions": [
                 {

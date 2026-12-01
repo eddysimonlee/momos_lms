@@ -162,6 +162,71 @@ for _ident, _move in _GRINDER_FIRST_REMOVALS.items():
         KP_MOVES[_ident] = _move
 
 
+# 12/01 공통 위생 새 문항 및 지점별 기준·마린 발주 방법 재확인. 이전 완료/확인자는 이력 보존.
+KP_MOVES.update({'welcome-hygiene': ('kp-2026-12-01-welcome-hygiene',
+                     4,
+                     [0, 1, 2, 3, None],
+                     {'checkBasis': 'trainer-2026-10-30',
+                      'markNew': True,
+                      'checkMetadata': ['teacherBranch'],
+                      'completionMetadata': ['completedBranch'],
+                      'previousTitle': '잔을 다루기 전 위생 확인',
+                      'previousChecks': ['컵의 립(입 닿는 부분)을 잡지 않는다.',
+                                         '쓸 때마다 립 부분의 청결, 금 간 곳, 비린내를 확인한다.',
+                                         '손은 출근 직후, 포지션을 바꿀 때, 화장실 이용·청소·쓰레기 배출 뒤, 쓰레기통을 만진 뒤에 씻는다.',
+                                         '앞치마는 근무 전에 청결을 확인하고 오염되면 교체한다. 바 안에서는 입거나 벗지 않는다.']}),
+ 'marine-welcome-hygiene': ('kp-2026-12-01-marine-welcome-hygiene',
+                            3,
+                            [0, 1, 2, None],
+                            {'checkBasis': 'trainer-2026-10-30',
+                             'markNew': True,
+                             'checkMetadata': ['teacherBranch'],
+                             'completionMetadata': ['completedBranch'],
+                             'previousTitle': '잔을 다루기 전 위생 확인',
+                             'previousChecks': ['출근 직후·포지션 변경 시 등 정해진 시점에 손을 씻는다.',
+                                                '잔과 컵은 립 부분을 잡지 않고 사용 전 상태를 확인한다.',
+                                                '식품·위생용품과 폐기물은 기준에 따라 다룬다.']}),
+ 'yeongdo-welcome-hygiene': ('kp-2026-12-01-yeongdo-welcome-hygiene',
+                             4,
+                             [0, 1, 2, None, None],
+                             {'checkBasis': 'trainer-2026-10-30',
+                              'markNew': True,
+                              'checkMetadata': ['teacherBranch'],
+                              'completionMetadata': ['completedBranch'],
+                              'previousTitle': '잔을 다루기 전 위생 확인',
+                              'previousChecks': ['어깨선 이상 긴 머리는 묶고 앞머리는 이마가 보이게 고정하며, 향수·강한 향 제품은 쓰지 않는다.',
+                                                 '출근 직후·포지션 변경 시, 쓰레기통 접촉 후, 화장실 이용·청소·쓰레기 배출 후에 손을 씻는다.',
+                                                 '잔의 립 부분을 잡지 않고 사용할 때마다 청결·금·비린내를 확인한다. 도마에는 식품만 올리고 위생장갑은 '
+                                                 '재사용하지 않는다.',
+                                                 '워크 자켓은 화장실 이용 전에 벗고, 손톱은 짧게, 장신구는 허용 범위만 착용한다. 머문 공간은 사용 후 '
+                                                 '정돈한다.']}),
+ 'domoheon-welcome-hygiene': ('kp-2026-12-01-domoheon-welcome-hygiene',
+                              4,
+                              [0, 1, None, 3, None],
+                              {'checkBasis': 'trainer-2026-10-30',
+                               'markNew': True,
+                               'checkMetadata': ['teacherBranch'],
+                               'completionMetadata': ['completedBranch'],
+                               'previousTitle': '잔을 다루기 전 위생 확인',
+                               'previousChecks': ['긴 머리는 묶고 앞머리는 이마가 보이게 고정하며 향 제품은 쓰지 않는다. 출근 직후·포지션 변경·쓰레기 '
+                                                  '처리·화장실 이용 후 손을 씻는다.',
+                                                  '잔의 립 부분을 잡지 않고 매번 청결·금·비린내를 확인한다. 도마에는 식품만 올리고 위생장갑은 '
+                                                  '재사용하지 않는다.',
+                                                  '고객 공간에는 쓰레기통을 두지 않고 반납물과 쓰레기는 직원이 바 내부에서 처리한다.',
+                                                  '화장실 이용 전 백바 창고에서 앞치마를 벗고, 손톱·장신구 기준을 지키며, 머문 공간은 정돈한다.']}),
+ 'marine-ordering': ('kp-2026-12-01-marine-ordering',
+                     3,
+                     [0, None, 2],
+                     {'checkBasis': 'trainer-2026-10-30',
+                      'markNew': True,
+                      'checkMetadata': ['teacherBranch'],
+                      'completionMetadata': ['completedBranch'],
+                      'previousTitle': '비품·재료 안전재고 확인과 발주 요청',
+                      'previousChecks': ['부족 품목과 발주 담당자를 확인해 정해진 채널로 요청한다.',
+                                         '관련 시트와 품목별 안전재고·발주 기준을 확인한다.',
+                                         '발주 요청 시 원본의 주의사항을 지킨다.']})})
+
+
 def _check_moves(ident):
     move = KP_MOVES.get(ident)
     return [move, *(move[3].get('next') or [])] if move and len(move) > 3 else ([move] if move else [])
