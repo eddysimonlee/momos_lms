@@ -18,6 +18,68 @@ import lms_store as projects
 
 
 class EducationTests(unittest.TestCase):
+    def test_duplicate_check_removal_preserves_completion_and_every_checkers_evidence_once(self):
+        entry = next(e for e in json.loads(Path(__file__).with_name('source_log.json').read_text(encoding='utf-8'))['entries']
+                     if e['id']=='2026-12-01-alpha-deduplicate-checks')
+        keeps = {l['id']: {c['kept']['id'] for c in l['changes']} for l in entry['lessons']}
+        arrays = ('self', 'teacher', 'selfAt', 'teacherAt', 'selfBy', 'teacherBy',
+                  'teacherName', 'teacherWhen', 'teacherBranch')
+        self.assertEqual(len(ob._DEDUP_CHECK_REMOVALS), 33)
+        self.assertEqual(sum(move[1]-len(move[2]) for move in ob._DEDUP_CHECK_REMOVALS.values()), 39)
+        for ident, (marker, n, order, policy) in ob._DEDUP_CHECK_REMOVALS.items():
+            for status in ('ready', 'practice', 'review', 'done'):
+                with self.subTest(ident=ident, status=status):
+                    learner = ob.fit(ob.blank('2026-11-01'))
+                    representatives = {k: copy.deepcopy(learner['records'][k]) for k in keeps[ident]}
+                    old = dict(status=status, checkBasis=ob.CHECK_BASIS, self=[i%2==0 for i in range(n)],
+                               teacher=[status in ('done','review') or status=='practice' and i%2==0 for i in range(n)],
+                               start='2026-11-01', done='2026-11-30' if status=='done' else None,
+                               request='2026-11-30' if status=='review' else None, attempt=2,
+                               memo='보존할 메모', feedback='보존할 의견', history=[dict(event='previous')])
+                    for key in arrays[2:]: old[key] = [f'{key}-{i}' for i in range(n)]
+                    if status=='done':
+                        old.update(completedBy='retired-checker', completedByName='퇴사한 확인자',
+                                   completedBranch='oncheon', trainedBy={'id':'retired-checker'})
+                    before = copy.deepcopy(old)
+                    learner['records'][ident] = old
+                    ob.fit(learner)
+                    for key in arrays: self.assertEqual(old[key], [before[key][i] for i in order])
+                    for key in ('status','start','done','request','attempt','memo','feedback','completedBy',
+                                'completedByName','completedBranch','trainedBy'):
+                        self.assertEqual(old.get(key), before.get(key))
+                    archived = old['history'][-1]
+                    for key, value in before.items():
+                        if key!='history': self.assertEqual(archived[key], value)
+                    self.assertEqual(archived['checkTexts'], policy['previousChecks'])
+                    self.assertEqual(archived['splitMigration'], marker)
+                    self.assertEqual(old['history'][:-1], before['history'])
+                    for k, record in representatives.items(): self.assertEqual(learner['records'][k], record)
+                    saved = copy.deepcopy(learner)
+                    self.assertEqual(ob.fit(json.loads(json.dumps(learner))), saved)
+
+    def test_duplicate_removal_never_completes_practice_and_does_not_reset_new_completions(self):
+        learner = ob.fit(ob.blank('2026-12-01'))
+        for ident, (marker, n, order, policy) in ob._DEDUP_CHECK_REMOVALS.items():
+            # 삭제 문항만 미체크여도 남은 체크가 모두 참이라는 이유로 완료를 추정하지 않는다.
+            old = dict(status='practice', teacher=[i in order for i in range(n)],
+                       checkBasis=ob.CHECK_BASIS, done=None, history=[])
+            learner['records'][ident] = old
+        ob.fit(learner)
+        for ident, move in ob._DEDUP_CHECK_REMOVALS.items():
+            r = learner['records'][ident]
+            self.assertEqual(r['teacher'], [True]*len(move[2]))
+            self.assertEqual(r['status'], 'practice')
+            self.assertIsNone(r['done'])
+            r.update(status='done', done='2026-12-01', completedBy='new-checker', completedBranch='marine')
+        saved = copy.deepcopy(learner)
+        self.assertEqual(ob.fit(learner), saved)
+        fresh = ob.fit(ob.blank('2026-12-01'))
+        for ident, move in ob._DEDUP_CHECK_REMOVALS.items():
+            r = fresh['records'][ident]
+            self.assertEqual(r['teacher'], [False]*len(move[2]))
+            self.assertEqual(r['history'], [])
+            self.assertIn(move[0], r['kpMoves'])
+
     def test_common_hygiene_and_order_revision_preserves_evidence_without_completing_new_tasks(self):
         orders = {'welcome-hygiene': [0, 1, 2, 3, None],
                   'marine-welcome-hygiene': [0, 1, 2, None],

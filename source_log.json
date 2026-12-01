@@ -11,6 +11,1473 @@
   ],
   "entries": [
     {
+      "id": "2026-12-01-alpha-deduplicate-checks",
+      "at": "2026-12-01T13:08:08+09:00",
+      "approvedBy": "채수민",
+      "tickets": [],
+      "title": "4개 지점의 동일 문장·근거 중복 체크 39개 정리",
+      "basis": {
+        "kind": "알파 작업",
+        "at": "2026-12-01",
+        "origin": "채수민 전체 구성 검토 후 문장·근거가 같은 중복 체크 정리 요청 및 39개 AS-IS/TO-BE·기록 보존안 승인",
+        "range": "본점 1·마린 4·영도 17·도모헌 17개 중복 체크 삭제. 33개 교육의 내부 문항만 변경."
+      },
+      "work": [
+        "같은 문장과 인용 범위가 모두 일치하는 문항만 정리. 남길 대표 문항의 문구와 근거는 그대로 유지.",
+        "교육 98·96·99·90개 및 교육 ID·목록 순서·제목·목적·원본·사진 유지. 문항을 모두 지운 교육 없음.",
+        "요일별 반복 청소·품목별 라벨 부착 실습은 수행 날짜·대상이 달라 유지. 표현만 비슷한 문항은 제외."
+      ],
+      "docs": [
+        {
+          "id": "본점-신입-교육-안내",
+          "folder": "ST-002_온천본점/업무문서/입사·근무 준비",
+          "file": "본점_신입_교육_안내_GUI_261110.docx",
+          "status": "바뀐 것 없음",
+          "note": "원본·절·사진 변경 없음. 동일 문구·근거의 체크를 승인된 대표 문항에 유지."
+        },
+        {
+          "id": "marine-doc-qa",
+          "folder": "ST-003_마린시티점/마린 청소·시설·집기 관리",
+          "file": "마린시티점_매장_시설_기물_이상_및_QA_보고_절차_SOP_261107.docx",
+          "status": "바뀐 것 없음",
+          "note": "원본·절·사진 변경 없음. 동일 문구·근거의 체크를 승인된 대표 문항에 유지."
+        },
+        {
+          "id": "marine-doc-recipes",
+          "folder": "ST-003_마린시티점/마린 제품 제조 품질 관리",
+          "file": "마린시티점_음료_레시피_제공_기준_261127_GUI_수정본2.docx",
+          "status": "바뀐 것 없음",
+          "note": "원본·절·사진 변경 없음. 동일 문구·근거의 체크를 승인된 대표 문항에 유지."
+        },
+        {
+          "id": "marine-doc-ecount",
+          "folder": "ST-003_마린시티점/마린 재고·전산 관리",
+          "file": "마린시티점_이카운트_전산_처리_SOP_261107.docx",
+          "status": "바뀐 것 없음",
+          "note": "원본·절·사진 변경 없음. 동일 문구·근거의 체크를 승인된 대표 문항에 유지."
+        },
+        {
+          "id": "yeongdo-doc-open",
+          "folder": "ST-004_영도점/근무조별 운영",
+          "file": "영도점_오픈조_근무_절차_261123_SOP_업무별문장정리_필수점검.docx",
+          "status": "바뀐 것 없음",
+          "note": "원본·절·사진 변경 없음. 동일 문구·근거의 체크를 승인된 대표 문항에 유지."
+        },
+        {
+          "id": "yeongdo-doc-open-leave",
+          "folder": "ST-004_영도점/근무조별 운영",
+          "file": "영도점_오픈조_퇴근_준비_절차_261123_SOP.docx",
+          "status": "바뀐 것 없음",
+          "note": "원본·절·사진 변경 없음. 동일 문구·근거의 체크를 승인된 대표 문항에 유지."
+        },
+        {
+          "id": "yeongdo-doc-md",
+          "folder": "ST-004_영도점/근무조별 운영",
+          "file": "영도점_MD_근무_및_영업_중_교대_절차_261123_SOP.docx",
+          "status": "바뀐 것 없음",
+          "note": "원본·절·사진 변경 없음. 동일 문구·근거의 체크를 승인된 대표 문항에 유지."
+        },
+        {
+          "id": "yeongdo-doc-greeter",
+          "folder": "ST-004_영도점/포지션별 업무",
+          "file": "영도점_그리터·포스·리테일_GUI_261123_필수점검.docx",
+          "status": "바뀐 것 없음",
+          "note": "원본·절·사진 변경 없음. 동일 문구·근거의 체크를 승인된 대표 문항에 유지."
+        },
+        {
+          "id": "yeongdo-doc-bar",
+          "folder": "ST-004_영도점/포지션별 업무",
+          "file": "영도점_메이킹·브루잉·에스프레소_GUI_261123_필수점검.docx",
+          "status": "바뀐 것 없음",
+          "note": "원본·절·사진 변경 없음. 동일 문구·근거의 체크를 승인된 대표 문항에 유지."
+        },
+        {
+          "id": "yeongdo-doc-recipes",
+          "folder": "ST-004_영도점/제품 제조·품질 관리",
+          "file": "영도점_음료_레시피_제공_기준_GUI_261123.docx",
+          "status": "바뀐 것 없음",
+          "note": "원본·절·사진 변경 없음. 동일 문구·근거의 체크를 승인된 대표 문항에 유지."
+        },
+        {
+          "id": "yeongdo-doc-qa",
+          "folder": "ST-004_영도점/청소·시설·집기 관리",
+          "file": "영도점_매장_시설_기물_이상_및_QA_보고_절차_261117_SOP.docx",
+          "status": "바뀐 것 없음",
+          "note": "원본·절·사진 변경 없음. 동일 문구·근거의 체크를 승인된 대표 문항에 유지."
+        },
+        {
+          "id": "yeongdo-doc-ecount",
+          "folder": "ST-004_영도점/재고·전산 관리",
+          "file": "영도점_이카운트_전산_처리_261123_SOP.docx",
+          "status": "바뀐 것 없음",
+          "note": "원본·절·사진 변경 없음. 동일 문구·근거의 체크를 승인된 대표 문항에 유지."
+        },
+        {
+          "id": "domoheon-doc-hygiene",
+          "folder": "매장사업부 공통/입사·근무 준비",
+          "file": "근무_준비_및_위생_정돈_기준_GUI_261130.docx",
+          "status": "바뀐 것 없음",
+          "note": "원본·절·사진 변경 없음. 동일 문구·근거의 체크를 승인된 대표 문항에 유지."
+        },
+        {
+          "id": "domoheon-doc-open",
+          "folder": "ST-005_도모헌점/도모헌점_근무조별_운영",
+          "file": "도모헌점_오픈조_근무_절차_SOP_261119.docx",
+          "status": "바뀐 것 없음",
+          "note": "원본·절·사진 변경 없음. 동일 문구·근거의 체크를 승인된 대표 문항에 유지."
+        },
+        {
+          "id": "domoheon-doc-md",
+          "folder": "ST-005_도모헌점/도모헌점_근무조별_운영",
+          "file": "도모헌점_MD_근무_및_영업_중_교대_절차_SOP_261119.docx",
+          "status": "바뀐 것 없음",
+          "note": "원본·절·사진 변경 없음. 동일 문구·근거의 체크를 승인된 대표 문항에 유지."
+        },
+        {
+          "id": "domoheon-doc-roles",
+          "folder": "ST-005_도모헌점/도모헌점_근무조별_운영",
+          "file": "도모헌점_근무조별_역할과_업무_배정_GUI_261112.docx",
+          "status": "바뀐 것 없음",
+          "note": "원본·절·사진 변경 없음. 동일 문구·근거의 체크를 승인된 대표 문항에 유지."
+        },
+        {
+          "id": "domoheon-doc-restock",
+          "folder": "ST-005_도모헌점/도모헌점_근무조별_운영",
+          "file": "도모헌점_원두·재료·리테일·소모품_보충_기준_GUI_261119.docx",
+          "status": "바뀐 것 없음",
+          "note": "원본·절·사진 변경 없음. 동일 문구·근거의 체크를 승인된 대표 문항에 유지."
+        },
+        {
+          "id": "domoheon-doc-pos",
+          "folder": "ST-005_도모헌점/도모헌점_포지션별_업무",
+          "file": "도모헌점_포스_GUI_261112.docx",
+          "status": "바뀐 것 없음",
+          "note": "원본·절·사진 변경 없음. 동일 문구·근거의 체크를 승인된 대표 문항에 유지."
+        },
+        {
+          "id": "domoheon-doc-brewing",
+          "folder": "ST-005_도모헌점/도모헌점_포지션별_업무",
+          "file": "도모헌점_브루잉_GUI_261124.docx",
+          "status": "바뀐 것 없음",
+          "note": "원본·절·사진 변경 없음. 동일 문구·근거의 체크를 승인된 대표 문항에 유지."
+        },
+        {
+          "id": "domoheon-doc-retail",
+          "folder": "ST-005_도모헌점/도모헌점_포지션별_업무",
+          "file": "도모헌점_라운딩·리테일·세척·보충_GUI_261124.docx",
+          "status": "바뀐 것 없음",
+          "note": "원본·절·사진 변경 없음. 동일 문구·근거의 체크를 승인된 대표 문항에 유지."
+        },
+        {
+          "id": "domoheon-doc-recipes",
+          "folder": "ST-005_도모헌점/도모헌점_제품제조품질_관리",
+          "file": "도모헌점_음료_레시피_제공_기준_GUI_261124 (1).docx",
+          "status": "바뀐 것 없음",
+          "note": "원본·절·사진 변경 없음. 동일 문구·근거의 체크를 승인된 대표 문항에 유지."
+        },
+        {
+          "id": "domoheon-doc-qa",
+          "folder": "ST-005_도모헌점/도모헌점_청소시설집기_관리",
+          "file": "도모헌점_매장_시설_기물_이상_및_QA_보고_절차_SOP_261125.docx",
+          "status": "바뀐 것 없음",
+          "note": "원본·절·사진 변경 없음. 동일 문구·근거의 체크를 승인된 대표 문항에 유지."
+        },
+        {
+          "id": "domoheon-doc-ecount",
+          "folder": "ST-005_도모헌점/재고·전산 관리",
+          "file": "도모헌점_이카운트_전산_처리_SOP_261112.docx",
+          "status": "바뀐 것 없음",
+          "note": "원본·절·사진 변경 없음. 동일 문구·근거의 체크를 승인된 대표 문항에 유지."
+        }
+      ],
+      "removed": [],
+      "lessons": [
+        {
+          "branch": "oncheon",
+          "no": 39,
+          "id": "bar-supply",
+          "title": "정리 포지션 ② 얼음·일회용품·향미카드 보충",
+          "changes": [
+            {
+              "item": "교육 내용 1 중복 체크 삭제",
+              "asis": "정리 포지션은 반납 트레이·식기 정리·세척, 기물 원위치, 일회용품·향미카드·얼음 보충을 맡는다(LV1 이상).",
+              "tobe": "14번 교육의 기존 1번 문항에서 동일 문구·근거 유지",
+              "prevCites": [
+                [
+                  "본점-신입-교육-안내",
+                  "5.5",
+                  "r7"
+                ]
+              ],
+              "kept": {
+                "branch": "oncheon",
+                "no": 14,
+                "id": "floor-tools",
+                "previousKeyPoint": 1,
+                "keyPoint": 1
+              }
+            }
+          ],
+          "previousCount": 5,
+          "count": 4,
+          "checkOrder": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "branch": "marine",
+          "no": 58,
+          "id": "marine-facility-report",
+          "title": "시설·기물 이상과 QA 보고·인계",
+          "changes": [
+            {
+              "item": "교육 내용 1 중복 체크 삭제",
+              "asis": "이상 발견 시 초기 안전을 확보하고 메인바리스타에게 보고한다.",
+              "tobe": "8번 교육의 기존 1번 문항에서 동일 문구·근거 유지",
+              "prevCites": [
+                [
+                  "marine-doc-qa",
+                  "5.1"
+                ],
+                [
+                  "marine-doc-qa",
+                  "5.2"
+                ]
+              ],
+              "kept": {
+                "branch": "marine",
+                "no": 8,
+                "id": "marine-safety-report",
+                "previousKeyPoint": 1,
+                "keyPoint": 1
+              }
+            }
+          ],
+          "previousCount": 3,
+          "count": 2,
+          "checkOrder": [
+            1,
+            2
+          ]
+        },
+        {
+          "branch": "marine",
+          "no": 59,
+          "id": "marine-menu-recipe",
+          "title": "메뉴·온도 구분과 메뉴 제한",
+          "changes": [
+            {
+              "item": "교육 내용 2 중복 체크 삭제",
+              "asis": "커피 음료의 메뉴별 기준표와 제조·제공 순서를 확인한다.",
+              "tobe": "73번 교육의 기존 1번 문항에서 동일 문구·근거 유지",
+              "prevCites": [
+                [
+                  "marine-doc-recipes",
+                  "3"
+                ]
+              ],
+              "kept": {
+                "branch": "marine",
+                "no": 73,
+                "id": "marine-coffee-recipes",
+                "previousKeyPoint": 1,
+                "keyPoint": 1
+              }
+            }
+          ],
+          "previousCount": 2,
+          "count": 1,
+          "checkOrder": [
+            0
+          ]
+        },
+        {
+          "branch": "marine",
+          "no": 79,
+          "id": "marine-stock-beans",
+          "title": "음료용 원두 전환·자가사용·이카운트 구분",
+          "changes": [
+            {
+              "item": "교육 내용 2 중복 체크 삭제",
+              "asis": "음료용 전환 원두의 창고이동과 원두·판매 상품의 자가사용 처리를 구분한다.",
+              "tobe": "96번 교육의 기존 2번 문항에서 동일 문구·근거 유지",
+              "prevCites": [
+                [
+                  "marine-doc-ecount",
+                  "5.2"
+                ],
+                [
+                  "marine-doc-ecount",
+                  "5.3"
+                ],
+                [
+                  "marine-doc-ecount",
+                  "5.4"
+                ]
+              ],
+              "kept": {
+                "branch": "marine",
+                "no": 96,
+                "id": "marine-ecount",
+                "previousKeyPoint": 2,
+                "keyPoint": 2
+              }
+            }
+          ],
+          "previousCount": 2,
+          "count": 1,
+          "checkOrder": [
+            0
+          ]
+        },
+        {
+          "branch": "marine",
+          "no": 80,
+          "id": "marine-bean-flavor",
+          "title": "원두별 특징·향미·레시피·브루잉 방향성",
+          "changes": [
+            {
+              "item": "교육 내용 3 중복 체크 삭제",
+              "asis": "브루잉 계량표와 제공 기준을 확인한다.",
+              "tobe": "81번 교육의 기존 1번 문항에서 동일 문구·근거 유지",
+              "prevCites": [
+                [
+                  "marine-doc-recipes",
+                  "6"
+                ]
+              ],
+              "kept": {
+                "branch": "marine",
+                "no": 81,
+                "id": "marine-brewing-recipes",
+                "previousKeyPoint": 1,
+                "keyPoint": 1
+              }
+            }
+          ],
+          "previousCount": 3,
+          "count": 2,
+          "checkOrder": [
+            0,
+            1
+          ]
+        },
+        {
+          "branch": "yeongdo",
+          "no": 9,
+          "id": "yeongdo-safety-report",
+          "title": "설비·가구 이상과 고객 안전 보고",
+          "changes": [
+            {
+              "item": "교육 내용 3 중복 체크 삭제",
+              "asis": "해결되지 않으면 QA담당자에게 구두 보고 후 NAVER WORKS 개인 메시지로 서면 보고한다.",
+              "tobe": "51번 교육의 기존 1번 문항에서 동일 문구·근거 유지",
+              "prevCites": [
+                [
+                  "yeongdo-doc-qa",
+                  "5.3"
+                ],
+                [
+                  "yeongdo-doc-qa",
+                  "7"
+                ]
+              ],
+              "kept": {
+                "branch": "yeongdo",
+                "no": 51,
+                "id": "yeongdo-qa-report",
+                "previousKeyPoint": 1,
+                "keyPoint": 1
+              }
+            },
+            {
+              "item": "교육 내용 4 중복 체크 삭제",
+              "asis": "미해결 건은 다음 근무자에게 인계하고 수신을 확인한다. 사용 재개는 QA담당자가 승인한다. 승인 없는 분해·반복 재가동은 하지 않는다.",
+              "tobe": "51번 교육의 기존 3번 문항에서 동일 문구·근거 유지",
+              "prevCites": [
+                [
+                  "yeongdo-doc-qa",
+                  "5.6"
+                ],
+                [
+                  "yeongdo-doc-qa",
+                  "6"
+                ]
+              ],
+              "kept": {
+                "branch": "yeongdo",
+                "no": 51,
+                "id": "yeongdo-qa-report",
+                "previousKeyPoint": 3,
+                "keyPoint": 3
+              }
+            }
+          ],
+          "previousCount": 4,
+          "count": 2,
+          "checkOrder": [
+            0,
+            1
+          ]
+        },
+        {
+          "branch": "yeongdo",
+          "no": 23,
+          "id": "yeongdo-bakery-showcase",
+          "title": "쇼케이스·베이커리 재고 확인",
+          "changes": [
+            {
+              "item": "교육 내용 2 중복 체크 삭제",
+              "asis": "현금영수증·베이커리 재고(픽업대 수납장·커피바·랩실·백바 냉장고)·베이커리 포장 등 상황별 처리 기준을 따르고, 재출력 화면은 교육받은 뒤 조작한다.",
+              "tobe": "61번 교육의 기존 3번 문항에서 동일 문구·근거 유지",
+              "prevCites": [
+                [
+                  "yeongdo-doc-greeter",
+                  "6.2.2"
+                ]
+              ],
+              "kept": {
+                "branch": "yeongdo",
+                "no": 61,
+                "id": "yeongdo-orders-pos",
+                "previousKeyPoint": 3,
+                "keyPoint": 3
+              }
+            }
+          ],
+          "previousCount": 3,
+          "count": 2,
+          "checkOrder": [
+            0,
+            2
+          ]
+        },
+        {
+          "branch": "yeongdo",
+          "no": 42,
+          "id": "yeongdo-daily-closing",
+          "title": "OP2 퇴근 전 점검·보충·인계",
+          "changes": [
+            {
+              "item": "교육 내용 2 중복 체크 삭제",
+              "asis": "베이커리 종류별 실물 수량 = 접수 주문 수량 + POS 잔여 수량으로 대조하고, 다르면 POS를 수정해 OP1에게 보고한다.",
+              "tobe": "23번 교육의 기존 3번 문항에서 동일 문구·근거 유지",
+              "prevCites": [
+                [
+                  "yeongdo-doc-open-leave",
+                  "5.2"
+                ],
+                [
+                  "yeongdo-doc-open-leave",
+                  "6"
+                ]
+              ],
+              "kept": {
+                "branch": "yeongdo",
+                "no": 23,
+                "id": "yeongdo-bakery-showcase",
+                "previousKeyPoint": 3,
+                "keyPoint": 2
+              }
+            }
+          ],
+          "previousCount": 4,
+          "count": 3,
+          "checkOrder": [
+            0,
+            2,
+            3
+          ]
+        },
+        {
+          "branch": "yeongdo",
+          "no": 37,
+          "id": "yeongdo-bar-supply",
+          "title": "정리 ② 얼음·일회용품·향미카드 보충",
+          "changes": [
+            {
+              "item": "교육 내용 2 중복 체크 삭제",
+              "asis": "오염된 행주는 바로 바꾸고 13시에 커피바 행주를 모두 새것으로 교체한다. 얼음은 직접 보충하되 어려우면 정리 담당자에게 요청한다.",
+              "tobe": "75번 교육의 기존 2번 문항에서 동일 문구·근거 유지",
+              "prevCites": [
+                [
+                  "yeongdo-doc-bar",
+                  "6.4"
+                ]
+              ],
+              "kept": {
+                "branch": "yeongdo",
+                "no": 75,
+                "id": "yeongdo-making-station",
+                "previousKeyPoint": 2,
+                "keyPoint": 2
+              }
+            }
+          ],
+          "previousCount": 2,
+          "count": 1,
+          "checkOrder": [
+            0
+          ]
+        },
+        {
+          "branch": "yeongdo",
+          "no": 63,
+          "id": "yeongdo-orders-smart",
+          "title": "스마트오더 접수·확인·제조 전달",
+          "changes": [
+            {
+              "item": "교육 내용 4 중복 체크 삭제",
+              "asis": "쇼케이스 진열, 실제 입고 수량 기준의 POS·실수량·스마트오더 재고, 스마트오더 메뉴 설명을 대조한다.",
+              "tobe": "41번 교육의 기존 1번 문항에서 동일 문구·근거 유지",
+              "prevCites": [
+                [
+                  "yeongdo-doc-open",
+                  "5.5.5"
+                ]
+              ],
+              "kept": {
+                "branch": "yeongdo",
+                "no": 41,
+                "id": "yeongdo-daily-handover",
+                "previousKeyPoint": 1,
+                "keyPoint": 1
+              }
+            },
+            {
+              "item": "교육 내용 5 중복 체크 삭제",
+              "asis": "음료 주문은 픽업바와 주문 유형을 확인한 뒤 KDS 완료를 누르고, 베이커리 단독 주문은 픽업 담당자에게 제공 여부를 확인한 뒤 완료 처리한다.",
+              "tobe": "68번 교육의 기존 2번 문항에서 동일 문구·근거 유지",
+              "prevCites": [
+                [
+                  "yeongdo-doc-bar",
+                  "6.3"
+                ]
+              ],
+              "kept": {
+                "branch": "yeongdo",
+                "no": 68,
+                "id": "yeongdo-menu-sequence",
+                "previousKeyPoint": 2,
+                "keyPoint": 2
+              }
+            }
+          ],
+          "previousCount": 5,
+          "count": 3,
+          "checkOrder": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "branch": "yeongdo",
+          "no": 77,
+          "id": "yeongdo-retail-display",
+          "title": "상품 진열·재고 보충·상태 확인",
+          "changes": [
+            {
+              "item": "교육 내용 2 중복 체크 삭제",
+              "asis": "리테일 진열과 재고, 판매용 원두의 음료용 전환(제조일 기준 8일차), 좌석·테이블·매장 앞 상태를 확인한다.",
+              "tobe": "41번 교육의 기존 2번 문항에서 동일 문구·근거 유지",
+              "prevCites": [
+                [
+                  "yeongdo-doc-open",
+                  "5.5.6"
+                ]
+              ],
+              "kept": {
+                "branch": "yeongdo",
+                "no": 41,
+                "id": "yeongdo-daily-handover",
+                "previousKeyPoint": 2,
+                "keyPoint": 2
+              }
+            }
+          ],
+          "previousCount": 2,
+          "count": 1,
+          "checkOrder": [
+            0
+          ]
+        },
+        {
+          "branch": "yeongdo",
+          "no": 89,
+          "id": "yeongdo-esp-team",
+          "title": "메이킹·브루잉 제조 순서 / 지원 요청",
+          "changes": [
+            {
+              "item": "교육 내용 2 중복 체크 삭제",
+              "asis": "“완료입니다”는 직원 간 제조 순서를 맞추는 신호이며, 브루잉 담당자가 KDS 색(노랑→초록)으로 추출 상황을 알린다.",
+              "tobe": "68번 교육의 기존 1번 문항에서 동일 문구·근거 유지",
+              "prevCites": [
+                [
+                  "yeongdo-doc-bar",
+                  "6.1"
+                ]
+              ],
+              "kept": {
+                "branch": "yeongdo",
+                "no": 68,
+                "id": "yeongdo-menu-sequence",
+                "previousKeyPoint": 1,
+                "keyPoint": 1
+              }
+            }
+          ],
+          "previousCount": 2,
+          "count": 1,
+          "checkOrder": [
+            0
+          ]
+        },
+        {
+          "branch": "yeongdo",
+          "no": 73,
+          "id": "yeongdo-steaming",
+          "title": "스티밍과 메뉴별 밀크폼 이해",
+          "changes": [
+            {
+              "item": "교육 내용 3 중복 체크 삭제",
+              "asis": "말차라떼 HOT은 폼 1mm, 60~65℃로 맞춰 다완에 제공한다. 시럽 유무와 시즈널 메뉴 기준도 확인한다.",
+              "tobe": "69번 교육의 기존 2번 문항에서 동일 문구·근거 유지",
+              "prevCites": [
+                [
+                  "yeongdo-doc-recipes",
+                  "5"
+                ]
+              ],
+              "kept": {
+                "branch": "yeongdo",
+                "no": 69,
+                "id": "yeongdo-menu-noncoffee",
+                "previousKeyPoint": 2,
+                "keyPoint": 2
+              }
+            },
+            {
+              "item": "교육 내용 4 중복 체크 삭제",
+              "asis": "맛사탕 HOT은 직접 만든 사탕 3알을 잔에 넣고 쇼콜라 에스프레소 1샷과 스팀 우유 40g으로 만든다.",
+              "tobe": "70번 교육의 기존 2번 문항에서 동일 문구·근거 유지",
+              "prevCites": [
+                [
+                  "yeongdo-doc-recipes",
+                  "4"
+                ]
+              ],
+              "kept": {
+                "branch": "yeongdo",
+                "no": 70,
+                "id": "yeongdo-menu-signature",
+                "previousKeyPoint": 2,
+                "keyPoint": 2
+              }
+            }
+          ],
+          "previousCount": 4,
+          "count": 2,
+          "checkOrder": [
+            0,
+            1
+          ]
+        },
+        {
+          "branch": "yeongdo",
+          "no": 71,
+          "id": "yeongdo-menu-coffee",
+          "title": "커피 음료 메이킹",
+          "changes": [
+            {
+              "item": "교육 내용 2 중복 체크 삭제",
+              "asis": "메뉴에 맞는 샷을 추출해 메이킹 담당자와 함께 음료를 완성하고, 브루잉 완료 신호를 받으면 주문서 순번을 비교해 제조 순서를 조율한다.",
+              "tobe": "86번 교육의 기존 1번 문항에서 동일 문구·근거 유지",
+              "prevCites": [
+                [
+                  "yeongdo-doc-bar",
+                  "에스프레소 및 메인바리스타"
+                ],
+                [
+                  "yeongdo-doc-bar",
+                  "8.1"
+                ]
+              ],
+              "kept": {
+                "branch": "yeongdo",
+                "no": 86,
+                "id": "yeongdo-esp-shot",
+                "previousKeyPoint": 1,
+                "keyPoint": 1
+              }
+            }
+          ],
+          "previousCount": 2,
+          "count": 1,
+          "checkOrder": [
+            0
+          ]
+        },
+        {
+          "branch": "yeongdo",
+          "no": 86,
+          "id": "yeongdo-esp-shot",
+          "title": "에스프레소 추출과 메이킹 전달",
+          "changes": [
+            {
+              "item": "교육 내용 2 중복 체크 삭제",
+              "asis": "에스프레소 1샷은 약 30g이며, 에스프레소는 데미타스와 피카디 물잔을 함께 내고, 메뉴에 따라 베로나잔·레알레잔 등 지정 잔에 제공한다.",
+              "tobe": "71번 교육의 기존 1번 문항에서 동일 문구·근거 유지",
+              "prevCites": [
+                [
+                  "yeongdo-doc-recipes",
+                  "3"
+                ]
+              ],
+              "kept": {
+                "branch": "yeongdo",
+                "no": 71,
+                "id": "yeongdo-menu-coffee",
+                "previousKeyPoint": 1,
+                "keyPoint": 1
+              }
+            }
+          ],
+          "previousCount": 2,
+          "count": 1,
+          "checkOrder": [
+            0
+          ]
+        },
+        {
+          "branch": "yeongdo",
+          "no": 80,
+          "id": "yeongdo-bean-flavor",
+          "title": "원두별 특징·향미·레시피·브루잉 방향성",
+          "changes": [
+            {
+              "item": "교육 내용 3 중복 체크 삭제",
+              "asis": "에스프레소 1샷은 약 30g이며, 에스프레소는 데미타스와 피카디 물잔을 함께 내고, 메뉴에 따라 베로나잔·레알레잔 등 지정 잔에 제공한다.",
+              "tobe": "71번 교육의 기존 1번 문항에서 동일 문구·근거 유지",
+              "prevCites": [
+                [
+                  "yeongdo-doc-recipes",
+                  "3"
+                ]
+              ],
+              "kept": {
+                "branch": "yeongdo",
+                "no": 71,
+                "id": "yeongdo-menu-coffee",
+                "previousKeyPoint": 1,
+                "keyPoint": 1
+              }
+            }
+          ],
+          "previousCount": 3,
+          "count": 2,
+          "checkOrder": [
+            0,
+            1
+          ]
+        },
+        {
+          "branch": "yeongdo",
+          "no": 79,
+          "id": "yeongdo-stock-beans",
+          "title": "음료용 원두 전환·자가사용·이카운트 구분",
+          "changes": [
+            {
+              "item": "교육 내용 2 중복 체크 삭제",
+              "asis": "음료용으로 전환한 원두는 영도매장 → 영도 음료용으로 창고이동하고, 음료에 쓴 원두는 영도 음료용에서 자가사용 처리한다.",
+              "tobe": "99번 교육의 기존 4번 문항에서 동일 문구·근거 유지",
+              "prevCites": [
+                [
+                  "yeongdo-doc-ecount",
+                  "5.2"
+                ],
+                [
+                  "yeongdo-doc-ecount",
+                  "5.3"
+                ]
+              ],
+              "kept": {
+                "branch": "yeongdo",
+                "no": 99,
+                "id": "yeongdo-stock-ecount",
+                "previousKeyPoint": 4,
+                "keyPoint": 4
+              }
+            },
+            {
+              "item": "교육 내용 3 중복 체크 삭제",
+              "asis": "MD2(메인 바리스타/매니저)는 17:30부터 이카운트 업무를 시작하고, 판매전표와 실제 입고를 대조해 구매입력한다.",
+              "tobe": "99번 교육의 기존 1번 문항에서 동일 문구·근거 유지",
+              "prevCites": [
+                [
+                  "yeongdo-doc-md",
+                  "5.3.3"
+                ]
+              ],
+              "kept": {
+                "branch": "yeongdo",
+                "no": 99,
+                "id": "yeongdo-stock-ecount",
+                "previousKeyPoint": 1,
+                "keyPoint": 1
+              }
+            }
+          ],
+          "previousCount": 3,
+          "count": 1,
+          "checkOrder": [
+            0
+          ]
+        },
+        {
+          "branch": "yeongdo",
+          "no": 90,
+          "id": "yeongdo-esp-shift",
+          "title": "오픈 세팅·Daily Chart / 인계·칼리브레이션 / 마감",
+          "changes": [
+            {
+              "item": "교육 내용 6 중복 체크 삭제",
+              "asis": "OP1은 오픈 세팅을 Daily Chart에 기록하고, CL1은 OP1에게 추출 상태를 구두로 인계받아 칼리브레이션과 제조를 함께 한다.",
+              "tobe": "87번 교육의 기존 1번 문항에서 동일 문구·근거 유지",
+              "prevCites": [
+                [
+                  "yeongdo-doc-bar",
+                  "8"
+                ],
+                [
+                  "yeongdo-doc-bar",
+                  "8.4"
+                ]
+              ],
+              "kept": {
+                "branch": "yeongdo",
+                "no": 87,
+                "id": "yeongdo-esp-calibration",
+                "previousKeyPoint": 1,
+                "keyPoint": 1
+              }
+            }
+          ],
+          "previousCount": 6,
+          "count": 5,
+          "checkOrder": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "branch": "domoheon",
+          "no": 5,
+          "id": "domoheon-welcome-tasting",
+          "title": "시음·향미카드·판매 상품 익히기",
+          "changes": [
+            {
+              "item": "교육 내용 3 중복 체크 삭제",
+              "asis": "음료 대기 고객에게 소요 시간을 안내하고, 주문 5건 이내일 때 주로 시음을 제공한다.",
+              "tobe": "77번 교육의 기존 1번 문항에서 동일 문구·근거 유지",
+              "prevCites": [
+                [
+                  "domoheon-doc-retail",
+                  "8.2"
+                ]
+              ],
+              "kept": {
+                "branch": "domoheon",
+                "no": 77,
+                "id": "domoheon-tasting-coffee",
+                "previousKeyPoint": 1,
+                "keyPoint": 1
+              }
+            }
+          ],
+          "previousCount": 3,
+          "count": 2,
+          "checkOrder": [
+            0,
+            1
+          ]
+        },
+        {
+          "branch": "domoheon",
+          "no": 9,
+          "id": "domoheon-safety-report",
+          "title": "설비·가구 이상과 고객 안전 보고",
+          "changes": [
+            {
+              "item": "교육 내용 3 중복 체크 삭제",
+              "asis": "해결되지 않으면 QA담당자에게 구두 보고 후 NAVER WORKS 개인 메시지로 서면 보고한다.",
+              "tobe": "51번 교육의 기존 1번 문항에서 동일 문구·근거 유지",
+              "prevCites": [
+                [
+                  "domoheon-doc-qa",
+                  "5.3"
+                ],
+                [
+                  "domoheon-doc-qa",
+                  "7"
+                ]
+              ],
+              "kept": {
+                "branch": "domoheon",
+                "no": 51,
+                "id": "domoheon-qa-report",
+                "previousKeyPoint": 1,
+                "keyPoint": 1
+              }
+            },
+            {
+              "item": "교육 내용 4 중복 체크 삭제",
+              "asis": "미해결 건은 다음 근무자에게 인계하고 수신을 확인한다. 승인 없는 분해·전기 수리·반복 재가동은 하지 않는다.",
+              "tobe": "51번 교육의 기존 3번 문항에서 동일 문구·근거 유지",
+              "prevCites": [
+                [
+                  "domoheon-doc-qa",
+                  "5.6"
+                ],
+                [
+                  "domoheon-doc-qa",
+                  "6"
+                ]
+              ],
+              "kept": {
+                "branch": "domoheon",
+                "no": 51,
+                "id": "domoheon-qa-report",
+                "previousKeyPoint": 3,
+                "keyPoint": 3
+              }
+            }
+          ],
+          "previousCount": 4,
+          "count": 2,
+          "checkOrder": [
+            0,
+            1
+          ]
+        },
+        {
+          "branch": "domoheon",
+          "no": 56,
+          "id": "domoheon-pickup-cup",
+          "title": "잔·소서를 맞추고 상태 확인하기",
+          "changes": [
+            {
+              "item": "교육 내용 2 중복 체크 삭제",
+              "asis": "잔의 립 부분을 잡지 않고 매번 청결·금·비린내를 확인한다. 도마에는 식품만 올리고 위생장갑은 재사용하지 않는다.",
+              "tobe": "13번 교육의 기존 2번 문항에서 동일 문구·근거 유지",
+              "prevCites": [
+                [
+                  "domoheon-doc-hygiene",
+                  "4.3"
+                ],
+                [
+                  "domoheon-doc-hygiene",
+                  "4.4"
+                ]
+              ],
+              "kept": {
+                "branch": "domoheon",
+                "no": 13,
+                "id": "domoheon-welcome-hygiene",
+                "previousKeyPoint": 2,
+                "keyPoint": 2
+              }
+            }
+          ],
+          "previousCount": 2,
+          "count": 1,
+          "checkOrder": [
+            0
+          ]
+        },
+        {
+          "branch": "domoheon",
+          "no": 53,
+          "id": "domoheon-menu-glass",
+          "title": "매장·포장 고객 제공 차이",
+          "changes": [
+            {
+              "item": "교육 내용 1 중복 체크 삭제",
+              "asis": "음료 동반 여부·매장/포장·주문 수량에 따라 제공 시점과 방법을 정하고, 포장 후 수량과 메뉴를 더블 체크한다.",
+              "tobe": "22번 교육의 기존 1번 문항에서 동일 문구·근거 유지",
+              "prevCites": [
+                [
+                  "domoheon-doc-pos",
+                  "7.2"
+                ],
+                [
+                  "domoheon-doc-pos",
+                  "용어"
+                ],
+                [
+                  "domoheon-doc-pos",
+                  "음료와 같이 주문"
+                ],
+                [
+                  "domoheon-doc-pos",
+                  "베이커리 단독 주문"
+                ]
+              ],
+              "kept": {
+                "branch": "domoheon",
+                "no": 22,
+                "id": "domoheon-pickup-bakery",
+                "previousKeyPoint": 1,
+                "keyPoint": 1
+              }
+            }
+          ],
+          "previousCount": 3,
+          "count": 2,
+          "checkOrder": [
+            1,
+            2
+          ]
+        },
+        {
+          "branch": "domoheon",
+          "no": 26,
+          "id": "domoheon-supplies-op3",
+          "title": "OP3 비품 채우기",
+          "changes": [
+            {
+              "item": "교육 내용 2 중복 체크 삭제",
+              "asis": "픽업대 소모품의 백바 창고 유지량은 픽업대 유지량의 3배이며, 현장과 창고의 부족분을 각각 확인해 보충한다. 향미카드는 판매 중인 원두에 맞춘다.",
+              "tobe": "25번 교육의 기존 2번 문항에서 동일 문구·근거 유지",
+              "prevCites": [
+                [
+                  "domoheon-doc-restock",
+                  "6.1"
+                ]
+              ],
+              "kept": {
+                "branch": "domoheon",
+                "no": 25,
+                "id": "domoheon-supplies-op2",
+                "previousKeyPoint": 2,
+                "keyPoint": 2
+              }
+            }
+          ],
+          "previousCount": 3,
+          "count": 2,
+          "checkOrder": [
+            0,
+            2
+          ]
+        },
+        {
+          "branch": "domoheon",
+          "no": 25,
+          "id": "domoheon-supplies-op2",
+          "title": "OP2 비품 채우기",
+          "changes": [
+            {
+              "item": "교육 내용 4 중복 체크 삭제",
+              "asis": "16:00부터 전체 재고를 확인해 보충 품목·수량을 정리하고, 메밀·설탕 시럽 등 부재료와 다음 영업용 우유를 준비한다.",
+              "tobe": "42번 교육의 기존 1번 문항에서 동일 문구·근거 유지",
+              "prevCites": [
+                [
+                  "domoheon-doc-open",
+                  "6.1"
+                ]
+              ],
+              "kept": {
+                "branch": "domoheon",
+                "no": 42,
+                "id": "domoheon-daily-closing",
+                "previousKeyPoint": 1,
+                "keyPoint": 1
+              }
+            }
+          ],
+          "previousCount": 4,
+          "count": 3,
+          "checkOrder": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "branch": "domoheon",
+          "no": 40,
+          "id": "domoheon-daily-role",
+          "title": "OP2 담당 구역과 오픈 준비",
+          "changes": [
+            {
+              "item": "교육 내용 2 중복 체크 삭제",
+              "asis": "OP1은 수질·배치브루·핸드드립 세팅과 바·재료·매장 준비, OP2는 부재료·논커피 베이스와 논커피 제조, OP3는 오전 설거지·베이커리 진열·라운딩을 맡는다.",
+              "tobe": "38번 교육의 기존 2번 문항에서 동일 문구·근거 유지",
+              "prevCites": [
+                [
+                  "domoheon-doc-roles",
+                  "5.2"
+                ]
+              ],
+              "kept": {
+                "branch": "domoheon",
+                "no": 38,
+                "id": "domoheon-roles",
+                "previousKeyPoint": 2,
+                "keyPoint": 2
+              }
+            }
+          ],
+          "previousCount": 2,
+          "count": 1,
+          "checkOrder": [
+            0
+          ]
+        },
+        {
+          "branch": "domoheon",
+          "no": 39,
+          "id": "domoheon-open",
+          "title": "OP1 출입·전원·수질 측정·배치브루·핸드드립 세팅",
+          "changes": [
+            {
+              "item": "교육 내용 1 중복 체크 삭제",
+              "asis": "출근 시 당일 커피 라인업과 웍스 전달 사항, 주간 위생 차트, 오픈 라운딩 체크리스트를 확인한다. OP1 08:00, OP2 08:30, OP3 09:00 출근이다.",
+              "tobe": "40번 교육의 기존 1번 문항에서 동일 문구·근거 유지",
+              "prevCites": [
+                [
+                  "domoheon-doc-open",
+                  "5.1"
+                ]
+              ],
+              "kept": {
+                "branch": "domoheon",
+                "no": 40,
+                "id": "domoheon-daily-role",
+                "previousKeyPoint": 1,
+                "keyPoint": 1
+              }
+            }
+          ],
+          "previousCount": 6,
+          "count": 5,
+          "checkOrder": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "branch": "domoheon",
+          "no": 45,
+          "id": "domoheon-daily-handover-full",
+          "title": "OP3 퇴근 전 점검·보충·인계",
+          "changes": [
+            {
+              "item": "교육 내용 1 중복 체크 삭제",
+              "asis": "같은 동선의 품목을 묶어 수령하고, 보충 결과·미완료·발주 사항을 다음 근무자에게 인계한다. 오퇴준은 17:00에 끝난다.",
+              "tobe": "42번 교육의 기존 2번 문항에서 동일 문구·근거 유지",
+              "prevCites": [
+                [
+                  "domoheon-doc-open",
+                  "6.2"
+                ],
+                [
+                  "domoheon-doc-open",
+                  "7"
+                ]
+              ],
+              "kept": {
+                "branch": "domoheon",
+                "no": 42,
+                "id": "domoheon-daily-closing",
+                "previousKeyPoint": 2,
+                "keyPoint": 2
+              }
+            }
+          ],
+          "previousCount": 2,
+          "count": 1,
+          "checkOrder": [
+            1
+          ]
+        },
+        {
+          "branch": "domoheon",
+          "no": 46,
+          "id": "domoheon-md-start",
+          "title": "MD 출근 직후 업무와 포지션 인계",
+          "changes": [
+            {
+              "item": "교육 내용 3 중복 체크 삭제",
+              "asis": "직전 근무조 식사 전에 OP → MD → CL 순으로 인계하고, 인수자는 내용을 되짚어 확인한다.",
+              "tobe": "45번 교육의 기존 2번 문항에서 동일 문구·근거 유지",
+              "prevCites": [
+                [
+                  "domoheon-doc-md",
+                  "5.2.2"
+                ]
+              ],
+              "kept": {
+                "branch": "domoheon",
+                "no": 45,
+                "id": "domoheon-daily-handover-full",
+                "previousKeyPoint": 2,
+                "keyPoint": 1
+              }
+            },
+            {
+              "item": "교육 내용 4 중복 체크 삭제",
+              "asis": "배정된 포지션에서 응대·제조·정리를 하며 요일별 위생업무를 나누어 하고, 진열 상품은 선입선출로 보충한다. 판매용 원두는 제조일로부터 8일 차에 음료용으로 전환해 따로 정리한다.",
+              "tobe": "78번 교육의 기존 1번 문항에서 동일 문구·근거 유지",
+              "prevCites": [
+                [
+                  "domoheon-doc-md",
+                  "5.3.1"
+                ],
+                [
+                  "domoheon-doc-md",
+                  "5.3.2"
+                ]
+              ],
+              "kept": {
+                "branch": "domoheon",
+                "no": 78,
+                "id": "domoheon-stock-beans",
+                "previousKeyPoint": 1,
+                "keyPoint": 1
+              }
+            }
+          ],
+          "previousCount": 5,
+          "count": 3,
+          "checkOrder": [
+            0,
+            1,
+            4
+          ]
+        },
+        {
+          "branch": "domoheon",
+          "no": 76,
+          "id": "domoheon-retail-display",
+          "title": "상품 진열·재고 보충·상태 확인",
+          "changes": [
+            {
+              "item": "교육 내용 2 중복 체크 삭제",
+              "asis": "배정된 포지션에서 응대·제조·정리를 하며 요일별 위생업무를 나누어 하고, 진열 상품은 선입선출로 보충한다. 판매용 원두는 제조일로부터 8일 차에 음료용으로 전환해 따로 정리한다.",
+              "tobe": "78번 교육의 기존 1번 문항에서 동일 문구·근거 유지",
+              "prevCites": [
+                [
+                  "domoheon-doc-md",
+                  "5.3.1"
+                ],
+                [
+                  "domoheon-doc-md",
+                  "5.3.2"
+                ]
+              ],
+              "kept": {
+                "branch": "domoheon",
+                "no": 78,
+                "id": "domoheon-stock-beans",
+                "previousKeyPoint": 1,
+                "keyPoint": 1
+              }
+            }
+          ],
+          "previousCount": 2,
+          "count": 1,
+          "checkOrder": [
+            0
+          ]
+        },
+        {
+          "branch": "domoheon",
+          "no": 78,
+          "id": "domoheon-stock-beans",
+          "title": "음료용 원두 전환·자가사용·이카운트 구분",
+          "changes": [
+            {
+              "item": "교육 내용 2 중복 체크 삭제",
+              "asis": "음료용 전환 원두는 도모헌 매장 → 도모헌 음료용으로 창고이동하고, 음료에 쓴 원두는 도모헌 음료용에서 자가사용 처리한다.",
+              "tobe": "90번 교육의 기존 5번 문항에서 동일 문구·근거 유지",
+              "prevCites": [
+                [
+                  "domoheon-doc-ecount",
+                  "5.2"
+                ],
+                [
+                  "domoheon-doc-ecount",
+                  "5.3"
+                ]
+              ],
+              "kept": {
+                "branch": "domoheon",
+                "no": 90,
+                "id": "domoheon-stock-ecount",
+                "previousKeyPoint": 5,
+                "keyPoint": 5
+              }
+            }
+          ],
+          "previousCount": 2,
+          "count": 1,
+          "checkOrder": [
+            0
+          ]
+        },
+        {
+          "branch": "domoheon",
+          "no": 52,
+          "id": "domoheon-menu-recipe",
+          "title": "메뉴·온도 구분과 메뉴 제한",
+          "changes": [
+            {
+              "item": "교육 내용 2 중복 체크 삭제",
+              "asis": "배치커피는 FETCO CBS2131XTS로 추출하며, 잔별 제공 배합과 머신 추출 프로파일은 구분한다. 오늘의 커피·도모헌·디카페인은 당일 상태에 따라 추출 변수를 조정한다.",
+              "tobe": "70번 교육의 기존 1번 문항에서 동일 문구·근거 유지",
+              "prevCites": [
+                [
+                  "domoheon-doc-recipes",
+                  "3"
+                ]
+              ],
+              "kept": {
+                "branch": "domoheon",
+                "no": 70,
+                "id": "domoheon-menu-coffee",
+                "previousKeyPoint": 1,
+                "keyPoint": 1
+              }
+            }
+          ],
+          "previousCount": 2,
+          "count": 1,
+          "checkOrder": [
+            0
+          ]
+        },
+        {
+          "branch": "domoheon",
+          "no": 82,
+          "id": "domoheon-brewing-team",
+          "title": "브루잉 제조·제공 순서 / 지원",
+          "changes": [
+            {
+              "item": "교육 내용 2 중복 체크 삭제",
+              "asis": "페이히어 스위치로 주문과 제조 현황을 보고 메인 바리스타·픽업·배치브루와 제조 순서와 완성 시점을 공유한다. 별도 브루잉 지원 인원은 없다.",
+              "tobe": "67번 교육의 기존 1번 문항에서 동일 문구·근거 유지",
+              "prevCites": [
+                [
+                  "domoheon-doc-brewing",
+                  "6.1"
+                ]
+              ],
+              "kept": {
+                "branch": "domoheon",
+                "no": 67,
+                "id": "domoheon-menu-sequence",
+                "previousKeyPoint": 1,
+                "keyPoint": 1
+              }
+            }
+          ],
+          "previousCount": 3,
+          "count": 2,
+          "checkOrder": [
+            0,
+            2
+          ]
+        },
+        {
+          "branch": "domoheon",
+          "no": 79,
+          "id": "domoheon-bean-flavor",
+          "title": "원두별 특징·향미·레시피·브루잉 방향성",
+          "changes": [
+            {
+              "item": "교육 내용 3 중복 체크 삭제",
+              "asis": "원두별 추출은 도모헌점 최신 브루잉 레시피를 따르고, 제공량과 추출 계량 단위를 구분한다. ICED는 잔의 80~90% 높이로 맞춘다.",
+              "tobe": "80번 교육의 기존 3번 문항에서 동일 문구·근거 유지",
+              "prevCites": [
+                [
+                  "domoheon-doc-recipes",
+                  "6"
+                ]
+              ],
+              "kept": {
+                "branch": "domoheon",
+                "no": 80,
+                "id": "domoheon-brewing-theory",
+                "previousKeyPoint": 3,
+                "keyPoint": 3
+              }
+            }
+          ],
+          "previousCount": 3,
+          "count": 2,
+          "checkOrder": [
+            0,
+            1
+          ]
+        }
+      ],
+      "counts": {
+        "oncheon": {
+          "courses": 98,
+          "before": 445,
+          "after": 444
+        },
+        "marine": {
+          "courses": 96,
+          "before": 343,
+          "after": 339
+        },
+        "yeongdo": {
+          "courses": 99,
+          "before": 356,
+          "after": 339
+        },
+        "domoheon": {
+          "courses": 90,
+          "before": 289,
+          "after": 272
+        }
+      },
+      "rules": [
+        "서비스 코드 변경 — 기존 onboarding.KP_MOVES에 33개 교육의 삭제 전 이력 보존·문항 인덱스 이관 정책 추가. DB 구조·로그인·권한·저장 형식 변경 없음.",
+        "기존 UI 재사용. 문항 체크·본문 펼치기·사진 배치 코드 및 v1_preview.py의 공통 이관 처리 그대로 사용.",
+        "기존 테스트의 검증 정책은 유지. 문장·근거의 대표 문항, 체크 수 감소·원본/사진 유지, 삭제 전 기록 보존·재실행 회귀 테스트 추가."
+      ],
+      "checks": [
+        "삭제 전 체크 전체·확인자·시각·확인 지점·완료자·완료일·완료 지점·메모를 history에 보존.",
+        "남는 문항의 체크·확인자·시각은 인덱스에 맞춰 이동. 이미 완료·검토 요청한 상태 및 완료 정보는 유지.",
+        "대표 문항의 미체크는 다른 교육의 삭제 문항 체크로 복제하지 않음. 미완료 교육을 임의로 완료하지 않음.",
+        "신규 기록에는 이미 새 문항 배열과 이관 마커를 부여. 재실행·새 완료 기록을 덮어쓰지 않음.",
+        "진행률의 분모는 445→444 / 343→339 / 356→339 / 289→272로 감소. 교육 수·교육별 기존 완료 상태 유지."
+      ],
+      "skipped": [
+        "같은 문구라도 품목별 제조 라벨·요일별 위생 수행처럼 실습 대상과 수행 주기가 다른 중복은 유지."
+      ],
+      "validation": {
+        "build": "통과",
+        "python": "154개 전체 통과(기록 보존·현재 완료 상태 유지·대표 미체크 비복제·재실행 포함)",
+        "javascript": "84개 전체 통과",
+        "preview": "실제 LMS 미리보기에서 영도 71·86번 각 1문항, 사진 유지, 펼친 본문·표·원본 링크 확인. 오른쪽 패널에 열어 둠.",
+        "content": "승인된 39개만 삭제. 교육 ID·순서·제목·목적·사진 순서/설명 및 전체 실제 문항 본문·표 범위 동일. 다른 교육안 변경 없음."
+      }
+    },
+    {
       "id": "2026-12-01-common-hygiene-autocomb-yeongdo-cl",
       "at": "2026-12-01T09:44:59+09:00",
       "approvedBy": "채수민",
