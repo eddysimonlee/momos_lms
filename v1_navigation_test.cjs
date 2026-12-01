@@ -46,6 +46,40 @@ test('alignment captions preserve original line breaks and escape text without a
   assert.equal(caption({caption:'기존 사진'},'floor-round'), '<figcaption>기존 사진</figcaption>');
 });
 
+test('preview removes duplicate checks without losing completion, checkers or changing representative records', () => {
+  const preview = readFileSync(join(__dirname, 'v1_preview.py'), 'utf8');
+  const helper = preview.split('// >>> preview-kp-moves')[1].split('// <<< preview-kp-moves')[0];
+  const moves = JSON.parse(execFileSync('python3', ['-c', 'import json,onboarding;print(json.dumps(onboarding.KP_MOVES))'], {cwd:__dirname,encoding:'utf8'}));
+  const content = JSON.parse(readFileSync(join(__dirname,'v1_content.json'),'utf8'));
+  const steps = Object.fromEntries([content,...Object.values(content.branches)].flatMap(c=>c.units.flatMap(u=>u.steps)).map(s=>[s.id,s]));
+  const entry = JSON.parse(readFileSync(join(__dirname,'source_log.json'),'utf8')).entries.find(e=>e.id==='2026-12-01-alpha-deduplicate-checks');
+  const ctx = vm.createContext({KP_MOVES:moves}); vm.runInContext(helper+';globalThis.fit=fitMovedChecks;',ctx);
+  let removed = 0;
+  for (const l of entry.lessons) {
+    const [marker,n,order] = moves[l.id]; removed += n-order.length;
+    for (const status of ['ready','practice','review','done']) {
+      const r = {status,teacher:Array.from({length:n},(_,i)=>status==='done'||status==='review'||i%2===0),
+        self:Array(n).fill(false),done:status==='done'?'2026-11-30':null,request:status==='review'?'2026-11-30':null,
+        completedBy:'retired-checker',completedByName:'이전 확인자',completedBranch:'yeongdo',memo:'keep',history:[{event:'previous'}]};
+      for (const key of ['selfAt','teacherAt','selfBy','teacherBy','teacherName','teacherWhen','teacherBranch']) r[key]=Array.from({length:n},(_,i)=>`${key}-${i}`);
+      const room={records:{[l.id]:r}}, representatives={};
+      for(const id of new Set(l.changes.map(c=>c.kept.id))){
+        const plan=moves[id], markers=plan?[plan,...(plan[3]?.next||[])].map(m=>m[0]):[];
+        room.records[id]={status:'ready',teacher:Array(steps[id].keyPoints.length).fill(false),kpMoves:markers,history:[]};
+        representatives[id]=structuredClone(room.records[id]);
+      }
+      const before=structuredClone(r);ctx.fit(room);
+      for(const key of ['self','teacher','selfAt','teacherAt','selfBy','teacherBy','teacherName','teacherWhen','teacherBranch']) assert.deepEqual(Array.from(r[key]),order.map(i=>before[key][i]));
+      for(const key of ['status','done','request','completedBy','completedByName','completedBranch','memo']) assert.equal(r[key],before[key]);
+      assert.deepEqual(Array.from(r.history[1].teacher),before.teacher);
+      assert.equal(r.history[1].splitMigration,marker);
+      for(const [id,saved] of Object.entries(representatives)) assert.deepEqual(room.records[id],saved);
+      const once=JSON.stringify(room);ctx.fit(room);assert.equal(JSON.stringify(room),once);
+    }
+  }
+  assert.equal(removed,39);
+});
+
 test('preview uses server check moves and preserves inserted-topic records once', () => {
   const preview = readFileSync(join(__dirname, 'v1_preview.py'), 'utf8');
   const helper = preview.split('// >>> preview-kp-moves')[1].split('// <<< preview-kp-moves')[0];
