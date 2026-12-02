@@ -310,9 +310,12 @@ class EightStageTests(unittest.TestCase):
                 self.assertEqual(len(places), 1)
                 unit = places[0]
                 self.assertEqual(unit['stage']['order'], stage)
-                suffix = {'workly-attendance': '1.1', 'brewing-practice-log': '6.2',
+                suffix = {'workly-attendance': '1.4', 'brewing-practice-log': '6.2',
                           'espresso-practice-log': '7.1' if branch == 'domoheon' else '7.2'}[ident]
                 self.assertTrue(unit['no'].endswith(suffix))
+                if ident == 'workly-attendance':
+                    unit_ids = [s['id'] for s in unit['steps']]
+                    self.assertEqual(unit_ids[unit_ids.index(ident) + 1], 'welcome-manual')
                 step = next(s for s in steps if s['id'] == ident)
                 self.assertEqual(len(step['keyPoints']), 6)
                 self.assertNotEqual(step['lessonStatus'], 'planned')

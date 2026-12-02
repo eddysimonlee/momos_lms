@@ -11,6 +11,91 @@
   ],
   "entries": [
     {
+      "id": "2026-12-02-workly-before-document-guide",
+      "at": "2026-12-02T15:54:38+09:00",
+      "approvedBy": "채수민",
+      "tickets": [],
+      "title": "네 지점 Workly 교육을 SOP·GUI·FRM 구분 교육 바로 앞으로 이동",
+      "basis": {
+        "kind": "알파 작업",
+        "origin": "채수민 요청: 각 지점의 Workly 근무 일정·휴무 신청·출퇴근 기록을 SOP·GUI·FRM 구분하고 찾기 바로 앞에 배치"
+      },
+      "work": [
+        "네 지점 1.1의 Workly 교육을 1.4 업무 자료 영역으로 이동. 기존 위치에 중복으로 남기지 않음.",
+        "교육 ID·제목·목적·문항·원본·사진·검색 키워드 및 지점별 전체 교육 수 유지."
+      ],
+      "curriculum": [
+        {
+          "branch": "oncheon",
+          "id": "workly-attendance",
+          "asis": "O1.1 입사·근무 준비 / 3번",
+          "tobe": "O1.4 공간·창고·상품·업무 자료 / 14번 / SOP·GUI·FRM 구분하고 찾기 바로 앞",
+          "fromUnit": "O1.1",
+          "toUnit": "O1.4",
+          "beforeNumber": 3,
+          "afterNumber": 14
+        },
+        {
+          "branch": "marine",
+          "id": "workly-attendance",
+          "asis": "M1.1 입사·근무 준비 / 3번",
+          "tobe": "M1.4 공간·창고·상품·업무 자료 / 13번 / SOP·GUI·FRM 구분하고 찾기 바로 앞",
+          "fromUnit": "M1.1",
+          "toUnit": "M1.4",
+          "beforeNumber": 3,
+          "afterNumber": 13
+        },
+        {
+          "branch": "yeongdo",
+          "id": "workly-attendance",
+          "asis": "Y1.1 입사·근무 준비 / 3번",
+          "tobe": "Y1.4 공간·창고·상품·업무 자료 / 14번 / SOP·GUI·FRM 구분하고 찾기 바로 앞",
+          "fromUnit": "Y1.1",
+          "toUnit": "Y1.4",
+          "beforeNumber": 3,
+          "afterNumber": 14
+        },
+        {
+          "branch": "domoheon",
+          "id": "workly-attendance",
+          "asis": "D1.1 입사·근무 준비 / 3번",
+          "tobe": "D1.4 공간·창고·상품·업무 자료 / 14번 / SOP·GUI·FRM 구분하고 찾기 바로 앞",
+          "fromUnit": "D1.1",
+          "toUnit": "D1.4",
+          "beforeNumber": 3,
+          "afterNumber": 14
+        }
+      ],
+      "lessons": [],
+      "docs": [],
+      "rules": [
+        "화면·서버·DB·권한·학습 이력 코드 변경 없음. curriculum 세션 위치만 이동.",
+        "기존 Workly 배치 회귀 검사를 1.1에서 1.4로 갱신하고 바로 다음 교육이 welcome-manual인지 확인."
+      ],
+      "checks": [
+        "교육 내부 문항 삭제·교체·재배열 없음. 같은 교육 ID로 읽으므로 기존 체크·완료·재확인·확인자·시각 유지. KP_MOVES 불필요.",
+        "출발·도착 단원 모두 기본 일정 1~14일로 동일. 저장된 사용자 일정·평가 결과 유지. 전체 교육 수·문항 수 유지."
+      ],
+      "validation": {
+        "build": "v1_build.py 통과",
+        "pythonTests": "172개 통과",
+        "javascriptTests": "87개 통과",
+        "historyAudit": {
+          "recordsPreserved": 380,
+          "savedPlansPreserved": 383,
+          "allLearnerFieldsUnchanged": true,
+          "evaluationResultsPreserved": true,
+          "reconfirmationHistoryPreserved": true,
+          "lessonDataUnchanged": true,
+          "onlyWorklyPlacementChanged": true,
+          "branchCountsAndIDsPreserved": true,
+          "idempotent": true,
+          "liveDatabaseAccess": false
+        },
+        "preview": "실제 미리보기에서 네 지점 1.4 목록을 각각 확인. 본점·영도·도모헌 Workly 14번→SOP 15번, 마린 Workly 13번→SOP 14번 순서. 도모헌 Workly에서 다음 항목 클릭 시 SOP 교육, 이전 항목 클릭 시 Workly로 복귀 확인. 학습 체크는 조작하지 않음."
+      }
+    },
+    {
       "id": "2026-12-02-yeongdo-facility-procedure-checks",
       "at": "2026-12-02T14:59:17+09:00",
       "approvedBy": "채수민",
