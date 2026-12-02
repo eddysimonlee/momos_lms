@@ -49,6 +49,14 @@
               "title": "입사 후 오리엔테이션 일정",
               "sources": "신입 교육 안내 GUI 5.3.1",
               "note": "2026-10-27 모모스 요청: 첫 출근 준비와 1일 차 오리엔테이션 일정을 나눔"
+            },
+            {
+              "id": "workly-attendance",
+              "kind": "추가",
+              "title": "Workly 근무 일정·휴무 신청·출퇴근 기록",
+              "shift": [],
+              "position": [],
+              "note": "채수민 승인 2026-12-02 · 전 지점 공통 신규 원본 연결"
             }
           ],
           "plan": [
@@ -1291,6 +1299,16 @@
                 "브루잉",
                 "에스프레소"
               ]
+            },
+            {
+              "id": "brewing-practice-log",
+              "kind": "추가",
+              "title": "브루잉 연습 운영·실험 일지 작성",
+              "shift": [],
+              "position": [
+                "브루잉"
+              ],
+              "note": "채수민 승인 2026-12-02 · 전 지점 공통 신규 원본 연결"
             }
           ],
           "plan": [
@@ -1395,6 +1413,16 @@
               "position": [
                 "에스프레소"
               ]
+            },
+            {
+              "id": "espresso-practice-log",
+              "kind": "추가",
+              "title": "에스프레소 연습 운영·실험 일지 작성",
+              "shift": [],
+              "position": [
+                "에스프레소"
+              ],
+              "note": "채수민 승인 2026-12-02 · 전 지점 공통 신규 원본 연결"
             }
           ],
           "plan": [
@@ -1678,6 +1706,14 @@
                   "title": "입사 후 오리엔테이션과 업무 자료 확인",
                   "shift": [],
                   "position": []
+                },
+                {
+                  "id": "workly-attendance",
+                  "kind": "추가",
+                  "title": "Workly 근무 일정·휴무 신청·출퇴근 기록",
+                  "shift": [],
+                  "position": [],
+                  "note": "채수민 승인 2026-12-02 · 전 지점 공통 신규 원본 연결"
                 }
               ],
               "plan": [
@@ -2619,6 +2655,16 @@
                     "브루잉",
                     "에스프레소"
                   ]
+                },
+                {
+                  "id": "brewing-practice-log",
+                  "kind": "추가",
+                  "title": "브루잉 연습 운영·실험 일지 작성",
+                  "shift": [],
+                  "position": [
+                    "브루잉"
+                  ],
+                  "note": "채수민 승인 2026-12-02 · 전 지점 공통 신규 원본 연결"
                 }
               ],
               "plan": [
@@ -2694,6 +2740,16 @@
                   "position": [
                     "에스프레소"
                   ]
+                },
+                {
+                  "id": "espresso-practice-log",
+                  "kind": "추가",
+                  "title": "에스프레소 연습 운영·실험 일지 작성",
+                  "shift": [],
+                  "position": [
+                    "에스프레소"
+                  ],
+                  "note": "채수민 승인 2026-12-02 · 전 지점 공통 신규 원본 연결"
                 }
               ],
               "plan": [
@@ -2944,6 +3000,14 @@
                   "id": "yeongdo-welcome-orientation",
                   "kind": "추가",
                   "title": "입사 후 오리엔테이션 일정"
+                },
+                {
+                  "id": "workly-attendance",
+                  "kind": "추가",
+                  "title": "Workly 근무 일정·휴무 신청·출퇴근 기록",
+                  "shift": [],
+                  "position": [],
+                  "note": "채수민 승인 2026-12-02 · 전 지점 공통 신규 원본 연결"
                 }
               ],
               "plan": [
@@ -3462,6 +3526,22 @@
                   "position": [
                     "에스프레소"
                   ]
+                },
+                {
+                  "id": "yeongdo-septic-cleaning",
+                  "kind": "추가",
+                  "title": "정화조 청소 절차",
+                  "shift": [
+                    "CL"
+                  ]
+                },
+                {
+                  "id": "yeongdo-grease-treatment",
+                  "kind": "추가",
+                  "title": "유지방 분해 작업",
+                  "shift": [
+                    "CL"
+                  ]
                 }
               ],
               "plan": [
@@ -3881,6 +3961,16 @@
                     "브루잉",
                     "에스프레소"
                   ]
+                },
+                {
+                  "id": "brewing-practice-log",
+                  "kind": "추가",
+                  "title": "브루잉 연습 운영·실험 일지 작성",
+                  "shift": [],
+                  "position": [
+                    "브루잉"
+                  ],
+                  "note": "채수민 승인 2026-12-02 · 전 지점 공통 신규 원본 연결"
                 }
               ],
               "plan": [
@@ -3974,6 +4064,16 @@
                   "position": [
                     "에스프레소"
                   ]
+                },
+                {
+                  "id": "espresso-practice-log",
+                  "kind": "추가",
+                  "title": "에스프레소 연습 운영·실험 일지 작성",
+                  "shift": [],
+                  "position": [
+                    "에스프레소"
+                  ],
+                  "note": "채수민 승인 2026-12-02 · 전 지점 공통 신규 원본 연결"
                 }
               ],
               "plan": [
@@ -4208,6 +4308,14 @@
                   "id": "domoheon-welcome-orientation",
                   "kind": "추가",
                   "title": "입사 후 오리엔테이션 일정"
+                },
+                {
+                  "id": "workly-attendance",
+                  "kind": "추가",
+                  "title": "Workly 근무 일정·휴무 신청·출퇴근 기록",
+                  "shift": [],
+                  "position": [],
+                  "note": "채수민 승인 2026-12-02 · 전 지점 공통 신규 원본 연결"
                 }
               ],
               "plan": [
@@ -5132,6 +5240,16 @@
                     "브루잉",
                     "에스프레소"
                   ]
+                },
+                {
+                  "id": "brewing-practice-log",
+                  "kind": "추가",
+                  "title": "브루잉 연습 운영·실험 일지 작성",
+                  "shift": [],
+                  "position": [
+                    "브루잉"
+                  ],
+                  "note": "채수민 승인 2026-12-02 · 전 지점 공통 신규 원본 연결"
                 }
               ],
               "plan": [
@@ -5206,6 +5324,16 @@
                   "position": [
                     "에스프레소"
                   ]
+                },
+                {
+                  "id": "espresso-practice-log",
+                  "kind": "추가",
+                  "title": "에스프레소 연습 운영·실험 일지 작성",
+                  "shift": [],
+                  "position": [
+                    "에스프레소"
+                  ],
+                  "note": "채수민 승인 2026-12-02 · 전 지점 공통 신규 원본 연결"
                 }
               ],
               "plan": [
