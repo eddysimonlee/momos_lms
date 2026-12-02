@@ -427,7 +427,7 @@ class EducationTests(unittest.TestCase):
             self.assertEqual(h['Cache-Control'],'private, no-cache');self.assertEqual(req('GET','/v1_content.json',extra={'If-None-Match':h['ETag']})[0],304)
             c2,h2,_=req('GET','/v1.js',cookie=False);self.assertEqual(req('GET','/v1.js',cookie=False,extra={'If-None-Match':h2['ETag']})[0],304)
             self.assertEqual(req('GET','/assets/PretendardVariable.woff2',cookie=False)[1]['Cache-Control'],'public, max-age=2592000')
-            slice_=json.loads(b);self.assertEqual(len(slice_['units']),34)  # 12/01 공통 오토콤브 단원 추가
+            slice_=json.loads(b);self.assertEqual(len(slice_['units']),33)  # 서비스 4항목 이동 후 빈 4.5 단원 제거
             steps=[s for u in slice_['units'] for s in u['steps']];self.assertEqual(len(steps),103)
             # 홈 필터(근무조·포지션): 분류표의 값만 쓰고, 공통 교육은 비어 있다
             fl=slice_['filters'];self.assertEqual(fl['shift'],['OP','MD','CL']);self.assertEqual(len(fl['position']),10)

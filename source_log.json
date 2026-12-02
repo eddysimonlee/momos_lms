@@ -11,6 +11,611 @@
   ],
   "entries": [
     {
+      "id": "2026-12-02-alpha-early-service-training",
+      "at": "2026-12-02T09:26:48+09:00",
+      "approvedBy": "채수민",
+      "tickets": [],
+      "title": "4개 지점 서비스 교육 4항목을 1단계 서비스 기본·안전으로 이동",
+      "basis": {
+        "kind": "알파 작업",
+        "at": "2026-12-02",
+        "origin": "채수민 입사 초반 서비스 교육 배치 요청 및 커밋·alpha push 승인",
+        "range": "본점·마린시티·영도·도모헌 16개 배치(13개 고유 교육 ID), 공통 상황별 응대 포함"
+      },
+      "work": [
+        "각 지점 1.3 서비스 기본·안전의 기존 인사·안전 교육 뒤에 잔 위생 → 고객 관점 라운딩 → 상황별 응대 → 첫 고객 사례·피드백 순서로 배치.",
+        "기존 3단계 라운딩·식기·위생과 4단계 고객 상황 대응에서 대상 세션을 제거하여 각 지점 목록에 ID별 1번만 표시.",
+        "비게 된 4.5 고객 상황 대응·사례 피드백 단원만 제거. 교육 ID·제목·문항·사진·근거·검색어·필터는 그대로 유지.",
+        "교육 자체만 이동하므로 KP_MOVES 추가나 DB 이력 이관 없음. 저장된 체크·완료·재확인·확인자·시각·지점·계획·평가 기록 유지. 신규 교육 권장 일차는 1단계의 기존 1~14일 기준."
+      ],
+      "placements": [
+        {
+          "branch": "oncheon",
+          "branchName": "본점",
+          "id": "floor-round",
+          "title": "고객 관점의 라운딩·서비스테이블·화장실",
+          "beforeNo": 30,
+          "fromStage": 3,
+          "fromUnit": "O3.3",
+          "fromTitle": "라운딩·식기·위생",
+          "toStage": 1,
+          "toUnit": "O1.3",
+          "toTitle": "서비스 기본·안전",
+          "afterNo": 8
+        },
+        {
+          "branch": "oncheon",
+          "branchName": "본점",
+          "id": "welcome-hygiene",
+          "title": "잔을 다루기 전 위생 확인",
+          "beforeNo": 31,
+          "fromStage": 3,
+          "fromUnit": "O3.3",
+          "fromTitle": "라운딩·식기·위생",
+          "toStage": 1,
+          "toUnit": "O1.3",
+          "toTitle": "서비스 기본·안전",
+          "afterNo": 7
+        },
+        {
+          "branch": "oncheon",
+          "branchName": "본점",
+          "id": "customer-complaint",
+          "title": "불편·맛·누락·안전 상황별 응대",
+          "beforeNo": 71,
+          "fromStage": 4,
+          "fromUnit": "O4.5",
+          "fromTitle": "고객 상황 대응·사례 피드백",
+          "toStage": 1,
+          "toUnit": "O1.3",
+          "toTitle": "서비스 기본·안전",
+          "afterNo": 9
+        },
+        {
+          "branch": "oncheon",
+          "branchName": "본점",
+          "id": "customer-story",
+          "title": "내 고객 만들기 첫 사례·피드백",
+          "beforeNo": 72,
+          "fromStage": 4,
+          "fromUnit": "O4.5",
+          "fromTitle": "고객 상황 대응·사례 피드백",
+          "toStage": 1,
+          "toUnit": "O1.3",
+          "toTitle": "서비스 기본·안전",
+          "afterNo": 10
+        },
+        {
+          "branch": "marine",
+          "branchName": "마린시티",
+          "id": "marine-round-check",
+          "title": "라운딩·서비스테이블·화장실 점검",
+          "beforeNo": 29,
+          "fromStage": 3,
+          "fromUnit": "M3.3",
+          "fromTitle": "라운딩·식기·위생",
+          "toStage": 1,
+          "toUnit": "M1.3",
+          "toTitle": "서비스 기본·안전",
+          "afterNo": 8
+        },
+        {
+          "branch": "marine",
+          "branchName": "마린시티",
+          "id": "marine-welcome-hygiene",
+          "title": "잔을 다루기 전 위생 확인",
+          "beforeNo": 30,
+          "fromStage": 3,
+          "fromUnit": "M3.3",
+          "fromTitle": "라운딩·식기·위생",
+          "toStage": 1,
+          "toUnit": "M1.3",
+          "toTitle": "서비스 기본·안전",
+          "afterNo": 7
+        },
+        {
+          "branch": "marine",
+          "branchName": "마린시티",
+          "id": "customer-complaint",
+          "title": "불편·맛·누락·안전 상황별 응대",
+          "beforeNo": 71,
+          "fromStage": 4,
+          "fromUnit": "M4.5",
+          "fromTitle": "고객 상황 대응·사례 피드백",
+          "toStage": 1,
+          "toUnit": "M1.3",
+          "toTitle": "서비스 기본·안전",
+          "afterNo": 9
+        },
+        {
+          "branch": "marine",
+          "branchName": "마린시티",
+          "id": "marine-customer-story",
+          "title": "내 고객 만들기 첫 사례·피드백",
+          "beforeNo": 72,
+          "fromStage": 4,
+          "fromUnit": "M4.5",
+          "fromTitle": "고객 상황 대응·사례 피드백",
+          "toStage": 1,
+          "toUnit": "M1.3",
+          "toTitle": "서비스 기본·안전",
+          "afterNo": 10
+        },
+        {
+          "branch": "yeongdo",
+          "branchName": "영도",
+          "id": "yeongdo-floor-round",
+          "title": "고객 관점의 라운딩·서비스테이블·화장실",
+          "beforeNo": 28,
+          "fromStage": 3,
+          "fromUnit": "Y3.3",
+          "fromTitle": "라운딩·식기·위생",
+          "toStage": 1,
+          "toUnit": "Y1.3",
+          "toTitle": "서비스 기본·안전",
+          "afterNo": 8
+        },
+        {
+          "branch": "yeongdo",
+          "branchName": "영도",
+          "id": "yeongdo-welcome-hygiene",
+          "title": "잔을 다루기 전 위생 확인",
+          "beforeNo": 29,
+          "fromStage": 3,
+          "fromUnit": "Y3.3",
+          "fromTitle": "라운딩·식기·위생",
+          "toStage": 1,
+          "toUnit": "Y1.3",
+          "toTitle": "서비스 기본·안전",
+          "afterNo": 7
+        },
+        {
+          "branch": "yeongdo",
+          "branchName": "영도",
+          "id": "customer-complaint",
+          "title": "불편·맛·누락·안전 상황별 응대",
+          "beforeNo": 70,
+          "fromStage": 4,
+          "fromUnit": "Y4.5",
+          "fromTitle": "고객 상황 대응·사례 피드백",
+          "toStage": 1,
+          "toUnit": "Y1.3",
+          "toTitle": "서비스 기본·안전",
+          "afterNo": 9
+        },
+        {
+          "branch": "yeongdo",
+          "branchName": "영도",
+          "id": "yeongdo-customer-story",
+          "title": "내 고객 만들기 첫 사례·피드백",
+          "beforeNo": 71,
+          "fromStage": 4,
+          "fromUnit": "Y4.5",
+          "fromTitle": "고객 상황 대응·사례 피드백",
+          "toStage": 1,
+          "toUnit": "Y1.3",
+          "toTitle": "서비스 기본·안전",
+          "afterNo": 10
+        },
+        {
+          "branch": "domoheon",
+          "branchName": "도모헌",
+          "id": "domoheon-floor-round",
+          "title": "고객 관점의 라운딩·서비스테이블·화장실",
+          "beforeNo": 29,
+          "fromStage": 3,
+          "fromUnit": "D3.3",
+          "fromTitle": "라운딩·식기·위생",
+          "toStage": 1,
+          "toUnit": "D1.3",
+          "toTitle": "서비스 기본·안전",
+          "afterNo": 8
+        },
+        {
+          "branch": "domoheon",
+          "branchName": "도모헌",
+          "id": "domoheon-welcome-hygiene",
+          "title": "잔을 다루기 전 위생 확인",
+          "beforeNo": 30,
+          "fromStage": 3,
+          "fromUnit": "D3.3",
+          "fromTitle": "라운딩·식기·위생",
+          "toStage": 1,
+          "toUnit": "D1.3",
+          "toTitle": "서비스 기본·안전",
+          "afterNo": 7
+        },
+        {
+          "branch": "domoheon",
+          "branchName": "도모헌",
+          "id": "customer-complaint",
+          "title": "불편·맛·누락·안전 상황별 응대",
+          "beforeNo": 67,
+          "fromStage": 4,
+          "fromUnit": "D4.5",
+          "fromTitle": "고객 상황 대응·사례 피드백",
+          "toStage": 1,
+          "toUnit": "D1.3",
+          "toTitle": "서비스 기본·안전",
+          "afterNo": 9
+        },
+        {
+          "branch": "domoheon",
+          "branchName": "도모헌",
+          "id": "domoheon-customer-story",
+          "title": "내 고객 만들기 첫 사례·피드백",
+          "beforeNo": 68,
+          "fromStage": 4,
+          "fromUnit": "D4.5",
+          "fromTitle": "고객 상황 대응·사례 피드백",
+          "toStage": 1,
+          "toUnit": "D1.3",
+          "toTitle": "서비스 기본·안전",
+          "afterNo": 10
+        }
+      ],
+      "removedUnits": [
+        {
+          "branch": "oncheon",
+          "unit": "O4.5",
+          "title": "고객 상황 대응·사례 피드백"
+        },
+        {
+          "branch": "marine",
+          "unit": "M4.5",
+          "title": "고객 상황 대응·사례 피드백"
+        },
+        {
+          "branch": "yeongdo",
+          "unit": "Y4.5",
+          "title": "고객 상황 대응·사례 피드백"
+        },
+        {
+          "branch": "domoheon",
+          "unit": "D4.5",
+          "title": "고객 상황 대응·사례 피드백"
+        }
+      ],
+      "docs": [
+        {
+          "id": "domoheon-doc-hygiene",
+          "folder": "매장사업부 공통/입사·근무 준비",
+          "file": "근무_준비_및_위생_정돈_기준_GUI_261130.docx",
+          "status": "바뀐 것 없음",
+          "note": "기존 드라이브 원본·근거 연결·사진 유지. 교육과정 위치만 이동."
+        },
+        {
+          "id": "domoheon-doc-retail",
+          "folder": "ST-005_도모헌점/도모헌점_포지션별_업무",
+          "file": "도모헌점_라운딩·리테일·세척·보충_GUI_261124.docx",
+          "status": "바뀐 것 없음",
+          "note": "기존 드라이브 원본·근거 연결·사진 유지. 교육과정 위치만 이동."
+        },
+        {
+          "id": "domoheon-doc-round",
+          "folder": "ST-005_도모헌점/도모헌점_근무조별_운영",
+          "file": "도모헌점_라운딩_점검_기준_GUI_261120.docx",
+          "status": "바뀐 것 없음",
+          "note": "기존 드라이브 원본·근거 연결·사진 유지. 교육과정 위치만 이동."
+        },
+        {
+          "id": "marine-doc-hygiene",
+          "folder": "매장사업부 공통/입사·근무 준비",
+          "file": "근무_준비_및_위생_정돈_기준_GUI_261130.docx",
+          "status": "바뀐 것 없음",
+          "note": "기존 드라이브 원본·근거 연결·사진 유지. 교육과정 위치만 이동."
+        },
+        {
+          "id": "marine-doc-round",
+          "folder": "ST-003_마린시티점/마린 근무조별 운영",
+          "file": "마린시티점_라운딩_점검_기준_GUI_261109(수정본).docx",
+          "status": "바뀐 것 없음",
+          "note": "기존 드라이브 원본·근거 연결·사진 유지. 교육과정 위치만 이동."
+        },
+        {
+          "id": "yeongdo-doc-hygiene",
+          "folder": "매장사업부 공통/입사·근무 준비",
+          "file": "근무_준비_및_위생_정돈_기준_GUI_261130.docx",
+          "status": "바뀐 것 없음",
+          "note": "기존 드라이브 원본·근거 연결·사진 유지. 교육과정 위치만 이동."
+        },
+        {
+          "id": "yeongdo-doc-round",
+          "folder": "ST-004_영도점/포지션별 업무",
+          "file": "영도점_라운딩·정리_GUI_261123_필수점검.docx",
+          "status": "바뀐 것 없음",
+          "note": "기존 드라이브 원본·근거 연결·사진 유지. 교육과정 위치만 이동."
+        },
+        {
+          "id": "고객-응대-기준",
+          "folder": "매장사업부 공통/고객 응대·주문 처리",
+          "file": "고객_응대_기준_261126_GUI.docx",
+          "status": "바뀐 것 없음",
+          "note": "기존 드라이브 원본·근거 연결·사진 유지. 교육과정 위치만 이동."
+        },
+        {
+          "id": "내-고객-만들기-교육-가이드",
+          "folder": "매장사업부 공통/교육·평가",
+          "file": "내_고객_만들기_교육_가이드_GUI_261104.docx",
+          "status": "바뀐 것 없음",
+          "note": "기존 드라이브 원본·근거 연결·사진 유지. 교육과정 위치만 이동."
+        },
+        {
+          "id": "라운딩-점검-기준",
+          "folder": "ST-002_온천본점/업무문서/근무조별 운영",
+          "file": "라운딩_점검_기준_GUI_261102.docx",
+          "status": "바뀐 것 없음",
+          "note": "기존 드라이브 원본·근거 연결·사진 유지. 교육과정 위치만 이동."
+        },
+        {
+          "id": "라운딩-정리",
+          "folder": "ST-002_온천본점/업무문서/포지션별 업무",
+          "file": "본점_라운딩·정리_GUI_261109.docx",
+          "status": "바뀐 것 없음",
+          "note": "기존 드라이브 원본·근거 연결·사진 유지. 교육과정 위치만 이동."
+        },
+        {
+          "id": "본점-근무-준비-및-위생-정돈-기준",
+          "folder": "매장사업부 공통/입사·근무 준비",
+          "file": "근무_준비_및_위생_정돈_기준_GUI_261130.docx",
+          "status": "바뀐 것 없음",
+          "note": "기존 드라이브 원본·근거 연결·사진 유지. 교육과정 위치만 이동."
+        },
+        {
+          "id": "본점-신입-교육-안내",
+          "folder": "ST-002_온천본점/업무문서/입사·근무 준비",
+          "file": "본점_신입_교육_안내_GUI_261110.docx",
+          "status": "바뀐 것 없음",
+          "note": "기존 드라이브 원본·근거 연결·사진 유지. 교육과정 위치만 이동."
+        }
+      ],
+      "removed": [],
+      "lessons": [
+        {
+          "no": 8,
+          "branch": "oncheon",
+          "id": "floor-round",
+          "title": "본점 · 고객 관점의 라운딩·서비스테이블·화장실",
+          "changes": [
+            {
+              "item": "단계·단원 위치",
+              "asis": "3단계 O3.3 라운딩·식기·위생 · 30번",
+              "tobe": "1단계 O1.3 서비스 기본·안전 · 8번",
+              "note": "교육 ID·문항·사진·근거 불변. 공통 교육 ID 재사용, 체크·완료·재확인 이력 그대로 유지."
+            }
+          ]
+        },
+        {
+          "no": 7,
+          "branch": "oncheon",
+          "id": "welcome-hygiene",
+          "title": "본점 · 잔을 다루기 전 위생 확인",
+          "changes": [
+            {
+              "item": "단계·단원 위치",
+              "asis": "3단계 O3.3 라운딩·식기·위생 · 31번",
+              "tobe": "1단계 O1.3 서비스 기본·안전 · 7번",
+              "note": "교육 ID·문항·사진·근거 불변. 공통 교육 ID 재사용, 체크·완료·재확인 이력 그대로 유지."
+            }
+          ]
+        },
+        {
+          "no": 9,
+          "branch": "oncheon",
+          "id": "customer-complaint",
+          "title": "본점 · 불편·맛·누락·안전 상황별 응대",
+          "changes": [
+            {
+              "item": "단계·단원 위치",
+              "asis": "4단계 O4.5 고객 상황 대응·사례 피드백 · 71번",
+              "tobe": "1단계 O1.3 서비스 기본·안전 · 9번",
+              "note": "교육 ID·문항·사진·근거 불변. 공통 교육 ID 재사용, 체크·완료·재확인 이력 그대로 유지."
+            }
+          ]
+        },
+        {
+          "no": 10,
+          "branch": "oncheon",
+          "id": "customer-story",
+          "title": "본점 · 내 고객 만들기 첫 사례·피드백",
+          "changes": [
+            {
+              "item": "단계·단원 위치",
+              "asis": "4단계 O4.5 고객 상황 대응·사례 피드백 · 72번",
+              "tobe": "1단계 O1.3 서비스 기본·안전 · 10번",
+              "note": "교육 ID·문항·사진·근거 불변. 공통 교육 ID 재사용, 체크·완료·재확인 이력 그대로 유지."
+            }
+          ]
+        },
+        {
+          "no": 8,
+          "branch": "marine",
+          "id": "marine-round-check",
+          "title": "마린시티 · 라운딩·서비스테이블·화장실 점검",
+          "changes": [
+            {
+              "item": "단계·단원 위치",
+              "asis": "3단계 M3.3 라운딩·식기·위생 · 29번",
+              "tobe": "1단계 M1.3 서비스 기본·안전 · 8번",
+              "note": "교육 ID·문항·사진·근거 불변. 공통 교육 ID 재사용, 체크·완료·재확인 이력 그대로 유지."
+            }
+          ]
+        },
+        {
+          "no": 7,
+          "branch": "marine",
+          "id": "marine-welcome-hygiene",
+          "title": "마린시티 · 잔을 다루기 전 위생 확인",
+          "changes": [
+            {
+              "item": "단계·단원 위치",
+              "asis": "3단계 M3.3 라운딩·식기·위생 · 30번",
+              "tobe": "1단계 M1.3 서비스 기본·안전 · 7번",
+              "note": "교육 ID·문항·사진·근거 불변. 공통 교육 ID 재사용, 체크·완료·재확인 이력 그대로 유지."
+            }
+          ]
+        },
+        {
+          "no": 9,
+          "branch": "marine",
+          "id": "customer-complaint",
+          "title": "마린시티 · 불편·맛·누락·안전 상황별 응대",
+          "changes": [
+            {
+              "item": "단계·단원 위치",
+              "asis": "4단계 M4.5 고객 상황 대응·사례 피드백 · 71번",
+              "tobe": "1단계 M1.3 서비스 기본·안전 · 9번",
+              "note": "교육 ID·문항·사진·근거 불변. 공통 교육 ID 재사용, 체크·완료·재확인 이력 그대로 유지."
+            }
+          ]
+        },
+        {
+          "no": 10,
+          "branch": "marine",
+          "id": "marine-customer-story",
+          "title": "마린시티 · 내 고객 만들기 첫 사례·피드백",
+          "changes": [
+            {
+              "item": "단계·단원 위치",
+              "asis": "4단계 M4.5 고객 상황 대응·사례 피드백 · 72번",
+              "tobe": "1단계 M1.3 서비스 기본·안전 · 10번",
+              "note": "교육 ID·문항·사진·근거 불변. 공통 교육 ID 재사용, 체크·완료·재확인 이력 그대로 유지."
+            }
+          ]
+        },
+        {
+          "no": 8,
+          "branch": "yeongdo",
+          "id": "yeongdo-floor-round",
+          "title": "영도 · 고객 관점의 라운딩·서비스테이블·화장실",
+          "changes": [
+            {
+              "item": "단계·단원 위치",
+              "asis": "3단계 Y3.3 라운딩·식기·위생 · 28번",
+              "tobe": "1단계 Y1.3 서비스 기본·안전 · 8번",
+              "note": "교육 ID·문항·사진·근거 불변. 공통 교육 ID 재사용, 체크·완료·재확인 이력 그대로 유지."
+            }
+          ]
+        },
+        {
+          "no": 7,
+          "branch": "yeongdo",
+          "id": "yeongdo-welcome-hygiene",
+          "title": "영도 · 잔을 다루기 전 위생 확인",
+          "changes": [
+            {
+              "item": "단계·단원 위치",
+              "asis": "3단계 Y3.3 라운딩·식기·위생 · 29번",
+              "tobe": "1단계 Y1.3 서비스 기본·안전 · 7번",
+              "note": "교육 ID·문항·사진·근거 불변. 공통 교육 ID 재사용, 체크·완료·재확인 이력 그대로 유지."
+            }
+          ]
+        },
+        {
+          "no": 9,
+          "branch": "yeongdo",
+          "id": "customer-complaint",
+          "title": "영도 · 불편·맛·누락·안전 상황별 응대",
+          "changes": [
+            {
+              "item": "단계·단원 위치",
+              "asis": "4단계 Y4.5 고객 상황 대응·사례 피드백 · 70번",
+              "tobe": "1단계 Y1.3 서비스 기본·안전 · 9번",
+              "note": "교육 ID·문항·사진·근거 불변. 공통 교육 ID 재사용, 체크·완료·재확인 이력 그대로 유지."
+            }
+          ]
+        },
+        {
+          "no": 10,
+          "branch": "yeongdo",
+          "id": "yeongdo-customer-story",
+          "title": "영도 · 내 고객 만들기 첫 사례·피드백",
+          "changes": [
+            {
+              "item": "단계·단원 위치",
+              "asis": "4단계 Y4.5 고객 상황 대응·사례 피드백 · 71번",
+              "tobe": "1단계 Y1.3 서비스 기본·안전 · 10번",
+              "note": "교육 ID·문항·사진·근거 불변. 공통 교육 ID 재사용, 체크·완료·재확인 이력 그대로 유지."
+            }
+          ]
+        },
+        {
+          "no": 8,
+          "branch": "domoheon",
+          "id": "domoheon-floor-round",
+          "title": "도모헌 · 고객 관점의 라운딩·서비스테이블·화장실",
+          "changes": [
+            {
+              "item": "단계·단원 위치",
+              "asis": "3단계 D3.3 라운딩·식기·위생 · 29번",
+              "tobe": "1단계 D1.3 서비스 기본·안전 · 8번",
+              "note": "교육 ID·문항·사진·근거 불변. 공통 교육 ID 재사용, 체크·완료·재확인 이력 그대로 유지."
+            }
+          ]
+        },
+        {
+          "no": 7,
+          "branch": "domoheon",
+          "id": "domoheon-welcome-hygiene",
+          "title": "도모헌 · 잔을 다루기 전 위생 확인",
+          "changes": [
+            {
+              "item": "단계·단원 위치",
+              "asis": "3단계 D3.3 라운딩·식기·위생 · 30번",
+              "tobe": "1단계 D1.3 서비스 기본·안전 · 7번",
+              "note": "교육 ID·문항·사진·근거 불변. 공통 교육 ID 재사용, 체크·완료·재확인 이력 그대로 유지."
+            }
+          ]
+        },
+        {
+          "no": 9,
+          "branch": "domoheon",
+          "id": "customer-complaint",
+          "title": "도모헌 · 불편·맛·누락·안전 상황별 응대",
+          "changes": [
+            {
+              "item": "단계·단원 위치",
+              "asis": "4단계 D4.5 고객 상황 대응·사례 피드백 · 67번",
+              "tobe": "1단계 D1.3 서비스 기본·안전 · 9번",
+              "note": "교육 ID·문항·사진·근거 불변. 공통 교육 ID 재사용, 체크·완료·재확인 이력 그대로 유지."
+            }
+          ]
+        },
+        {
+          "no": 10,
+          "branch": "domoheon",
+          "id": "domoheon-customer-story",
+          "title": "도모헌 · 내 고객 만들기 첫 사례·피드백",
+          "changes": [
+            {
+              "item": "단계·단원 위치",
+              "asis": "4단계 D4.5 고객 상황 대응·사례 피드백 · 68번",
+              "tobe": "1단계 D1.3 서비스 기본·안전 · 10번",
+              "note": "교육 ID·문항·사진·근거 불변. 공통 교육 ID 재사용, 체크·완료·재확인 이력 그대로 유지."
+            }
+          ]
+        }
+      ],
+      "checks": [
+        "교육 ID와 내부 문항 개수·순서가 동일하여 KP_MOVES 추가 없음. 기존 완료를 초기화하거나 새 재확인을 요구하지 않음.",
+        "확인자(퇴사자 포함)·확인 시각·지점·완료일·재확인 이력·기존 계획일·평가 결과 보존. 신규 권장 일차만 1단계 기준 사용."
+      ],
+      "rules": [
+        "기존 단계·단원 UI와 WDS 사용, 화면·서버 코드 변경 없음.",
+        "기존 테스트 변경 사유: 빈 4.5 단원 제거로 본점 단원 수 34→33, 라운딩 교육의 예상 위치를 3단계에서 1단계 1.3으로 갱신. 이동 대상의 중복 배치와 이력 무변경 회귀 검증 추가."
+      ],
+      "skipped": [],
+      "validation": {
+        "build": "pass",
+        "pythonTests": 163,
+        "pythonRun": "전체 실행 162개 통과, 실행 환경 fpdf2 누락으로 실패한 PDF 1개는 의존성 설치 후 재실행 통과",
+        "javascriptTests": 85,
+        "contentInvariant": "4개 지점의 모든 교육 객체·문항·사진·근거·총수 동일, 단원 배치만 변경",
+        "history": "13개 고유 교육 ID의 시작 전·진행 중·확인 요청·완료 상태, 퇴사 확인자·시각·지점·과거 재확인·기존 계획·평가 결과 보존 검증",
+        "preview": "실제 v1_preview.html에서 본점 O1.3·마린 M1.3·영도 Y1.3·도모헌 D1.3의 7 위생→8 라운딩→9 상황별 응대→10 사례 피드백 배치 확인"
+      }
+    },
+    {
       "id": "2026-12-01-alpha-eight-stage-curriculum",
       "at": "2026-12-01T15:39:34+09:00",
       "approvedBy": "채수민",

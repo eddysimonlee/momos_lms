@@ -103,6 +103,44 @@
                 11
               ],
               "title": "설비·가구 이상과 고객 안전 보고"
+            },
+            {
+              "kind": "보완",
+              "id": "welcome-hygiene",
+              "from": [
+                2
+              ],
+              "title": "잔을 다루기 전 위생 확인"
+            },
+            {
+              "kind": "기존",
+              "id": "floor-round",
+              "from": [
+                30
+              ],
+              "shift": [
+                "OP"
+              ],
+              "position": [
+                "라운딩"
+              ],
+              "title": "고객 관점의 라운딩·서비스테이블·화장실"
+            },
+            {
+              "kind": "기존",
+              "id": "customer-complaint",
+              "from": [
+                54
+              ],
+              "title": "불편·맛·누락·안전 상황별 응대"
+            },
+            {
+              "kind": "기존",
+              "id": "customer-story",
+              "from": [
+                55
+              ],
+              "title": "내 고객 만들기 첫 사례·피드백"
             }
           ],
           "plan": [
@@ -452,28 +490,6 @@
           "title": "라운딩·식기·위생",
           "note": "",
           "sessions": [
-            {
-              "kind": "기존",
-              "id": "floor-round",
-              "from": [
-                30
-              ],
-              "shift": [
-                "OP"
-              ],
-              "position": [
-                "라운딩"
-              ],
-              "title": "고객 관점의 라운딩·서비스테이블·화장실"
-            },
-            {
-              "kind": "보완",
-              "id": "welcome-hygiene",
-              "from": [
-                2
-              ],
-              "title": "잔을 다루기 전 위생 확인"
-            },
             {
               "kind": "보완",
               "id": "floor-tools",
@@ -1032,33 +1048,6 @@
                 "리테일",
                 "브루잉"
               ]
-            }
-          ],
-          "plan": [
-            1,
-            60
-          ]
-        },
-        {
-          "no": "O4.5",
-          "title": "고객 상황 대응·사례 피드백",
-          "note": "",
-          "sessions": [
-            {
-              "kind": "기존",
-              "id": "customer-complaint",
-              "from": [
-                54
-              ],
-              "title": "불편·맛·누락·안전 상황별 응대"
-            },
-            {
-              "kind": "기존",
-              "id": "customer-story",
-              "from": [
-                55
-              ],
-              "title": "내 고객 만들기 첫 사례·피드백"
             }
           ],
           "plan": [
@@ -1731,6 +1720,30 @@
                   "id": "marine-safety-report",
                   "kind": "추가",
                   "title": "설비·가구 이상과 고객 안전 보고"
+                },
+                {
+                  "id": "marine-welcome-hygiene",
+                  "kind": "추가",
+                  "title": "잔을 다루기 전 위생 확인"
+                },
+                {
+                  "id": "marine-round-check",
+                  "kind": "추가",
+                  "title": "라운딩·서비스테이블·화장실 점검",
+                  "shift": [],
+                  "position": [
+                    "라운딩"
+                  ]
+                },
+                {
+                  "id": "customer-complaint",
+                  "kind": "추가",
+                  "title": "불편·맛·누락·안전 상황별 응대"
+                },
+                {
+                  "id": "marine-customer-story",
+                  "kind": "추가",
+                  "title": "내 고객 만들기 첫 사례·피드백"
                 }
               ],
               "plan": [
@@ -2000,20 +2013,6 @@
                   "position": [
                     "라운딩"
                   ]
-                },
-                {
-                  "id": "marine-round-check",
-                  "kind": "추가",
-                  "title": "라운딩·서비스테이블·화장실 점검",
-                  "shift": [],
-                  "position": [
-                    "라운딩"
-                  ]
-                },
-                {
-                  "id": "marine-welcome-hygiene",
-                  "kind": "추가",
-                  "title": "잔을 다루기 전 위생 확인"
                 },
                 {
                   "id": "marine-hall-back",
@@ -2438,27 +2437,6 @@
                     "리테일",
                     "브루잉"
                   ]
-                }
-              ],
-              "plan": [
-                1,
-                60
-              ]
-            },
-            {
-              "no": "M4.5",
-              "title": "고객 상황 대응·사례 피드백",
-              "note": "",
-              "sessions": [
-                {
-                  "id": "customer-complaint",
-                  "kind": "추가",
-                  "title": "불편·맛·누락·안전 상황별 응대"
-                },
-                {
-                  "id": "marine-customer-story",
-                  "kind": "추가",
-                  "title": "내 고객 만들기 첫 사례·피드백"
                 }
               ],
               "plan": [
@@ -3008,6 +2986,32 @@
                   "id": "yeongdo-safety-report",
                   "kind": "추가",
                   "title": "설비·가구 이상과 고객 안전 보고"
+                },
+                {
+                  "id": "yeongdo-welcome-hygiene",
+                  "kind": "추가",
+                  "title": "잔을 다루기 전 위생 확인"
+                },
+                {
+                  "id": "yeongdo-floor-round",
+                  "kind": "추가",
+                  "title": "고객 관점의 라운딩·서비스테이블·화장실",
+                  "shift": [
+                    "OP"
+                  ],
+                  "position": [
+                    "라운딩"
+                  ]
+                },
+                {
+                  "id": "customer-complaint",
+                  "kind": "추가",
+                  "title": "불편·맛·누락·안전 상황별 응대"
+                },
+                {
+                  "id": "yeongdo-customer-story",
+                  "kind": "추가",
+                  "title": "내 고객 만들기 첫 사례·피드백"
                 }
               ],
               "plan": [
@@ -3267,22 +3271,6 @@
               "title": "라운딩·식기·위생",
               "note": "",
               "sessions": [
-                {
-                  "id": "yeongdo-floor-round",
-                  "kind": "추가",
-                  "title": "고객 관점의 라운딩·서비스테이블·화장실",
-                  "shift": [
-                    "OP"
-                  ],
-                  "position": [
-                    "라운딩"
-                  ]
-                },
-                {
-                  "id": "yeongdo-welcome-hygiene",
-                  "kind": "추가",
-                  "title": "잔을 다루기 전 위생 확인"
-                },
                 {
                   "id": "yeongdo-floor-tools",
                   "kind": "추가",
@@ -3704,27 +3692,6 @@
                     "리테일",
                     "브루잉"
                   ]
-                }
-              ],
-              "plan": [
-                1,
-                60
-              ]
-            },
-            {
-              "no": "Y4.5",
-              "title": "고객 상황 대응·사례 피드백",
-              "note": "",
-              "sessions": [
-                {
-                  "id": "customer-complaint",
-                  "kind": "추가",
-                  "title": "불편·맛·누락·안전 상황별 응대"
-                },
-                {
-                  "id": "yeongdo-customer-story",
-                  "kind": "추가",
-                  "title": "내 고객 만들기 첫 사례·피드백"
                 }
               ],
               "plan": [
@@ -4283,6 +4250,32 @@
                   "id": "domoheon-safety-report",
                   "kind": "추가",
                   "title": "설비·가구 이상과 고객 안전 보고"
+                },
+                {
+                  "id": "domoheon-welcome-hygiene",
+                  "kind": "추가",
+                  "title": "잔을 다루기 전 위생 확인"
+                },
+                {
+                  "id": "domoheon-floor-round",
+                  "kind": "추가",
+                  "title": "고객 관점의 라운딩·서비스테이블·화장실",
+                  "shift": [
+                    "OP"
+                  ],
+                  "position": [
+                    "라운딩"
+                  ]
+                },
+                {
+                  "id": "customer-complaint",
+                  "kind": "추가",
+                  "title": "불편·맛·누락·안전 상황별 응대"
+                },
+                {
+                  "id": "domoheon-customer-story",
+                  "kind": "추가",
+                  "title": "내 고객 만들기 첫 사례·피드백"
                 }
               ],
               "plan": [
@@ -4553,22 +4546,6 @@
               "title": "라운딩·식기·위생",
               "note": "",
               "sessions": [
-                {
-                  "id": "domoheon-floor-round",
-                  "kind": "추가",
-                  "title": "고객 관점의 라운딩·서비스테이블·화장실",
-                  "shift": [
-                    "OP"
-                  ],
-                  "position": [
-                    "라운딩"
-                  ]
-                },
-                {
-                  "id": "domoheon-welcome-hygiene",
-                  "kind": "추가",
-                  "title": "잔을 다루기 전 위생 확인"
-                },
                 {
                   "id": "domoheon-floor-tools",
                   "kind": "추가",
@@ -4958,27 +4935,6 @@
                     "리테일",
                     "브루잉"
                   ]
-                }
-              ],
-              "plan": [
-                1,
-                60
-              ]
-            },
-            {
-              "no": "D4.5",
-              "title": "고객 상황 대응·사례 피드백",
-              "note": "",
-              "sessions": [
-                {
-                  "id": "customer-complaint",
-                  "kind": "추가",
-                  "title": "불편·맛·누락·안전 상황별 응대"
-                },
-                {
-                  "id": "domoheon-customer-story",
-                  "kind": "추가",
-                  "title": "내 고객 만들기 첫 사례·피드백"
                 }
               ],
               "plan": [
