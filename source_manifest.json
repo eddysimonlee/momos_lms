@@ -2,7 +2,7 @@
   "format": "momos-lms-source-manifest",
   "note": "지금 교육 내용이 근거로 쓰는 문서(폴더·파일·개정일·파일 지문). 반영할 때마다 바뀐 문서만 갱신한다. (11/04: 기준 폴더 = ST_매장사업부, folder 는 그 아래 경로)",
   "origin": "공용 드라이브 › SOP › ST_매장사업부",
-  "updated": "2026-12-01",
+  "updated": "2026-12-02",
   "documents": [
     {
       "id": "고객-응대-기준",
@@ -216,12 +216,12 @@
     },
     {
       "id": "잔-접시-파손-기록-절차",
-      "folder": "ST-002_온천본점/업무문서/근무조별 운영",
-      "file": "잔·접시_파손_기록_절차_SOP_261026.docx",
-      "revised": "2026-10-26",
-      "sha1": "4c4b30ef624d2ad29ffe3d52543ba0c0ee94da21",
-      "basis": "업무문서 스냅샷 2026-11-02 16:30",
-      "folderKey": "QDIwMDEwMDAwMDA1NDg5MDN8MzQ3MjYxMzc0MTk4OTE0ODkzNnxEfDA"
+      "folder": "매장사업부 공통/근무조별 운영",
+      "file": "잔·접시_파손_기록_절차_SOP_261201_공통.docx",
+      "revised": "2026-12-01",
+      "sha1": "133a48d3ef39534721f42f4a12750b7dce63392e",
+      "basis": "드라이브 sync 2026-12-02T01:38:09+00:00 · 채수민 AS-IS/TO-BE·6개 교육 재확인·영도 냉침티 종료·도모헌 공통 원본 승인 2026-12-02",
+      "folderKey": "QDIwMDEwMDAwMDA1NDg5MDN8MzQ3MjYxMzgxODgwNDY2MzU2MXxEfDA"
     },
     {
       "id": "주간-위생-업무",
@@ -654,9 +654,9 @@
       "folder": "ST-003_마린시티점/포지션별 업무",
       "file": "마린시티점_포스_리테일_업무_기준_GUI_261115_6차_최종점검.docx",
       "revised": "2026-11-07",
-      "sha1": "4c3b1e68e8b1c3c85d7de5cb7e0df9e9eda72120",
+      "sha1": "c4b6355d90c32c397077b845063cd9b659c84d18",
       "folderKey": "QDIwMDEwMDAwMDA1NDg5MDN8MzQ3MjYxMzgwMzc1NzExNzQ0OXxEfDA",
-      "basis": "드라이브 원본·docs-check 확인 2026-11-25 · 채수민 마린시티점 교육 구성 승인 2026-11-26"
+      "basis": "드라이브 sync 2026-12-02T01:38:09+00:00 · 채수민 AS-IS/TO-BE·6개 교육 재확인·영도 냉침티 종료·도모헌 공통 원본 승인 2026-12-02"
     },
     {
       "id": "marine-doc-pickup",
@@ -761,20 +761,20 @@
     {
       "id": "yeongdo-doc-space",
       "folder": "ST-004_영도점/입사·근무 준비",
-      "file": "영도점_매장_공간_안내_261126_GUI_개정이력정리_필수점검.docx",
-      "revised": "2026-11-26",
-      "sha1": "9222f24f39bee49e2d7791d581f9b5e991b97f0a",
+      "file": "영도점_매장_공간_안내_261201_GUI.docx",
+      "revised": "2026-11-23",
+      "sha1": "fa48aa87bffd081636a6e7f5c4e4e7aa96a83dbd",
       "folderKey": "QDIwMDEwMDAwMDA1NDg5MDN8MzQ3MjYxMzgwNTg3MzQxNzczNnxEfDA",
-      "basis": "드라이브 sync 2026-11-27(알파 동기화 2026-11-27T05:20Z) · 이재현 변경안 승인 2026-11-27"
+      "basis": "드라이브 sync 2026-12-02T01:38:09+00:00 · 채수민 AS-IS/TO-BE·6개 교육 재확인·영도 냉침티 종료·도모헌 공통 원본 승인 2026-12-02"
     },
     {
       "id": "yeongdo-doc-open",
       "folder": "ST-004_영도점/근무조별 운영",
-      "file": "영도점_오픈조_근무_절차_261123_SOP_업무별문장정리_필수점검.docx",
-      "revised": "2026-11-23",
-      "sha1": "7c54ff8349e750a99e93a64be1cc0f4f5f7949dd",
+      "file": "영도점_오픈조_근무_절차_261130_SOP_필수점검.docx",
+      "revised": "2026-11-30",
+      "sha1": "2bba3fe014015c13a57e9f06673f5c9295f491ae",
       "folderKey": "QDIwMDEwMDAwMDA1NDg5MDN8MzQ3MjYxMzgwNTkwODYwMTA5N3xEfDA",
-      "basis": "드라이브 원본·docs-check 확인 2026-11-26 · 이재현 영도점 근거 문서 승인 2026-11-26"
+      "basis": "드라이브 sync 2026-12-02T01:38:09+00:00 · 채수민 AS-IS/TO-BE·6개 교육 재확인·영도 냉침티 종료·도모헌 공통 원본 승인 2026-12-02"
     },
     {
       "id": "yeongdo-doc-open-leave",
@@ -814,12 +814,13 @@
     },
     {
       "id": "yeongdo-doc-breakage",
-      "folder": "ST-004_영도점/근무조별 운영",
-      "file": "잔·접시_파손_기록_절차_SOP_261026.docx",
-      "revised": "2026-10-26",
-      "sha1": "4c4b30ef624d2ad29ffe3d52543ba0c0ee94da21",
-      "folderKey": "QDIwMDEwMDAwMDA1NDg5MDN8MzQ3MjYxMzgwNTkwODYwMTA5N3xEfDA",
-      "basis": "드라이브 원본·docs-check 확인 2026-11-26 · 이재현 영도점 근거 문서 승인 2026-11-26"
+      "folder": "매장사업부 공통/근무조별 운영",
+      "file": "잔·접시_파손_기록_절차_SOP_261201_공통.docx",
+      "revised": "2026-12-01",
+      "sha1": "133a48d3ef39534721f42f4a12750b7dce63392e",
+      "folderKey": "QDIwMDEwMDAwMDA1NDg5MDN8MzQ3MjYxMzgxODgwNDY2MzU2MXxEfDA",
+      "basis": "드라이브 sync 2026-12-02T01:38:09+00:00 · 채수민 AS-IS/TO-BE·6개 교육 재확인·영도 냉침티 종료·도모헌 공통 원본 승인 2026-12-02",
+      "aliasOf": "잔-접시-파손-기록-절차"
     },
     {
       "id": "yeongdo-doc-greeter",
@@ -843,10 +844,10 @@
       "id": "yeongdo-doc-round",
       "folder": "ST-004_영도점/포지션별 업무",
       "file": "영도점_라운딩·정리_GUI_261123_필수점검.docx",
-      "revised": "2026-11-23",
-      "sha1": "9ed6d4043fdba6c0ce2b693c12bbaf8109446c46",
+      "revised": "2026-11-17",
+      "sha1": "de047879a6ad727873b06ee343fd1efc35bd50e8",
       "folderKey": "QDIwMDEwMDAwMDA1NDg5MDN8MzQ3MjYxMzgwNTg3MzYzMDcyOHxEfDA",
-      "basis": "드라이브 원본·docs-check 확인 2026-11-26 · 이재현 영도점 근거 문서 승인 2026-11-26"
+      "basis": "드라이브 sync 2026-12-02T01:38:09+00:00 · 채수민 AS-IS/TO-BE·6개 교육 재확인·영도 냉침티 종료·도모헌 공통 원본 승인 2026-12-02"
     },
     {
       "id": "yeongdo-doc-pickup",
@@ -869,11 +870,11 @@
     {
       "id": "yeongdo-doc-materials",
       "folder": "ST-004_영도점/제품 제조·품질 관리",
-      "file": "영도점_재료_제조_소분_라벨_부착_보관_261117_SOP.docx",
+      "file": "영도점_재료_제조_소분_라벨_부착_보관_261201_SOP_배치수량반영.docx",
       "revised": "2026-11-17",
-      "sha1": "c2a9ee5d977ac045a37acfc5a76d4749062af779",
+      "sha1": "f2783f71aeb64e43767b614f5772c776bdffab62",
       "folderKey": "QDIwMDEwMDAwMDA1NDg5MDN8MzQ3MjYxMzgwNTg3NDg0NDY4MXxEfDA",
-      "basis": "드라이브 원본·docs-check 확인 2026-11-26 · 이재현 영도점 근거 문서 승인 2026-11-26"
+      "basis": "드라이브 sync 2026-12-02T01:38:09+00:00 · 채수민 AS-IS/TO-BE·6개 교육 재확인·영도 냉침티 종료·도모헌 공통 원본 승인 2026-12-02"
     },
     {
       "id": "yeongdo-doc-tasting",
@@ -1049,12 +1050,13 @@
     },
     {
       "id": "domoheon-doc-breakage",
-      "folder": "ST-005_도모헌점/도모헌점_근무조별_운영",
-      "file": "도모헌점_잔·접시_파손_기록_절차_SOP_261109.docx",
-      "revised": "2026-11-09",
-      "sha1": "84a9fea8b39e6becce42e75104e893e0fbb550e1",
-      "folderKey": "QDIwMDEwMDAwMDA1NDg5MDN8MzQ3MjYxMzgwODI3Mzk2NDA0MHxEfDA",
-      "basis": "드라이브 원본·docs-check 확인 2026-11-26 · 이재현 도모헌점 근거 문서 승인 2026-11-26"
+      "folder": "매장사업부 공통/근무조별 운영",
+      "file": "잔·접시_파손_기록_절차_SOP_261201_공통.docx",
+      "revised": "2026-12-01",
+      "sha1": "133a48d3ef39534721f42f4a12750b7dce63392e",
+      "folderKey": "QDIwMDEwMDAwMDA1NDg5MDN8MzQ3MjYxMzgxODgwNDY2MzU2MXxEfDA",
+      "basis": "드라이브 sync 2026-12-02T01:38:09+00:00 · 채수민 AS-IS/TO-BE·6개 교육 재확인·영도 냉침티 종료·도모헌 공통 원본 승인 2026-12-02",
+      "aliasOf": "잔-접시-파손-기록-절차"
     },
     {
       "id": "domoheon-doc-weekly",

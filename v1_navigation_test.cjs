@@ -148,6 +148,37 @@ test('merged lesson links target the correct role without restoring retired sess
   assert.equal(ctx.redirect(content,'unknown'),undefined);
 });
 
+test('Drive revision preview matches server reconfirmation and preserves retired-checker evidence', () => {
+  const preview=readFileSync(join(__dirname,'v1_preview.py'),'utf8');
+  const helper=preview.split('// >>> preview-kp-moves')[1].split('// <<< preview-kp-moves')[0];
+  const script=`import copy,json,onboarding as o
+samples=[]
+for ident,move in o._DRIVE_SYNC_20261202_MOVES.items():
+ l=o.fit(o.blank('2026-01-01')); r=l['records'][ident]; n=len(r['teacher'])
+ r.update(status='done',teacher=[True]*n,teacherBy=['retired-checker']*n,teacherName=['former teacher']*n,teacherAt=['2026-11-30']*n,teacherBranch=['yeongdo']*n,teacherWhen=['2026-11-30T09:00:00+09:00']*n,done='2026-11-30',completedBy='retired-checker',completedBranch='yeongdo',memo='keep',feedback='keep',history=[dict(event='older')])
+ r['kpMoves']=[m[0] for m in o._check_moves(ident) if m[0]!=move[0]]
+ before=copy.deepcopy(r); o.fit(l); samples.append(dict(id=ident,before=before,after=l['records'][ident]))
+print(json.dumps(dict(moves=o.KP_MOVES,samples=samples)))`;
+  const {moves,samples}=JSON.parse(execFileSync('python3',['-c',script],{cwd:__dirname,encoding:'utf8'}));
+  const ctx=vm.createContext({KP_MOVES:moves});vm.runInContext(helper+';globalThis.fit=fitMovedChecks;',ctx);
+  const normalized=x=>JSON.parse(JSON.stringify(x,(key,value)=>key==='splitAt'?undefined:value));
+  assert.equal(samples.length,7);
+  for(const {id,before,after} of samples){
+    const room={records:{[id]:structuredClone(before)}};ctx.fit(room);
+    assert.deepEqual(normalized(room.records[id]),normalized(after));
+    const once=JSON.stringify(room.records[id]);ctx.fit(room);assert.equal(JSON.stringify(room.records[id]),once);
+  }
+});
+
+test('retired Yeongdo tea keeps evidence metadata without a false redirect or active lesson', () => {
+  const content=JSON.parse(readFileSync(join(__dirname,'v1_content.json'),'utf8')).branches.yeongdo;
+  const id='yeongdo-material-tea';
+  assert.equal(content.units.flatMap(u=>u.steps).some(s=>s.id===id),false);
+  assert.equal(content.retiredSteps[id].checks.length,1);
+  assert.match(content.retiredSteps[id].checks[0],/12시간/);
+  assert.equal(content.redirects?.[id],undefined);
+});
+
 test('preview merges only original OP3 to OP6 checks and does not copy aggregate completion', () => {
   const preview=readFileSync(join(__dirname,'v1_preview.py'),'utf8');
   const helper=preview.split('// >>> preview-kp-moves')[1].split('// <<< preview-kp-moves')[0];
