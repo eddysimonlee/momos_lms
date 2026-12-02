@@ -39,6 +39,45 @@ class EightStageTests(unittest.TestCase):
                 cfg = self.config if branch == 'oncheon' else self.config['branches'][branch]
                 self.assertEqual([s['targetMonth'] for s in cfg['stages']], [2, 2, 2, 2, 3, 4, 5, 6])
 
+    def test_early_service_topics_are_in_first_stage_once_in_every_branch(self):
+        targets = {
+            'oncheon': ['welcome-hygiene', 'floor-round', 'customer-complaint', 'customer-story'],
+            'marine': ['marine-welcome-hygiene', 'marine-round-check', 'customer-complaint', 'marine-customer-story'],
+            'yeongdo': ['yeongdo-welcome-hygiene', 'yeongdo-floor-round', 'customer-complaint', 'yeongdo-customer-story'],
+            'domoheon': ['domoheon-welcome-hygiene', 'domoheon-floor-round', 'customer-complaint', 'domoheon-customer-story'],
+        }
+        for branch, ids in targets.items():
+            course = self.content if branch == 'oncheon' else self.content['branches'][branch]
+            destination = next(u for u in course['units'] if u['stage']['order'] == 1 and u['no'].endswith('1.3'))
+            self.assertEqual(destination['title'], '서비스 기본·안전')
+            self.assertEqual([s['id'] for s in destination['steps']][-4:], ids)
+            self.assertTrue(all(u['steps'] for u in course['units']))
+            for ident in ids:
+                places = [u for u in course['units'] for s in u['steps'] if s['id'] == ident]
+                self.assertEqual([u['no'] for u in places], [destination['no']])
+
+    def test_service_relocation_does_not_reset_check_completion_review_or_saved_dates(self):
+        ids = ['welcome-hygiene', 'floor-round', 'customer-complaint', 'customer-story',
+               'marine-welcome-hygiene', 'marine-round-check', 'marine-customer-story',
+               'yeongdo-welcome-hygiene', 'yeongdo-floor-round', 'yeongdo-customer-story',
+               'domoheon-welcome-hygiene', 'domoheon-floor-round', 'domoheon-customer-story']
+        for status in ('ready', 'practice', 'review', 'done'):
+            learner = ob.fit(ob.blank('2026-01-01'))
+            for ident in ids:
+                record = learner['records'][ident]
+                n = len(record['teacher'])
+                record.update(status=status, teacher=[True]*n, self=[False]*n,
+                              teacherBy=['retired-checker']*n, teacherAt=['2026-01-10']*n,
+                              teacherName=['퇴사한 확인자']*n, teacherBranch=['marine']*n,
+                              completedBy='retired-checker', completedBranch='marine', done='2026-01-11',
+                              request='2026-01-10', attempt=3, memo='유지', feedback='재확인 기록',
+                              history=[dict(event='previous-reconfirmation', done='2026-01-05', by='retired-checker')])
+                learner['planDates'][ident] = dict(start='2026-01-01', end='2026-03-01', edited=True)
+            learner['tests']['espresso']['attempts'] = [dict(result='pass', date='2026-06-01')]
+            before = copy.deepcopy(learner)
+            self.assertEqual(ob.fit(learner), before)
+            self.assertEqual(ob.fit(json.loads(json.dumps(learner))), before)
+
     def test_user_role_decisions_and_removed_yeongdo_stocktake(self):
         for branch, actor in [('oncheon', 'MD7'), ('marine', 'MD3'), ('yeongdo', 'MD2'), ('domoheon', '토요일 CL3')]:
             course = self.content if branch == 'oncheon' else self.content['branches'][branch]

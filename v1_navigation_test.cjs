@@ -20,7 +20,7 @@ test('rounding photos show their area and original alignment criteria inline wit
   const caption = alignmentCaptionHarness();
   const content = JSON.parse(readFileSync(join(__dirname, 'v1_content.json'), 'utf8'));
   const steps = content.units.flatMap(u => u.steps), step = steps.find(s => s.id === 'floor-round');
-  assert.ok(content.units.some(u => u.stage.order === 3 && u.steps.some(s => s.id === step.id)));
+  assert.ok(content.units.some(u => u.stage.order === 1 && u.no === 'O1.3' && u.steps.some(s => s.id === step.id)));
   const rows = content.sections['라운딩-점검-기준|6'].tables[0].rows;
   const before = JSON.stringify(content);
   const escape = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
