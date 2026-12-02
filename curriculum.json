@@ -3251,14 +3251,6 @@
                   "shift": [
                     "OP"
                   ]
-                },
-                {
-                  "id": "yeongdo-material-tea",
-                  "kind": "추가",
-                  "title": "냉침티 3종 제조",
-                  "shift": [
-                    "OP"
-                  ]
                 }
               ],
               "plan": [
@@ -4181,7 +4173,15 @@
         "mainMonth": 6,
         "preserveSavedPlans": true,
         "mainPrerequisite": "espresso-test-pass"
-      }
+      },
+      "retiredSessions": [
+        {
+          "id": "yeongdo-material-tea",
+          "unit": "Y3.2",
+          "reason": "채수민 확인: 영도점 냉침티 운영 종료",
+          "retiredAt": "2026-12-02"
+        }
+      ]
     },
     "domoheon": {
       "name": "도모헌점",

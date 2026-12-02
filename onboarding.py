@@ -893,6 +893,108 @@ for _ident, _migration in _EIGHT_STAGE_MOVES.items():
         KP_MOVES[_ident] = _migration
 
 
+# 12/02 드라이브 원본 반영: 이전 완료·확인자·시각은 이력 보존, 변경 문항만 재확인.
+_DRIVE_SYNC_20261202_MOVES = {'marine-pos': ('kp-2026-12-02-drive-sync-marine-pos',
+                3,
+                [0, None, 2],
+                {'checkBasis': 'trainer-2026-10-30',
+                 'preserveCompletion': False,
+                 'markNew': True,
+                 'previousTitle': '포스 주문·결제·베이커리 업무 전달',
+                 'previousChecks': ['공통 운영 기준을 확인하고 주문 내용을 제조팀에 전달한다.',
+                                    '상황별 주문·결제 처리 기준을 확인한다.',
+                                    '포스 전달사항 기능으로 빵포장·베이커리팀과 업무를 연결한다.'],
+                 'checkMetadata': ['teacherBranch'],
+                 'completionMetadata': ['completedBranch']}),
+ 'yeongdo-op-parttime': ('kp-2026-12-02-drive-sync-yeongdo-op-parttime',
+                         4,
+                         [None, 1, 2, None],
+                         {'checkBasis': 'trainer-2026-10-30',
+                          'preserveCompletion': False,
+                          'markNew': True,
+                          'previousTitle': 'OP 파트타이머 영업 전 준비·오전 업무·퇴근 전',
+                          'previousChecks': ['OP 파트타이머는 07:00~13:00 1명이 근무하며, 영업 전에 식기세척기·시설, 매장 라운딩, 얼음·잔, 베이스, '
+                                             '바 재료, 저울, 행주를 준비한다.',
+                                             '행주는 종류별 수량과 배치 위치 기준에 맞춰 놓는다.',
+                                             '주말에는 08:00~09:00 미들 근무자 출근 전까지 기본 업무와 함께 픽업을 보조한다.',
+                                             '세탁·베이커리 정리·맛사탕 1배치 제조는 영업 중에 하고, 13:00 퇴근 전 완료 여부를 메인 바리스타에게 보고하며 '
+                                             '미완료 업무는 인계한다.'],
+                          'checkMetadata': ['teacherBranch'],
+                          'completionMetadata': ['completedBranch']}),
+ 'yeongdo-materials-common': ('kp-2026-12-02-drive-sync-yeongdo-materials-common',
+                              4,
+                              [None, None, 2, 3],
+                              {'checkBasis': 'trainer-2026-10-30',
+                               'preserveCompletion': False,
+                               'markNew': True,
+                               'previousTitle': '제조량·선입선출·라벨·기한 확인',
+                               'previousChecks': ['영도점 재료 제조는 영도 차트 「재료 레시피」 시트를 우선 적용하며, 과채주스와 수국티는 현행 업무에서 '
+                                                  '제외한다.',
+                                                  '당일 제조 품목과 수량을 확인하고 재료·배합표·도구·베이스통을 준비한 뒤 제조한다.',
+                                                  '선입선출과 상미기한을 지키고, 라벨 없는 재료는 쓰지 않으며, 배합 기준은 임의로 바꾸지 않는다. 재료가 '
+                                                  '떨어지면 네이버웍스로 공유한다.',
+                                                  'OP2는 출근 시 냉장고 재료 현황을 보고 당일 베이스 제조량을 파트타이머에게 전달한다.'],
+                               'checkMetadata': ['teacherBranch'],
+                               'completionMetadata': ['completedBranch']}),
+ 'yeongdo-materials-label': ('kp-2026-12-02-drive-sync-yeongdo-materials-label',
+                             2,
+                             [None, 1],
+                             {'checkBasis': 'trainer-2026-10-30',
+                              'preserveCompletion': False,
+                              'markNew': True,
+                              'previousTitle': '주스·시럽 소분·라벨·보관',
+                              'previousChecks': ['NIIMBOT 앱 공용 템플릿으로 제품명·제조자·날짜를 고쳐 상미기한 라벨을 붙이고, 선입선출 순서로 보관한다. '
+                                                 '주스·설탕시럽은 2층 재료실에서만 소분한다.',
+                                                 '설탕시럽은 워터 스테이션 옆 전용 통에 가득 채워 2~3병을 유지한다.'],
+                              'checkMetadata': ['teacherBranch'],
+                              'completionMetadata': ['completedBranch']}),
+ 'yeongdo-material-cooltime': ('kp-2026-12-02-drive-sync-yeongdo-material-cooltime',
+                               2,
+                               [None, None],
+                               {'checkBasis': 'trainer-2026-10-30',
+                                'preserveCompletion': False,
+                                'markNew': True,
+                                'previousTitle': '쿨타임 베이스·오트폼 제조',
+                                'previousChecks': ['쿨타임 베이스: 디카페인 콜드브루 750g·물 750g·코코넛 시럽 195g(약 15잔), 제조일 포함 7일.',
+                                                   '쿨타임 오트폼: 오트우유 1,500g·캐모마일 시럽 150g·엘더플라워 시럽 150g(약 60잔), 제조일 '
+                                                   '포함 7일.'],
+                                'checkMetadata': ['teacherBranch'],
+                                'completionMetadata': ['completedBranch']}),
+ 'yeongdo-material-matcha': ('kp-2026-12-02-drive-sync-yeongdo-material-matcha',
+                             1,
+                             [None],
+                             {'checkBasis': 'trainer-2026-10-30',
+                              'preserveCompletion': False,
+                              'markNew': True,
+                              'previousTitle': '말차 벌크 제조',
+                              'previousChecks': ['말차 벌크: 말차가루 100g·락토프리 우유 1,000g을 5~10분 휘핑하고 거품을 걷어 낸다. 제조일 포함 '
+                                                 '3일.'],
+                              'checkMetadata': ['teacherBranch'],
+                              'completionMetadata': ['completedBranch']}),
+ 'domoheon-stock-count': ('kp-2026-12-02-drive-sync-domoheon-stock-count',
+                          4,
+                          [None, None, None, 3],
+                          {'checkBasis': 'trainer-2026-10-30',
+                           'preserveCompletion': False,
+                           'markNew': True,
+                           'previousTitle': '재고조사·수량 인계·파손 기록',
+                           'previousChecks': ['마감 때 분리 보관한 파손 기물의 종류·상태를 확인하고, 당일 발생 내역과 기물명·수량·손실 유형·사유를 대조한다.',
+                                              '「기물 파손 기록」 시트에 발생 당일 한 줄씩 입력하고, 상세 사유는 이카운트 적요에 그대로 쓸 수 있게 적는다.',
+                                              '2주 재고실사일에 미입력 행을 모아 이카운트 불량처리하고 입력완료와 입력일을 기록하며, 매니저·점장이 확인한다.',
+                                              '확인되지 않은 사유는 추정하지 않고, 파손 조각은 맨손으로 만지지 않는다.'],
+                           'checkMetadata': ['teacherBranch'],
+                           'completionMetadata': ['completedBranch']})}
+for _ident, _migration in _DRIVE_SYNC_20261202_MOVES.items():
+    if _ident in KP_MOVES:
+        _prior = KP_MOVES[_ident]
+        if len(_prior) < 4:
+            _prior = (*_prior, {})
+            KP_MOVES[_ident] = _prior
+        _prior[3].setdefault('next', []).append(_migration)
+    else:
+        KP_MOVES[_ident] = _migration
+
+
 def _check_moves(ident):
     move = KP_MOVES.get(ident)
     return [move, *(move[3].get('next') or [])] if move and len(move) > 3 else ([move] if move else [])

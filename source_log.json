@@ -11,6 +11,1452 @@
   ],
   "entries": [
     {
+      "id": "2026-12-02-drive-sync-approved",
+      "at": "2026-12-02T11:08:52+09:00",
+      "approvedBy": "채수민",
+      "title": "드라이브 원본 반영 — 8단계 유지·영도 냉침티 종료·도모헌 공통 파손 절차",
+      "tickets": [
+        "REQ-69",
+        "REQ-70",
+        "REQ-71",
+        "REQ-72",
+        "REQ-73",
+        "REQ-74",
+        "REQ-75",
+        "REQ-76",
+        "REQ-77"
+      ],
+      "basis": {
+        "kind": "드라이브 sync",
+        "at": "2026-12-02T01:38:09+00:00",
+        "origin": "LMS 수정 요청 다운로드 content_edits_202612021038.json 및 서버 마지막 동기화 결과",
+        "copy": ".drive_sync/incoming-20261202/ST_매장사업부",
+        "range": "원본 130편 수신·SHA1 대조, 변경 6편 및 공통 파손 alias 2건, 위생 alias 3건 오탐 확인"
+      },
+      "work": [
+        "채수민 AS-IS/TO-BE 및 6개 교육 재확인 승인. 영도 냉침티 교육 삭제·도모헌 파손 공통 원본 연결 추가 승인.",
+        "8단계·1.3 서비스 배치·신입/메인 역할·권한·일정·평가 목표는 유지. 영도 냉침티 세션 1개만 운영 종료.",
+        "도모헌 공통 절차 전환에 따른 변경 문항도 재확인: 기존 6개와 도모헌 1개, 총 7개 교육."
+      ],
+      "docs": [
+        {
+          "id": "잔-접시-파손-기록-절차",
+          "folder": "매장사업부 공통/근무조별 운영",
+          "file": "잔·접시_파손_기록_절차_SOP_261201_공통.docx",
+          "status": "바뀌어 교육 반영",
+          "prev": "ST-002_온천본점/업무문서/근무조별 운영/잔·접시_파손_기록_절차_SOP_261026.docx",
+          "sha1": "133a48d3ef39534721f42f4a12750b7dce63392e",
+          "folderKey": "QDIwMDEwMDAwMDA1NDg5MDN8MzQ3MjYxMzgxODgwNDY2MzU2MXxEfDA",
+          "note": "기존 문서 ID 보존. 같은 폴더 manifest 문서의 folderKey 재사용."
+        },
+        {
+          "id": "marine-doc-pos",
+          "folder": "ST-003_마린시티점/포지션별 업무",
+          "file": "마린시티점_포스_리테일_업무_기준_GUI_261115_6차_최종점검.docx",
+          "status": "바뀌어 교육 반영",
+          "prev": "ST-003_마린시티점/포지션별 업무/마린시티점_포스_리테일_업무_기준_GUI_261115_6차_최종점검.docx",
+          "sha1": "c4b6355d90c32c397077b845063cd9b659c84d18",
+          "folderKey": "QDIwMDEwMDAwMDA1NDg5MDN8MzQ3MjYxMzgwMzc1NzExNzQ0OXxEfDA",
+          "note": "기존 문서 ID 보존. 같은 폴더 manifest 문서의 folderKey 재사용."
+        },
+        {
+          "id": "yeongdo-doc-space",
+          "folder": "ST-004_영도점/입사·근무 준비",
+          "file": "영도점_매장_공간_안내_261201_GUI.docx",
+          "status": "바뀌어 교육 반영",
+          "prev": "ST-004_영도점/입사·근무 준비/영도점_매장_공간_안내_261126_GUI_개정이력정리_필수점검.docx",
+          "sha1": "fa48aa87bffd081636a6e7f5c4e4e7aa96a83dbd",
+          "folderKey": "QDIwMDEwMDAwMDA1NDg5MDN8MzQ3MjYxMzgwNTg3MzQxNzczNnxEfDA",
+          "note": "기존 문서 ID 보존. 같은 폴더 manifest 문서의 folderKey 재사용."
+        },
+        {
+          "id": "yeongdo-doc-open",
+          "folder": "ST-004_영도점/근무조별 운영",
+          "file": "영도점_오픈조_근무_절차_261130_SOP_필수점검.docx",
+          "status": "바뀌어 교육 반영",
+          "prev": "ST-004_영도점/근무조별 운영/영도점_오픈조_근무_절차_261123_SOP_업무별문장정리_필수점검.docx",
+          "sha1": "2bba3fe014015c13a57e9f06673f5c9295f491ae",
+          "folderKey": "QDIwMDEwMDAwMDA1NDg5MDN8MzQ3MjYxMzgwNTkwODYwMTA5N3xEfDA",
+          "note": "기존 문서 ID 보존. 같은 폴더 manifest 문서의 folderKey 재사용."
+        },
+        {
+          "id": "yeongdo-doc-breakage",
+          "folder": "매장사업부 공통/근무조별 운영",
+          "file": "잔·접시_파손_기록_절차_SOP_261201_공통.docx",
+          "status": "바뀌어 교육 반영",
+          "prev": "ST-004_영도점/근무조별 운영/잔·접시_파손_기록_절차_SOP_261026.docx",
+          "sha1": "133a48d3ef39534721f42f4a12750b7dce63392e",
+          "folderKey": "QDIwMDEwMDAwMDA1NDg5MDN8MzQ3MjYxMzgxODgwNDY2MzU2MXxEfDA",
+          "note": "기존 문서 ID 보존. 같은 폴더 manifest 문서의 folderKey 재사용. 공통 파손 원본 alias 연결."
+        },
+        {
+          "id": "yeongdo-doc-round",
+          "folder": "ST-004_영도점/포지션별 업무",
+          "file": "영도점_라운딩·정리_GUI_261123_필수점검.docx",
+          "status": "바뀌어 교육 반영",
+          "prev": "ST-004_영도점/포지션별 업무/영도점_라운딩·정리_GUI_261123_필수점검.docx",
+          "sha1": "de047879a6ad727873b06ee343fd1efc35bd50e8",
+          "folderKey": "QDIwMDEwMDAwMDA1NDg5MDN8MzQ3MjYxMzgwNTg3MzYzMDcyOHxEfDA",
+          "note": "기존 문서 ID 보존. 같은 폴더 manifest 문서의 folderKey 재사용."
+        },
+        {
+          "id": "yeongdo-doc-materials",
+          "folder": "ST-004_영도점/제품 제조·품질 관리",
+          "file": "영도점_재료_제조_소분_라벨_부착_보관_261201_SOP_배치수량반영.docx",
+          "status": "바뀌어 교육 반영",
+          "prev": "ST-004_영도점/제품 제조·품질 관리/영도점_재료_제조_소분_라벨_부착_보관_261117_SOP.docx",
+          "sha1": "f2783f71aeb64e43767b614f5772c776bdffab62",
+          "folderKey": "QDIwMDEwMDAwMDA1NDg5MDN8MzQ3MjYxMzgwNTg3NDg0NDY4MXxEfDA",
+          "note": "기존 문서 ID 보존. 같은 폴더 manifest 문서의 folderKey 재사용."
+        },
+        {
+          "id": "domoheon-doc-breakage",
+          "folder": "매장사업부 공통/근무조별 운영",
+          "file": "잔·접시_파손_기록_절차_SOP_261201_공통.docx",
+          "status": "바뀌어 교육 반영",
+          "prev": "ST-005_도모헌점/도모헌점_근무조별_운영/도모헌점_잔·접시_파손_기록_절차_SOP_261109.docx",
+          "sha1": "133a48d3ef39534721f42f4a12750b7dce63392e",
+          "folderKey": "QDIwMDEwMDAwMDA1NDg5MDN8MzQ3MjYxMzgxODgwNDY2MzU2MXxEfDA",
+          "note": "기존 문서 ID 보존. 같은 폴더 manifest 문서의 folderKey 재사용. 공통 파손 원본 alias 연결."
+        },
+        {
+          "id": "marine-doc-hygiene",
+          "folder": "매장사업부 공통/입사·근무 준비",
+          "file": "근무_준비_및_위생_정돈_기준_GUI_261130.docx",
+          "status": "바뀐 것 없음",
+          "note": "보고서에는 없음. aliasOf 대상 공통 원본이 실제 존재하며 SHA1도 기준과 같음. 교육·연결 유지. 동기화 비교기의 경로 중복 제외에 의한 오탐."
+        },
+        {
+          "id": "yeongdo-doc-hygiene",
+          "folder": "매장사업부 공통/입사·근무 준비",
+          "file": "근무_준비_및_위생_정돈_기준_GUI_261130.docx",
+          "status": "바뀐 것 없음",
+          "note": "보고서에는 없음. aliasOf 대상 공통 원본이 실제 존재하며 SHA1도 기준과 같음. 교육·연결 유지. 동기화 비교기의 경로 중복 제외에 의한 오탐."
+        },
+        {
+          "id": "domoheon-doc-hygiene",
+          "folder": "매장사업부 공통/입사·근무 준비",
+          "file": "근무_준비_및_위생_정돈_기준_GUI_261130.docx",
+          "status": "바뀐 것 없음",
+          "note": "보고서에는 없음. aliasOf 대상 공통 원본이 실제 존재하며 SHA1도 기준과 같음. 교육·연결 유지. 동기화 비교기의 경로 중복 제외에 의한 오탐."
+        }
+      ],
+      "lessons": [
+        {
+          "id": "marine-pos",
+          "title": "포스 주문·결제·베이커리 업무 전달",
+          "locations": [
+            {
+              "branch": "marine",
+              "no": 62,
+              "unit": "M4.2",
+              "title": "포스 주문·결제·베이커리 업무 전달"
+            }
+          ],
+          "changes": [
+            {
+              "item": "교육 내용 3",
+              "asis": "포스 전달사항 기능으로 빵포장·베이커리팀과 업무를 연결한다.",
+              "tobe": "포스 전달사항 기능으로 빵포장·베이커리팀과 업무를 연결한다.",
+              "asisCites": [
+                [
+                  "marine-doc-pos",
+                  "베이커리 준비 요청이나 매장 상황은 페이히어 전달사항 키로 입력합니다. 백바 베이커리팀 주방용 프린터 출력물을 통해 해당 내용을 전달하며, 무전기는 사용하지 않습니다."
+                ]
+              ],
+              "tobeCites": [
+                [
+                  "marine-doc-pos",
+                  "6.1.2",
+                  "r8"
+                ],
+                [
+                  "marine-doc-pos",
+                  "6.1.3"
+                ]
+              ]
+            },
+            {
+              "item": "기존 수행 확인 문구·근거(현재 화면 체크는 교육 내용 기준)",
+              "asis": "공통 운영 기준을 확인하고 주문 내용을 제조팀에 전달한다. / 상황별 주문·결제 처리 기준을 확인한다. / 포스 전달사항 기능으로 빵포장·베이커리팀과 업무를 연결한다.",
+              "tobe": "공통 운영 기준을 확인하고 주문 내용을 제조팀에 전달한다. / 상황별 주문·결제 처리 기준을 확인한다. / 포스 전달사항 기능으로 빵포장·베이커리팀과 업무를 연결한다.",
+              "asisCites": [
+                [
+                  [
+                    "marine-doc-pos",
+                    "5"
+                  ],
+                  [
+                    "marine-doc-pos",
+                    "6.1.1"
+                  ],
+                  [
+                    "marine-doc-pos",
+                    "사진. 페이히어 포스의 전달사항 키 예시"
+                  ]
+                ],
+                [
+                  [
+                    "marine-doc-pos",
+                    "6.1.2"
+                  ]
+                ],
+                [
+                  [
+                    "marine-doc-pos",
+                    "베이커리 준비 요청이나 매장 상황은 페이히어 전달사항 키로 입력합니다. 백바 베이커리팀 주방용 프린터 출력물을 통해 해당 내용을 전달하며, 무전기는 사용하지 않습니다."
+                  ]
+                ]
+              ],
+              "tobeCites": [
+                [
+                  [
+                    "marine-doc-pos",
+                    "5"
+                  ],
+                  [
+                    "marine-doc-pos",
+                    "6.1.1"
+                  ],
+                  [
+                    "marine-doc-pos",
+                    "사진. 페이히어 포스의 전달사항 키 예시"
+                  ]
+                ],
+                [
+                  [
+                    "marine-doc-pos",
+                    "6.1.2"
+                  ]
+                ],
+                [
+                  [
+                    "marine-doc-pos",
+                    "6.1.2",
+                    "r8"
+                  ],
+                  [
+                    "marine-doc-pos",
+                    "6.1.3"
+                  ]
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "yeongdo-op-parttime",
+          "title": "OP 파트타이머 영업 전 준비·오전 업무·퇴근 전",
+          "locations": [
+            {
+              "branch": "yeongdo",
+              "no": 17,
+              "unit": "Y2.2",
+              "title": "OP 파트타이머 영업 전 준비·오전 업무·퇴근 전"
+            }
+          ],
+          "changes": [
+            {
+              "item": "교육 내용 1",
+              "asis": "OP 파트타이머는 07:00~13:00 1명이 근무하며, 영업 전에 식기세척기·시설, 매장 라운딩, 얼음·잔, 베이스, 바 재료, 저울, 행주를 준비한다.",
+              "tobe": "OP 파트타이머는 07:00~13:00 1명이 근무하며, 영업 전에 식기세척기·시설, 매장 라운딩, 얼음·잔, 바 재료, 저울, 행주를 준비한다.",
+              "asisCites": [
+                [
+                  "yeongdo-doc-open",
+                  "5.3"
+                ],
+                [
+                  "yeongdo-doc-open",
+                  "5.3.1"
+                ]
+              ],
+              "tobeCites": [
+                [
+                  "yeongdo-doc-open",
+                  "5.3"
+                ],
+                [
+                  "yeongdo-doc-open",
+                  "5.3.1"
+                ],
+                [
+                  "yeongdo-doc-open",
+                  "바 재료 배치 참고 사진"
+                ],
+                [
+                  "yeongdo-doc-open",
+                  "행주 종류별 배치 기준",
+                  "p2-7"
+                ]
+              ]
+            },
+            {
+              "item": "교육 내용 2",
+              "asis": "행주는 종류별 수량과 배치 위치 기준에 맞춰 놓는다.",
+              "tobe": "행주는 종류별 수량과 배치 위치 기준에 맞춰 놓는다.",
+              "asisCites": [
+                [
+                  "yeongdo-doc-open",
+                  "행주 종류별 배치 기준"
+                ]
+              ],
+              "tobeCites": [
+                [
+                  "yeongdo-doc-open",
+                  "행주 종류별 배치 기준",
+                  "r1-5"
+                ]
+              ]
+            },
+            {
+              "item": "교육 내용 4",
+              "asis": "세탁·베이커리 정리·맛사탕 1배치 제조는 영업 중에 하고, 13:00 퇴근 전 완료 여부를 메인 바리스타에게 보고하며 미완료 업무는 인계한다.",
+              "tobe": "베이스 제조·세탁·베이커리 정리·맛사탕 1배치 제조는 영업 중에 하고, 13:00 퇴근 전 완료 여부를 메인 바리스타에게 보고하며 미완료 업무는 인계한다.",
+              "asisCites": [
+                [
+                  "yeongdo-doc-open",
+                  "5.3.3"
+                ],
+                [
+                  "yeongdo-doc-open",
+                  "5.3.4"
+                ]
+              ],
+              "tobeCites": [
+                [
+                  "yeongdo-doc-open",
+                  "5.3.3"
+                ],
+                [
+                  "yeongdo-doc-open",
+                  "5.3.4"
+                ]
+              ]
+            },
+            {
+              "item": "교육 목적 사진",
+              "asis": "0장",
+              "tobe": "8장: 픽업대 — 설탕시럽과 올리브오일 [yeongdo-doc-open 바 재료 배치 참고 사진 사진1], 메이킹 존 — 어텀브리즈·쑥차·호박차와 설탕시럽 [yeongdo-doc-open 바 재료 배치 참고 사진 사진2], 에스프레소 머신 옆 — 맛사탕 [yeongdo-doc-open 바 재료 배치 참고 사진 사진3], 갈색 보슬털 행주 — 4개 [yeongdo-doc-open 행주 종류별 배치 기준 사진1], 흰색 행주 — 3개 [yeongdo-doc-open 행주 종류별 배치 기준 사진2], 파란색 린넨 — 3개 [yeongdo-doc-open 행주 종류별 배치 기준 사진3], 파란색 털 행주 — 4개 [yeongdo-doc-open 행주 종류별 배치 기준 사진4], 베이지 행주 — 1개 [yeongdo-doc-open 행주 종류별 배치 기준 사진5]",
+              "asisPhotos": [],
+              "tobePhotos": [
+                {
+                  "cite": [
+                    "yeongdo-doc-open",
+                    "바 재료 배치 참고 사진"
+                  ],
+                  "n": 1,
+                  "caption": "픽업대 — 설탕시럽과 올리브오일",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "yeongdo-doc-open",
+                    "바 재료 배치 참고 사진"
+                  ],
+                  "n": 2,
+                  "caption": "메이킹 존 — 어텀브리즈·쑥차·호박차와 설탕시럽",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "yeongdo-doc-open",
+                    "바 재료 배치 참고 사진"
+                  ],
+                  "n": 3,
+                  "caption": "에스프레소 머신 옆 — 맛사탕",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "yeongdo-doc-open",
+                    "행주 종류별 배치 기준"
+                  ],
+                  "n": 1,
+                  "caption": "갈색 보슬털 행주 — 4개",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "yeongdo-doc-open",
+                    "행주 종류별 배치 기준"
+                  ],
+                  "n": 2,
+                  "caption": "흰색 행주 — 3개",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "yeongdo-doc-open",
+                    "행주 종류별 배치 기준"
+                  ],
+                  "n": 3,
+                  "caption": "파란색 린넨 — 3개",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "yeongdo-doc-open",
+                    "행주 종류별 배치 기준"
+                  ],
+                  "n": 4,
+                  "caption": "파란색 털 행주 — 4개",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "yeongdo-doc-open",
+                    "행주 종류별 배치 기준"
+                  ],
+                  "n": 5,
+                  "caption": "베이지 행주 — 1개",
+                  "wide": false
+                }
+              ]
+            },
+            {
+              "item": "기존 수행 확인 문구·근거(현재 화면 체크는 교육 내용 기준)",
+              "asis": "영업 전 준비를 순서대로 수행했다 / 행주를 종류별 위치에 배치했다 / 세탁 기준(행주 종류별 세제·온도·헹굼)을 말했다 / 퇴근 전 완료 보고와 미완료 인계를 했다",
+              "tobe": "영업 전 준비를 순서대로 수행했다 / 행주를 종류별 위치에 배치했다 / 세탁 기준(행주 종류별 세제·온도·헹굼)을 말했다 / 퇴근 전 완료 보고와 미완료 인계를 했다",
+              "asisCites": [
+                [
+                  [
+                    "yeongdo-doc-open",
+                    "5.3.1"
+                  ]
+                ],
+                [
+                  [
+                    "yeongdo-doc-open",
+                    "행주 종류별 배치 기준"
+                  ]
+                ],
+                [
+                  [
+                    "yeongdo-doc-open",
+                    "5.3.3"
+                  ]
+                ],
+                [
+                  [
+                    "yeongdo-doc-open",
+                    "5.3.4"
+                  ]
+                ]
+              ],
+              "tobeCites": [
+                [
+                  [
+                    "yeongdo-doc-open",
+                    "5.3.1"
+                  ]
+                ],
+                [
+                  [
+                    "yeongdo-doc-open",
+                    "행주 종류별 배치 기준",
+                    "r1-5"
+                  ]
+                ],
+                [
+                  [
+                    "yeongdo-doc-open",
+                    "5.3.3"
+                  ]
+                ],
+                [
+                  [
+                    "yeongdo-doc-open",
+                    "5.3.4"
+                  ]
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "yeongdo-op1",
+          "title": "OP1 출근·핸드드립 피드백·오픈 전 최종 확인",
+          "locations": [
+            {
+              "branch": "yeongdo",
+              "no": 97,
+              "unit": "Y8.1",
+              "title": "OP1 출근·핸드드립 피드백·오픈 전 최종 확인"
+            }
+          ],
+          "changes": [
+            {
+              "item": "교육 내용 3",
+              "asis": "에스프레소는 「OP1 출근 및 에스프레소 세팅 SOP」에 따라 세팅하고 각 호퍼에 원두를 채운다.",
+              "tobe": "에스프레소는 「오픈조 수질 측정 및 점검 절차 SOP」에 따라 세팅하고 각 호퍼에 원두를 채운다.",
+              "asisCites": [
+                [
+                  "yeongdo-doc-open",
+                  "5.4.3"
+                ]
+              ],
+              "tobeCites": [
+                [
+                  "yeongdo-doc-open",
+                  "5.4.3"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "yeongdo-materials-common",
+          "title": "제조량·선입선출·라벨·기한 확인",
+          "locations": [
+            {
+              "branch": "yeongdo",
+              "no": 26,
+              "unit": "Y3.1",
+              "title": "제조량·선입선출·라벨·기한 확인"
+            }
+          ],
+          "changes": [
+            {
+              "item": "교육 내용 1",
+              "asis": "영도점 재료 제조는 영도 차트 「재료 레시피」 시트를 우선 적용하며, 과채주스와 수국티는 현행 업무에서 제외한다.",
+              "tobe": "영도점의 재료 제조·소분·라벨·보관 기준과 담당자별 확인·보고 범위를 확인한다.",
+              "asisCites": [
+                [
+                  "yeongdo-doc-materials",
+                  "5"
+                ]
+              ],
+              "tobeCites": [
+                [
+                  "yeongdo-doc-materials",
+                  "4"
+                ],
+                [
+                  "yeongdo-doc-materials",
+                  "5"
+                ]
+              ]
+            },
+            {
+              "item": "교육 내용 2",
+              "asis": "당일 제조 품목과 수량을 확인하고 재료·배합표·도구·베이스통을 준비한 뒤 제조한다.",
+              "tobe": "당일 제조 품목과 수량을 확인하고 재료·배합표·도구·베이스통을 준비한 뒤 제조한다.",
+              "asisCites": [
+                [
+                  "yeongdo-doc-materials",
+                  "5.1.1"
+                ],
+                [
+                  "yeongdo-doc-materials",
+                  "5.1.3"
+                ]
+              ],
+              "tobeCites": [
+                [
+                  "yeongdo-doc-materials",
+                  "5.1.1"
+                ],
+                [
+                  "yeongdo-doc-materials",
+                  "메뉴별 사용 도구 목록"
+                ]
+              ]
+            },
+            {
+              "item": "교육 목적 사진",
+              "asis": "0장",
+              "tobe": "1장: 영도점 제조 도구 안내 [yeongdo-doc-materials 5.1.1 사진1]",
+              "asisPhotos": [],
+              "tobePhotos": [
+                {
+                  "cite": [
+                    "yeongdo-doc-materials",
+                    "5.1.1"
+                  ],
+                  "n": 1,
+                  "caption": "영도점 제조 도구 안내",
+                  "wide": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "yeongdo-material-candy",
+          "title": "오렌지 맛사탕 제조",
+          "locations": [
+            {
+              "branch": "yeongdo",
+              "no": 28,
+              "unit": "Y3.2",
+              "title": "오렌지 맛사탕 제조"
+            }
+          ],
+          "changes": [
+            {
+              "item": "교육 목적 사진",
+              "asis": "0장",
+              "tobe": "1장: 오렌지 맛사탕 [yeongdo-doc-materials 6.1 사진1]",
+              "asisPhotos": [],
+              "tobePhotos": [
+                {
+                  "cite": [
+                    "yeongdo-doc-materials",
+                    "6.1"
+                  ],
+                  "n": 1,
+                  "caption": "오렌지 맛사탕",
+                  "wide": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "yeongdo-space-walk",
+          "title": "교육자와 매장을 둘러보기",
+          "locations": [
+            {
+              "branch": "yeongdo",
+              "no": 11,
+              "unit": "Y1.4",
+              "title": "교육자와 매장을 둘러보기"
+            }
+          ],
+          "changes": [
+            {
+              "item": "교육 내용 1",
+              "asis": "영도점은 단독 건물로 생두창고·사일로·로스터리·포장실·랩실·커피바·2층 사무실·락커룸·백바로 구성되며, 홀과 랩실을 제외한 HACCP 관리 구역은 허가 없이 출입하지 않는다.",
+              "tobe": "생두창고·사일로·로스터리·포장실·랩실·커피바·2층 사무실·락커룸·백바로 구성되며, 홀과 랩실을 제외한 HACCP 관리 구역은 허가 없이 출입하지 않는다.",
+              "asisCites": [
+                [
+                  "yeongdo-doc-space",
+                  "3"
+                ],
+                [
+                  "yeongdo-doc-space",
+                  "3.1"
+                ]
+              ],
+              "tobeCites": [
+                [
+                  "yeongdo-doc-space",
+                  "3"
+                ],
+                [
+                  "yeongdo-doc-space",
+                  "3.1"
+                ]
+              ]
+            },
+            {
+              "item": "교육 목적 사진",
+              "asis": "9장: 3 매장 공간 구성 [yeongdo-doc-space 3 사진1], 5.1 정수기 위치 [yeongdo-doc-space 5.1 사진1], 5.2 조명 및 스위치 위치 (1/7) [yeongdo-doc-space 5.2 사진1], 5.2 조명 및 스위치 위치 (2/7) [yeongdo-doc-space 5.2 사진2], 5.2 조명 및 스위치 위치 (3/7) [yeongdo-doc-space 5.2 사진3], 5.2 조명 및 스위치 위치 (4/7) [yeongdo-doc-space 5.2 사진4], 5.2 조명 및 스위치 위치 (5/7) [yeongdo-doc-space 5.2 사진5], 5.2 조명 및 스위치 위치 (6/7) [yeongdo-doc-space 5.2 사진6], 5.2 조명 및 스위치 위치 (7/7) [yeongdo-doc-space 5.2 사진7]",
+              "tobe": "7장: 3 매장 공간 구성 [yeongdo-doc-space 3 사진1], 5.1 정수기 위치 [yeongdo-doc-space 5.1 사진1], 생두창고 — 생두창고 내부 [yeongdo-doc-space 5.2 사진1], 사일로·랩실·2층 사무실 — 락커룸 앞 벽면 [yeongdo-doc-space 5.2 사진2], 로스터리 — 랩실 창가쪽 벽면 차단기 [yeongdo-doc-space 5.2 사진3], 포장실 — 포장실 입구 [yeongdo-doc-space 5.2 사진4], 매장 — 주 출입구 앞 벽면 [yeongdo-doc-space 5.2 사진5]",
+              "asisPhotos": [
+                {
+                  "cite": [
+                    "yeongdo-doc-space",
+                    "3"
+                  ],
+                  "n": 1,
+                  "caption": "3 매장 공간 구성",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "yeongdo-doc-space",
+                    "5.1"
+                  ],
+                  "n": 1,
+                  "caption": "5.1 정수기 위치",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "yeongdo-doc-space",
+                    "5.2"
+                  ],
+                  "n": 1,
+                  "caption": "5.2 조명 및 스위치 위치 (1/7)",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "yeongdo-doc-space",
+                    "5.2"
+                  ],
+                  "n": 2,
+                  "caption": "5.2 조명 및 스위치 위치 (2/7)",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "yeongdo-doc-space",
+                    "5.2"
+                  ],
+                  "n": 3,
+                  "caption": "5.2 조명 및 스위치 위치 (3/7)",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "yeongdo-doc-space",
+                    "5.2"
+                  ],
+                  "n": 4,
+                  "caption": "5.2 조명 및 스위치 위치 (4/7)",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "yeongdo-doc-space",
+                    "5.2"
+                  ],
+                  "n": 5,
+                  "caption": "5.2 조명 및 스위치 위치 (5/7)",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "yeongdo-doc-space",
+                    "5.2"
+                  ],
+                  "n": 6,
+                  "caption": "5.2 조명 및 스위치 위치 (6/7)",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "yeongdo-doc-space",
+                    "5.2"
+                  ],
+                  "n": 7,
+                  "caption": "5.2 조명 및 스위치 위치 (7/7)",
+                  "wide": false
+                }
+              ],
+              "tobePhotos": [
+                {
+                  "cite": [
+                    "yeongdo-doc-space",
+                    "3"
+                  ],
+                  "n": 1,
+                  "caption": "3 매장 공간 구성",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "yeongdo-doc-space",
+                    "5.1"
+                  ],
+                  "n": 1,
+                  "caption": "5.1 정수기 위치",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "yeongdo-doc-space",
+                    "5.2"
+                  ],
+                  "n": 1,
+                  "caption": "생두창고 — 생두창고 내부",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "yeongdo-doc-space",
+                    "5.2"
+                  ],
+                  "n": 2,
+                  "caption": "사일로·랩실·2층 사무실 — 락커룸 앞 벽면",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "yeongdo-doc-space",
+                    "5.2"
+                  ],
+                  "n": 3,
+                  "caption": "로스터리 — 랩실 창가쪽 벽면 차단기",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "yeongdo-doc-space",
+                    "5.2"
+                  ],
+                  "n": 4,
+                  "caption": "포장실 — 포장실 입구",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "yeongdo-doc-space",
+                    "5.2"
+                  ],
+                  "n": 5,
+                  "caption": "매장 — 주 출입구 앞 벽면",
+                  "wide": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "yeongdo-floor-tools",
+          "title": "정리 ① 행주·린넨 구분과 반납 식기 정리",
+          "locations": [
+            {
+              "branch": "yeongdo",
+              "no": 32,
+              "unit": "Y3.3",
+              "title": "정리 ① 행주·린넨 구분과 반납 식기 정리"
+            }
+          ],
+          "changes": [
+            {
+              "item": "교육 내용 2",
+              "asis": "트레이를 인사와 함께 받고 쓰레기를 뺀 뒤 컵·접시·트레이로 나눠 반납 수납장 층별 용도에 맞게 둔다. 쓰레기통을 만진 뒤에는 바로 손을 씻는다.",
+              "tobe": "트레이를 인사와 함께 받고 쓰레기를 뺀 뒤 컵·접시·트레이로 나눠 반납 수납장 층별 용도에 맞게 둔다.",
+              "asisCites": [
+                [
+                  "yeongdo-doc-round",
+                  "7.1"
+                ],
+                [
+                  "yeongdo-doc-round",
+                  "바 내부 반납 수납장 층별 용도"
+                ]
+              ],
+              "tobeCites": [
+                [
+                  "yeongdo-doc-round",
+                  "7.1"
+                ]
+              ]
+            },
+            {
+              "item": "교육 목적 사진",
+              "asis": "1장: 바 내부 반납 수납장 층별 용도 [yeongdo-doc-round 바 내부 반납 수납장 층별 용도 사진1]",
+              "tobe": "0장",
+              "asisPhotos": [
+                {
+                  "cite": [
+                    "yeongdo-doc-round",
+                    "바 내부 반납 수납장 층별 용도"
+                  ],
+                  "n": 1,
+                  "caption": "바 내부 반납 수납장 층별 용도",
+                  "wide": false
+                }
+              ],
+              "tobePhotos": []
+            }
+          ]
+        },
+        {
+          "id": "yeongdo-materials-label",
+          "title": "주스·시럽 소분·라벨·보관",
+          "locations": [
+            {
+              "branch": "yeongdo",
+              "no": 27,
+              "unit": "Y3.2",
+              "title": "주스·시럽 소분·라벨·보관"
+            }
+          ],
+          "changes": [
+            {
+              "item": "교육 내용 1",
+              "asis": "NIIMBOT 앱 공용 템플릿으로 제품명·제조자·날짜를 고쳐 상미기한 라벨을 붙이고, 선입선출 순서로 보관한다. 주스·설탕시럽은 2층 재료실에서만 소분한다.",
+              "tobe": "백바의 라벨 스티커에 제품명·제조일자·소비기한·보관방법을 기재해 부착하고, 선입선출 순서로 보관한다. 주스·설탕시럽은 2층 재료실에서만 소분한다.",
+              "asisCites": [
+                [
+                  "yeongdo-doc-materials",
+                  "5.4"
+                ],
+                [
+                  "yeongdo-doc-materials",
+                  "5.5"
+                ]
+              ],
+              "tobeCites": [
+                [
+                  "yeongdo-doc-materials",
+                  "5.4"
+                ],
+                [
+                  "yeongdo-doc-materials",
+                  "5.5"
+                ]
+              ]
+            },
+            {
+              "item": "교육 내용 2",
+              "asis": "설탕시럽은 워터 스테이션 옆 전용 통에 가득 채워 2~3병을 유지한다.",
+              "tobe": "설탕시럽은 워터 스테이션 옆 전용 통에 가득 채워 2~3병을 유지한다.",
+              "asisCites": [
+                [
+                  "yeongdo-doc-materials",
+                  "6.8"
+                ]
+              ],
+              "tobeCites": [
+                [
+                  "yeongdo-doc-materials",
+                  "6.5"
+                ]
+              ]
+            },
+            {
+              "item": "교육 목적 사진",
+              "asis": "0장",
+              "tobe": "3장: 라벨 작성 예시 — 제품명·제조일자·소비기한·보관방법 [yeongdo-doc-materials 5.4 사진1], 라벨 작성 예시 — 원본 보조 사진 [yeongdo-doc-materials 5.4 사진2], 일반 설탕시럽 소분 [yeongdo-doc-materials 6.5 사진1]",
+              "asisPhotos": [],
+              "tobePhotos": [
+                {
+                  "cite": [
+                    "yeongdo-doc-materials",
+                    "5.4"
+                  ],
+                  "n": 1,
+                  "caption": "라벨 작성 예시 — 제품명·제조일자·소비기한·보관방법",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "yeongdo-doc-materials",
+                    "5.4"
+                  ],
+                  "n": 2,
+                  "caption": "라벨 작성 예시 — 원본 보조 사진",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "yeongdo-doc-materials",
+                    "6.5"
+                  ],
+                  "n": 1,
+                  "caption": "일반 설탕시럽 소분",
+                  "wide": false
+                }
+              ]
+            },
+            {
+              "item": "교육 목적",
+              "asis": "공용 템플릿으로 상미기한 라벨을 붙이고, 설탕시럽을 기준 수량으로 소분·보충할 수 있다.",
+              "tobe": "라벨 스티커에 품목별 필수 정보를 기재해 부착하고, 설탕시럽을 기준 수량으로 소분·보충할 수 있다."
+            },
+            {
+              "item": "기존 수행 확인 문구·근거(현재 화면 체크는 교육 내용 기준)",
+              "asis": "라벨을 기준대로 출력해 붙였다 / 설탕시럽을 기준 수량으로 보충했다",
+              "tobe": "라벨 스티커에 기준 항목을 기재해 붙였다 / 설탕시럽을 기준 수량으로 보충했다",
+              "asisCites": [
+                [
+                  [
+                    "yeongdo-doc-materials",
+                    "5.4"
+                  ]
+                ],
+                [
+                  [
+                    "yeongdo-doc-materials",
+                    "6.8"
+                  ]
+                ]
+              ],
+              "tobeCites": [
+                [
+                  [
+                    "yeongdo-doc-materials",
+                    "5.4"
+                  ]
+                ],
+                [
+                  [
+                    "yeongdo-doc-materials",
+                    "6.5"
+                  ]
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "yeongdo-material-cooltime",
+          "title": "쿨타임 베이스·오트폼 제조",
+          "locations": [
+            {
+              "branch": "yeongdo",
+              "no": 29,
+              "unit": "Y3.2",
+              "title": "쿨타임 베이스·오트폼 제조"
+            }
+          ],
+          "changes": [
+            {
+              "item": "교육 내용 1",
+              "asis": "쿨타임 베이스: 디카페인 콜드브루 750g·물 750g·코코넛 시럽 195g(약 15잔), 제조일 포함 7일.",
+              "tobe": "쿨타임 베이스: 디카페인 콜드브루 750g·물 750g·코코넛 시럽 195g(약 15잔), 제조일 포함 7일. 평일 9배치(9통), 주말 12배치(12통)를 기준으로 제조한다.",
+              "asisCites": [
+                [
+                  "yeongdo-doc-materials",
+                  "6.2"
+                ]
+              ],
+              "tobeCites": [
+                [
+                  "yeongdo-doc-materials",
+                  "6.2"
+                ]
+              ]
+            },
+            {
+              "item": "교육 내용 2",
+              "asis": "쿨타임 오트폼: 오트우유 1,500g·캐모마일 시럽 150g·엘더플라워 시럽 150g(약 60잔), 제조일 포함 7일.",
+              "tobe": "쿨타임 오트폼: 오트우유 1,500g·캐모마일 시럽 150g·엘더플라워 시럽 150g(약 60잔), 제조일 포함 7일. 평일 3배치(3통), 주말 4배치(4통)를 기준으로 제조한다.",
+              "asisCites": [
+                [
+                  "yeongdo-doc-materials",
+                  "6.3"
+                ]
+              ],
+              "tobeCites": [
+                [
+                  "yeongdo-doc-materials",
+                  "6.3"
+                ]
+              ]
+            },
+            {
+              "item": "교육 목적 사진",
+              "asis": "0장",
+              "tobe": "2장: 쿨타임 베이스 [yeongdo-doc-materials 6.2 사진1], 쿨타임 오트폼 [yeongdo-doc-materials 6.3 사진1]",
+              "asisPhotos": [],
+              "tobePhotos": [
+                {
+                  "cite": [
+                    "yeongdo-doc-materials",
+                    "6.2"
+                  ],
+                  "n": 1,
+                  "caption": "쿨타임 베이스",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "yeongdo-doc-materials",
+                    "6.3"
+                  ],
+                  "n": 1,
+                  "caption": "쿨타임 오트폼",
+                  "wide": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "yeongdo-material-matcha",
+          "title": "말차 벌크 제조",
+          "locations": [
+            {
+              "branch": "yeongdo",
+              "no": 30,
+              "unit": "Y3.2",
+              "title": "말차 벌크 제조"
+            }
+          ],
+          "changes": [
+            {
+              "item": "교육 내용 1",
+              "asis": "말차 벌크: 말차가루 100g·락토프리 우유 1,000g을 5~10분 휘핑하고 거품을 걷어 낸다. 제조일 포함 3일.",
+              "tobe": "말차 벌크: 말차가루 100g·락토프리 우유 1,000g을 5~10분 휘핑하고 거품을 걷어 낸다. 제조일 포함 3일. 평일 2배치(2통), 주말 3배치(3통)를 기준으로 제조한다.",
+              "asisCites": [
+                [
+                  "yeongdo-doc-materials",
+                  "6.4"
+                ]
+              ],
+              "tobeCites": [
+                [
+                  "yeongdo-doc-materials",
+                  "6.4"
+                ]
+              ]
+            },
+            {
+              "item": "교육 목적 사진",
+              "asis": "0장",
+              "tobe": "1장: 말차 벌크 [yeongdo-doc-materials 6.4 사진1]",
+              "asisPhotos": [],
+              "tobePhotos": [
+                {
+                  "cite": [
+                    "yeongdo-doc-materials",
+                    "6.4"
+                  ],
+                  "n": 1,
+                  "caption": "말차 벌크",
+                  "wide": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "yeongdo-floor-facility",
+          "title": "시설 조작·이상 보고·전화 연결 이상",
+          "locations": [
+            {
+              "branch": "yeongdo",
+              "no": 46,
+              "unit": "Y3.6",
+              "title": "시설 조작·이상 보고·전화 연결 이상"
+            }
+          ],
+          "changes": [
+            {
+              "item": "교육 내용 1",
+              "asis": "영도점에는 분수·외부 물펌프·정원 조명·관수 시설이 없다. 냉난방은 계절과 고객 쾌적 상태에 따라 관리한다.",
+              "tobe": "매장 조명 위치를 확인하고, 냉난방은 계절과 고객 쾌적 상태에 따라 관리한다.",
+              "asisCites": [
+                [
+                  "yeongdo-doc-space",
+                  "5"
+                ]
+              ],
+              "tobeCites": [
+                [
+                  "yeongdo-doc-space",
+                  "5"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "domoheon-stock-count",
+          "title": "재고조사·수량 인계·파손 기록",
+          "locations": [
+            {
+              "branch": "domoheon",
+              "no": 37,
+              "unit": "D3.4",
+              "title": "재고조사·수량 인계·파손 기록"
+            }
+          ],
+          "changes": [
+            {
+              "item": "교육 내용 1",
+              "asis": "마감 때 분리 보관한 파손 기물의 종류·상태를 확인하고, 당일 발생 내역과 기물명·수량·손실 유형·사유를 대조한다.",
+              "tobe": "마감 때 분리 보관한 파손 기물의 종류·상태를 확인하고, 파손 기물 칠판 기록과 대조한다.",
+              "asisCites": [
+                [
+                  "domoheon-doc-breakage",
+                  "5.1"
+                ],
+                [
+                  "domoheon-doc-breakage",
+                  "5.2"
+                ]
+              ],
+              "tobeCites": [
+                [
+                  "domoheon-doc-breakage",
+                  "5.1"
+                ],
+                [
+                  "domoheon-doc-breakage",
+                  "5.2"
+                ]
+              ]
+            },
+            {
+              "item": "교육 내용 2",
+              "asis": "「기물 파손 기록」 시트에 발생 당일 한 줄씩 입력하고, 상세 사유는 이카운트 적요에 그대로 쓸 수 있게 적는다.",
+              "tobe": "해당 지점 차트의 「잔깨짐」 시트에 파손일·기물명·수량·파손 사유·작성자를 입력한다.",
+              "asisCites": [
+                [
+                  "domoheon-doc-breakage",
+                  "5.3"
+                ]
+              ],
+              "tobeCites": [
+                [
+                  "domoheon-doc-breakage",
+                  "5.3"
+                ]
+              ]
+            },
+            {
+              "item": "교육 내용 3",
+              "asis": "2주 재고실사일에 미입력 행을 모아 이카운트 불량처리하고 입력완료와 입력일을 기록하며, 매니저·점장이 확인한다.",
+              "tobe": "입력 후 같은 파손일의 기록을 재확인하고 기물명·수량을 칠판과 대조한다.",
+              "asisCites": [
+                [
+                  "domoheon-doc-breakage",
+                  "5.4"
+                ],
+                [
+                  "domoheon-doc-breakage",
+                  "5.5"
+                ]
+              ],
+              "tobeCites": [
+                [
+                  "domoheon-doc-breakage",
+                  "5.3",
+                  "p3"
+                ]
+              ]
+            },
+            {
+              "item": "교육 목적 사진",
+              "asis": "0장",
+              "tobe": "1장: 잔깨짐 시트 기록 — 본점 화면 예시 [domoheon-doc-breakage 5.3 사진1]",
+              "asisPhotos": [],
+              "tobePhotos": [
+                {
+                  "cite": [
+                    "domoheon-doc-breakage",
+                    "5.3"
+                  ],
+                  "n": 1,
+                  "caption": "잔깨짐 시트 기록 — 본점 화면 예시",
+                  "wide": false
+                }
+              ]
+            },
+            {
+              "item": "교육 목적",
+              "asis": "기물 파손을 기록하고, 재고실사일에 이카운트 불량처리까지 이어지는 흐름을 안다.",
+              "tobe": "공통 파손 기록 절차에 따라 파손 기물을 확인하고, 지점 차트의 잔깨짐 시트에 기록·대조할 수 있다."
+            },
+            {
+              "item": "기존 수행 확인 문구·근거(현재 화면 체크는 교육 내용 기준)",
+              "asis": "파손 기물을 발생 내역과 대조했다 / 기물 파손 기록 시트에 항목을 입력했다 / 재고실사일 처리 순서를 설명했다",
+              "tobe": "마감 때 분리 보관한 파손 기물의 종류·상태를 확인하고, 파손 기물 칠판 기록과 대조한다. / 해당 지점 차트의 「잔깨짐」 시트에 파손일·기물명·수량·파손 사유·작성자를 입력한다. / 입력 후 같은 파손일의 기록을 재확인하고 기물명·수량을 칠판과 대조한다. / 확인되지 않은 사유는 추정하지 않고, 파손 조각은 맨손으로 만지지 않는다.",
+              "asisCites": [
+                [
+                  [
+                    "domoheon-doc-breakage",
+                    "5.2"
+                  ]
+                ],
+                [
+                  [
+                    "domoheon-doc-breakage",
+                    "5.3"
+                  ]
+                ],
+                [
+                  [
+                    "domoheon-doc-breakage",
+                    "5.4"
+                  ]
+                ]
+              ],
+              "tobeCites": [
+                [
+                  [
+                    "domoheon-doc-breakage",
+                    "5.1"
+                  ],
+                  [
+                    "domoheon-doc-breakage",
+                    "5.2"
+                  ]
+                ],
+                [
+                  [
+                    "domoheon-doc-breakage",
+                    "5.3"
+                  ]
+                ],
+                [
+                  [
+                    "domoheon-doc-breakage",
+                    "5.3",
+                    "p3"
+                  ]
+                ],
+                [
+                  [
+                    "domoheon-doc-breakage",
+                    "6"
+                  ]
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "yeongdo-material-tea",
+          "title": "냉침티 3종 제조",
+          "locations": [
+            {
+              "branch": "yeongdo",
+              "no": 31,
+              "unit": "Y3.2",
+              "title": "냉침티 3종 제조"
+            }
+          ],
+          "changes": [
+            {
+              "item": "교육 목록",
+              "asis": "Y3.2 냉침티 3종 제조",
+              "tobe": "영도점 운영 종료로 교육 목록·진행률에서 제외. 같은 ID의 기존 체크·완료·재확인·일정은 보존."
+            }
+          ]
+        }
+      ],
+      "removed": [],
+      "rules": [
+        "서비스 코드 변경: onboarding.KP_MOVES에 7개 교육 이력 보존·변경 문항 재확인 정책 추가. DB 저장 스키마·로그인·권한 변경 없음.",
+        "빌드 코드 변경: 다른 교육으로 이동하지 않는 운영 종료 세션도 retiredSteps에 보관. 기존 redirect 동작 유지.",
+        "기존 테스트 변경: 8단계 보존 검사의 교육 ID 집합에 승인된 운영 종료 이력도 포함. 활성 목록 제외·보존·사진·재확인 회귀 검사 추가.",
+        "미리보기 검수에서 라벨 교육 목적에 남은 공용 템플릿 표현을 스티커 필수 정보 기재로 함께 정합화."
+      ],
+      "checks": [
+        {
+          "id": "marine-pos",
+          "previousCount": 3,
+          "currentCount": 3,
+          "retained": [
+            1,
+            3
+          ],
+          "reconfirm": [
+            2
+          ],
+          "note": "이전 체크·완료·확인자·시각·지점·재확인 이력을 보관. 변경 문항은 미체크, 기존 완료/확인요청은 진행 중으로 전환. 일정·평가 결과는 유지."
+        },
+        {
+          "id": "yeongdo-op-parttime",
+          "previousCount": 4,
+          "currentCount": 4,
+          "retained": [
+            2,
+            3
+          ],
+          "reconfirm": [
+            1,
+            4
+          ],
+          "note": "이전 체크·완료·확인자·시각·지점·재확인 이력을 보관. 변경 문항은 미체크, 기존 완료/확인요청은 진행 중으로 전환. 일정·평가 결과는 유지."
+        },
+        {
+          "id": "yeongdo-materials-common",
+          "previousCount": 4,
+          "currentCount": 4,
+          "retained": [
+            3,
+            4
+          ],
+          "reconfirm": [
+            1,
+            2
+          ],
+          "note": "이전 체크·완료·확인자·시각·지점·재확인 이력을 보관. 변경 문항은 미체크, 기존 완료/확인요청은 진행 중으로 전환. 일정·평가 결과는 유지."
+        },
+        {
+          "id": "yeongdo-materials-label",
+          "previousCount": 2,
+          "currentCount": 2,
+          "retained": [
+            2
+          ],
+          "reconfirm": [
+            1
+          ],
+          "note": "이전 체크·완료·확인자·시각·지점·재확인 이력을 보관. 변경 문항은 미체크, 기존 완료/확인요청은 진행 중으로 전환. 일정·평가 결과는 유지."
+        },
+        {
+          "id": "yeongdo-material-cooltime",
+          "previousCount": 2,
+          "currentCount": 2,
+          "retained": [],
+          "reconfirm": [
+            1,
+            2
+          ],
+          "note": "이전 체크·완료·확인자·시각·지점·재확인 이력을 보관. 변경 문항은 미체크, 기존 완료/확인요청은 진행 중으로 전환. 일정·평가 결과는 유지."
+        },
+        {
+          "id": "yeongdo-material-matcha",
+          "previousCount": 1,
+          "currentCount": 1,
+          "retained": [],
+          "reconfirm": [
+            1
+          ],
+          "note": "이전 체크·완료·확인자·시각·지점·재확인 이력을 보관. 변경 문항은 미체크, 기존 완료/확인요청은 진행 중으로 전환. 일정·평가 결과는 유지."
+        },
+        {
+          "id": "domoheon-stock-count",
+          "previousCount": 4,
+          "currentCount": 4,
+          "retained": [
+            4
+          ],
+          "reconfirm": [
+            1,
+            2,
+            3
+          ],
+          "note": "이전 체크·완료·확인자·시각·지점·재확인 이력을 보관. 변경 문항은 미체크, 기존 완료/확인요청은 진행 중으로 전환. 일정·평가 결과는 유지."
+        }
+      ],
+      "skipped": [
+        {
+          "id": "yeongdo-material-tea",
+          "note": "운영 종료. LMS 교육 내용은 이력 조회용 스냅샷만 남기고 새 기준에 연결하지 않음."
+        },
+        {
+          "id": "yeongdo-doc-open",
+          "note": "새 원본의 바 재료 배치 사진·본문에는 쑥차·호박차·어텀브리즈 이름이 남아 있음. 원본은 그대로 반영하되 냉침티 제조 교육은 사용자 지시대로 종료. 원본 문서 자체는 수정하지 않음."
+        }
+      ],
+      "validation": {
+        "sourceIndex": "드라이브 원본으로 135개 문서 ID·2177절 재생성",
+        "build": "v1_build.py 통과",
+        "pythonTests": "166개 통과",
+        "javascriptTests": "87개 통과",
+        "historyAudit": {
+          "baselineCommit": "f2a85b8",
+          "records": 375,
+          "unchanged": 368,
+          "reconfirmationLessons": [
+            "domoheon-stock-count",
+            "marine-pos",
+            "yeongdo-material-cooltime",
+            "yeongdo-material-matcha",
+            "yeongdo-materials-common",
+            "yeongdo-materials-label",
+            "yeongdo-op-parttime"
+          ],
+          "reconfirmationChecks": 12,
+          "plansPreserved": 378,
+          "evaluationResultsPreserved": true,
+          "retiredTeaRecordPreserved": true,
+          "idempotent": true,
+          "liveDatabaseAccess": false
+        },
+        "structure": "8단계·1.3·역할·필터·일정 유지. 승인된 영도 냉침티 교육만 제외.",
+        "counts": {
+          "oncheon": 103,
+          "marine": 98,
+          "yeongdo": 100,
+          "domoheon": 92
+        },
+        "preview": "로컬 미리보기에서 영도 100개·8단계·OP 사진 8장·오전 제조 본문·설탕시럽 6.5·도모헌 공통 파손 원본 링크 확인."
+      }
+    },
+    {
       "id": "2026-12-02-alpha-early-service-training",
       "at": "2026-12-02T09:26:48+09:00",
       "approvedBy": "채수민",

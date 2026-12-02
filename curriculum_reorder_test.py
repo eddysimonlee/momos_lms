@@ -28,7 +28,8 @@ class EightStageTests(unittest.TestCase):
                 ids = [s['id'] for s in steps]
                 self.assertEqual(len(ids), len(set(ids)))
                 old_ids = {x['id'] for x in self.log['curriculum'] if x['branch'] == branch and x['asis']}
-                self.assertTrue(old_ids <= set(ids))
+                # 운영 종료를 승인한 교육은 활성 목록에서 제외해도 같은 ID의 이력을 보존한다.
+                self.assertTrue(old_ids <= set(ids) | set(course.get('retiredSteps', {})))
                 self.assertTrue(all(s['lessonStatus'] != 'planned' for s in steps))
                 position = {s['id']: u['stage']['order'] for u in course['units'] for s in u['steps']}
                 for ident, stage in [('making-test', 5), ('brewing-test', 6), ('esp-test', 7)]:
@@ -199,6 +200,104 @@ class EightStageTests(unittest.TestCase):
             old['tests'][ident]['attempts'] = [dict(result='pass', date='2026-09-01', by='retired-user')]
         saved = copy.deepcopy(old)
         self.assertEqual(ob.fit(old), saved)
+
+    def test_drive_sync_changes_only_approved_checks_and_keeps_history_and_saved_plans(self):
+        expected = {
+            'marine-pos': [0, None, 2],
+            'yeongdo-op-parttime': [None, 1, 2, None],
+            'yeongdo-materials-common': [None, None, 2, 3],
+            'yeongdo-materials-label': [None, 1],
+            'yeongdo-material-cooltime': [None, None],
+            'yeongdo-material-matcha': [None],
+            'domoheon-stock-count': [None, None, None, 3],
+        }
+        for status in ('ready', 'practice', 'review', 'done'):
+            learner = ob.fit(ob.blank('2026-01-01'))
+            learner['tests']['espresso']['attempts'] = [dict(result='pass', date='2026-06-01', by='retired-checker')]
+            for ident, order in expected.items():
+                record = learner['records'][ident]
+                marker = 'kp-2026-12-02-drive-sync-' + ident
+                record['kpMoves'] = [m[0] for m in ob._check_moves(ident) if m[0] != marker]
+                n = len(order)
+                record.update(status=status, teacher=[True]*n, self=[False]*n,
+                              teacherBy=['retired-checker']*n, teacherName=['퇴사한 교육자']*n,
+                              teacherAt=['2026-11-30']*n, teacherBranch=['yeongdo']*n,
+                              teacherWhen=['2026-11-30T09:00:00+09:00']*n,
+                              done='2026-11-30', completedBy='retired-checker', completedBranch='yeongdo',
+                              request='2026-11-29', memo='보존 메모', feedback='보존 피드백',
+                              history=[dict(event='previous-reconfirmation', done='2026-11-01')])
+                learner['planDates'][ident] = dict(start='2026-01-01', end='2026-02-01', edited=True)
+            before = copy.deepcopy(learner)
+            ob.fit(learner)
+            for ident, order in expected.items():
+                current, old = learner['records'][ident], before['records'][ident]
+                self.assertEqual(current['teacher'], [i is not None for i in order])
+                for field in ('teacherBy', 'teacherName', 'teacherAt', 'teacherWhen', 'teacherBranch'):
+                    self.assertEqual(current[field], [old[field][i] if i is not None else None for i in order])
+                self.assertEqual(current['status'], 'practice' if status in ('review', 'done') else status)
+                archive = current['history'][-1]
+                for field in ('teacher', 'teacherBy', 'teacherName', 'teacherAt', 'teacherWhen', 'teacherBranch',
+                              'completedBy', 'completedBranch', 'done', 'memo', 'feedback'):
+                    self.assertEqual(archive[field], old[field])
+                self.assertEqual(current['history'][:-1], old['history'])
+                self.assertEqual(current['memo'], old['memo'])
+                self.assertEqual(current['feedback'], old['feedback'])
+            self.assertEqual(learner['planDates'], before['planDates'])
+            self.assertEqual(learner['tests'], before['tests'])
+            for ident in set(before['records']) - set(expected):
+                self.assertEqual(learner['records'][ident], before['records'][ident])
+            once = copy.deepcopy(learner)
+            self.assertEqual(ob.fit(json.loads(json.dumps(learner))), once)
+        fresh = ob.fit(ob.blank('2026-12-02'))
+        for ident in expected:
+            self.assertFalse(any(fresh['records'][ident]['teacher']))
+            self.assertEqual(fresh['records'][ident]['history'], [])
+
+    def test_retired_yeongdo_tea_keeps_original_id_record_and_schedule_outside_active_scope(self):
+        ident = 'yeongdo-material-tea'
+        local = self.content['branches']['yeongdo']
+        self.assertNotIn(ident, [s['id'] for u in local['units'] for s in u['steps']])
+        self.assertNotIn(ident, ob.branch_steps('yeongdo'))
+        self.assertEqual(local['retiredSteps'][ident]['title'], '냉침티 3종 제조')
+        self.assertNotIn(ident, local.get('redirects', {}))
+        self.assertTrue(ob.STEPS[ident]['archived'])
+        learner = ob.fit(ob.blank('2026-01-01'))
+        learner['records'][ident].update(status='done', teacher=[True], teacherBy=['retired-checker'],
+            teacherName=['퇴사한 교육자'], teacherAt=['2026-11-30'], teacherBranch=['yeongdo'],
+            done='2026-11-30', completedBy='retired-checker', completedBranch='yeongdo',
+            history=[dict(event='previous-reconfirmation', done='2026-11-01')])
+        learner['planDates'][ident] = dict(start='2026-01-01', end='2026-02-01', edited=True)
+        before = copy.deepcopy(learner)
+        self.assertEqual(ob.fit(learner), before)
+        self.assertEqual(ob.fit(json.loads(json.dumps(learner))), before)
+
+    def test_synced_source_ranges_photos_and_common_breakage_keep_branch_boundaries(self):
+        y, d = self.content['branches']['yeongdo'], self.content['branches']['domoheon']
+        steps = {s['id']: s for u in y['units'] for s in u['steps']}
+        opening = steps['yeongdo-op-parttime']
+        self.assertNotIn('베이스', opening['keyPoints'][0]['text'])
+        self.assertIn('베이스 제조', opening['keyPoints'][3]['text'])
+        self.assertEqual(len(opening['photos']), 8)
+        self.assertTrue(all(y['photos'][p]['cite'].startswith('yeongdo-doc-open|') for p in opening['photos']))
+        self.assertEqual(len(steps['yeongdo-space-walk']['photos']), 7)  # 공간 1 + 정수기 1 + 조명 5
+        self.assertNotIn('yeongdo-doc-round|바 내부 반납 수납장 층별 용도', y['sections'])
+        self.assertIn('NIIMBOT', ob._DRIVE_SYNC_20261202_MOVES['yeongdo-materials-label'][3]['previousChecks'][0])
+        self.assertNotIn('NIIMBOT', steps['yeongdo-materials-label']['keyPoints'][0]['text'])
+        self.assertNotIn('템플릿', steps['yeongdo-materials-label']['purpose'])
+        self.assertIn('라벨 스티커', steps['yeongdo-materials-label']['purpose'])
+        syrup = y['sections'][steps['yeongdo-materials-label']['keyPoints'][1]['cites'][0]]
+        self.assertEqual(syrup['title'], '일반 설탕시럽 소분')
+        self.assertEqual(syrup['no'], '6.5')
+        for no, amount in [('6.2', '9배치'), ('6.3', '3배치'), ('6.4', '2배치')]:
+            table = y['sections']['yeongdo-doc-materials|' + no]['tables'][0]
+            self.assertIn(amount, table['rows'][1][1])
+        common = d['documents']['domoheon-doc-breakage']
+        self.assertEqual(common['folder'], '매장사업부 공통/근무조별 운영')
+        self.assertEqual(common['file'], '잔·접시_파손_기록_절차_SOP_261201_공통.docx')
+        domo = next(s for u in d['units'] for s in u['steps'] if s['id'] == 'domoheon-stock-count')
+        self.assertEqual(len(domo['keyPoints']), 4)
+        self.assertFalse(any('2주' in p['text'] or '이카운트' in p['text'] for p in domo['keyPoints']))
+        self.assertIn('잔깨짐', domo['keyPoints'][1]['text'])
 
 
 if __name__ == '__main__':
