@@ -299,6 +299,151 @@ class EightStageTests(unittest.TestCase):
         self.assertFalse(any('2주' in p['text'] or '이카운트' in p['text'] for p in domo['keyPoints']))
         self.assertIn('잔깨짐', domo['keyPoints'][1]['text'])
 
+    def test_new_common_documents_have_one_shared_lesson_per_branch_in_approved_stages(self):
+        expected = {'workly-attendance': 1, 'brewing-practice-log': 6, 'espresso-practice-log': 7}
+        counts = {'oncheon': 106, 'marine': 101, 'yeongdo': 105, 'domoheon': 95}
+        for branch, course in [('oncheon', self.content), *self.content['branches'].items()]:
+            steps = [s for u in course['units'] for s in u['steps']]
+            self.assertEqual(len(steps), counts[branch])
+            for ident, stage in expected.items():
+                places = [u for u in course['units'] if any(s['id'] == ident for s in u['steps'])]
+                self.assertEqual(len(places), 1)
+                unit = places[0]
+                self.assertEqual(unit['stage']['order'], stage)
+                suffix = {'workly-attendance': '1.1', 'brewing-practice-log': '6.2',
+                          'espresso-practice-log': '7.1' if branch == 'domoheon' else '7.2'}[ident]
+                self.assertTrue(unit['no'].endswith(suffix))
+                step = next(s for s in steps if s['id'] == ident)
+                self.assertEqual(len(step['keyPoints']), 6)
+                self.assertNotEqual(step['lessonStatus'], 'planned')
+                self.assertIn(ident, ob.branch_steps(branch))
+
+    def test_new_common_lessons_leave_every_old_record_and_evaluation_unchanged(self):
+        new_ids = ['workly-attendance', 'brewing-practice-log', 'espresso-practice-log']
+        learner = ob.fit(ob.blank('2026-01-01'))
+        for ident in new_ids:
+            learner['records'].pop(ident)
+            learner['planDates'].pop(ident)
+        for record in learner['records'].values():
+            n = len(record['teacher'])
+            record.update(status='done', teacher=[True]*n, teacherBy=['retired-checker']*n,
+                          teacherName=['퇴사한 교육자']*n, teacherAt=['2026-11-30']*n, teacherBranch=['marine']*n,
+                          completedBy='retired-checker', completedBranch='marine', done='2026-11-30',
+                          history=[dict(event='previous-reconfirmation', done='2026-11-01')])
+        learner['tests']['espresso']['attempts'] = [dict(result='pass', date='2026-05-31', by='retired-checker')]
+        before = copy.deepcopy(learner)
+        ob.fit(learner)
+        for ident, record in before['records'].items():
+            self.assertEqual(learner['records'][ident], record)
+            self.assertEqual(learner['planDates'][ident], before['planDates'][ident])
+        self.assertEqual(learner['tests'], before['tests'])
+        for ident, start, end in [('workly-attendance', '2026-01-01', '2026-01-14'),
+                                  ('brewing-practice-log', '2026-04-01', '2026-04-30'),
+                                  ('espresso-practice-log', '2026-05-01', '2026-05-30')]:
+            self.assertEqual(learner['records'][ident]['status'], 'ready')
+            self.assertEqual(learner['records'][ident]['teacher'], [False]*6)
+            self.assertEqual(learner['records'][ident]['history'], [])
+            self.assertEqual(learner['planDates'][ident]['start'], start)
+            self.assertEqual(learner['planDates'][ident]['end'], end)
+        once = copy.deepcopy(learner)
+        self.assertEqual(ob.fit(json.loads(json.dumps(learner))), once)
+
+    def test_practice_schedule_conflicts_are_notes_and_forms_are_not_separate_checks(self):
+        required = ['근무-일정-및-근태-관리-절차-Workly', '브루잉-연습-운영', '에스프레소-연습-운영',
+                    '브루잉-커피-실험-일지', '에스프레소-실험-일지']
+        for branch, course in [('oncheon', self.content), *self.content['branches'].items()]:
+            for doc in required:
+                self.assertIn(doc, course['documents'])
+            for ident, form in [('brewing-practice-log', '브루잉-커피-실험-일지'),
+                                ('espresso-practice-log', '에스프레소-실험-일지')]:
+                step = next(s for u in course['units'] for s in u['steps'] if s['id'] == ident)
+                self.assertIn('확인 필요', step['note'])
+                self.assertIn('8주', step['note'])
+                self.assertIn('LMS 일정에 자동 적용하지 않습니다', step['note'])
+                self.assertTrue(any(c.startswith(form + '|') for p in step['keyPoints'] for c in p['cites']))
+            workly = next(s for u in course['units'] for s in u['steps'] if s['id'] == 'workly-attendance')
+            self.assertEqual(len(workly['photos']), 9)
+
+    def test_yeongdo_hygiene_details_use_yj505_without_uncertain_dose_in_work_instructions(self):
+        y = self.content['branches']['yeongdo']
+        steps = {s['id']: s for u in y['units'] for s in u['steps']}
+        grease = '영도점-유지방-분해제-사용-절차'
+        for ident, index in [('yeongdo-floor-weekly-tue', 5), ('yeongdo-floor-weekly-thu', 3), ('yeongdo-floor-weekly-sat', 2)]:
+            step = steps[ident]
+            self.assertEqual(step['photos'], [])
+            self.assertTrue(all(c.startswith('yeongdo-doc-weekly|') for c in step['keyPoints'][index]['cites']))
+            self.assertIn('3.6', step['note'])
+        step = steps['yeongdo-grease-treatment']
+        self.assertEqual(len(step['photos']), 4)
+        self.assertIn('YJ-505', step['note'])
+        self.assertIn('확인 필요', step['note'])
+        sections = [y['sections'][c] for kp in step['keyPoints'] for c in kp['cites']]
+        text = json.dumps(sections, ensure_ascii=False)
+        self.assertIn('YJ-505', text)
+        self.assertNotIn('유한락스', text)
+        self.assertNotIn('약 80%', text)
+        self.assertNotIn('2~4L', text)
+        self.assertEqual(steps['yeongdo-floor-weekly-wed']['photos'], [])
+        self.assertEqual(len(steps['yeongdo-septic-cleaning']['photos']), 12)
+        self.assertTrue(all(y['photos'][p]['cite'].startswith('영도점-정화조-청소-작업-절차|')
+                            for p in steps['yeongdo-septic-cleaning']['photos']))
+        for branch, course in [('oncheon', self.content), ('marine', self.content['branches']['marine']),
+                               ('domoheon', self.content['branches']['domoheon'])]:
+            self.assertNotIn(grease, course['documents'])
+
+    def test_yeongdo_facility_hygiene_has_independent_procedure_checks(self):
+        ids = ['yeongdo-septic-cleaning', 'yeongdo-grease-treatment']
+        counts = dict(zip(ids, [5, 4]))
+        docs = dict(zip(ids, ['영도점-정화조-청소-작업-절차', '영도점-유지방-분해제-사용-절차']))
+        for branch, course in [('oncheon', self.content), *self.content['branches'].items()]:
+            for ident in ids:
+                places = [u for u in course['units'] if any(s['id'] == ident for s in u['steps'])]
+                if branch != 'yeongdo':
+                    self.assertEqual(places, [])
+                    continue
+                self.assertEqual([u['no'] for u in places], ['Y3.6'])
+                self.assertEqual(places[0]['title'], '시설·장비 관리·이상 보고')
+                step = next(s for s in places[0]['steps'] if s['id'] == ident)
+                self.assertEqual(len(step['keyPoints']), counts[ident])
+                self.assertEqual(len(ob.STEPS[ident]['checks']), counts[ident])
+                for index, kp in enumerate(step['keyPoints'], 1):
+                    self.assertTrue(all(c.startswith(docs[ident] + '|') for c in kp['cites']))
+                    procedure_sections = [c.split('|')[1].split('#')[0] for c in kp['cites']
+                                          if c.split('|')[1].startswith('5.')]
+                    self.assertEqual(procedure_sections, [f'5.{index}'])
+                covered = {c.split('|')[1].split('#')[0] for kp in step['keyPoints'] for c in kp['cites']}
+                self.assertTrue({'3', '4', '6'} <= covered)
+                if ident == 'yeongdo-septic-cleaning':
+                    self.assertIn('5', covered)  # 부품 분리·재조립 순서 개요 보존
+                self.assertNotIn(ident, ob.KP_MOVES)
+
+    def test_new_yeongdo_facility_lessons_preserve_old_completion_and_saved_history(self):
+        ids = ['yeongdo-septic-cleaning', 'yeongdo-grease-treatment']
+        learner = ob.fit(ob.blank('2026-01-01'))
+        for ident in ids:
+            learner['records'].pop(ident)
+            learner['planDates'].pop(ident)
+        for record in learner['records'].values():
+            n = len(record['teacher'])
+            record.update(status='done', teacher=[True]*n, teacherBy=['retired-checker']*n,
+                          teacherName=['퇴사한 확인자']*n, teacherAt=['2026-12-01']*n,
+                          teacherBranch=['yeongdo']*n, done='2026-12-01', completedBy='retired-checker',
+                          completedBranch='yeongdo', history=[dict(event='previous-reconfirmation')])
+        learner['tests']['espresso']['attempts'] = [dict(result='pass', date='2026-05-31')]
+        before = copy.deepcopy(learner)
+        ob.fit(learner)
+        for ident, record in before['records'].items():
+            self.assertEqual(learner['records'][ident], record)
+        for ident, dates in before['planDates'].items():
+            self.assertEqual(learner['planDates'][ident], dates)
+        self.assertEqual(learner['tests'], before['tests'])
+        for ident in ids:
+            self.assertEqual(learner['records'][ident]['status'], 'ready')
+            expected_count = 5 if ident == 'yeongdo-septic-cleaning' else 4
+            self.assertEqual(learner['records'][ident]['teacher'], [False]*expected_count)
+            self.assertEqual(learner['records'][ident]['history'], [])
+        self.assertEqual(ob.fit(copy.deepcopy(learner)), learner)
+
 
 if __name__ == '__main__':
     unittest.main()

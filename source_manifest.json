@@ -104,6 +104,42 @@
       "folderKey": "QDIwMDEwMDAwMDA1NDg5MDN8MzQ3MjYxMzc0MTk4OTEyNzQzM3xEfDA"
     },
     {
+      "id": "에스프레소-연습-운영",
+      "folder": "매장사업부 공통/교육·평가",
+      "file": "에스프레소_연습_운영_SOP_261105.docx",
+      "revised": "2026-11-05",
+      "sha1": "767ffbdcaf48d406540cb324d155286033ecce15",
+      "folderKey": "QDIwMDEwMDAwMDA1NDg5MDN8MzQ3MjYxMzc0MTk4OTEyNzQzM3xEfDA",
+      "basis": "드라이브 전수 대조 2026-12-02T02:45:46+00:00 · 채수민 신규 배치안 및 적용 지점·목표 일정·YJ-505 기준 승인 2026-12-02"
+    },
+    {
+      "id": "브루잉-연습-운영",
+      "folder": "매장사업부 공통/교육·평가",
+      "file": "브루잉_연습_운영_SOP_261105.docx",
+      "revised": "2026-11-05",
+      "sha1": "2f60783547a0b0fa7c8413ece6a35593b9954162",
+      "folderKey": "QDIwMDEwMDAwMDA1NDg5MDN8MzQ3MjYxMzc0MTk4OTEyNzQzM3xEfDA",
+      "basis": "드라이브 전수 대조 2026-12-02T02:45:46+00:00 · 채수민 신규 배치안 및 적용 지점·목표 일정·YJ-505 기준 승인 2026-12-02"
+    },
+    {
+      "id": "브루잉-커피-실험-일지",
+      "folder": "매장사업부 공통/교육·평가",
+      "file": "브루잉_커피_실험_일지_FRM_261105.docx",
+      "revised": "2026-11-05",
+      "sha1": "d4b34b1864e7ba2d349d3e5c29df3e2cc106f539",
+      "folderKey": "QDIwMDEwMDAwMDA1NDg5MDN8MzQ3MjYxMzc0MTk4OTEyNzQzM3xEfDA",
+      "basis": "드라이브 전수 대조 2026-12-02T02:45:46+00:00 · 채수민 신규 배치안 및 적용 지점·목표 일정·YJ-505 기준 승인 2026-12-02"
+    },
+    {
+      "id": "에스프레소-실험-일지",
+      "folder": "매장사업부 공통/교육·평가",
+      "file": "에스프레소_실험_일지_FRM_261105.docx",
+      "revised": "2026-11-05",
+      "sha1": "fe86825826f50b87091ed943c57177d1a5d29bcd",
+      "folderKey": "QDIwMDEwMDAwMDA1NDg5MDN8MzQ3MjYxMzc0MTk4OTEyNzQzM3xEfDA",
+      "basis": "드라이브 전수 대조 2026-12-02T02:45:46+00:00 · 채수민 신규 배치안 및 적용 지점·목표 일정·YJ-505 기준 승인 2026-12-02"
+    },
+    {
       "id": "OP1-출근-및-수질-에스프레소-세팅",
       "folder": "매장사업부 공통/근무조별 운영",
       "file": "오픈조_수질_측정_및_점검_절차_261126_SOP_필수점검.docx",
@@ -977,6 +1013,15 @@
       "aliasOf": "본점-근무-준비-및-위생-정돈-기준"
     },
     {
+      "id": "근무-일정-및-근태-관리-절차-Workly",
+      "folder": "매장사업부 공통/입사·근무 준비",
+      "file": "근무_일정_및_근태_관리_절차(Workly)_SOP_261126.docx",
+      "revised": "2026-11-26",
+      "sha1": "2a4715d2f7f9227e8ceee0936ce7b00a6a19a774",
+      "folderKey": "QDIwMDEwMDAwMDA1NDg5MDN8MzQ3MjYxMzc4NTc2NzYwMTkyOHxEfDA",
+      "basis": "드라이브 전수 대조 2026-12-02T02:45:46+00:00 · 채수민 신규 배치안 및 적용 지점·목표 일정·YJ-505 기준 승인 2026-12-02"
+    },
+    {
       "id": "domoheon-doc-space",
       "folder": "ST-005_도모헌점/입사·근무 준비",
       "file": "도모헌점_매장_공간_및_시설_관리_GUI_261125.docx",
@@ -1228,6 +1273,24 @@
       "sha1": "baedbfe7563035f05bcb6617918c56023293daee",
       "folderKey": "QDIwMDEwMDAwMDA1NDg5MDN8MzQ3MjYxMzgwNTkwODYwMTA5N3xEfDA",
       "basis": "드라이브 sync 2026-11-30T06:54:23Z · 채수민 AS-IS/TO-BE 및 영도 CL1·CL2·CL3/4 분리 승인 2026-12-01"
+    },
+    {
+      "id": "영도점-유지방-분해제-사용-절차",
+      "folder": "ST-004_영도점/근무조별 운영",
+      "file": "영도점_유지방_분해제_사용_절차_SOP_261201_표지통일.docx",
+      "revised": "2026-12-01",
+      "sha1": "8636aca0e41599b3146752d72783666521f0b586",
+      "folderKey": "QDIwMDEwMDAwMDA1NDg5MDN8MzQ3MjYxMzgwNTkwODYwMTA5N3xEfDA",
+      "basis": "드라이브 전수 대조 2026-12-02T02:45:46+00:00 · 채수민 신규 배치안 및 적용 지점·목표 일정·YJ-505 기준 승인 2026-12-02"
+    },
+    {
+      "id": "영도점-정화조-청소-작업-절차",
+      "folder": "ST-004_영도점/근무조별 운영",
+      "file": "영도점_정화조_청소_작업_절차_SOP_261130.docx",
+      "revised": "2026-11-30",
+      "sha1": "a37bb6dfe9aec0314f5cdef4caf3b8b6edc3ab36",
+      "folderKey": "QDIwMDEwMDAwMDA1NDg5MDN8MzQ3MjYxMzgwNTkwODYwMTA5N3xEfDA",
+      "basis": "드라이브 전수 대조 2026-12-02T02:45:46+00:00 · 채수민 신규 배치안 및 적용 지점·목표 일정·YJ-505 기준 승인 2026-12-02"
     }
   ]
 }
