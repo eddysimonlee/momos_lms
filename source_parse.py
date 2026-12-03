@@ -389,11 +389,13 @@ def main():
         else:
             files.append(p)
     docs = [parse(f) for f in files]
+    from v1_build import execution_timing_draft
     for i, (f, d) in enumerate(zip(files, docs)):
         if f in folders:
             d['folder'] = folders[f]  # 기준 폴더 아래 경로(source_manifest 의 folder)
         if i in ids:
             d['id'] = ids[i]
+        d['timingReview'] = execution_timing_draft(d)
     out = {'generated_at': datetime.now(timezone.utc).isoformat(timespec='seconds'), 'documents': docs}
     if a.base:
         # 사람마다 같은 색인: 문서 순서 = source_manifest.json 순서, 색인 시각 = manifest 의 updated(기준 폴더를 맞춘 날)

@@ -112,7 +112,7 @@ class EducationTests(unittest.TestCase):
                     self.assertEqual(old['history'][:-1], before['history'])
                     self.assertEqual(old['status'], 'practice' if status in ('done', 'review') else status)
                     for added, count in [('autocomb-clean', 5), ('yeongdo-cl1-close', 8),
-                                         ('yeongdo-cl2-close', 2), ('yeongdo-cl34-close', 6)]:
+                                         ('yeongdo-cl2-close', 2), ('yeongdo-cl34-close', 7)]:
                         self.assertEqual(learner['records'][added]['teacher'], [False]*count)
                     # 재확인 후 완료 기록은 fit 재실행으로 되돌리지 않는다.
                     old.update(status='done', teacher=[True]*len(order), done='2026-12-01', completedBy='new-checker')

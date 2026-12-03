@@ -995,6 +995,180 @@ for _ident, _migration in _DRIVE_SYNC_20261202_MOVES.items():
         KP_MOVES[_ident] = _migration
 
 
+# 2026-12-03 채수민 승인: 실행 시점 분리. 같은 원 문항에서 나뉜 칸은 체크·확인자·시각을 그대로 승계한다.
+_SHIFT_TIMING_20261203_MOVES = {'workly-attendance': ('kp-2026-12-03-shift-timing-workly-attendance',
+                       6,
+                       [0, 1, 2, 2, 3, 4, 5],
+                       {'checkBasis': 'trainer-2026-10-30',
+                        'preserveCompletion': True,
+                        'markNew': True,
+                        'previousTitle': 'Workly 근무 일정·휴무 신청·출퇴근 기록',
+                        'previousChecks': ['Workly에서 휴무를 신청·수정하고 승인·반려 결과를 확인한다.',
+                                           '발행된 근무 일정과 변경 알림을 확인한다.',
+                                           '실제 출근·퇴근 시각을 기록하고 필요한 연장 승인을 요청한다.',
+                                           '배정된 Workly 체크리스트를 실제로 확인한 뒤 완료 상태를 저장한다.',
+                                           '근무 기록을 실제 근로 시각과 대조하고 오류가 있으면 수정 요청과 처리 결과를 확인한다.',
+                                           '앱 실행이나 출퇴근·휴무 신청에 문제가 생기면 안내된 절차로 확인하고 해결되지 않으면 점장에게 문의한다.'],
+                        'checkMetadata': ['teacherBranch'],
+                        'completionMetadata': ['completedBranch']}),
+ 'water-filter': ('kp-2026-12-03-shift-timing-water-filter',
+                  4,
+                  [0, 0, 1, 2, 3],
+                  {'checkBasis': 'trainer-2026-10-30',
+                   'preserveCompletion': True,
+                   'markNew': True,
+                   'previousTitle': '정수기 관리·필터 교체',
+                   'previousChecks': ['각 지점의 정수기 설치 위치를 확인한다. OP는 물받침대·외관·출수구의 오염과 물 고임을 확인하고, CL은 하부 물받침대를 '
+                                      '세제로 씻어 완전히 말린 뒤 제자리에 둔다.',
+                                      '필터는 6개월에 한 번 QA팀이 점검 후 교체한다. 교체 메시지가 뜨면 지점명·정수기 위치와 메시지를 NAVER WORKS에 '
+                                      '공유하고 QA 담당자를 태그한다. 직원이 임의로 분해·교체하지 않는다.',
+                                      '교체는 QA팀이 한다: 교체 모드 진입 → 도어 열고 기존 필터 분리 → 필터 룸 물기 제거 → 좌측 PRE·우측 PLUS '
+                                      '장착 → 자동 세척 약 15분. PRE·PLUS 위치가 바뀌면 고장 위험이 있다.',
+                                      '출수 이상·악취·누수를 발견하면 바로 OP1에게 보고하고, OP1이 관리자에게 전달해 QA팀 조치를 요청한다.'],
+                   'checkMetadata': ['teacherBranch'],
+                   'completionMetadata': ['completedBranch']}),
+ 'marine-op3-role': ('kp-2026-12-03-shift-timing-marine-op3-role',
+                     3,
+                     [0, 1, 1, 2],
+                     {'checkBasis': 'trainer-2026-10-30',
+                      'preserveCompletion': True,
+                      'markNew': True,
+                      'previousTitle': 'OP3~OP7 포지션 투입',
+                      'previousChecks': ['OP3는 브루잉 포지션을 맡고 시향돔을 진열한다.',
+                                         'OP4는 픽업 포지션을 맡고, 퇴근 전 매일우유·락토프리·저지방 우유·생크림 재고를 사진으로 찍어 「[바리스타팀] '
+                                         '마린시티점」 방에 공유한다.',
+                                         'OP5는 메이킹, OP6은 빵 포지션, OP7은 홀케어와 리테일을 맡는다. 상세 업무는 포지션별 문서를 따른다.'],
+                      'checkMetadata': ['teacherBranch'],
+                      'completionMetadata': ['completedBranch']}),
+ 'marine-esp-shift': ('kp-2026-12-03-shift-timing-marine-esp-shift',
+                      4,
+                      [0, 1, 2, 3, 3],
+                      {'checkBasis': 'trainer-2026-10-30',
+                       'preserveCompletion': True,
+                       'markNew': True,
+                       'previousTitle': '오픈 세팅·Daily Chart / 인계·칼리브레이션 / 마감',
+                       'previousChecks': ['출근 직후 배수와 준비 업무를 병행하고, 준비를 마친 뒤 수질 측정을 시작한다.',
+                                          '원수·정수의 TDS와 KH·GH를 측정·계산해 기록하고, 실패하면 다시 측정한다.',
+                                          '수질 기록과 직전 날짜 세팅 데이터를 참고해 당일 에스프레소를 세팅한다.',
+                                          'OP1은 에스프레소를 세팅해 「[바리스타팀] Daily Chart」(DCS)에 기록하고, CL1은 교대 때 추출 '
+                                          '상태를 인계받는다.'],
+                       'checkMetadata': ['teacherBranch'],
+                       'completionMetadata': ['completedBranch']}),
+ 'yeongdo-op-parttime': ('kp-2026-12-03-shift-timing-yeongdo-op-parttime',
+                         4,
+                         [0, 1, 2, 3, 3],
+                         {'checkBasis': 'trainer-2026-10-30',
+                          'preserveCompletion': True,
+                          'markNew': True,
+                          'previousTitle': 'OP 파트타이머 영업 전 준비·오전 업무·퇴근 전',
+                          'previousChecks': ['OP 파트타이머는 07:00~13:00 1명이 근무하며, 영업 전에 식기세척기·시설, 매장 라운딩, 얼음·잔, '
+                                             '바 재료, 저울, 행주를 준비한다.',
+                                             '행주는 종류별 수량과 배치 위치 기준에 맞춰 놓는다.',
+                                             '주말에는 08:00~09:00 미들 근무자 출근 전까지 기본 업무와 함께 픽업을 보조한다.',
+                                             '베이스 제조·세탁·베이커리 정리·맛사탕 1배치 제조는 영업 중에 하고, 13:00 퇴근 전 완료 여부를 메인 '
+                                             '바리스타에게 보고하며 미완료 업무는 인계한다.'],
+                          'checkMetadata': ['teacherBranch'],
+                          'completionMetadata': ['completedBranch']}),
+ 'yeongdo-md-start': ('kp-2026-12-03-shift-timing-yeongdo-md-start',
+                      5,
+                      [0, 1, 2, 3, 3, 4],
+                      {'checkBasis': 'trainer-2026-10-30',
+                       'preserveCompletion': True,
+                       'markNew': True,
+                       'previousTitle': 'MD 출근 직후 업무와 포지션 인계',
+                       'previousChecks': ['출근하면 「[바리스타팀] 영도점」 전달 사항, OP 요청 물품, 주간 위생 차트를 확인한다.',
+                                          'MD1(09:00)은 화~토 입고 시 발주·입고 수량을 대조하고, 일치하면 전표 사진과 함께 공유한 뒤 전표를 '
+                                          '폐기한다. 일·월은 바로 바에 투입된다.',
+                                          '근무조 교대 때 인계자는 진행 중인 주문·요청·미완료·이상을 전달하고, 인수자는 되짚어 확인한다.',
+                                          '영업 중에는 전달 사항·요청 물품 확인, 주간 위생 업무, 식후 배송 상품 정리를 나누어 한다.',
+                                          '식사 후 바닥·테이블·유리·화장실 등을 공통 라운딩하고, MD 파트타이머는 서비스테이블·화장실·비품·설거지·트레이를 '
+                                          '맡는다.'],
+                       'checkMetadata': ['teacherBranch'],
+                       'completionMetadata': ['completedBranch']}),
+ 'yeongdo-cl34-close': ('kp-2026-12-03-shift-timing-yeongdo-cl34-close',
+                        6,
+                        [0, 2, 1, 1, 3, 4, 5],
+                        {'checkBasis': 'trainer-2026-10-30',
+                         'preserveCompletion': True,
+                         'markNew': True,
+                         'previousTitle': 'CL3·CL4 꽃 관리·브루잉·마감 정돈',
+                         'previousChecks': ['꽃·화분을 관리하고 작업 내용과 상태를 공유한다.',
+                                            '정해진 시간에 브루잉 스테이션을 마감한다.',
+                                            '주말 CL4는 출근 후 바 업무에 투입한다.',
+                                            '테이블·의자를 청소하고 지정된 좌석 배치로 정돈한다.',
+                                            '저울·패드·노트북을 지정된 위치에서 충전한다.',
+                                            '당일 주간 위생 업무를 확인하고 수행한다.'],
+                         'checkMetadata': ['teacherBranch'],
+                         'completionMetadata': ['completedBranch']}),
+ 'domoheon-cl4-close': ('kp-2026-12-03-shift-timing-domoheon-cl4-close',
+                        3,
+                        [1, 0, 1, 2],
+                        {'checkBasis': 'trainer-2026-10-30',
+                         'preserveCompletion': True,
+                         'markNew': True,
+                         'previousTitle': 'CL1·CL4 담당 마감·장비 청소·퇴실 보고',
+                         'previousChecks': ['주문 마감 시점(토 제외 17:30, 토 19:30)부터 마감을 시작하며, 당일 근무표로 매장 운영 마감·정산 '
+                                            '담당과 최종 확인자를 확인한다.',
+                                            '위생업무 → 백바·브루잉 장비 청소 → 배치브루 팟 세척 등 마감 순서를 따르고, 요일별 분리배출 기준을 지킨다.',
+                                            '파손 기록과 전원 종료·문단속을 담당 범위에서 수행하고 미완료 사항을 최종 확인자에게 보고한다.'],
+                         'checkMetadata': ['teacherBranch'],
+                         'completionMetadata': ['completedBranch']}),
+ 'tasting-coffee': ('kp-2026-12-03-shift-timing-tasting-coffee',
+                    4,
+                    [0, 1, 2, 3, 3],
+                    {'checkBasis': 'trainer-2026-10-30',
+                     'preserveCompletion': True,
+                     'markNew': True,
+                     'previousTitle': '시음 커피',
+                     'previousChecks': ['배치브루: EK43 12로 분쇄. HOT 82g·물 1,500mL·완료 후 뜨거운 물 100g 첨수, ICED 90g·물 '
+                                        '1,050mL·얼음 2스쿱으로 칠링.',
+                                        '순서: 물통에 정수물 계량 → 파란 바스켓에 필터 린싱 → 분쇄 원두 투입·카라페 장착 → 전면 다이얼로 잔수를 고르고 '
+                                        '화면의 원두 용량(g) 확인 → 다이얼을 눌러 추출 → 끝나면 스푼으로 저어 농도 균일화 → HOT 첨수 또는 ICED '
+                                        '칠링.',
+                                        '인스턴트: HOT은 따뜻한 물 80mL에 1포. ICED 블랙은 아메리카노 10포를 뜨거운 물 100g에 녹여 찬물 '
+                                        '400g·얼음 10알로 희석.',
+                                        '제공 전 메인바리스타들과 맛을 확인하고, 이상이 있으면 제공을 멈추고 구두 보고한다. 하리오 팟에 보관해 당일만 '
+                                        '제공하고, 마감 때 잔량을 버리고 팟·스푼을 세척한다.'],
+                     'checkMetadata': ['teacherBranch'],
+                     'completionMetadata': ['completedBranch']}),
+ 'marine-tasting': ('kp-2026-12-03-shift-timing-marine-tasting',
+                    3,
+                    [0, 1, 2, 1],
+                    {'checkBasis': 'trainer-2026-10-30',
+                     'preserveCompletion': True,
+                     'markNew': True,
+                     'previousTitle': '시음 커피 요청·확인·보관·제공',
+                     'previousChecks': ['필터커피 시음을 요청하고 수령한 커피의 상태를 확인한다.',
+                                        '시음 커피의 보관·제공 기준을 지킨다.',
+                                        '인스턴트 커피의 온도별 제조 기준과 주의사항을 확인한다.'],
+                     'checkMetadata': ['teacherBranch'],
+                     'completionMetadata': ['completedBranch']}),
+ 'yeongdo-tasting-coffee': ('kp-2026-12-03-shift-timing-yeongdo-tasting-coffee',
+                            4,
+                            [0, 1, 2, 3, 3],
+                            {'checkBasis': 'trainer-2026-10-30',
+                             'preserveCompletion': True,
+                             'markNew': True,
+                             'previousTitle': '시음 커피',
+                             'previousChecks': ['필터커피 시음은 브루잉 근무자에게 추출을 요청하고, 받은 커피의 상태를 확인해 이상이 있으면 제공하지 않고 '
+                                                '보고한다.',
+                                                '시음 잔은 듀라렉스 피카디를 쓰고, 시음 커피는 당일 영업 종료까지 제공한 뒤 남은 것은 모두 버린다.',
+                                                '인스턴트 ICED는 제품별로 10포를 뜨거운 물 100g에 녹여 찬물·얼음으로 희석하고, HOT은 따뜻한 '
+                                                '물 80mL에 1포를 녹인다.',
+                                                '손 위생과 기물 청결을 확인하고, 영업 종료 후 시음 기물은 백바로 옮겨 세척한다.'],
+                             'checkMetadata': ['teacherBranch'],
+                             'completionMetadata': ['completedBranch']})}
+for _ident, _migration in _SHIFT_TIMING_20261203_MOVES.items():
+    if _ident in KP_MOVES:
+        _prior = KP_MOVES[_ident]
+        if len(_prior) < 4:
+            _prior = (*_prior, {})
+            KP_MOVES[_ident] = _prior
+        _prior[3].setdefault('next', []).append(_migration)
+    else:
+        KP_MOVES[_ident] = _migration
+
+
 def _check_moves(ident):
     move = KP_MOVES.get(ident)
     return [move, *(move[3].get('next') or [])] if move and len(move) > 3 else ([move] if move else [])
@@ -1341,7 +1515,7 @@ def fit(learner):
         n = len(s['checks'])
         for move in _check_moves(ident) or [None]:
             if move and len(move) > 3 and move[0] not in (r.get('kpMoves') or []):
-                # 분리 전 기록은 기준 변환보다 먼저 보관한다. 새 문항에는 완료 체크를 승계하지 않는다.
+                # 분리 전 기록을 먼저 보관한다. 승인된 매핑의 같은 번호는 증거를 승계하고 None인 칸만 비운다.
                 if len(r.get('teacher') or []) == move[1] or move[3].get('archiveAnyLength'):
                     previous = copy.deepcopy(r)
                     previous.pop('history', None)
