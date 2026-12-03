@@ -506,3 +506,38 @@ test('previous/next clicks keep route context and do not write check or completi
   assert.equal(renders, 2);
   assert.equal(api.prevOf(api.steps()[2]).id, 'first');
 });
+
+
+test('lesson and print views ignore stale supplementary notes while preserving source text and checks', () => {
+  const lesson = {id: 'note-fixture', title: '교육 제목', purpose: '정상 교육 목적',
+    note: 'REMOVED-SUPPLEMENTARY-NOTE', copy: [], photos: [], checks: ['정상 체크'],
+    keyPoints: [{text: '정상 체크', cites: ['doc|5.1']}], refDocs: []};
+  const unit = {no: 'O1.4', title: '업무 자료', stage: {order: 1, title: '입문'}, steps: [lesson]};
+  const content = {units: [unit], photos: {}, sections: {'doc|5.1': {
+    doc: 'doc', no: '5.1', title: '원본 절', paragraphs: ['정상 원본 본문'],
+    tables: [{header: ['구분'], rows: [['정상 원본 표']]}]}}, documents: {doc: {title: '원본 문서', file: '원본.docx'}}};
+  const context = vm.createContext({content, STATUS: {ready: '시작 전'},
+    cloud: {target: 'learner', user: {id: 'trainer'}}, rqe: null, busy: false,
+    planned: () => false, record: () => ({status: 'ready', teacher: [false]}),
+    role: () => 'staff', mayConfirm: () => true, checkItems: s => s.keyPoints,
+    unitOf: () => unit, stepIndex: () => 0, learnerBar: () => '', toolGuideHTML: () => '',
+    enrolNotice: () => '<div class="v1-note warn">교육 기록 연결 안내</div>',
+    stepActions: (s, actions) => actions || '', driveText: (drive, text) => text, dateLabel: x => x});
+  const escapeLine = source.split('\n').find(line => line.trimStart().startsWith('const esc ='));
+  const printStart = source.indexOf('  function printView(');
+  vm.runInContext(escapeLine + '\n' +
+    source.slice(source.indexOf('  function stepView('), source.indexOf('  function bind(')) +
+    source.slice(printStart, source.indexOf('\n  // 모바일:', printStart)) +
+    ';globalThis.views={detail:stepView,print:printView};', context);
+  const detail = context.views.detail(lesson), printed = context.views.print(lesson);
+  for (const html of [detail, printed]) {
+    assert.ok(!html.includes(lesson.note));
+    assert.ok(html.includes(lesson.purpose));
+    assert.ok(html.includes('정상 체크'));
+  }
+  assert.ok(detail.includes('정상 원본 본문'));
+  assert.ok(detail.includes('정상 원본 표'));
+  assert.match(detail, /data-mark="0"/);
+  assert.ok(detail.includes('교육 기록 연결 안내'));
+  assert.ok(!printed.includes('p-note'));
+});

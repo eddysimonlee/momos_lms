@@ -3,6 +3,7 @@ import copy
 import json
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import onboarding as ob
 
@@ -84,9 +85,12 @@ class EightStageTests(unittest.TestCase):
             course = self.content if branch == 'oncheon' else self.content['branches'][branch]
             steps = {s['id']: s for u in course['units'] for s in u['steps']}
             ident = 'stock-ecount' if branch == 'oncheon' else ('marine-ecount' if branch == 'marine' else branch + '-stock-ecount')
-            self.assertIn(actor, steps[ident]['note'])
-            for label in ('수행자:', '확인자:', '관리자:'):
-                self.assertIn(label, steps[ident]['note'])
+            overview = next(u for u in course['units'] if u['no'].endswith('2.1'))
+            self.assertIn(actor, overview['summary'])
+            unit = next(u for u in course['units'] if any(s['id'] == ident for s in u['steps']))
+            self.assertEqual(unit['stage']['order'], 8)
+            for label in ('수행자', '확인자', '관리자'):
+                self.assertIn(label, unit['summary'])
         y = self.content['branches']['yeongdo']
         self.assertNotIn('yeongdo-doc-md|5.3.2', y['sections'])
         self.assertFalse(any('전수조사' in p['text'] for u in y['units'] for s in u['steps'] for p in s['keyPoints']))
@@ -351,7 +355,7 @@ class EightStageTests(unittest.TestCase):
         once = copy.deepcopy(learner)
         self.assertEqual(ob.fit(json.loads(json.dumps(learner))), once)
 
-    def test_practice_schedule_conflicts_are_notes_and_forms_are_not_separate_checks(self):
+    def test_practice_forms_and_approved_onboarding_targets_are_preserved(self):
         required = ['근무-일정-및-근태-관리-절차-Workly', '브루잉-연습-운영', '에스프레소-연습-운영',
                     '브루잉-커피-실험-일지', '에스프레소-실험-일지']
         for branch, course in [('oncheon', self.content), *self.content['branches'].items()]:
@@ -360,9 +364,9 @@ class EightStageTests(unittest.TestCase):
             for ident, form in [('brewing-practice-log', '브루잉-커피-실험-일지'),
                                 ('espresso-practice-log', '에스프레소-실험-일지')]:
                 step = next(s for u in course['units'] for s in u['steps'] if s['id'] == ident)
-                self.assertIn('확인 필요', step['note'])
-                self.assertIn('8주', step['note'])
-                self.assertIn('LMS 일정에 자동 적용하지 않습니다', step['note'])
+                self.assertNotIn('note', step)
+                cfg = self.config if branch == 'oncheon' else self.config['branches'][branch]
+                self.assertEqual([s['targetMonth'] for s in cfg['stages']], [2, 2, 2, 2, 3, 4, 5, 6])
                 self.assertTrue(any(c.startswith(form + '|') for p in step['keyPoints'] for c in p['cites']))
             workly = next(s for u in course['units'] for s in u['steps'] if s['id'] == 'workly-attendance')
             self.assertEqual(len(workly['photos']), 9)
@@ -375,11 +379,11 @@ class EightStageTests(unittest.TestCase):
             step = steps[ident]
             self.assertEqual(step['photos'], [])
             self.assertTrue(all(c.startswith('yeongdo-doc-weekly|') for c in step['keyPoints'][index]['cites']))
-            self.assertIn('3.6', step['note'])
+            self.assertNotIn('note', step)
         step = steps['yeongdo-grease-treatment']
         self.assertEqual(len(step['photos']), 4)
-        self.assertIn('YJ-505', step['note'])
-        self.assertIn('확인 필요', step['note'])
+        self.assertNotIn('note', step)
+        self.assertIn('YJ-505', step['keyPoints'][0]['text'])
         sections = [y['sections'][c] for kp in step['keyPoints'] for c in kp['cites']]
         text = json.dumps(sections, ensure_ascii=False)
         self.assertIn('YJ-505', text)
@@ -393,6 +397,36 @@ class EightStageTests(unittest.TestCase):
         for branch, course in [('oncheon', self.content), ('marine', self.content['branches']['marine']),
                                ('domoheon', self.content['branches']['domoheon'])]:
             self.assertNotIn(grease, course['documents'])
+
+    def test_supplementary_notes_are_absent_from_all_lesson_and_published_step_data(self):
+        lessons = json.loads((ROOT / 'v1_lessons.json').read_text(encoding='utf-8'))['lessons']
+        self.assertTrue(all('note' not in lesson for lesson in lessons.values()))
+        for course in [self.content, *self.content['branches'].values()]:
+            for unit in course['units']:
+                for step in unit['steps']:
+                    self.assertNotIn('note', step)
+            for step in course.get('retiredSteps', {}).values():
+                self.assertNotIn('note', step)
+
+    def test_mobile_pdf_ignores_stale_supplementary_note_but_keeps_lesson_text(self):
+        import v1_pdf
+        course = copy.deepcopy(self.content)
+        step = next(s for u in course['units'] for s in u['steps'] if s['id'] == 'workly-attendance')
+        step.update(note='REMOVED-SUPPLEMENTARY-NOTE', photos=[])
+        written = []
+        original = v1_pdf._Doc.multi_cell
+
+        def capture(pdf, *args, **kwargs):
+            written.append(str(args[2] if len(args) > 2 else kwargs.get('text', '')))
+            return original(pdf, *args, **kwargs)
+
+        with patch.object(v1_pdf._Doc, 'multi_cell', new=capture):
+            data, filename = v1_pdf.build(course, step['id'])
+        self.assertTrue(data.startswith(b'%PDF'))
+        self.assertTrue(filename.endswith('.pdf'))
+        self.assertNotIn(step['note'], '\n'.join(written))
+        self.assertIn(step['purpose'], written)
+        self.assertTrue(all(k['text'] in written for k in step['keyPoints']))
 
     def test_yeongdo_facility_hygiene_has_independent_procedure_checks(self):
         ids = ['yeongdo-septic-cleaning', 'yeongdo-grease-treatment']

@@ -87,7 +87,7 @@ class WeeklyHygieneTests(unittest.TestCase):
                 self.assertEqual(len(sec['tables'][0]['rows']), 1)
                 self.assertEqual(sec['paragraphs'], [])
             self.assertIn('격주 항목은 직전 주 실시 여부를 확인한다', step['purpose'])
-            self.assertEqual(step['note'], '')
+            self.assertNotIn('note', step)
         for step, word in zip(weekly[2:4], ('다음 날 원두 보충', '다음 날 내용물 보충')):
             self.assertTrue(any(word in kp['text'] for kp in step['keyPoints']))
 
