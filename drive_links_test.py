@@ -53,7 +53,7 @@ class LinkReportTest(unittest.TestCase):
         photos = []
         for ident, tasks, count, allowed in [('yeongdo-cl1-close', 8, 10, {'5.2.2','5.2.3','6'}),
                                            ('yeongdo-cl2-close', 2, 6, {'5.3.1','5.3.3'}),  # 발주 판단은 8단계로 분리, 사진은 유지
-                                           ('yeongdo-cl34-close', 6, 12, {'5.4.1','5.4.2','5.5.2'})]:
+                                           ('yeongdo-cl34-close', 7, 12, {'5.4.1','5.4.2','5.5.2'})]:
             step = steps[ident]
             self.assertEqual(len(step['keyPoints']), tasks)
             self.assertEqual(len(step['photos']), count)

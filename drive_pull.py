@@ -62,6 +62,12 @@ def summary(rep):
         lines.append('\n새 문서(근거 문서 아님): ' + ', '.join(x['path'] for x in rep['added']))
     if rep.get('extraCount'):
         lines.append(f"\n교육 근거가 아닌 docx {rep['extraCount']}개(최근 수정순 일부): " + ', '.join(x['path'] for x in rep['extra'][:10]))
+    reviews = [(d.get('path') or d.get('file'), d.get('timingReview')) for d in [*rep['docs'], *rep.get('added', [])]]
+    reviews += [(p.get('path'), p.get('timingReview')) for d in rep['docs'] for p in d.get('parts', [])]
+    for path, review in reviews:
+        if review:
+            lines.append(f"\n실행 시점 검토 {path}: {review.get('status')} · 원문 기반 초안 {len(review.get('items', []))}개 · 혼재 검토 {review.get('mixed', 0)}개 · 시점 확인 필요 {review.get('unresolved', 0)}개")
+    lines.append('\n문항 생성 원칙: report.json/source_index.json의 timingReview → 시점별 문구·근거 AS-IS/TO-BE 승인 → 빌드 실행 시점 검사. 원문에 없는 시간은 붙이지 않습니다.')
     return '\n'.join(lines)
 
 

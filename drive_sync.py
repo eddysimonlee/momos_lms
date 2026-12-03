@@ -294,6 +294,9 @@ def compare(base, tree, fetch, sections_of=None, seen=None):
                     parts.append(dict(path=nfc(f['path']), fileId=f.get('fileId'), modified=f.get('modified'), sha1=sha, doc=parse_docx(raw, f['path'])))
                     mt.update(fileId=f.get('fileId'), modified=f.get('modified'), sha1=sha)
                 diff = compare_split(m, bd, parts, content, refs)
+                from v1_build import execution_timing_draft
+                for part, mt in zip(parts, match):
+                    mt['timingReview'] = execution_timing_draft(dict(part['doc'], id=m['id']))
                 docs.append(dict(rec, status='나뉨', path=parts[0]['path'], modified=parts[0]['modified'], fileId=parts[0]['fileId'],
                                  sha1=hashlib.sha1('|'.join(sorted(p['sha1'] for p in parts)).encode()).hexdigest(), parts=match, **diff))
                 continue
@@ -308,6 +311,8 @@ def compare(base, tree, fetch, sections_of=None, seen=None):
             nd = parse_docx(raw, f['path'])
             diff = compare_doc(m, bd, nd, content, refs)
             changed = any(diff.values())
+            from v1_build import execution_timing_draft
+            rec['timingReview'] = execution_timing_draft(dict(nd, id=m['id']))
             docs.append(dict(rec, sha1=sha, status=how or ('바뀜' if changed else '내용 같음'), version=nd.get('version'), revised=nd.get('revised_at'), **diff))
         except Exception as e:
             docs.append(dict(rec, status='확인 실패', error=f'{type(e).__name__}: {str(e)[:200]}'))
@@ -317,6 +322,14 @@ def compare(base, tree, fetch, sections_of=None, seen=None):
     when = lambda x: str(x.get('created') or x.get('modified') or '')[:10]
     added = [{'path': nfc(x['path']), 'modified': x.get('modified'), 'created': x.get('created'), 'fileId': x.get('fileId')}
              for x in movable if nfc(x['path']) not in used and since and when(x) > since]
+    # 신규 문서도 실제 원문을 읽어 시점별 초안을 만든다. 파일을 못 받으면 추정하지 않고 검토 실패 표시.
+    from v1_build import execution_timing_draft
+    for item in added:
+        try:
+            _, raw = fetch(by_path[item['path']], True)
+            item['timingReview'] = execution_timing_draft(parse_docx(raw, item['path']))
+        except Exception as error:
+            item['timingReview'] = dict(version=1, status='확인 실패', error=type(error).__name__, items=[])
     counts = {}
     for d in docs:
         counts[d['status']] = counts.get(d['status'], 0) + 1

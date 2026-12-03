@@ -105,5 +105,112 @@ class SectionNumberTests(unittest.TestCase):
             self.assertEqual([s['no'] for s in source_parse.parse(path)['sections']], ['1', '4.9', '5'])
 
 
+class ExecutionTimingTests(unittest.TestCase):
+    def setUp(self):
+        import v1_build as vb
+        self.vb = vb
+        self.doc = dict(id='timing-fixture', sections=[dict(no='5', title='업무 절차', level=1,
+            paragraphs=[], tables=[dict(header=['시점', '담당', '업무'], rows=[
+                ['출근 직후', 'OP2', '장비 상태를 확인한다.'],
+                ['퇴근 전', 'OP2', '부족 품목을 인계한다.']])])])
+        self.docs = {self.doc['id']: self.doc}
+        self.policy = dict(version=1, approvedLegacyLessons={})
+
+    def test_draft_splits_source_rows_and_preserves_exact_anchors(self):
+        import copy
+        before = copy.deepcopy(self.doc)
+        draft = self.vb.execution_timing_draft(self.doc)
+        self.assertEqual([p['cites'] for p in draft['items']], [
+            [['timing-fixture', '5', 't1:r1']], [['timing-fixture', '5', 't1:r2']]])
+        self.assertEqual([p['signals']['phases'] for p in draft['items']], [['출근 직후'], ['퇴근 전']])
+        self.assertEqual(draft['mixed'], 0)
+        self.assertEqual(self.doc, before)
+        lesson = dict(keyPoints=[dict(text=p['text'], cites=p['cites']) for p in draft['items']])
+        self.vb.validate_execution_timing('new', lesson, self.docs, self.policy)
+
+    def test_role_only_source_never_invents_a_clock_or_after_closing(self):
+        doc = dict(id='water', sections=[dict(no='6.2', title='CL 관리', level=2,
+                                             paragraphs=['물받침대를 씻고 완전히 말린다.'], tables=[])])
+        draft = self.vb.execution_timing_draft(doc)
+        point = draft['items'][0]
+        self.assertEqual(point['signals'], dict(phases=[], clocks=[], roles=['CL']))
+        self.assertTrue(point['text'].startswith('[CL]'))
+        self.vb.validate_execution_timing('water', dict(keyPoints=[dict(text=point['text'], cites=point['cites'])]), {'water':doc}, self.policy)
+        with self.assertRaisesRegex(ValueError, '원문에 없는'):
+            self.vb.validate_execution_timing('water', dict(keyPoints=[dict(text='[영업 종료 후·CL] 물받침대를 씻는다.', cites=point['cites'])]), {'water':doc}, self.policy)
+
+    def test_mixed_paragraph_requires_review_not_automatic_sentence_cutting(self):
+        text = '출근 직후 장비를 점검하고 퇴근 전 부족 품목을 인계한다.'
+        doc = dict(id='mixed', sections=[dict(no='5.1', title='OP2 업무', level=2, paragraphs=[text], tables=[])])
+        draft = self.vb.execution_timing_draft(doc)
+        self.assertEqual(len(draft['items']), 1)
+        self.assertEqual(draft['items'][0]['sourceText'], text)
+        self.assertTrue(draft['items'][0]['needsReview'])
+        lesson = dict(keyPoints=[dict(text=draft['items'][0]['text'], cites=draft['items'][0]['cites'])])
+        with self.assertRaisesRegex(ValueError, '시점 혼재'):
+            self.vb.validate_execution_timing('mixed', lesson, {'mixed':doc}, self.policy)
+        lesson['keyPoints'][0]['timing'] = dict(kind='overview', reason='OP2 전체 역할 개요', approvedBy='승인자')
+        self.vb.validate_execution_timing('mixed', lesson, {'mixed':doc}, self.policy)
+
+    def test_new_or_changed_questions_cannot_omit_labels_or_invent_timing(self):
+        for text, cite, expected in [
+            ('장비 상태를 확인한다.', ['timing-fixture','5','t1:r1'], '문항 앞'),
+            ('[출근 직후·OP2] 18:00에 장비를 확인한다.', ['timing-fixture','5','t1:r1'], '원문에 없는'),
+            ('[출근 직후·OP2] 장비를 확인한다.', ['timing-fixture','5'], '시점 혼재')]:
+            with self.subTest(text=text), self.assertRaisesRegex(ValueError, expected):
+                self.vb.validate_execution_timing('new', dict(keyPoints=[dict(text=text,cites=[cite])]), self.docs, self.policy)
+
+    def test_frozen_approval_stops_matching_when_cited_body_changes(self):
+        lesson = dict(keyPoints=[dict(text='기존 승인 문구', cites=[['timing-fixture','5','t1:r1']])])
+        policy = dict(version=1, approvedLegacyLessons={'old':self.vb.execution_fingerprint(lesson,self.docs)})
+        self.vb.validate_execution_timing('old', lesson, self.docs, policy)
+        self.doc['sections'][0]['tables'][0]['rows'][0][2] = '안전 상태도 확인한다.'
+        with self.assertRaisesRegex(ValueError, '문항 앞'):
+            self.vb.validate_execution_timing('old', lesson, self.docs, policy)
+        with self.assertRaisesRegex(ValueError, '정책'):
+            self.vb.validate_execution_timing('new', lesson, self.docs, None)
+
+    def test_single_time_window_is_not_two_independent_tasks(self):
+        self.assertEqual(self.vb.execution_signals('17:00 ~ 17:30 재고 조사')['clocks'], ['17:00~17:30'])
+        doc = dict(id='range', sections=[dict(no='5', title='재고', paragraphs=['17:00~17:30 재고를 조사한다.'], tables=[])])
+        draft = self.vb.execution_timing_draft(doc)
+        self.assertEqual(draft['mixed'], 0)
+        self.vb.validate_execution_timing('range', dict(keyPoints=[dict(text=draft['items'][0]['text'], cites=draft['items'][0]['cites'])]), {'range':doc}, self.policy)
+
+    def test_unclear_source_is_flagged_and_parent_timing_is_inherited(self):
+        doc = dict(id='unclear', sections=[dict(no='5',title='관리 절차',level=1,paragraphs=['기기 상태를 점검한다.'],tables=[]),
+            dict(no='6',title='퇴근 전',level=1,paragraphs=[],tables=[]),
+            dict(no='6.1',title='기기',level=2,paragraphs=['기기 상태를 점검한다.'],tables=[])])
+        draft = self.vb.execution_timing_draft(doc)
+        self.assertTrue(draft['items'][0]['unresolved'])
+        self.assertEqual(draft['items'][0]['signals']['phases'], [])
+        self.assertEqual(draft['items'][1]['signals']['phases'], ['퇴근 전'])
+        lesson = dict(keyPoints=[dict(text=draft['items'][1]['text'],cites=draft['items'][1]['cites'])])
+        self.vb.validate_execution_timing('parent',lesson,{'unclear':doc},self.policy)
+
+    def test_index_drafts_use_stable_manifest_ids_after_common_source_remap(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); folder=root/'공통';folder.mkdir()
+            doc=Document();doc.add_paragraph('5. OP 점검','Heading 1');doc.add_paragraph('출근 직후 기기를 점검한다.');doc.save(folder/'점검_GUI.docx')
+            mf=root/'manifest.json';mf.write_text(json.dumps(dict(updated='2026-12-03',documents=[dict(id=i,folder='공통',file='점검_GUI.docx') for i in ['old-a','old-b']])),encoding='utf-8')
+            out=root/'index.json'
+            with mock.patch.object(sys,'argv',['source_parse.py','--base',str(root),'--manifest',str(mf),'-o',str(out)]),contextlib.redirect_stdout(io.StringIO()):
+                source_parse.main()
+            documents=json.loads(out.read_text(encoding='utf-8'))['documents']
+            self.assertEqual([d['timingReview']['items'][0]['cites'][0][0] for d in documents],['old-a','old-b'])
+
+    def test_build_gate_blocks_a_new_unlabelled_question_before_writing_outputs(self):
+        app=Path(__file__).parent
+        real_read=Path.read_text
+        before={f:(app/f).read_bytes() for f in ['v1_content.json','source_sections.json']}
+        lessons=json.loads(real_read(app/'v1_lessons.json',encoding='utf-8'))
+        lessons['lessons']['welcome-prep']['keyPoints'][0]['text']='수정된 출근 준비를 수행한다.'
+        def read(path,*args,**kwargs):
+            return json.dumps(lessons,ensure_ascii=False) if path==app/'v1_lessons.json' else real_read(path,*args,**kwargs)
+        with mock.patch.object(Path,'read_text',read),self.assertRaisesRegex(ValueError,'실행 시점 검사 실패'):
+            self.vb.main()
+        for f,old in before.items():self.assertEqual((app/f).read_bytes(),old)
+
+
 if __name__ == '__main__':
     unittest.main()

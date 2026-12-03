@@ -133,6 +133,127 @@ def validate_tool_guide(guide, docs):
             raise ValueError('사용 도구가 원본 표의 해당 메뉴 행과 다름')
 
 
+# 실행 시점은 원문에서 찾은 단서만 쓴다. CL이라는 이유로 영업 종료 후라고 추정하지 않는다.
+TIMING_RULES = (
+    ('출근 직후', r'출근\s*(?:직후|후|시|하면|하자마자)|출근\s*준비'),
+    ('영업 전', r'영업\s*(?:개시\s*)?(?:전|시작\s*전)|오픈\s*(?:전|준비)'),
+    ('영업 중', r'영업\s*중'),
+    ('식사 전', r'식사\s*전'),
+    ('식사 후', r'식사\s*(?:후|복귀\s*후)|식후'),
+    ('교대 시', r'교대\s*(?:시|때|투입|준비)|포지션\s*인계\s*(?:시|때)'),
+    ('퇴근 전', r'퇴근\s*(?:전|준비)'),
+    ('퇴근 처리 시', r'퇴근\s*(?:시각|기록|처리|OFF)'),
+    ('주문 마감 후', r'주문\s*마감\s*(?:후|시|시점|부터)'),
+    ('고객 퇴실 후', r'고객\s*(?:전원|모두|이\s*모두)?\s*퇴실\s*후'),
+    ('영업 종료 후', r'영업\s*(?:종료|마감)\s*후'),
+    ('제공 종료 시', r'시음\s*종료|제공\s*종료'),
+)
+TIMING_ROLE = re.compile(r'(?<![A-Za-z0-9])(?:OP|MD|CL)(?:\s*[1-9](?!\d))?(?![A-Za-z0-9])|메인\s*바리스타', re.I)
+TIMING_CLOCK = re.compile(r'(?<!\d)(?:[01]?\d|2[0-3]):[0-5]\d(?:\s*[~〜～–—-]\s*(?:[01]?\d|2[0-3]):[0-5]\d)?(?!\d)')
+
+
+def execution_signals(text):
+    """명시된 시점·시각·역할만 추출한다. 판단이나 시간 배정은 하지 않는다."""
+    text = str(text or '')
+    phases = [(m.start(), label) for label, pattern in TIMING_RULES if (m := re.search(pattern, text))]
+    return dict(phases=[label for _, label in sorted(phases)],
+                clocks=list(dict.fromkeys(re.sub(r'\s*[~〜～–—-]\s*', '~', t) for t in TIMING_CLOCK.findall(text))),
+                roles=list(dict.fromkeys(re.sub(r'\s+', '', m.group()).upper() for m in TIMING_ROLE.finditer(text))))
+
+
+def execution_source(doc, cite):
+    """빌드와 같은 절·문단·표 행 선택. 시점 검사는 인용 밖의 업무를 끌어오지 않는다."""
+    sec = find_section(doc, cite[1])
+    part = cite[2] if len(cite) > 2 else None
+    paragraphs, tables = sec.get('paragraphs', []), sec.get('tables', [])
+    if part and part.startswith('p'):
+        paragraphs, tables = [paragraphs[n-1] for n in _nums(part[1:])], []
+    elif part:
+        paragraphs, tables = [], [table_part(sec, part)[0]]
+    body = '\n'.join([*paragraphs, *[' | '.join(row) for t in tables for row in [t.get('header', []), *t.get('rows', [])]]])
+    parents = []
+    for item in doc.get('sections', []):
+        level = item.get('level', str(item.get('no', '')).count('.') + 1)
+        while parents and parents[-1][0] >= level:
+            parents.pop()
+        parents.append((level, item.get('title', '')))
+        if item.get('no') == sec.get('no') and item.get('title') == sec.get('title'):
+            break
+    return dict(title=sec.get('title', ''), context=' '.join(title for _, title in parents), body=body)
+
+
+def execution_timing_draft(doc):
+    """문단/표 행 단위의 근거 있는 초안. 한 블록 자체가 혼재하면 자동 분리하지 않고 검토 표시.
+    최종 교육 ID·순서·체크는 건드리지 않는다. 에이전트가 핵심 한 문장으로 다듬어 승인받는다.
+    """
+    items, parents = [], []
+    for sec in doc.get('sections', []):
+        level = sec.get('level', str(sec.get('no', '')).count('.') + 1)
+        while parents and parents[-1][0] >= level:
+            parents.pop()
+        parents.append((level, sec.get('title', '')))
+        context = execution_signals(' '.join(title for _, title in parents))
+        chunks = [(f'p{i}', text, '') for i, text in enumerate(sec.get('paragraphs', []), 1)]
+        chunks += [(f't{ti}:r{ri}', ' | '.join(row), ' | '.join(tab.get('header', []))) for ti, tab in enumerate(sec.get('tables', []), 1)
+                   for ri, row in enumerate(tab.get('rows', []), 1)]
+        for part, text, header in chunks:
+            direct = execution_signals(text)
+            table_context = execution_signals(header)
+            signals = {key: direct[key] or table_context[key] or context[key] for key in ('phases', 'clocks', 'roles')}
+            unresolved = not any(signals.values()) and bool(re.search(r'업무|절차|관리|점검|수행|준비|인계|마감|보충', sec.get('title', ''))) and bool(re.search(r'확인|수행|점검|청소|세척|기록|인계|보충', text))
+            if not any(signals.values()) and not unresolved:
+                continue
+            mixed = len(signals['phases']) > 1 or len(signals['clocks']) > 1 or len({r[:2] for r in signals['roles'] if r[:2] in ('OP','MD','CL')}) > 1
+            label = '·'.join(signals['phases'] + signals['clocks'] + signals['roles']) or '실행 시점 확인 필요'
+            items.append(dict(text=f'[{label}] {text}', sourceText=text, cites=[[doc['id'], sec['no'] or sec['title'], part]],
+                              signals=signals, needsReview=mixed or unresolved, unresolved=unresolved,
+                              reviewReason='원문의 실행 시점·담당 확인 필요 — 임의 시간 배정 금지' if unresolved else
+                              '한 문단/표 행 안의 시점·역할 혼재 — 임의로 나누거나 시간을 배정하지 말고 분리안 확인' if mixed else ''))
+    return dict(version=1, status='승인 전 초안', items=items, mixed=sum(i['needsReview'] and not i['unresolved'] for i in items),
+                unresolved=sum(i['unresolved'] for i in items),
+                rules=['시점·역할별 독립 문항, 원문 절·문단·표 행 연결', '원본에 없는 시간 추정 금지',
+                       '8단계·역할 경계·ID·이력 유지, 분리 시 체크 승계안 확인', '문구·배치 AS-IS/TO-BE 승인 후 반영'])
+
+
+def execution_fingerprint(lesson, docs):
+    points = lesson.get('keyPoints') or lesson.get('checks') or []
+    selected = [[c, execution_source(docs[c[0]], c)] for p in points for c in p.get('cites', [])]
+    return hashlib.sha1(json.dumps([points, selected], ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+
+
+def validate_execution_timing(ident, lesson, docs, policy):
+    """승인된 기존 교육과 원문은 유지. 새/변경 문항 및 인용 본문 변경에는 동일 검사를 강제한다."""
+    if not policy or policy.get('version') != 1:
+        raise ValueError('실행 시점 정책(version 1)이 없습니다. AGENTS.md의 실행 시점 원칙을 확인하세요.')
+    if policy.get('approvedLegacyLessons', {}).get(ident) == execution_fingerprint(lesson, docs):
+        return
+    for index, point in enumerate(lesson.get('keyPoints') or lesson.get('checks') or [], 1):
+        sources = [execution_source(docs[c[0]], c) for c in point.get('cites', [])]
+        body = '\n'.join(s['body'] for s in sources)
+        signals = execution_signals(body)
+        context = execution_signals(' '.join(s['context'] for s in sources))
+        signals = {k: signals[k] or context[k] for k in signals}
+        prefix = re.match(r'^\[([^\]]+)\]', point.get('text', ''))
+        label = execution_signals(prefix[1] if prefix else '')
+        written = execution_signals(point.get('text', ''))
+        exceptions = point.get('timing') or {}
+        reviewed = exceptions.get('kind') in ('overview', 'linked') and exceptions.get('reason') and exceptions.get('approvedBy')
+        problems = []
+        if (any(signals.values()) or any(written.values())) and not prefix:
+            problems.append('원문의 실행 시점/역할을 문항 앞 [ ]에 표시')
+        for key in ('phases', 'clocks', 'roles'):
+            if (set(label[key]) | set(written[key])) - set(signals[key]):
+                problems.append('원문에 없는 시점·시각·역할 표기')
+            shown = label[key] or (label['clocks'] if key == 'phases' else written[key])
+            if signals[key] and not shown and not reviewed:
+                problems.append('실행 시점·시각·역할 누락')
+        if (len(signals['phases']) > 1 or len(signals['clocks']) > 1
+                or len({r[:2] for r in signals['roles'] if r[:2] in ('OP','MD','CL')}) > 1) and not reviewed:
+            problems.append('시점 혼재: 독립 문항·본문 범위로 분리하거나 개요/연속 절차의 유지 사유·승인자 기록')
+        if problems:
+            raise ValueError(f'실행 시점 검사 실패: {ident} 교육 내용 {index} — ' + '; '.join(dict.fromkeys(problems)))
+
+
 def write_source_sections(index, manifest):
     """11/16 원본 변경 확인(drive_sync.py)의 기준: LMS 를 만든 원본의 문서별 sha1 과 절 목록(번호·제목·본문 해시).
     source_index.json 은 저장소에 없으므로, 비교에 필요한 지문만 따로 커밋한다(본문 글자는 넣지 않는다)."""
@@ -148,7 +269,8 @@ def write_source_sections(index, manifest):
 
 def main(curriculum_override=None, *, write=True):
     course = json.loads((APP / 'onboarding_course.json').read_text(encoding='utf-8'))
-    lessons = json.loads((APP / 'v1_lessons.json').read_text(encoding='utf-8'))['lessons']
+    lesson_data = json.loads((APP / 'v1_lessons.json').read_text(encoding='utf-8'))
+    lessons = lesson_data['lessons']
     index_path = Path(os.environ.get('LMS_SOURCE_INDEX', APP / 'source_index.json'))
     if not index_path.exists():
         sys.exit(f'원본 색인이 없습니다: {index_path}\n  python3 source_parse.py <원본 docx 폴더> -o source_index.json  로 먼저 만드세요.')
@@ -200,6 +322,7 @@ def main(curriculum_override=None, *, write=True):
     def lesson_step(s):
         """교육과정의 항목 1개 + v1_lessons.json 의 교육안 → 화면용 항목."""
         l = lessons.get(s['id'], {})
+        validate_execution_timing(s['id'], l, docs, lesson_data.get('executionTiming'))
         guide = l.get('toolGuide')
         guide_cites = []
         if guide:

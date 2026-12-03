@@ -81,7 +81,8 @@ class WeeklyHygieneTests(unittest.TestCase):
             self.assertEqual(len(ob.STEPS[step['id']]['checks']), n)
             for row, kp in enumerate(step['keyPoints'], 1):
                 key = f'주간-위생-업무|5.{ref}#r{row}'
-                self.assertEqual(kp['cites'], [key])
+                self.assertEqual(kp['cites'][0], key)
+                self.assertTrue(all(c == '본점-MD-근무-및-영업-중-교대-절차|5.3.2' for c in kp['cites'][1:]))
                 sec = content['sections'][key]
                 self.assertEqual(sec['tables'][0]['header'], ['업무 항목', '수행 방법'])
                 self.assertEqual(len(sec['tables'][0]['rows']), 1)

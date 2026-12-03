@@ -153,6 +153,38 @@ class CompareTests(unittest.TestCase):
         parse.assert_not_called()
         self.assertEqual(rep['docs'][0]['status'], '그대로')
 
+    def test_changed_and_new_documents_include_source_timing_drafts(self):
+        import copy
+        b = base()
+        b['manifest'] = b['manifest'][:1]
+        new = copy.deepcopy(NEW_A)
+        new['id'] = 'new-source'
+        new['sections'][1]['tables'][0]['rows'] = [
+            ['출근 직후 OP2', '장비를 점검한다.'], ['퇴근 전 OP2', '부족 품목을 인계한다.']]
+        tree = [dict(path=A_PATH,fileId='changed',modified='2026-12-03'),
+                dict(path='F/신규_업무_GUI.docx',fileId='new',created='2026-12-03',modified='2026-12-03')]
+        with mock.patch.object(drive_sync,'parse_docx',return_value=new):
+            rep = drive_sync.compare(b, tree, lambda f,force: ('changed-hash',b'x'))
+        review = rep['docs'][0]['timingReview']
+        self.assertEqual([p['signals']['phases'] for p in review['items']], [['출근 직후'],['퇴근 전']])
+        self.assertTrue(all(p['cites'][0][0]=='a-doc' for p in review['items']))
+        self.assertEqual(len(rep['added'][0]['timingReview']['items']),2)
+        self.assertTrue(all(p['cites'][0][0]=='new-source' for p in rep['added'][0]['timingReview']['items']))
+        self.assertEqual(rep['counts'], {'바뀜':1,'새 문서':1})
+        from drive_pull import summary
+        self.assertIn('혼재 검토 0개', summary(rep))
+
+    def test_new_document_timing_download_failure_is_not_a_fabricated_draft(self):
+        b=base(); b['manifest']=b['manifest'][:1]
+        tree=[dict(path=A_PATH,fileId='same',modified='old'),dict(path='F/신규.docx',fileId='new',created='2026-12-03')]
+        def fetch(f, force):
+            if f['fileId']=='new': raise RuntimeError('read failed')
+            return 's0',None
+        rep=drive_sync.compare(b,tree,fetch)
+        self.assertEqual(rep['docs'][0]['status'],'그대로')
+        self.assertEqual(rep['added'][0]['timingReview']['status'],'확인 실패')
+        self.assertEqual(rep['added'][0]['timingReview']['items'],[])
+
     def test_cited_section_missing_and_photo_reference(self):
         new = dict(sections=[dict(no='2', title='절차', paragraphs=[], tables=[dict(header=['항목', '방법'], rows=[['닦기', '물로']])], hash='h2')])
         tree = [dict(path=A_PATH, fileId='fa', size=10, modified='m')]

@@ -111,7 +111,8 @@ class EightStageTests(unittest.TestCase):
                     learner = ob.fit(ob.blank('2026-10-01'))
                     original_plans = copy.deepcopy(learner['planDates'])
                     original_tests = copy.deepcopy(learner['tests'])
-                    prior = [m[0] for m in ob._check_moves(ident) if m[0] != marker]
+                    prior = [m[0] for m in ob._check_moves(ident)
+                             if m[0] != marker and not m[0].startswith('kp-2026-12-03-shift-timing-')]
                     old = dict(status=status, teacher=[status in ('done', 'review') or i % 2 == 0 for i in range(n)],
                                self=[False] * n, done='2026-11-30' if status == 'done' else None,
                                request='2026-11-30' if status == 'review' else None, start='2026-10-01',
@@ -123,8 +124,11 @@ class EightStageTests(unittest.TestCase):
                     ob.fit(learner)
                     for key in ARRAYS:
                         empty = False if key in ('self', 'teacher') else None
-                        self.assertEqual(old[key], [empty if i is None else before[key][i] for i in order])
-                    archived = old['history'][-1]
+                        expected = [empty if i is None else before[key][i] for i in order]
+                        if ident in ob._SHIFT_TIMING_20261203_MOVES:
+                            expected = [expected[i] for i in ob._SHIFT_TIMING_20261203_MOVES[ident][2]]
+                        self.assertEqual(old[key], expected)
+                    archived = next(h for h in old['history'] if h.get('splitMigration') == marker)
                     self.assertEqual(archived['teacherBy'], before['teacherBy'])
                     self.assertEqual(archived['completedBy'], 'retired-checker')
                     self.assertEqual(archived['checkTexts'], policy['previousChecks'])
@@ -170,7 +174,7 @@ class EightStageTests(unittest.TestCase):
         learner = ob.fit(ob.blank('2026-12-01'))
         for ident, move in ob._EIGHT_STAGE_MOVES.items():
             record = learner['records'][ident]
-            self.assertEqual(record['teacher'], [False]*len(move[2]))
+            self.assertEqual(record['teacher'], [False]*len(ob.STEPS[ident]['checks']))
             self.assertEqual(record['history'], [])
             self.assertEqual(record['status'], 'ready')
 
@@ -221,7 +225,8 @@ class EightStageTests(unittest.TestCase):
             for ident, order in expected.items():
                 record = learner['records'][ident]
                 marker = 'kp-2026-12-02-drive-sync-' + ident
-                record['kpMoves'] = [m[0] for m in ob._check_moves(ident) if m[0] != marker]
+                record['kpMoves'] = [m[0] for m in ob._check_moves(ident)
+                                     if m[0] != marker and not m[0].startswith('kp-2026-12-03-shift-timing-')]
                 n = len(order)
                 record.update(status=status, teacher=[True]*n, self=[False]*n,
                               teacherBy=['retired-checker']*n, teacherName=['퇴사한 교육자']*n,
@@ -235,15 +240,18 @@ class EightStageTests(unittest.TestCase):
             ob.fit(learner)
             for ident, order in expected.items():
                 current, old = learner['records'][ident], before['records'][ident]
-                self.assertEqual(current['teacher'], [i is not None for i in order])
+                mapped_order = order
+                if ident in ob._SHIFT_TIMING_20261203_MOVES:
+                    mapped_order = [order[i] for i in ob._SHIFT_TIMING_20261203_MOVES[ident][2]]
+                self.assertEqual(current['teacher'], [i is not None for i in mapped_order])
                 for field in ('teacherBy', 'teacherName', 'teacherAt', 'teacherWhen', 'teacherBranch'):
-                    self.assertEqual(current[field], [old[field][i] if i is not None else None for i in order])
+                    self.assertEqual(current[field], [old[field][i] if i is not None else None for i in mapped_order])
                 self.assertEqual(current['status'], 'practice' if status in ('review', 'done') else status)
-                archive = current['history'][-1]
+                archive = next(h for h in current['history'] if h.get('splitMigration') == 'kp-2026-12-02-drive-sync-' + ident)
                 for field in ('teacher', 'teacherBy', 'teacherName', 'teacherAt', 'teacherWhen', 'teacherBranch',
                               'completedBy', 'completedBranch', 'done', 'memo', 'feedback'):
                     self.assertEqual(archive[field], old[field])
-                self.assertEqual(current['history'][:-1], old['history'])
+                self.assertEqual(current['history'][:len(old['history'])], old['history'])
                 self.assertEqual(current['memo'], old['memo'])
                 self.assertEqual(current['feedback'], old['feedback'])
             self.assertEqual(learner['planDates'], before['planDates'])
@@ -321,7 +329,7 @@ class EightStageTests(unittest.TestCase):
                     unit_ids = [s['id'] for s in unit['steps']]
                     self.assertEqual(unit_ids[unit_ids.index(ident) + 1], 'welcome-manual')
                 step = next(s for s in steps if s['id'] == ident)
-                self.assertEqual(len(step['keyPoints']), 6)
+                self.assertEqual(len(step['keyPoints']), 7 if ident == 'workly-attendance' else 6)
                 self.assertNotEqual(step['lessonStatus'], 'planned')
                 self.assertIn(ident, ob.branch_steps(branch))
 
@@ -348,7 +356,7 @@ class EightStageTests(unittest.TestCase):
                                   ('brewing-practice-log', '2026-04-01', '2026-04-30'),
                                   ('espresso-practice-log', '2026-05-01', '2026-05-30')]:
             self.assertEqual(learner['records'][ident]['status'], 'ready')
-            self.assertEqual(learner['records'][ident]['teacher'], [False]*6)
+            self.assertEqual(learner['records'][ident]['teacher'], [False]*(7 if ident == 'workly-attendance' else 6))
             self.assertEqual(learner['records'][ident]['history'], [])
             self.assertEqual(learner['planDates'][ident]['start'], start)
             self.assertEqual(learner['planDates'][ident]['end'], end)
@@ -397,6 +405,88 @@ class EightStageTests(unittest.TestCase):
         for branch, course in [('oncheon', self.content), ('marine', self.content['branches']['marine']),
                                ('domoheon', self.content['branches']['domoheon'])]:
             self.assertNotIn(grease, course['documents'])
+
+    def test_shift_timing_splits_inherit_only_original_checks_and_keep_completion(self):
+        for ident, (marker, n, order, policy) in ob._SHIFT_TIMING_20261203_MOVES.items():
+            for status in ('ready', 'practice', 'review', 'done'):
+                for pattern in ('none', 'some', 'all'):
+                    with self.subTest(ident=ident, status=status, pattern=pattern):
+                        learner = ob.fit(ob.blank('2026-01-01'))
+                        record = learner['records'][ident]
+                        record.update(status=status, teacher=[pattern == 'all' or (pattern == 'some' and i % 2 == 0) for i in range(n)],
+                                      self=[False]*n, start='2026-01-02', done='2026-01-03' if status == 'done' else None,
+                                      request='2026-01-02' if status == 'review' else None,
+                                      completedBy='retired-checker', completedBranch='marine', memo='keep', feedback='keep',
+                                      checkBasis=ob.CHECK_BASIS,
+                                      kpMoves=[m[0] for m in ob._check_moves(ident) if m[0] != marker],
+                                      history=[dict(event='old-reconfirmation')])
+                        for key in ARRAYS[2:]:
+                            record[key] = [f'{key}-{i}' for i in range(n)]
+                        before = copy.deepcopy(learner)
+                        ob.fit(learner)
+                        old = before['records'][ident]
+                        for key in ARRAYS:
+                            self.assertEqual(record[key], [old[key][i] for i in order])
+                        for key in ('status', 'start', 'done', 'request', 'completedBy', 'completedBranch', 'memo', 'feedback'):
+                            self.assertEqual(record[key], old[key])
+                        self.assertEqual(record['history'][:-1], old['history'])
+                        archive = record['history'][-1]
+                        self.assertEqual(archive['teacher'], old['teacher'])
+                        self.assertEqual(archive['teacherBy'], old['teacherBy'])
+                        self.assertEqual(archive['teacherAt'], old['teacherAt'])
+                        self.assertEqual(archive['checkTexts'], policy['previousChecks'])
+                        self.assertEqual(learner['planDates'], before['planDates'])
+                        self.assertEqual(learner['tests'], before['tests'])
+                        self.assertEqual(ob.fit(copy.deepcopy(learner)), learner)
+        fresh = ob.fit(ob.blank('2026-01-01'))
+        for ident, (_, _, order, _) in ob._SHIFT_TIMING_20261203_MOVES.items():
+            self.assertEqual(fresh['records'][ident]['teacher'], [False]*len(order))
+            self.assertEqual(fresh['records'][ident]['history'], [])
+
+    def test_shift_timing_sources_separate_actual_times_and_beginner_main_boundaries(self):
+        def step(branch, ident):
+            course = self.content if branch == 'oncheon' else self.content['branches'][branch]
+            return next(s for u in course['units'] for s in u['steps'] if s['id'] == ident)
+
+        for branch in ('oncheon', 'marine', 'yeongdo', 'domoheon'):
+            workly = step(branch, 'workly-attendance')
+            self.assertEqual(workly['keyPoints'][2]['cites'], ['근무-일정-및-근태-관리-절차-Workly|5.4'])
+            self.assertEqual(workly['keyPoints'][3]['cites'], ['근무-일정-및-근태-관리-절차-Workly|5.5'])
+            water = step(branch, 'water-filter')
+            self.assertIn('정수기-관리-및-필터-교체-절차|6.1', water['keyPoints'][0]['cites'])
+            self.assertEqual(water['keyPoints'][1]['cites'], ['정수기-관리-및-필터-교체-절차|6.2'])
+            self.assertNotRegex(water['keyPoints'][0]['text'] + water['keyPoints'][1]['text'], r'\d{1,2}:\d{2}|영업 종료 후')
+        y = step('yeongdo', 'yeongdo-cl34-close')
+        self.assertIn('17:30', y['keyPoints'][2]['text'])
+        self.assertIn('18:00 이후', y['keyPoints'][3]['text'])
+        self.assertIn('18:00 전에는 세제를 사용하지 않는다', y['keyPoints'][3]['text'])
+        self.assertIn('t1:r1', y['keyPoints'][2]['cites'][1])
+        self.assertIn('t1:r2-5', y['keyPoints'][3]['cites'][0])
+        marine = step('marine', 'marine-close-shift')
+        self.assertEqual(marine['keyPoints'][2]['cites'], ['marine-doc-close|6.2#r2-4'])
+        d = step('domoheon', 'domoheon-cl4-close')
+        self.assertIn('15:00', d['keyPoints'][0]['text'])
+        self.assertEqual(d['keyPoints'][0]['cites'], ['domoheon-doc-close|6.3'])
+        self.assertEqual(d['keyPoints'][2]['cites'], ['domoheon-doc-close|6.2#t1:r1-6,8-12'])
+        for branch, ident in [('oncheon', 'esp-calibration'), ('marine', 'marine-esp-calibration'), ('yeongdo', 'yeongdo-esp-calibration')]:
+            course = self.content if branch == 'oncheon' else self.content['branches'][branch]
+            location = next(u for u in course['units'] if any(s['id'] == ident for s in u['steps']))
+            self.assertEqual(location['stage']['order'], 7)
+            refs = [c for kp in step(branch, ident)['keyPoints'] for c in kp['cites'] if '|8.4' in c]
+            self.assertTrue(refs and all(c.endswith('#r2-3') for c in refs))
+
+    def test_weekly_filters_include_explicit_op_and_md_tasks_without_changing_weekdays(self):
+        for branch, course in [('oncheon', self.content), *self.content['branches'].items()]:
+            for unit in course['units']:
+                for step in unit['steps']:
+                    if 'weekly' not in step['id']:
+                        continue
+                    texts = [p['text'] for p in step['keyPoints']]
+                    if any(t.startswith('[OP·') for t in texts):
+                        self.assertIn('OP', step['shift'])
+                    if any('MD6/부재 시 MD5' in t or 'MD1 담당' in t for t in texts):
+                        self.assertIn('MD', step['shift'])
+                    self.assertIn('요일', step['title'])
 
     def test_supplementary_notes_are_absent_from_all_lesson_and_published_step_data(self):
         lessons = json.loads((ROOT / 'v1_lessons.json').read_text(encoding='utf-8'))['lessons']

@@ -8,6 +8,40 @@ const assert = require('node:assert/strict');
 const {execFileSync} = require('node:child_process');
 const source = readFileSync(join(__dirname, 'v1.js'), 'utf8');
 
+test('preview timing splits inherit each original check and its evidence without changing completion', () => {
+  const preview = readFileSync(join(__dirname, 'v1_preview.py'), 'utf8');
+  const helper = preview.split('// >>> preview-kp-moves')[1].split('// <<< preview-kp-moves')[0];
+  const {all, timing} = JSON.parse(execFileSync('python3', ['-c',
+    'import json,onboarding as o;print(json.dumps(dict(all=o.KP_MOVES,timing=o._SHIFT_TIMING_20261203_MOVES)))'],
+    {cwd: __dirname, encoding: 'utf8'}));
+  const ctx = vm.createContext({KP_MOVES: all});
+  vm.runInContext(helper + ';globalThis.fit=fitMovedChecks;', ctx);
+  const arrays = ['self', 'teacher', 'selfAt', 'teacherAt', 'selfBy', 'teacherBy', 'teacherName', 'teacherWhen', 'teacherBranch'];
+  for (const [id, [marker, n, order, policy]] of Object.entries(timing)) {
+    const earlier = [all[id], ...(all[id][3]?.next || [])].map(m => m[0]).filter(m => m !== marker);
+    for (const status of ['ready', 'practice', 'review', 'done']) for (const pattern of ['none', 'some', 'all']) {
+      const record = {status, teacher: Array.from({length: n}, (_, i) => pattern === 'all' || (pattern === 'some' && i % 2 === 0)),
+        self: Array(n).fill(false), checkBasis: 'trainer-2026-10-30', kpMoves: earlier,
+        done: status === 'done' ? '2026-12-01' : null, request: status === 'review' ? '2026-12-01' : null,
+        completedBy: 'retired-checker', completedBranch: 'marine', memo: 'keep', history: [{event: 'old-reconfirmation'}]};
+      for (const key of arrays.slice(2)) record[key] = Array.from({length: n}, (_, i) => `${key}-${i}`);
+      const before = structuredClone(record), room = {records: {[id]: record}};
+      assert.equal(ctx.fit(room), true);
+      for (const key of arrays) assert.deepEqual(Array.from(record[key]), order.map(i => before[key][i]), `${id}/${status}/${pattern}/${key}`);
+      for (const key of ['status', 'done', 'request', 'completedBy', 'completedBranch', 'memo']) assert.equal(record[key], before[key]);
+      assert.equal(record.history.length, 2);
+      assert.deepEqual(record.history[0], before.history[0]);
+      const archive = record.history[1];
+      assert.equal(archive.splitMigration, marker);
+      assert.deepEqual(Array.from(archive.checkTexts), policy.previousChecks);
+      for (const key of arrays) assert.deepEqual(Array.from(archive[key]), before[key]);
+      const once = JSON.stringify(room);
+      assert.equal(ctx.fit(room), false);
+      assert.equal(JSON.stringify(room), once);
+    }
+  }
+});
+
 function alignmentCaptionHarness() {
   const helper = source.split('// >>> photo-alignment-caption')[1].split('// <<< photo-alignment-caption')[0];
   const escapeLine = source.split('\n').find(line => line.trimStart().startsWith('const esc ='));
