@@ -231,7 +231,7 @@ def main(curriculum_override=None, *, write=True):
         step = dict(id=s['id'], title=l.get('title') or s['title'], copy=s['copy'],
                     checks=[c['text'] for c in checks] if checks else s['checks'],
                     checkCites=[[section_key(*c) for c in k['cites']] for k in checks] if checks else [],
-                    note=l.get('note', s.get('note') or ''), photos=lesson_photos(l),  # 원본 docx 의 사진만(예전 원고 사진은 쓰지 않음)
+                    photos=lesson_photos(l),  # 원본 docx 의 사진만(예전 원고 사진은 쓰지 않음). 교육별 보충 안내는 발행하지 않음.
                     purpose=l.get('purpose', ''),
                     keyPoints=[dict(text=kp['text'], cites=[section_key(*c) for c in kp['cites']]) for kp in l.get('keyPoints', [])],
                     sources=[section_key(*c) for c in sources],
@@ -249,7 +249,7 @@ def main(curriculum_override=None, *, write=True):
 
     def planned_step(sess):
         """교육안이 아직 없는 세션(추가·교체): 제목·다룰 내용·근거 문서 예정만 싣는다. 수행 확인 없음."""
-        return dict(id=sess['id'], title=sess['title'], copy=[], checks=[], checkCites=[], note='', photos=[], purpose='',
+        return dict(id=sess['id'], title=sess['title'], copy=[], checks=[], checkCites=[], photos=[], purpose='',
                     keyPoints=[], sources=[], refDocs=[], lessonStatus='planned',
                     topics=sess.get('topics', []), plannedSources=sess.get('sources', ''))
 

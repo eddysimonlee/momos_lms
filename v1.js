@@ -1297,7 +1297,7 @@
       : '글을 누르면 근거 본문이 펼쳐져요.';
     return learnerBar() + `<section class="v1-card"><span class="v1-pill ${st}">${esc(STATUS[st])}</span> <span class="v1-muted">${esc(u.no || '')} ${esc(u.title)}</span>${rework}` +
       `<h2 style="margin-top:var(--spacing-12)">교육 목적</h2>${purpose}${toolGuideHTML(s)}${photos}` +
-      (s.note ? `<div class="v1-note warn">${esc(s.note)}</div>` : '') + `${enrolNotice()}${status}</section>` +
+      `${enrolNotice()}${status}</section>` +
       `<section class="v1-card"><h2>교육 내용</h2><p class="v1-muted">${guide}</p>${keyPoints}${refDocs}</section>` +
       memo +
       stepActions(s, actions);
@@ -1423,7 +1423,7 @@
       `<h1>${esc(s.title)}</h1></header>` +
       `<h2>교육 목적</h2>${purpose}` +
       (shots.length ? `<div class="p-photos">${shots.map(p => `<figure><img src="${p.src}" alt="${esc(p.caption)}">${p.hideCaption ? '' : `<figcaption>${esc(p.caption)}</figcaption>`}</figure>`).join('')}</div>` : '') +
-      (s.note ? `<div class="p-note">${esc(s.note)}</div>` : '') + kp +
+      kp +
       `<div class="p-foot">콘텐츠 기준 ${esc(dateLabel(content.curriculumVersion))} · 출력 ${printed}</div>`;
   }
 

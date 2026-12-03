@@ -1,6 +1,6 @@
 """교육 항목 하나를 PDF 로 만든다(모바일 공유·다운로드용). 화면의 인쇄본(v1.js printView)과 같은 구성.
 
-머리글(단계·단원·번호·제목) → 교육 목적 → 사진(3열) → 비고 → 교육 내용(빈 체크박스 + 출처명) → 기준일·출력일.
+머리글(단계·단원·번호·제목) → 교육 목적 → 사진(3열) → 교육 내용(빈 체크박스 + 출처명) → 기준일·출력일.
 원문 본문·메모·상태 안내는 넣지 않는다. 글꼴: Pretendard(OFL-1.1, assets/fonts).
 """
 from datetime import datetime, timedelta, timezone
@@ -13,7 +13,6 @@ FONTS = APP / 'assets' / 'fonts'
 KST = timezone(timedelta(hours=9))
 
 INK, SUB, META, LINE = (32, 33, 36), (107, 110, 117), (58, 61, 66), (217, 218, 221)
-NOTE_BAR, NOTE_BG = (168, 100, 0), (255, 246, 229)
 ML, MT, MR, MB = 14, 16, 14, 16            # 여백(mm) — 인쇄 CSS @page 와 같다
 GAP, PHOTO_H = 3, 42                       # 사진 칸 간격·높이(mm)
 
@@ -131,21 +130,6 @@ def build(content, step_id, photos_dir=APP / 'v1_photos', now=None):
                 if not p.get('hideCaption'):
                     pdf.multi_cell(cw, 3.6, p['caption'])
             pdf.set_y(y + PHOTO_H + 0.8 + cap_h + GAP)
-
-    if s.get('note'):
-        pdf.ln(1)
-        pdf.set_font('P', '', 10.5)
-        lines = pdf.multi_cell(pdf.width - 6, 5.6, s['note'], dry_run=True, output='LINES')
-        h = len(lines) * 5.6 + 3.6
-        y = pdf.get_y()
-        pdf.set_fill_color(*NOTE_BG)
-        pdf.rect(ML, y, pdf.width, h, style='F')
-        pdf.set_fill_color(*NOTE_BAR)
-        pdf.rect(ML, y, 0.7, h, style='F')
-        pdf.set_xy(ML + 3.5, y + 1.8)
-        pdf.set_text_color(*INK)
-        pdf.multi_cell(pdf.width - 6, 5.6, s['note'], new_x='LMARGIN', new_y='NEXT')
-        pdf.ln(2.5)
 
     # 교육 내용 = 체크 목록(빈 상자). 10/29부터 '수행 확인' 절은 없다. 교육 내용이 없는 항목(첫날 OJT)은 체크 목록 자체
     items = [dict(text=k['text'], cites=k.get('cites') or []) for k in s.get('keyPoints') or []] or [dict(text=c, cites=[]) for c in s.get('checks') or []]
