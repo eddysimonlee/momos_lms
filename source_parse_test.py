@@ -250,5 +250,44 @@ class ExecutionTimingTests(unittest.TestCase):
         for f,old in before.items():self.assertEqual((app/f).read_bytes(),old)
 
 
+class ApprovedBranchViewTests(unittest.TestCase):
+    def test_projection_is_copy_only_and_rejects_changed_source(self):
+        import copy
+        import v1_build as vb
+        doc = dict(id='d', file_sha1='sha', sections=[dict(no='3', title='역할', hash='section-sha',
+            paragraphs=['공통 원문'], tables=[])])
+        rule = dict(sourceSha1='sha', approvedBy='채수민', approvedAt='2026-12-04', reason='지점별 발췌 승인',
+            sections=[dict(ref='3', sourceHash='section-sha', paragraphs=['승인된 지점 발췌'])])
+        before = copy.deepcopy(doc)
+        shown = vb.approved_branch_views({'d': doc}, {'d': dict(sha1='sha', approvedBranchView=rule)})
+        self.assertEqual(doc, before)
+        self.assertEqual(shown['d']['sections'][0]['paragraphs'], ['승인된 지점 발췌'])
+        self.assertEqual(shown['d']['sections'][0]['hash'], 'section-sha')
+        bad = copy.deepcopy(rule); bad['sourceSha1'] = 'different'
+        with self.assertRaisesRegex(ValueError, '원본 판'):
+            vb.approved_branch_views({'d': doc}, {'d': dict(sha1='sha', approvedBranchView=bad)})
+        bad = copy.deepcopy(rule); bad['sections'][0]['sourceHash'] = 'different'
+        with self.assertRaisesRegex(ValueError, 'AS-IS'):
+            vb.approved_branch_views({'d': doc}, {'d': dict(sha1='sha', approvedBranchView=bad)})
+
+    def test_precise_context_preserves_legacy_fingerprint_input_and_finds_numeric_parent(self):
+        import v1_build as vb
+        doc = dict(id='d', sections=[
+            dict(no='5', title='오픈 준비 업무', level=1, paragraphs=[], tables=[]),
+            dict(no='5.4', title='OP1 오픈 업무', level=2, paragraphs=[], tables=[]),
+            dict(no='5.4.3', title='바 세팅', level=3, paragraphs=[], tables=[]),
+            dict(no='', title='① 패드 배치', level=1, paragraphs=[], tables=[]),
+            dict(no='5.4.4', title='수질 측정', level=3, paragraphs=['MD에게 결과 전달'], tables=[]),
+        ])
+        legacy = vb.execution_source(doc, ['d', '5.4.4'])
+        precise = vb.execution_source(doc, ['d', '5.4.4'], precise_context=True)
+        self.assertNotIn('OP1', legacy['context'])
+        self.assertIn('OP1', precise['context'])
+        self.assertEqual(precise['body'], legacy['body'])
+        self.assertEqual(vb.execution_signals('배정된 출근 시간과 출근 시각을 확인')['phases'], [])
+        self.assertEqual(vb.execution_signals('07:00에 출근하여 준비')['phases'], ['출근 직후'])
+        self.assertEqual(vb.execution_signals('고객이 모두 퇴실하면 정리')['phases'], ['고객 퇴실 후'])
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -1,4 +1,5 @@
 'use strict';
+// 2026-12-04: server and local preview must apply the same approved source migrations.
 // Exercise the actual v1 navigation helpers and click handler with isolated course/record fixtures.
 const {readFileSync} = require('node:fs');
 const {join} = require('node:path');
@@ -8,12 +9,20 @@ const assert = require('node:assert/strict');
 const {execFileSync} = require('node:child_process');
 const source = readFileSync(join(__dirname, 'v1.js'), 'utf8');
 
+// Historical migration unit fixtures stop before the separately tested December 4 transition.
+function historicalMovesBeforeDecember4(moves) {
+  for (const move of Object.values(moves)) if (move[3]?.next)
+    move[3].next = move[3].next.filter(next => !next[0].startsWith('kp-2026-12-04-drive-'));
+  return moves;
+}
+
+
 test('preview common-source migrations preserve deleted evidence and reset only changed criteria', () => {
   const preview = readFileSync(join(__dirname, 'v1_preview.py'), 'utf8');
   const helper = preview.split('// >>> preview-kp-moves')[1].split('// <<< preview-kp-moves')[0];
   const {all, changes} = JSON.parse(execFileSync('python3', ['-c',
     'import json,onboarding as o;print(json.dumps(dict(all=o.KP_MOVES,changes=o._COMMON_SOURCE_20261203_MOVES)))'],
-    {cwd: __dirname, encoding: 'utf8'}));
+    {cwd: __dirname, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024}));
   const ctx = vm.createContext({KP_MOVES: all});
   vm.runInContext(helper + ';globalThis.fit=fitMovedChecks;', ctx);
   for (const [id, [marker, n, order, policy]] of Object.entries(changes)) {
@@ -39,7 +48,7 @@ test('preview common-source migrations preserve deleted evidence and reset only 
 test('preview Marine material reconfirmation keeps historical completion and clears only changed criteria', () => {
   const preview=readFileSync(join(__dirname,'v1_preview.py'),'utf8');
   const helper=preview.split('// >>> preview-kp-moves')[1].split('// <<< preview-kp-moves')[0];
-  const {all,changes}=JSON.parse(execFileSync('python3',['-c','import json,onboarding as o;print(json.dumps(dict(all=o.KP_MOVES,changes=o._MARINE_MATERIALS_20261203_MOVES)))'],{cwd:__dirname,encoding:'utf8'}));
+  const {all,changes}=JSON.parse(execFileSync('python3',['-c','import json,onboarding as o;print(json.dumps(dict(all=o.KP_MOVES,changes=o._MARINE_MATERIALS_20261203_MOVES)))'],{cwd:__dirname,encoding:'utf8',maxBuffer:16*1024*1024}));
   const ctx=vm.createContext({KP_MOVES:all});vm.runInContext(helper+';globalThis.fit=fitMovedChecks;',ctx);
   for(const [id,[marker,n,order]] of Object.entries(changes)){
     const prior=[all[id],...(all[id][3]?.next||[])].map(m=>m[0]).filter(m=>m!==marker);
@@ -58,7 +67,7 @@ test('preview timing splits inherit each original check and its evidence without
   const helper = preview.split('// >>> preview-kp-moves')[1].split('// <<< preview-kp-moves')[0];
   const {all, timing} = JSON.parse(execFileSync('python3', ['-c',
     'import json,onboarding as o;print(json.dumps(dict(all=o.KP_MOVES,timing=o._SHIFT_TIMING_20261203_MOVES)))'],
-    {cwd: __dirname, encoding: 'utf8'}));
+    {cwd: __dirname, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024}));
   const ctx = vm.createContext({KP_MOVES: all});
   vm.runInContext(helper + ';globalThis.fit=fitMovedChecks;', ctx);
   const arrays = ['self', 'teacher', 'selfAt', 'teacherAt', 'selfBy', 'teacherBy', 'teacherName', 'teacherWhen', 'teacherBranch'];
@@ -128,7 +137,8 @@ test('alignment captions preserve original line breaks and escape text without a
 test('preview removes duplicate checks without losing completion, checkers or changing representative records', () => {
   const preview = readFileSync(join(__dirname, 'v1_preview.py'), 'utf8');
   const helper = preview.split('// >>> preview-kp-moves')[1].split('// <<< preview-kp-moves')[0];
-  const moves = JSON.parse(execFileSync('python3', ['-c', 'import json,onboarding;print(json.dumps(onboarding.KP_MOVES))'], {cwd:__dirname,encoding:'utf8'}));
+  const moves = JSON.parse(execFileSync('python3', ['-c', 'import json,onboarding;print(json.dumps(onboarding.KP_MOVES))'], {cwd:__dirname,encoding:'utf8',maxBuffer:16*1024*1024}));
+  historicalMovesBeforeDecember4(moves);
   const content = JSON.parse(readFileSync(join(__dirname,'v1_content.json'),'utf8'));
   const steps = Object.fromEntries([content,...Object.values(content.branches)].flatMap(c=>c.units.flatMap(u=>u.steps)).map(s=>[s.id,s]));
   const entry = JSON.parse(readFileSync(join(__dirname,'source_log.json'),'utf8')).entries.find(e=>e.id==='2026-12-01-alpha-deduplicate-checks');
@@ -164,7 +174,7 @@ test('preview removes duplicate checks without losing completion, checkers or ch
 test('preview uses server check moves and preserves inserted-topic records once', () => {
   const preview = readFileSync(join(__dirname, 'v1_preview.py'), 'utf8');
   const helper = preview.split('// >>> preview-kp-moves')[1].split('// <<< preview-kp-moves')[0];
-  const moves = JSON.parse(execFileSync('python3', ['-c', 'import json,onboarding;print(json.dumps(onboarding.KP_MOVES))'], {cwd: __dirname, encoding: 'utf8'}));
+  const moves = JSON.parse(execFileSync('python3', ['-c', 'import json,onboarding;print(json.dumps(onboarding.KP_MOVES))'], {cwd: __dirname, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024}));
   const context = vm.createContext({KP_MOVES: moves});
   vm.runInContext(helper + ';globalThis.fit = fitMovedChecks;', context);
   for (const status of ['practice', 'done']) {
@@ -190,7 +200,7 @@ test('preview uses server check moves and preserves inserted-topic records once'
 test('eight-stage preview preserves evidence while leaving split or changed-role topics unchecked', () => {
   const preview=readFileSync(join(__dirname,'v1_preview.py'),'utf8');
   const helper=preview.split('// >>> preview-kp-moves')[1].split('// <<< preview-kp-moves')[0];
-  const {all,moves}=JSON.parse(execFileSync('python3',['-c','import json,onboarding as o;print(json.dumps(dict(all=o.KP_MOVES,moves=o._EIGHT_STAGE_MOVES)))'],{cwd:__dirname,encoding:'utf8'}));
+  const {all,moves}=JSON.parse(execFileSync('python3',['-c','import json,onboarding as o;print(json.dumps(dict(all=o.KP_MOVES,moves=o._EIGHT_STAGE_MOVES)))'],{cwd:__dirname,encoding:'utf8',maxBuffer:16*1024*1024}));
   const ctx=vm.createContext({KP_MOVES:all});vm.runInContext(helper+';globalThis.fit=fitMovedChecks;',ctx);
   const fields=['self','teacher','selfAt','teacherAt','selfBy','teacherBy','teacherName','teacherWhen','teacherBranch'];
   for(const [id,[marker,n,order,policy]] of Object.entries(moves)){
@@ -238,7 +248,7 @@ for ident,move in o._DRIVE_SYNC_20261202_MOVES.items():
  r['kpMoves']=[m[0] for m in o._check_moves(ident) if m[0]!=move[0]]
  before=copy.deepcopy(r); o.fit(l); samples.append(dict(id=ident,before=before,after=l['records'][ident]))
 print(json.dumps(dict(moves=o.KP_MOVES,samples=samples)))`;
-  const {moves,samples}=JSON.parse(execFileSync('python3',['-c',script],{cwd:__dirname,encoding:'utf8'}));
+  const {moves,samples}=JSON.parse(execFileSync('python3',['-c',script],{cwd:__dirname,encoding:'utf8',maxBuffer:16*1024*1024}));
   const ctx=vm.createContext({KP_MOVES:moves});vm.runInContext(helper+';globalThis.fit=fitMovedChecks;',ctx);
   const normalized=x=>JSON.parse(JSON.stringify(x,(key,value)=>key==='splitAt'?undefined:value));
   assert.equal(samples.length,7);
@@ -261,7 +271,8 @@ test('retired Yeongdo tea keeps evidence metadata without a false redirect or ac
 test('preview merges only original OP3 to OP6 checks and does not copy aggregate completion', () => {
   const preview=readFileSync(join(__dirname,'v1_preview.py'),'utf8');
   const helper=preview.split('// >>> preview-kp-moves')[1].split('// <<< preview-kp-moves')[0];
-  const moves=JSON.parse(execFileSync('python3',['-c','import json,onboarding;print(json.dumps(onboarding.KP_MOVES))'],{cwd:__dirname,encoding:'utf8'}));
+  const moves=JSON.parse(execFileSync('python3',['-c','import json,onboarding;print(json.dumps(onboarding.KP_MOVES))'],{cwd:__dirname,encoding:'utf8',maxBuffer:16*1024*1024}));
+  historicalMovesBeforeDecember4(moves);
   const ctx=vm.createContext({KP_MOVES:moves});vm.runInContext(helper+';globalThis.fit=fitMovedChecks;',ctx);
   const r={status:'done',teacher:[true,true],teacherBy:['old','safety'],done:'2026-11-25',completedBy:'old',history:[]},room={records:{'marine-open-overview':r}};
   for(let n=3;n<=6;n++)room.records['marine-op'+n]={status:'done',teacher:[true],teacherBy:['checker'+n],checkBasis:moves['marine-open-overview'][3].checkBasis,history:[]};
@@ -276,7 +287,8 @@ test('preview merges only original OP3 to OP6 checks and does not copy aggregate
 test('preview transfers facility checks then reconfirms changed procedures without overwriting saved targets', () => {
   const preview=readFileSync(join(__dirname,'v1_preview.py'),'utf8');
   const helper=preview.split('// >>> preview-kp-moves')[1].split('// <<< preview-kp-moves')[0];
-  const moves=JSON.parse(execFileSync('python3',['-c','import json,onboarding;print(json.dumps(onboarding.KP_MOVES))'],{cwd:__dirname,encoding:'utf8'}));
+  const moves=JSON.parse(execFileSync('python3',['-c','import json,onboarding;print(json.dumps(onboarding.KP_MOVES))'],{cwd:__dirname,encoding:'utf8',maxBuffer:16*1024*1024}));
+  historicalMovesBeforeDecember4(moves);
   const ctx=vm.createContext({KP_MOVES:moves});vm.runInContext(helper+';globalThis.fit=fitMovedChecks;',ctx);
   const ids=['marine-facilities','marine-automatic-door','marine-folding-door','marine-flood-barrier'];
   for(const status of ['ready','practice','review','done']){
@@ -299,7 +311,7 @@ test('preview transfers facility checks then reconfirms changed procedures witho
 test('preview splits Marine sound tasks without copying completion and preserves the first checker', () => {
   const preview = readFileSync(join(__dirname, 'v1_preview.py'), 'utf8');
   const helper = preview.split('// >>> preview-kp-moves')[1].split('// <<< preview-kp-moves')[0];
-  const moves = JSON.parse(execFileSync('python3', ['-c', 'import json,onboarding;print(json.dumps(onboarding.KP_MOVES))'], {cwd: __dirname, encoding: 'utf8'}));
+  const moves = JSON.parse(execFileSync('python3', ['-c', 'import json,onboarding;print(json.dumps(onboarding.KP_MOVES))'], {cwd: __dirname, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024}));
   const ctx = vm.createContext({KP_MOVES:moves});
   vm.runInContext(helper + ';globalThis.fit=fitMovedChecks;',ctx);
   const r={status:'done',teacher:[true,true,true],teacherBy:['a','b','c'],teacherWhen:['t1','t2','t3'],done:'2026-11-25',completedBy:'c',history:[]};
@@ -320,7 +332,8 @@ test('preview splits Marine sound tasks without copying completion and preserves
 test('preview OP2 revision retains approved checks and branch metadata without losing completion history', () => {
   const preview = readFileSync(join(__dirname, 'v1_preview.py'), 'utf8');
   const helper = preview.split('// >>> preview-kp-moves')[1].split('// <<< preview-kp-moves')[0];
-  const moves = JSON.parse(execFileSync('python3', ['-c', 'import json,onboarding;print(json.dumps(onboarding.KP_MOVES))'], {cwd: __dirname, encoding: 'utf8'}));
+  const moves = JSON.parse(execFileSync('python3', ['-c', 'import json,onboarding;print(json.dumps(onboarding.KP_MOVES))'], {cwd: __dirname, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024}));
+  historicalMovesBeforeDecember4(moves);
   const ctx = vm.createContext({KP_MOVES: moves});
   vm.runInContext(helper + ';globalThis.fit = fitMovedChecks;', ctx);
   const expected = {'marine-op2-restock': [null, 1, 2], 'marine-open-leave': [null, 1, null, null, null]};
@@ -343,7 +356,7 @@ test('preview OP2 revision retains approved checks and branch metadata without l
     Object.assign(r, {status: 'done', teacher: Array(n).fill(true), done: '2026-11-30', completedBy: 'new-checker', completedBranch: 'marine'});
     const once = JSON.stringify(room); ctx.fit(room); assert.equal(JSON.stringify(room), once);
   }
-  const fresh = JSON.parse(execFileSync('python3', ['-c', 'import json,onboarding;print(json.dumps(onboarding.blank("2026-11-30")))'], {cwd: __dirname, encoding: 'utf8'}));
+  const fresh = JSON.parse(execFileSync('python3', ['-c', 'import json,onboarding;print(json.dumps(onboarding.blank("2026-11-30")))'], {cwd: __dirname, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024}));
   ctx.fit(fresh);  // 다른 교육의 기존 이관 표식도 적용한 뒤 새 OP2 완료의 재실행을 검증한다.
   for (const [id, order] of Object.entries(expected)) Object.assign(fresh.records[id], {status: 'done', teacher: Array(order.length).fill(true), done: '2026-11-30', completedBy: 'new-checker', completedBranch: 'marine'});
   const once = JSON.stringify(fresh); ctx.fit(fresh); assert.equal(JSON.stringify(fresh), once);
@@ -352,7 +365,8 @@ test('preview OP2 revision retains approved checks and branch metadata without l
 test('preview archives split OP1 checks and completion without copying them into four new topics', () => {
   const preview = readFileSync(join(__dirname, 'v1_preview.py'), 'utf8');
   const helper = preview.split('// >>> preview-kp-moves')[1].split('// <<< preview-kp-moves')[0];
-  const moves = JSON.parse(execFileSync('python3', ['-c', 'import json,onboarding;print(json.dumps(onboarding.KP_MOVES))'], {cwd: __dirname, encoding: 'utf8'}));
+  const moves = JSON.parse(execFileSync('python3', ['-c', 'import json,onboarding;print(json.dumps(onboarding.KP_MOVES))'], {cwd: __dirname, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024}));
+  historicalMovesBeforeDecember4(moves);
   const context = vm.createContext({KP_MOVES: moves});
   vm.runInContext(helper + ';globalThis.fit = fitMovedChecks;', context);
   for (const status of ['ready', 'practice', 'review', 'done']) {
@@ -390,7 +404,7 @@ test('preview archives split OP1 checks and completion without copying them into
 test('preview splits weekly hygiene without copying old checks or overwriting new weekday records', () => {
   const preview = readFileSync(join(__dirname, 'v1_preview.py'), 'utf8');
   const helper = preview.split('// >>> preview-kp-moves')[1].split('// <<< preview-kp-moves')[0];
-  const moves = JSON.parse(execFileSync('python3', ['-c', 'import json,onboarding;print(json.dumps(onboarding.KP_MOVES))'], {cwd: __dirname, encoding: 'utf8'}));
+  const moves = JSON.parse(execFileSync('python3', ['-c', 'import json,onboarding;print(json.dumps(onboarding.KP_MOVES))'], {cwd: __dirname, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024}));
   const context = vm.createContext({KP_MOVES: moves});
   vm.runInContext(helper + ';globalThis.fit = fitMovedChecks;', context);
   for (const status of ['ready', 'practice', 'review', 'done']) {
@@ -423,7 +437,7 @@ test('preview splits weekly hygiene without copying old checks or overwriting ne
 test('preview preserves combined grinder evidence and never resets new same-length completions', () => {
   const preview = readFileSync(join(__dirname, 'v1_preview.py'), 'utf8');
   const helper = preview.split('// >>> preview-kp-moves')[1].split('// <<< preview-kp-moves')[0];
-  const moves = JSON.parse(execFileSync('python3', ['-c', 'import json,onboarding;print(json.dumps(onboarding.KP_MOVES))'], {cwd: __dirname, encoding: 'utf8'}));
+  const moves = JSON.parse(execFileSync('python3', ['-c', 'import json,onboarding;print(json.dumps(onboarding.KP_MOVES))'], {cwd: __dirname, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024}));
   const context = vm.createContext({KP_MOVES: moves});
   vm.runInContext(helper + ';globalThis.fit = fitMovedChecks;', context);
   const old = {status: 'done', teacher: [true, true, true, true], teacherBy: ['retired', 'retired', 'retired', 'retired'],
@@ -454,7 +468,7 @@ test('preview preserves combined grinder evidence and never resets new same-leng
 test('preview removes only first model topic and preserves the other checkers and completion', () => {
   const preview = readFileSync(join(__dirname, 'v1_preview.py'), 'utf8');
   const helper = preview.split('// >>> preview-kp-moves')[1].split('// <<< preview-kp-moves')[0];
-  const moves = JSON.parse(execFileSync('python3', ['-c', 'import json,onboarding;print(json.dumps(onboarding.KP_MOVES))'], {cwd: __dirname, encoding: 'utf8'}));
+  const moves = JSON.parse(execFileSync('python3', ['-c', 'import json,onboarding;print(json.dumps(onboarding.KP_MOVES))'], {cwd: __dirname, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024}));
   const context = vm.createContext({KP_MOVES: moves});
   vm.runInContext(helper + ';globalThis.fit=fitMovedChecks;', context);
   for (const id of ['grinder-blade', 'grinder-blade-robur-s', 'grinder-blade-major-vp']) {
@@ -626,4 +640,44 @@ test('lesson and print views ignore stale supplementary notes while preserving s
   assert.match(detail, /data-mark="0"/);
   assert.ok(detail.includes('교육 기록 연결 안내'));
   assert.ok(!printed.includes('p-note'));
+});
+
+test('approved December 4 Drive moves preserve preview evidence and match explicit unchecked mappings', () => {
+  const preview = readFileSync(join(__dirname, 'v1_preview.py'), 'utf8');
+  const helper = preview.split('// >>> preview-kp-moves')[1].split('// <<< preview-kp-moves')[0];
+  const {all, changes} = JSON.parse(execFileSync('python3', ['-c',
+    'import json,onboarding as o;print(json.dumps(dict(all=o.KP_MOVES,changes=o._DRIVE_SOURCE_20261204_MOVES)))'],
+    {cwd: __dirname, encoding: 'utf8', maxBuffer: 12 * 1024 * 1024}));
+  const ctx = vm.createContext({KP_MOVES: all});
+  vm.runInContext(helper + ';globalThis.fit=fitMovedChecks;', ctx);
+  for (const [id, [marker, n, order, policy]] of Object.entries(changes)) {
+    for (const status of ['practice', 'done']) {
+      const record = {status, teacher: Array.from({length:n}, (_,i) => status === 'done' || i % 2 === 0),
+        self: Array(n).fill(false), teacherBy: Array(n).fill('former-checker'),
+        teacherWhen: Array(n).fill('2026-12-01T10:00:00+09:00'), teacherBranch: Array(n).fill('marine'),
+        done: status === 'done' ? '2026-12-01' : null, completedBy:'former-checker', completedBranch:'marine',
+        checkBasis:'trainer-2026-10-30', history:[{event:'past-reconfirmation'}],
+        kpMoves:[all[id], ...(all[id][3]?.next || [])].map(m=>m[0]).filter(m=>m!==marker)};
+      const before = structuredClone(record), room = {records:{[id]:record}};
+      assert.equal(ctx.fit(room), true);
+      assert.deepEqual(Array.from(record.teacher), order.map(i=>i===null?false:before.teacher[i]));
+      assert.deepEqual(Array.from(record.teacherBy), order.map(i=>i===null?null:before.teacherBy[i]));
+      assert.deepEqual(Array.from(record.teacherBranch), order.map(i=>i===null?null:before.teacherBranch[i]));
+      assert.equal(record.history.at(-1).completedBy, 'former-checker');
+      assert.deepEqual(JSON.parse(JSON.stringify(record.history.at(-1).sourceSnapshot)), policy.previousSources);
+      assert.equal(record.status, status==='done'&&!policy.preserveCompletion?'practice':status);
+      const once=JSON.stringify(room); assert.equal(ctx.fit(room),false); assert.equal(JSON.stringify(room),once);
+    }
+  }
+  const original = {status:'done', teacher:[true,true,true], self:[false,false,false],
+    teacherBy:['original-checker','original-checker','original-checker'], done:'2026-11-01',
+    completedBy:'original-checker', checkBasis:'older-check-basis', history:[]};
+  const legacyRoom = {records:{'esp-shift':original}};
+  ctx.fit(legacyRoom);
+  assert.deepEqual(Array.from(original.teacher), [false,false,false,false,false,true,true]);
+  assert.equal(original.status,'practice');
+  assert.ok(original.history.some(h=>h.teacher.length===3&&h.completedBy==='original-checker'));
+  assert.ok(original.history.at(-1).sourceSnapshot);
+  const finished=JSON.stringify(legacyRoom);assert.equal(ctx.fit(legacyRoom),false);assert.equal(JSON.stringify(legacyRoom),finished);
+
 });

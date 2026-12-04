@@ -137,7 +137,7 @@ def validate_tool_guide(guide, docs):
 
 # 실행 시점은 원문에서 찾은 단서만 쓴다. CL이라는 이유로 영업 종료 후라고 추정하지 않는다.
 TIMING_RULES = (
-    ('출근 직후', r'출근\s*(?:직후|후|시|하면|하자마자)|출근\s*준비'),
+    ('출근 직후', r'출근\s*(?:직후|후|시(?!간|각)|하면|하자마자|하여)|출근\s*준비'),
     ('영업 전', r'영업\s*(?:개시\s*)?(?:전|시작\s*전)|오픈\s*(?:전|준비)'),
     ('영업 중', r'영업\s*중'),
     ('식사 전', r'식사\s*전'),
@@ -146,7 +146,7 @@ TIMING_RULES = (
     ('퇴근 전', r'퇴근\s*(?:전|준비)'),
     ('퇴근 처리 시', r'퇴근\s*(?:시각|기록|처리|OFF)'),
     ('주문 마감 후', r'주문\s*마감\s*(?:후|시|시점|부터)'),
-    ('고객 퇴실 후', r'고객\s*(?:전원|모두|이\s*모두)?\s*퇴실\s*후'),
+    ('고객 퇴실 후', r'고객\s*(?:전원|모두|이\s*모두)?\s*퇴실\s*(?:후|하면)'),
     ('영업 종료 후', r'영업\s*(?:종료|마감)\s*후'),
     ('제공 종료 시', r'시음\s*종료|제공\s*종료'),
 )
@@ -163,7 +163,7 @@ def execution_signals(text):
                 roles=list(dict.fromkeys(re.sub(r'\s+', '', m.group()).upper() for m in TIMING_ROLE.finditer(text))))
 
 
-def execution_source(doc, cite):
+def execution_source(doc, cite, precise_context=False):
     """빌드와 같은 절·문단·표 행 선택. 시점 검사는 인용 밖의 업무를 끌어오지 않는다."""
     sec = find_section(doc, cite[1])
     part = cite[2] if len(cite) > 2 else None
@@ -181,6 +181,24 @@ def execution_source(doc, cite):
         parents.append((level, item.get('title', '')))
         if item.get('no') == sec.get('no') and item.get('title') == sec.get('title'):
             break
+    # 번호 없는 소제목이 level=1로 파싱되어도 5.4(OP1) 같은 실제 상위 절을 잃지 않는다.
+    # 명시 인용의 상위 절 또는 숫자 절의 조상 제목만 사용하며 다른 절의 본문은 끌어오지 않는다.
+    parent_ref = cite[1].split(SEP, 1)[0] if SEP in cite[1] else sec.get('no', '')
+    anchor = (find_section(doc, parent_ref) if SEP in cite[1] else
+              next((item for item in doc['sections'] if item.get('no') == sec.get('no')
+                    and item.get('title') == sec.get('title')), sec))
+    number = anchor.get('no', '')
+    if precise_context and number:
+        upto = next(i for i, item in enumerate(doc['sections']) if item is anchor)
+        numbers = ['.'.join(number.split('.')[:n]) for n in range(1, len(number.split('.')) + 1)]
+        ancestors = []
+        for no in numbers:
+            found = [item for item in doc['sections'][:upto + 1] if item.get('no') == no]
+            if found:
+                ancestors.append(found[-1].get('title', ''))
+        if sec is not anchor:
+            ancestors.append(sec.get('title', ''))
+        parents = list(enumerate(ancestors))
     return dict(title=sec.get('title', ''), context=' '.join(title for _, title in parents), body=body)
 
 
@@ -255,6 +273,31 @@ def confirmed_source_display(docs, manifest):
     return out
 
 
+def approved_branch_views(docs, manifest):
+    """승인된 지점별 공통 원본 발췌·현장 예외만 표시한다. 원본 색인·해시는 유지한다."""
+    import copy
+    out = dict(docs)
+    for ident, basis in manifest.items():
+        view = basis.get('approvedBranchView')
+        if not view:
+            continue
+        original = docs[ident]
+        if (not view.get('approvedBy') or not view.get('approvedAt') or not view.get('reason')
+                or view.get('sourceSha1') != original.get('file_sha1')
+                or basis.get('sha1') != original.get('file_sha1')):
+            raise ValueError(f'{ident}: 지점별 발췌·현장 예외의 원본 판과 승인을 다시 확인하세요.')
+        doc = copy.deepcopy(original)
+        for item in view['sections']:
+            section = find_section(doc, item['ref'])
+            if section['hash'] != item['sourceHash']:
+                raise ValueError(f'{ident} {item["ref"]}: 지점별 발췌의 AS-IS가 달라졌습니다.')
+            for field in ('paragraphs', 'tables'):
+                if field in item:
+                    section[field] = copy.deepcopy(item[field])
+        out[ident] = doc
+    return out
+
+
 def validate_execution_timing(ident, lesson, docs, policy):
     """승인된 기존 교육과 원문은 유지. 새/변경 문항 및 인용 본문 변경에는 동일 검사를 강제한다."""
     if not policy or policy.get('version') != 1:
@@ -262,11 +305,11 @@ def validate_execution_timing(ident, lesson, docs, policy):
     if policy.get('approvedLegacyLessons', {}).get(ident) == execution_fingerprint(lesson, docs):
         return
     for index, point in enumerate(lesson.get('keyPoints') or lesson.get('checks') or [], 1):
-        sources = [execution_source(docs[c[0]], c) for c in point.get('cites', [])]
+        sources = [execution_source(docs[c[0]], c, precise_context=True) for c in point.get('cites', [])]
         body = '\n'.join(s['body'] for s in sources)
         signals = execution_signals(body)
         context = execution_signals(' '.join(s['context'] for s in sources))
-        signals = {k: signals[k] or context[k] for k in signals}
+        signals = {k: list(dict.fromkeys([*signals[k], *context[k]])) for k in signals}
         prefix = re.match(r'^\[([^\]]+)\]', point.get('text', ''))
         label = execution_signals(prefix[1] if prefix else '')
         written = execution_signals(point.get('text', ''))
@@ -311,7 +354,7 @@ def main(curriculum_override=None, *, write=True):
     index = json.loads(index_path.read_text(encoding='utf-8'))
     docs = {d['id']: d for d in index['documents']}  # 문서 키 = source_parse.py 의 id (파일명에서 날짜·유형을 뺀 이름)
     manifest = {x['id']: x for x in json.loads((APP / 'source_manifest.json').read_text(encoding='utf-8'))['documents']}
-    docs = confirmed_source_display(docs, manifest)
+    docs = approved_branch_views(confirmed_source_display(docs, manifest), manifest)
 
     photos, used_sections, used_docs = {}, {}, set()
     images_dir = Path(os.environ.get('LMS_SOURCE_IMAGES', APP / 'source_images'))

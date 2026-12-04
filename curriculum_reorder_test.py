@@ -125,7 +125,7 @@ class EightStageTests(unittest.TestCase):
     def test_marine_confirmed_quantities_and_reconfirmation_preserve_old_evidence(self):
         course=self.content['branches']['marine'];sections=course['sections'];doc='marine-doc-materials|'
         self.assertEqual(sections[doc+'5.1.2']['tables'][0]['rows'][1][1].splitlines()[-1],'락토프리 우유 900g')
-        self.assertEqual(sections[doc+'6.5']['tables'][0]['rows'][5][1],'1,800ml')
+        self.assertEqual(sections[doc+'6.5']['tables'][0]['rows'][5][1],'1,800g')
         self.assertEqual(sections[doc+'6.5']['tables'][0]['rows'][6][1],'660g')
         self.assertEqual(sections[doc+'6.6']['tables'][0]['rows'][7][1],'3g')
         for ident,(marker,n,order,policy) in ob._MARINE_MATERIALS_20261203_MOVES.items():
@@ -672,6 +672,82 @@ class EightStageTests(unittest.TestCase):
             self.assertEqual(learner['records'][ident]['teacher'], [False]*expected_count)
             self.assertEqual(learner['records'][ident]['history'], [])
         self.assertEqual(ob.fit(copy.deepcopy(learner)), learner)
+
+
+class ApprovedDriveDecember4Tests(unittest.TestCase):
+    def test_original_op1_record_runs_old_and_new_moves_without_rechecking_new_topics(self):
+        original = dict(status='done', teacher=[True,True,True], self=[False]*3,
+            teacherBy=['original-checker']*3, teacherWhen=['2026-11-01']*3,
+            done='2026-11-01', completedBy='original-checker', checkBasis='older-check-basis', history=[])
+        learner = dict(join='2026-01-01', records={'esp-shift':original}, planDates={})
+        ob.fit(learner)
+        record = learner['records']['esp-shift']
+        self.assertEqual(record['teacher'], [False]*5+[True,True])
+        self.assertEqual(record['teacherBy'][-2:], ['original-checker']*2)
+        self.assertEqual(record['status'], 'practice')
+        self.assertTrue(any(h.get('teacher')==[True]*3 and h.get('completedBy')=='original-checker' for h in record['history']))
+        self.assertIn('sourceSnapshot', record['history'][-1])
+        once=copy.deepcopy(learner)
+        self.assertEqual(ob.fit(learner), once)
+
+    def test_explicit_moves_preserve_evidence_plans_and_tests_and_do_not_repeat(self):
+        for ident, (marker, n, order, policy) in ob._DRIVE_SOURCE_20261204_MOVES.items():
+            for status in ('ready', 'practice', 'review', 'done'):
+                with self.subTest(id=ident, status=status):
+                    learner = ob.fit(ob.blank('2026-01-01'))
+                    record = learner['records'][ident]
+                    record.update(status=status, teacher=[status == 'done' or i % 2 == 0 for i in range(n)],
+                        self=[False]*n, done='2026-12-01' if status == 'done' else None,
+                        request='2026-12-01' if status == 'review' else None,
+                        completedBy='former-checker', completedBranch='marine', memo='유지', feedback='유지',
+                        history=[dict(event='previous-reconfirmation')], checkBasis=ob.CHECK_BASIS,
+                        kpMoves=[m[0] for m in ob._check_moves(ident) if m[0] != marker])
+                    for key in ARRAYS[2:]: record[key] = [f'{key}-{i}' for i in range(n)]
+                    before = copy.deepcopy(learner)
+                    ob.fit(learner)
+                    for key in ARRAYS:
+                        empty = False if key in ('self', 'teacher') else None
+                        self.assertEqual(record[key], [empty if i is None else before['records'][ident][key][i] for i in order])
+                    archived = record['history'][-1]
+                    self.assertEqual(archived['teacher'], before['records'][ident]['teacher'])
+                    self.assertEqual(archived['teacherBy'], before['records'][ident]['teacherBy'])
+                    self.assertEqual(archived['completedBy'], 'former-checker')
+                    self.assertEqual(archived['sourceSnapshot'], policy['previousSources'])
+                    self.assertEqual(learner['planDates'], before['planDates'])
+                    self.assertEqual(learner['tests'], before['tests'])
+                    if not policy['preserveCompletion'] and status in ('done', 'review'):
+                        self.assertEqual(record['status'], 'practice')
+                        self.assertIsNone(record['done'])
+                    else:
+                        self.assertEqual(record['status'], status)
+                    once = copy.deepcopy(learner)
+                    self.assertEqual(ob.fit(learner), once)
+
+    def test_approved_counts_branch_exceptions_and_source_projections(self):
+        import v1_build as vb
+        root = json.loads((ROOT/'v1_content.json').read_text(encoding='utf8'))
+        self.assertEqual([len([s for u in c['units'] for s in u['steps']]) for _,c in vb.branch_contents(root)], [106,103,105,95])
+        self.assertEqual(len(ob.STEPS['esp-shift']['checks']), 7)
+        self.assertEqual(len(ob.STEPS['yeongdo-open-rain']['checks']), 4)
+        marine = root['branches']['marine']
+        self.assertEqual(marine['sections']['marine-doc-materials|6.9']['title'], '타임')
+        self.assertEqual(marine['sections']['marine-doc-materials|6.10']['title'], '카카오닙스')
+        self.assertEqual(marine['sections']['marine-doc-materials|6.11']['title'], '호박차')
+        domo = root['branches']['domoheon']
+        body = json.dumps({k:v for k,v in domo['sections'].items() if k.startswith('domoheon-doc-cleaning|')}, ensure_ascii=False)
+        self.assertIn('회색행주', body)
+        self.assertIn('스퀴지는 사용하지 않는다', body)
+        self.assertIn('공용 화장실은 청소 대상에서 제외', body)
+        self.assertIn('마감 청소', body)
+        for branch, course in vb.branch_contents(root):
+            self.assertEqual({u['stage']['order'] for u in course['units']}, set(range(1,9)))
+            for unit in course['units']:
+                for step in unit['steps']:
+                    if step['title'].startswith('고객 관점의 라운딩'):
+                        self.assertEqual(unit['stage']['order'], 1)
+                        self.assertTrue(unit['no'].endswith('1.3'))
+        self.assertEqual(marine['sections']['marine-doc-materials|6.5']['tables'][0]['rows'][5][1], '1,800g')
+        self.assertIn('900g', json.dumps(marine['sections']['marine-doc-materials|5.1.2'], ensure_ascii=False))
 
 
 if __name__ == '__main__':
