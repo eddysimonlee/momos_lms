@@ -41,6 +41,23 @@ class ToolGuideTests(unittest.TestCase):
     def test_user_confirmed_no_tools_has_no_source_row_claim(self):
         validate_tool_guide(dict(menu='도구 없는 메뉴', numbers=[], names=[]), {})
 
+    def test_grouped_source_requires_each_menu_and_its_original_numbers_and_names(self):
+        rows = [['베이스', '④ · ⑧ · ⑩', '소도구·계량 저그·저울(계량·혼합)'],
+                ['오트폼', '④ · ⑧ · ⑩', '소도구·계량 저그·저울(계량·혼합)']]
+        docs = copy.deepcopy(self.docs)
+        table = docs['fixture']['sections'][0]['tables'][0]
+        table.update(header=['메뉴', '사용 도구 번호', '사용 도구 및 용도'], rows=rows)
+        guide = dict(sourceFormat='grouped', menu=['베이스', '오트폼'], numbers=[4, 8, 10],
+                     names=['소도구', '계량 저그', '저울'], cite=['fixture', '5.1.1', 't1:r1-2'])
+        validate_tool_guide(guide, docs)
+        for change in [dict(menu=['베이스']), dict(numbers=[4, 8, 5]), dict(names=['소도구', '계량 저그', '냄비'])]:
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, '원본 표'):
+                validate_tool_guide(dict(guide, **change), docs)
+        # 두 메뉴가 같은 도구를 쓴다고 해도 원본의 두 번째 행을 생략하거나 바꾸지 않는다.
+        table['rows'][1][1] = '④ · ⑧ · ⑤'
+        with self.assertRaisesRegex(ValueError, '원본 표'):
+            validate_tool_guide(guide, docs)
+
 
 if __name__ == '__main__':
     unittest.main()
