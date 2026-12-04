@@ -221,6 +221,7 @@ def parse(path):
     phase = 'front'
     pidx = -1
     last_text = ''  # 사진 바로 앞의 본문 단락(사진 설명 후보)
+    manufacturing_steps = False
 
     for kind, b in blocks(document):
         if kind == 'p':
@@ -272,7 +273,12 @@ def parse(path):
         mnum = NUMBERED.match(text)
         is_heading = bool(text) and (style in HEADING_STYLES or style.startswith('GUI 소제목') or (mnum and len(text) < 70 and style in ('Normal', 'SOP 본문')
                                                                       and not text.endswith(('.', '다', '요'))))
+        # 제조 순서 안의 '5. 식힌 연유 …'처럼 줄이 이어지거나 마침표 없는 지시문도 본문이다.
+        # SOP 본문 스타일의 단일 작업 번호만 제한하며, 정식 제목·목차 제목·6.2 같은 절은 유지한다.
+        if manufacturing_steps and style == 'SOP 본문' and mnum and mnum.group(1).isdigit() and text not in toc_titles:
+            is_heading = False
         if is_heading:
+            manufacturing_steps = text.replace(' ', '') == '제조순서'
             if mnum:
                 no, title = mnum.group(1), mnum.group(2).strip()
             else:
@@ -293,6 +299,8 @@ def parse(path):
             sections.append(cur)
         if text:
             cur['paragraphs'].append(text)
+            if text.replace(' ', '') == '제조순서':
+                manufacturing_steps = True
         cur['images'] += imgs
         cur['photos'] += photos_in(b._p, document, last_text)
         if text:

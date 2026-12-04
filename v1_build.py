@@ -106,7 +106,9 @@ def find_section(doc, ref):
                     photos=[p for sec in selected for p in sec.get('photos', [])],
                     images=sum(sec['images'] for sec in selected), chars=sum(sec['chars'] for sec in selected),
                     hash=hashlib.sha1('|'.join(sec['hash'] for sec in selected).encode()).hexdigest()[:12])
-    match = lambda s, r: (r and s['no'] == r) or (not s['no'] and s['title'] == r)
+    # 원본에서 절 번호가 중복되면 '3 매장 공간 구성'처럼 번호와 제목을 함께 지정한다.
+    # 기존 번호만의 모호한 인용은 계속 실패시켜 다른 절로 조용히 연결되지 않게 한다.
+    match = lambda s, r: (r and s['no'] == r) or (not s['no'] and s['title'] == r) or (s['no'] and f"{s['no']} {s['title']}" == r)
     if SEP in ref:
         a, b = ref.split(SEP, 1)
         hits = [i for i, s in enumerate(secs) if match(s, a)]
@@ -221,6 +223,38 @@ def execution_fingerprint(lesson, docs):
     return hashlib.sha1(json.dumps([points, selected], ensure_ascii=False, sort_keys=True).encode()).hexdigest()
 
 
+def confirmed_source_display(docs, manifest):
+    """확정된 수치만 LMS 본문에 표시. 드라이브 원본·색인·비교 지문은 바꾸지 않는다.
+    원본 판이나 지정 셀/문단이 달라지면 멈춰 다음 동기화에서 다시 검토하도록 한다.
+    """
+    import copy
+    out = dict(docs)
+    for ident, basis in manifest.items():
+        approval = basis.get('confirmedSourceCorrections')
+        if not approval:
+            continue
+        doc = docs[ident]
+        if (not approval.get('approvedBy') or not approval.get('approvedAt')
+                or not approval.get('reason') or approval.get('sourceSha1') != doc.get('file_sha1')
+                or basis.get('sha1') != doc.get('file_sha1')):
+            raise ValueError(f'{ident}: 사용자 확정 수치의 원본 판·승인 근거를 다시 확인하세요.')
+        doc = copy.deepcopy(doc)
+        for correction in approval['changes']:
+            section = find_section(doc, correction['section'])
+            if correction['kind'] == 'paragraph':
+                values, index = section['paragraphs'], correction['paragraph'] - 1
+            elif correction['kind'] == 'cell':
+                values = section['tables'][correction['table'] - 1]['rows'][correction['row'] - 1]
+                index = correction['column'] - 1
+            else:
+                raise ValueError(f'{ident}: 지원하지 않는 원문 확인 위치')
+            if not 0 <= index < len(values) or values[index] != correction['asis']:
+                raise ValueError(f'{ident} {correction["section"]}: 확정 수치의 AS-IS가 달라졌습니다. 재검토하세요.')
+            values[index] = correction['tobe']
+        out[ident] = doc
+    return out
+
+
 def validate_execution_timing(ident, lesson, docs, policy):
     """승인된 기존 교육과 원문은 유지. 새/변경 문항 및 인용 본문 변경에는 동일 검사를 강제한다."""
     if not policy or policy.get('version') != 1:
@@ -276,6 +310,8 @@ def main(curriculum_override=None, *, write=True):
         sys.exit(f'원본 색인이 없습니다: {index_path}\n  python3 source_parse.py <원본 docx 폴더> -o source_index.json  로 먼저 만드세요.')
     index = json.loads(index_path.read_text(encoding='utf-8'))
     docs = {d['id']: d for d in index['documents']}  # 문서 키 = source_parse.py 의 id (파일명에서 날짜·유형을 뺀 이름)
+    manifest = {x['id']: x for x in json.loads((APP / 'source_manifest.json').read_text(encoding='utf-8'))['documents']}
+    docs = confirmed_source_display(docs, manifest)
 
     photos, used_sections, used_docs = {}, {}, set()
     images_dir = Path(os.environ.get('LMS_SOURCE_IMAGES', APP / 'source_images'))
@@ -459,7 +495,15 @@ def main(curriculum_override=None, *, write=True):
     if branches:
         out['branches'] = branches
     photo_ids = {Path(p['src']).stem for _, c in branch_contents(out) for p in (c.get('photos') or {}).values()}
-    # 고른 사진만 v1_photos/ 에 둔다(저장소·이미지에 포함). 더 이상 쓰지 않는 사진 파일은 지운다.
+    # 현재 교육과 승인된 이전 이력의 근거 사진을 보존한다. 이력용 사진은 교육 화면에는 추가하지 않는다.
+    history_log = APP / 'source_log.json'
+    if history_log.exists():
+        for entry in json.loads(history_log.read_text(encoding='utf-8')).get('entries', []):
+            for photo in entry.get('retainedPhotos', []):
+                src = photo.get('src', '')
+                if not re.fullmatch(r'v1_photos/[0-9a-f]{12,40}\.jpg', src):
+                    raise ValueError(f'이력 보존 사진 경로가 올바르지 않습니다: {src}')
+                photo_ids.add(Path(src).stem)
     out_dir = APP / 'v1_photos'
     out_dir.mkdir(exist_ok=True)
     for old in out_dir.glob('*.jpg'):

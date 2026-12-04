@@ -717,13 +717,19 @@ class EducationTests(unittest.TestCase):
                 ob.fit(learner)
                 for i,target in enumerate(targets):
                     r=learner['records'][target]
-                    for key in arrays:self.assertEqual(r[key],[before[key][i]])
+                    changed = i < 2  # 후속 승인: 조명 복귀·자동문 조작 기준은 재확인한다.
+                    for key in arrays:
+                        empty = False if key in ('self', 'teacher') else None
+                        self.assertEqual(r[key],[empty if changed else before[key][i]])
                     for key in ('status','start','done','request','attempt'):
-                        self.assertEqual(r[key],before[key])
-                    if status=='done':self.assertEqual(r['completedBy'],before['completedBy'])
-                    archived=r['history'][-1]
+                        expected = ('practice' if key == 'status' else None) if changed and status in ('done','review') and key in ('status','done','request') else before[key]
+                        self.assertEqual(r[key],expected)
+                    if status=='done' and not changed:self.assertEqual(r['completedBy'],before['completedBy'])
+                    archived=next(h for h in r['history'] if len(h.get('teacher', [])) == 4)
                     for key in ('teacher','teacherBy','teacherWhen','done','memo'):
                         self.assertEqual(archived[key],before[key])
+                    if changed:
+                        self.assertEqual(r['history'][-1]['teacherBy'], [before['teacherBy'][i]])
                     self.assertEqual(learner['planDates'][target],plan)
                 once=copy.deepcopy(learner)
                 self.assertEqual(ob.fit(json.loads(json.dumps(learner))),once)

@@ -1986,30 +1986,9 @@
                   "position": []
                 },
                 {
-                  "id": "marine-material-1",
-                  "kind": "추가",
-                  "title": "밀크티 제조·소분",
-                  "shift": [],
-                  "position": []
-                },
-                {
-                  "id": "marine-material-2",
-                  "kind": "추가",
-                  "title": "피스타치오 크림 제조·소분",
-                  "shift": [],
-                  "position": []
-                },
-                {
                   "id": "marine-material-3",
                   "kind": "추가",
                   "title": "바닐라 연유 제조·소분",
-                  "shift": [],
-                  "position": []
-                },
-                {
-                  "id": "marine-material-4",
-                  "kind": "추가",
-                  "title": "모정우유 제조·소분",
                   "shift": [],
                   "position": []
                 },
@@ -2021,17 +2000,45 @@
                   "position": []
                 },
                 {
-                  "id": "marine-material-6",
+                  "id": "marine-material-iced-tea-syrup",
                   "kind": "추가",
-                  "title": "얼그레이티 냉침·거르기 제조·소분",
-                  "shift": [],
+                  "title": "아이스티 시럽 제조·소분",
                   "position": []
                 },
                 {
-                  "id": "marine-materials-other",
+                  "id": "marine-material-iced-tea-base",
                   "kind": "추가",
-                  "title": "기타 시럽·베이스·부재료 제조",
-                  "shift": [],
+                  "title": "아이스티 베이스 제조·소분",
+                  "position": []
+                },
+                {
+                  "id": "marine-material-marron-cream",
+                  "kind": "추가",
+                  "title": "마롱크림 제조·소분",
+                  "position": []
+                },
+                {
+                  "id": "marine-material-hazelnut",
+                  "kind": "추가",
+                  "title": "헤이즐넛 분태 제조·소분",
+                  "position": []
+                },
+                {
+                  "id": "marine-material-thyme",
+                  "kind": "추가",
+                  "title": "타임 제조·소분",
+                  "position": []
+                },
+                {
+                  "id": "marine-material-cacao-nibs",
+                  "kind": "추가",
+                  "title": "카카오닙스 제조·소분",
+                  "position": []
+                },
+                {
+                  "id": "marine-material-pumpkin-tea",
+                  "kind": "추가",
+                  "title": "호박차 제조·소분",
                   "position": []
                 }
               ],
@@ -2965,6 +2972,36 @@
           "unit": "M2.1",
           "redirect": "marine-open-overview",
           "keyPoint": 5
+        },
+        {
+          "id": "marine-material-1",
+          "unit": "M3.2",
+          "retiredAt": "2026-12-03",
+          "reason": "채수민 확인: 새 원본에서 빠진 마린 품목 운영 종료"
+        },
+        {
+          "id": "marine-material-2",
+          "unit": "M3.2",
+          "retiredAt": "2026-12-03",
+          "reason": "채수민 확인: 새 원본에서 빠진 마린 품목 운영 종료"
+        },
+        {
+          "id": "marine-material-4",
+          "unit": "M3.2",
+          "retiredAt": "2026-12-03",
+          "reason": "채수민 확인: 새 원본에서 빠진 마린 품목 운영 종료"
+        },
+        {
+          "id": "marine-material-6",
+          "unit": "M3.2",
+          "retiredAt": "2026-12-03",
+          "reason": "채수민 확인: 새 원본에서 빠진 마린 품목 운영 종료"
+        },
+        {
+          "id": "marine-materials-other",
+          "unit": "M3.2",
+          "retiredAt": "2026-12-03",
+          "reason": "운영 종료 품목이 포함된 기존 혼합 교육 보관. 현행 품목은 재료별 새 교육으로 구성하며 이수 자동 승계 없음"
         }
       ],
       "source": "채수민 승인 2026-12-01 · 신입 입문·근무조·기능·평가·메인 책임의 8단계 재편 (기존 교육 ID 유지)",
@@ -3531,7 +3568,7 @@
                 {
                   "id": "yeongdo-puqpress",
                   "kind": "추가",
-                  "title": "푹프레스 Q 시리즈 데일리 청소",
+                  "title": "마노 자동 탬핑기 데일리 청소",
                   "position": [
                     "에스프레소"
                   ]
@@ -4820,7 +4857,7 @@
                 {
                   "id": "domoheon-floor-facility",
                   "kind": "추가",
-                  "title": "시설 조작·이상 보고·전화 연결 이상"
+                  "title": "시설 조작·이상 보고"
                 },
                 {
                   "id": "ice-machine",
