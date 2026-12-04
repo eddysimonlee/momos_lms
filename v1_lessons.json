@@ -12465,26 +12465,6 @@
           "n": 1,
           "caption": "전 지점 공통 상의 색상 및 무늬 가이드",
           "wide": false
-        },
-        {
-          "cite": [
-            "marine-doc-hygiene",
-            "4.3"
-          ],
-          "n": 1,
-          "caption": "예시 1. 잔을 잡는 올바른 위치",
-          "wide": false,
-          "captionCols": []
-        },
-        {
-          "cite": [
-            "marine-doc-hygiene",
-            "4.3"
-          ],
-          "n": 2,
-          "caption": "예시 2. 사용 전 잔 상태 확인 및 고객 불편 비교",
-          "wide": false,
-          "captionCols": []
         }
       ],
       "curriculum": "2026-10-22",
@@ -24353,24 +24333,6 @@
         {
           "cite": [
             "yeongdo-doc-pickup",
-            "소서 매칭표 (잔 받침·소서 오염 확인)"
-          ],
-          "n": 1,
-          "caption": "소서 매칭표 (잔 받침·소서 오염 확인) (1/2)",
-          "wide": false
-        },
-        {
-          "cite": [
-            "yeongdo-doc-pickup",
-            "소서 매칭표 (잔 받침·소서 오염 확인)"
-          ],
-          "n": 2,
-          "caption": "소서 매칭표 (잔 받침·소서 오염 확인) (2/2)",
-          "wide": false
-        },
-        {
-          "cite": [
-            "yeongdo-doc-pickup",
             "냅킨·커트러리 배치"
           ],
           "n": 1,
@@ -24461,19 +24423,19 @@
         {
           "cite": [
             "yeongdo-doc-pickup",
-            "7.3"
+            "소서 매칭표 (잔 받침·소서 오염 확인)"
           ],
           "n": 1,
-          "caption": "7.3 트레이 세팅 종합 예시 (1/2)",
+          "caption": "라떼 소서 · HOT 라떼류",
           "wide": false
         },
         {
           "cite": [
             "yeongdo-doc-pickup",
-            "7.3"
+            "소서 매칭표 (잔 받침·소서 오염 확인)"
           ],
           "n": 2,
-          "caption": "7.3 트레이 세팅 종합 예시 (2/2)",
+          "caption": "데미타세 소서 · 에스프레소",
           "wide": false
         },
         {
@@ -25318,37 +25280,28 @@
         {
           "cite": [
             "yeongdo-doc-recipes",
-            "5"
-          ],
-          "n": 1,
-          "caption": "5 논커피 (1/3)",
-          "wide": false
-        },
-        {
-          "cite": [
-            "yeongdo-doc-recipes",
-            "5"
-          ],
-          "n": 2,
-          "caption": "5 논커피 (2/3)",
-          "wide": false
-        },
-        {
-          "cite": [
-            "yeongdo-doc-recipes",
-            "5"
+            "3"
           ],
           "n": 3,
-          "caption": "5 논커피 (3/3)",
+          "caption": "라떼 HOT·ICED 제공 예시",
           "wide": false
         },
         {
           "cite": [
             "yeongdo-doc-recipes",
-            "4"
+            "3"
+          ],
+          "n": 4,
+          "caption": "플랫화이트·카푸치노 제공 잔 참고 (원본 공용 사진)",
+          "wide": false
+        },
+        {
+          "cite": [
+            "yeongdo-doc-recipes",
+            "5"
           ],
           "n": 1,
-          "caption": "4 시그니처 (1/2)",
+          "caption": "말차라떼 HOT·ICED 제공 예시",
           "wide": false
         },
         {
@@ -25357,7 +25310,7 @@
             "4"
           ],
           "n": 2,
-          "caption": "4 시그니처 (2/2)",
+          "caption": "맛사탕 HOT 제공 예시",
           "wide": false
         }
       ],
@@ -27465,34 +27418,7 @@
             "4.1"
           ],
           "n": 1,
-          "caption": "4.1 라운딩 시 사용하는 도구 (1/5)",
-          "wide": false
-        },
-        {
-          "cite": [
-            "domoheon-doc-round",
-            "4.1"
-          ],
-          "n": 2,
-          "caption": "4.1 라운딩 시 사용하는 도구 (2/5)",
-          "wide": false
-        },
-        {
-          "cite": [
-            "domoheon-doc-round",
-            "4.1"
-          ],
-          "n": 3,
-          "caption": "4.1 라운딩 시 사용하는 도구 (3/5)",
-          "wide": false
-        },
-        {
-          "cite": [
-            "domoheon-doc-round",
-            "4.1"
-          ],
-          "n": 4,
-          "caption": "4.1 라운딩 시 사용하는 도구 (4/5)",
+          "caption": "용도별 행주·린넨 종합 사진",
           "wide": false
         },
         {
@@ -30363,33 +30289,6 @@
         {
           "cite": [
             "domoheon-doc-pickup",
-            "잔·소서 매칭 — 카페오레·메밀정과 소서는 아래 첨부 사진을 기준으로 확인합니다."
-          ],
-          "n": 1,
-          "caption": "잔·소서 매칭 — 카페오레·메밀정과 소서는 아래 첨부 사진을 기준으로 확인합니다. (1/3)",
-          "wide": false
-        },
-        {
-          "cite": [
-            "domoheon-doc-pickup",
-            "잔·소서 매칭 — 카페오레·메밀정과 소서는 아래 첨부 사진을 기준으로 확인합니다."
-          ],
-          "n": 2,
-          "caption": "잔·소서 매칭 — 카페오레·메밀정과 소서는 아래 첨부 사진을 기준으로 확인합니다. (2/3)",
-          "wide": false
-        },
-        {
-          "cite": [
-            "domoheon-doc-pickup",
-            "잔·소서 매칭 — 카페오레·메밀정과 소서는 아래 첨부 사진을 기준으로 확인합니다."
-          ],
-          "n": 3,
-          "caption": "잔·소서 매칭 — 카페오레·메밀정과 소서는 아래 첨부 사진을 기준으로 확인합니다. (3/3)",
-          "wide": false
-        },
-        {
-          "cite": [
-            "domoheon-doc-pickup",
             "커트러리 종류"
           ],
           "n": 1,
@@ -30480,19 +30379,28 @@
         {
           "cite": [
             "domoheon-doc-pickup",
-            "7.3"
+            "잔·소서 매칭 — 카페오레·메밀정과 소서는 아래 첨부 사진을 기준으로 확인합니다."
           ],
           "n": 1,
-          "caption": "7.3 트레이 세팅 종합 예시 (1/2)",
+          "caption": "카페오레 소서",
           "wide": false
         },
         {
           "cite": [
             "domoheon-doc-pickup",
-            "7.3"
+            "잔·소서 매칭 — 카페오레·메밀정과 소서는 아래 첨부 사진을 기준으로 확인합니다."
           ],
           "n": 2,
-          "caption": "7.3 트레이 세팅 종합 예시 (2/2)",
+          "caption": "메밀정과 소서",
+          "wide": false
+        },
+        {
+          "cite": [
+            "domoheon-doc-pickup",
+            "잔·소서 매칭 — 카페오레·메밀정과 소서는 아래 첨부 사진을 기준으로 확인합니다."
+          ],
+          "n": 3,
+          "caption": "핸드드립 소서",
           "wide": false
         },
         {
@@ -33786,26 +33694,8 @@
             "marine-doc-recipes",
             "3"
           ],
-          "n": 1,
-          "caption": "3 커피 (1/5)",
-          "wide": false
-        },
-        {
-          "cite": [
-            "marine-doc-recipes",
-            "3"
-          ],
-          "n": 2,
-          "caption": "3 커피 (2/5)",
-          "wide": false
-        },
-        {
-          "cite": [
-            "marine-doc-recipes",
-            "3"
-          ],
           "n": 3,
-          "caption": "3 커피 (3/5)",
+          "caption": "라떼 HOT·ICED 제공 예시",
           "wide": false
         },
         {
@@ -33814,7 +33704,7 @@
             "3"
           ],
           "n": 4,
-          "caption": "3 커피 (4/5)",
+          "caption": "바닐라라떼 HOT·ICED 제공 예시",
           "wide": false
         },
         {
@@ -33822,8 +33712,17 @@
             "marine-doc-recipes",
             "3"
           ],
-          "n": 5,
-          "caption": "3 커피 (5/5)",
+          "n": 6,
+          "caption": "플랫화이트 제공 예시",
+          "wide": false
+        },
+        {
+          "cite": [
+            "marine-doc-recipes",
+            "3"
+          ],
+          "n": 7,
+          "caption": "카푸치노 제공 예시",
           "wide": false
         },
         {
@@ -33832,34 +33731,7 @@
             "5"
           ],
           "n": 1,
-          "caption": "5 논커피 (1/4)",
-          "wide": false
-        },
-        {
-          "cite": [
-            "marine-doc-recipes",
-            "5"
-          ],
-          "n": 2,
-          "caption": "5 논커피 (2/4)",
-          "wide": false
-        },
-        {
-          "cite": [
-            "marine-doc-recipes",
-            "5"
-          ],
-          "n": 3,
-          "caption": "5 논커피 (3/4)",
-          "wide": false
-        },
-        {
-          "cite": [
-            "marine-doc-recipes",
-            "5"
-          ],
-          "n": 4,
-          "caption": "5 논커피 (4/4)",
+          "caption": "말차라떼 HOT·ICED 제공 예시",
           "wide": false
         }
       ],

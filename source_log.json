@@ -11,6 +11,972 @@
   ],
   "entries": [
     {
+      "id": "2026-12-04-approved-image-placement-cleanup",
+      "at": "2026-12-04T10:08:41+09:00",
+      "approvedBy": "채수민",
+      "tickets": [],
+      "title": "전 지점 이미지 전수 점검 후 8개 교육 사진 중복·배치 정리",
+      "basis": {
+        "kind": "알파 작업",
+        "origin": "마린 1번 중복 및 전 지점 이미지 배치 전수 점검 AS-IS/TO-BE 전체 승인",
+        "range": "원본 141편·409개 교육·818개 화면 이미지 배치 중 승인한 8개 교육의 사진 연결만 변경"
+      },
+      "docs": [],
+      "lessons": [
+        {
+          "id": "marine-hygiene",
+          "no": 1,
+          "branch": "marine",
+          "title": "출근 준비와 복장·개인 위생",
+          "changes": [
+            {
+              "item": "교육 목적 영역 사진 연결",
+              "asis": [
+                {
+                  "cite": [
+                    "marine-doc-hygiene",
+                    "복장 착용 예시 — 본점·마린시티점·도모헌점"
+                  ],
+                  "n": 1,
+                  "caption": "본점·마린시티점·도모헌점 복장 착용 예시",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "marine-doc-hygiene",
+                    "전 지점 공통 상의 색상 및 무늬 가이드"
+                  ],
+                  "n": 1,
+                  "caption": "전 지점 공통 상의 색상 및 무늬 가이드",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "marine-doc-hygiene",
+                    "4.3"
+                  ],
+                  "n": 1,
+                  "caption": "예시 1. 잔을 잡는 올바른 위치",
+                  "wide": false,
+                  "captionCols": []
+                },
+                {
+                  "cite": [
+                    "marine-doc-hygiene",
+                    "4.3"
+                  ],
+                  "n": 2,
+                  "caption": "예시 2. 사용 전 잔 상태 확인 및 고객 불편 비교",
+                  "wide": false,
+                  "captionCols": []
+                }
+              ],
+              "tobe": [
+                {
+                  "cite": [
+                    "marine-doc-hygiene",
+                    "복장 착용 예시 — 본점·마린시티점·도모헌점"
+                  ],
+                  "n": 1,
+                  "caption": "본점·마린시티점·도모헌점 복장 착용 예시",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "marine-doc-hygiene",
+                    "전 지점 공통 상의 색상 및 무늬 가이드"
+                  ],
+                  "n": 1,
+                  "caption": "전 지점 공통 상의 색상 및 무늬 가이드",
+                  "wide": false
+                }
+              ],
+              "note": "잔 예시 2장은 7번 위생 교육에 유지하고 1번은 복장 사진만 유지"
+            }
+          ]
+        },
+        {
+          "id": "yeongdo-pickup-layout",
+          "no": 67,
+          "branch": "yeongdo",
+          "title": "냅킨·커트러리 직접 배치하기",
+          "changes": [
+            {
+              "item": "교육 목적 영역 사진 연결",
+              "asis": [
+                {
+                  "cite": [
+                    "yeongdo-doc-pickup",
+                    "소서 매칭표 (잔 받침·소서 오염 확인)"
+                  ],
+                  "n": 1,
+                  "caption": "소서 매칭표 (잔 받침·소서 오염 확인) (1/2)",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "yeongdo-doc-pickup",
+                    "소서 매칭표 (잔 받침·소서 오염 확인)"
+                  ],
+                  "n": 2,
+                  "caption": "소서 매칭표 (잔 받침·소서 오염 확인) (2/2)",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "yeongdo-doc-pickup",
+                    "냅킨·커트러리 배치"
+                  ],
+                  "n": 1,
+                  "caption": "냅킨·커트러리 배치",
+                  "wide": false
+                }
+              ],
+              "tobe": [
+                {
+                  "cite": [
+                    "yeongdo-doc-pickup",
+                    "냅킨·커트러리 배치"
+                  ],
+                  "n": 1,
+                  "caption": "냅킨·커트러리 배치",
+                  "wide": false
+                }
+              ],
+              "note": "소서 2장은 68번으로 옮기고 냅킨 배치 사진 유지"
+            }
+          ]
+        },
+        {
+          "id": "yeongdo-pickup-cup",
+          "no": 68,
+          "branch": "yeongdo",
+          "title": "잔·소서를 맞추고 상태 확인하기",
+          "changes": [
+            {
+              "item": "교육 목적 영역 사진 연결",
+              "asis": [
+                {
+                  "cite": [
+                    "yeongdo-doc-pickup",
+                    "7.3"
+                  ],
+                  "n": 1,
+                  "caption": "7.3 트레이 세팅 종합 예시 (1/2)",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "yeongdo-doc-pickup",
+                    "7.3"
+                  ],
+                  "n": 2,
+                  "caption": "7.3 트레이 세팅 종합 예시 (2/2)",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "yeongdo-doc-hygiene",
+                    "4.3"
+                  ],
+                  "n": 1,
+                  "caption": "4.3 잔과 컵 취급 (1/2)",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "yeongdo-doc-hygiene",
+                    "4.3"
+                  ],
+                  "n": 2,
+                  "caption": "4.3 잔과 컵 취급 (2/2)",
+                  "wide": false
+                }
+              ],
+              "tobe": [
+                {
+                  "cite": [
+                    "yeongdo-doc-pickup",
+                    "소서 매칭표 (잔 받침·소서 오염 확인)"
+                  ],
+                  "n": 1,
+                  "caption": "라떼 소서 · HOT 라떼류",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "yeongdo-doc-pickup",
+                    "소서 매칭표 (잔 받침·소서 오염 확인)"
+                  ],
+                  "n": 2,
+                  "caption": "데미타세 소서 · 에스프레소",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "yeongdo-doc-hygiene",
+                    "4.3"
+                  ],
+                  "n": 1,
+                  "caption": "4.3 잔과 컵 취급 (1/2)",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "yeongdo-doc-hygiene",
+                    "4.3"
+                  ],
+                  "n": 2,
+                  "caption": "4.3 잔과 컵 취급 (2/2)",
+                  "wide": false
+                }
+              ],
+              "note": "종합 세팅 2장 대신 소서 표 사진 2장; 종합 세팅은 69번에 유지"
+            }
+          ]
+        },
+        {
+          "id": "domoheon-pickup-layout",
+          "no": 63,
+          "branch": "domoheon",
+          "title": "냅킨·커트러리 직접 배치하기",
+          "changes": [
+            {
+              "item": "교육 목적 영역 사진 연결",
+              "asis": [
+                {
+                  "cite": [
+                    "domoheon-doc-pickup",
+                    "잔·소서 매칭 — 카페오레·메밀정과 소서는 아래 첨부 사진을 기준으로 확인합니다."
+                  ],
+                  "n": 1,
+                  "caption": "잔·소서 매칭 — 카페오레·메밀정과 소서는 아래 첨부 사진을 기준으로 확인합니다. (1/3)",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "domoheon-doc-pickup",
+                    "잔·소서 매칭 — 카페오레·메밀정과 소서는 아래 첨부 사진을 기준으로 확인합니다."
+                  ],
+                  "n": 2,
+                  "caption": "잔·소서 매칭 — 카페오레·메밀정과 소서는 아래 첨부 사진을 기준으로 확인합니다. (2/3)",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "domoheon-doc-pickup",
+                    "잔·소서 매칭 — 카페오레·메밀정과 소서는 아래 첨부 사진을 기준으로 확인합니다."
+                  ],
+                  "n": 3,
+                  "caption": "잔·소서 매칭 — 카페오레·메밀정과 소서는 아래 첨부 사진을 기준으로 확인합니다. (3/3)",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "domoheon-doc-pickup",
+                    "커트러리 종류"
+                  ],
+                  "n": 1,
+                  "caption": "커트러리 종류 (1/2)",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "domoheon-doc-pickup",
+                    "커트러리 종류"
+                  ],
+                  "n": 2,
+                  "caption": "커트러리 종류 (2/2)",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "domoheon-doc-pickup",
+                    "냅킨·커트러리 배치"
+                  ],
+                  "n": 1,
+                  "caption": "냅킨·커트러리 배치",
+                  "wide": false
+                }
+              ],
+              "tobe": [
+                {
+                  "cite": [
+                    "domoheon-doc-pickup",
+                    "커트러리 종류"
+                  ],
+                  "n": 1,
+                  "caption": "커트러리 종류 (1/2)",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "domoheon-doc-pickup",
+                    "커트러리 종류"
+                  ],
+                  "n": 2,
+                  "caption": "커트러리 종류 (2/2)",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "domoheon-doc-pickup",
+                    "냅킨·커트러리 배치"
+                  ],
+                  "n": 1,
+                  "caption": "냅킨·커트러리 배치",
+                  "wide": false
+                }
+              ],
+              "note": "소서 3장은 64번으로 옮기고 나이프·포크·냅킨 사진 유지"
+            }
+          ]
+        },
+        {
+          "id": "domoheon-pickup-cup",
+          "no": 64,
+          "branch": "domoheon",
+          "title": "잔·소서를 맞추고 상태 확인하기",
+          "changes": [
+            {
+              "item": "교육 목적 영역 사진 연결",
+              "asis": [
+                {
+                  "cite": [
+                    "domoheon-doc-pickup",
+                    "7.3"
+                  ],
+                  "n": 1,
+                  "caption": "7.3 트레이 세팅 종합 예시 (1/2)",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "domoheon-doc-pickup",
+                    "7.3"
+                  ],
+                  "n": 2,
+                  "caption": "7.3 트레이 세팅 종합 예시 (2/2)",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "domoheon-doc-hygiene",
+                    "4.3"
+                  ],
+                  "n": 1,
+                  "caption": "4.3 잔과 컵 취급 (1/2)",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "domoheon-doc-hygiene",
+                    "4.3"
+                  ],
+                  "n": 2,
+                  "caption": "4.3 잔과 컵 취급 (2/2)",
+                  "wide": false
+                }
+              ],
+              "tobe": [
+                {
+                  "cite": [
+                    "domoheon-doc-pickup",
+                    "잔·소서 매칭 — 카페오레·메밀정과 소서는 아래 첨부 사진을 기준으로 확인합니다."
+                  ],
+                  "n": 1,
+                  "caption": "카페오레 소서",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "domoheon-doc-pickup",
+                    "잔·소서 매칭 — 카페오레·메밀정과 소서는 아래 첨부 사진을 기준으로 확인합니다."
+                  ],
+                  "n": 2,
+                  "caption": "메밀정과 소서",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "domoheon-doc-pickup",
+                    "잔·소서 매칭 — 카페오레·메밀정과 소서는 아래 첨부 사진을 기준으로 확인합니다."
+                  ],
+                  "n": 3,
+                  "caption": "핸드드립 소서",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "domoheon-doc-hygiene",
+                    "4.3"
+                  ],
+                  "n": 1,
+                  "caption": "4.3 잔과 컵 취급 (1/2)",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "domoheon-doc-hygiene",
+                    "4.3"
+                  ],
+                  "n": 2,
+                  "caption": "4.3 잔과 컵 취급 (2/2)",
+                  "wide": false
+                }
+              ],
+              "note": "종합 세팅 2장 대신 해당 지점 소서 표 사진 3장; 종합 세팅은 65번에 유지"
+            }
+          ]
+        },
+        {
+          "id": "marine-steaming",
+          "no": 77,
+          "branch": "marine",
+          "title": "스티밍과 메뉴별 밀크폼 이해",
+          "changes": [
+            {
+              "item": "교육 목적 영역 사진 연결",
+              "asis": [
+                {
+                  "cite": [
+                    "marine-doc-recipes",
+                    "3"
+                  ],
+                  "n": 1,
+                  "caption": "3 커피 (1/5)",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "marine-doc-recipes",
+                    "3"
+                  ],
+                  "n": 2,
+                  "caption": "3 커피 (2/5)",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "marine-doc-recipes",
+                    "3"
+                  ],
+                  "n": 3,
+                  "caption": "3 커피 (3/5)",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "marine-doc-recipes",
+                    "3"
+                  ],
+                  "n": 4,
+                  "caption": "3 커피 (4/5)",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "marine-doc-recipes",
+                    "3"
+                  ],
+                  "n": 5,
+                  "caption": "3 커피 (5/5)",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "marine-doc-recipes",
+                    "5"
+                  ],
+                  "n": 1,
+                  "caption": "5 논커피 (1/4)",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "marine-doc-recipes",
+                    "5"
+                  ],
+                  "n": 2,
+                  "caption": "5 논커피 (2/4)",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "marine-doc-recipes",
+                    "5"
+                  ],
+                  "n": 3,
+                  "caption": "5 논커피 (3/4)",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "marine-doc-recipes",
+                    "5"
+                  ],
+                  "n": 4,
+                  "caption": "5 논커피 (4/4)",
+                  "wide": false
+                }
+              ],
+              "tobe": [
+                {
+                  "cite": [
+                    "marine-doc-recipes",
+                    "3"
+                  ],
+                  "n": 3,
+                  "caption": "라떼 HOT·ICED 제공 예시",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "marine-doc-recipes",
+                    "3"
+                  ],
+                  "n": 4,
+                  "caption": "바닐라라떼 HOT·ICED 제공 예시",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "marine-doc-recipes",
+                    "3"
+                  ],
+                  "n": 6,
+                  "caption": "플랫화이트 제공 예시",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "marine-doc-recipes",
+                    "3"
+                  ],
+                  "n": 7,
+                  "caption": "카푸치노 제공 예시",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "marine-doc-recipes",
+                    "5"
+                  ],
+                  "n": 1,
+                  "caption": "말차라떼 HOT·ICED 제공 예시",
+                  "wide": false
+                }
+              ],
+              "note": "라떼·바닐라라떼·말차 사진 유지, 플랫화이트·카푸치노 추가. 에스프레소·아메리카노·콜드브루·티·아이스티 사진은 이 교육에서 제외"
+            }
+          ]
+        },
+        {
+          "id": "yeongdo-steaming",
+          "no": 77,
+          "branch": "yeongdo",
+          "title": "스티밍과 메뉴별 밀크폼 이해",
+          "changes": [
+            {
+              "item": "교육 목적 영역 사진 연결",
+              "asis": [
+                {
+                  "cite": [
+                    "yeongdo-doc-recipes",
+                    "5"
+                  ],
+                  "n": 1,
+                  "caption": "5 논커피 (1/3)",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "yeongdo-doc-recipes",
+                    "5"
+                  ],
+                  "n": 2,
+                  "caption": "5 논커피 (2/3)",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "yeongdo-doc-recipes",
+                    "5"
+                  ],
+                  "n": 3,
+                  "caption": "5 논커피 (3/3)",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "yeongdo-doc-recipes",
+                    "4"
+                  ],
+                  "n": 1,
+                  "caption": "4 시그니처 (1/2)",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "yeongdo-doc-recipes",
+                    "4"
+                  ],
+                  "n": 2,
+                  "caption": "4 시그니처 (2/2)",
+                  "wide": false
+                }
+              ],
+              "tobe": [
+                {
+                  "cite": [
+                    "yeongdo-doc-recipes",
+                    "3"
+                  ],
+                  "n": 3,
+                  "caption": "라떼 HOT·ICED 제공 예시",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "yeongdo-doc-recipes",
+                    "3"
+                  ],
+                  "n": 4,
+                  "caption": "플랫화이트·카푸치노 제공 잔 참고 (원본 공용 사진)",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "yeongdo-doc-recipes",
+                    "5"
+                  ],
+                  "n": 1,
+                  "caption": "말차라떼 HOT·ICED 제공 예시",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "yeongdo-doc-recipes",
+                    "4"
+                  ],
+                  "n": 2,
+                  "caption": "맛사탕 HOT 제공 예시",
+                  "wide": false
+                }
+              ],
+              "note": "말차·맛사탕 HOT 유지, 라떼·우유폼 메뉴 사진 추가. 티·주스·쿨타임 이미지는 이 교육에서 제외"
+            }
+          ]
+        },
+        {
+          "id": "domoheon-floor-round",
+          "no": 8,
+          "branch": "domoheon",
+          "title": "고객 관점의 라운딩·서비스테이블·화장실",
+          "changes": [
+            {
+              "item": "교육 목적 영역 사진 연결",
+              "asis": [
+                {
+                  "cite": [
+                    "domoheon-doc-round",
+                    "4"
+                  ],
+                  "n": 1,
+                  "caption": "4 공통 라운딩 점검 기준 (1/2)",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "domoheon-doc-round",
+                    "4"
+                  ],
+                  "n": 2,
+                  "caption": "4 공통 라운딩 점검 기준 (2/2)",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "domoheon-doc-round",
+                    "4.1"
+                  ],
+                  "n": 1,
+                  "caption": "4.1 라운딩 시 사용하는 도구 (1/5)",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "domoheon-doc-round",
+                    "4.1"
+                  ],
+                  "n": 2,
+                  "caption": "4.1 라운딩 시 사용하는 도구 (2/5)",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "domoheon-doc-round",
+                    "4.1"
+                  ],
+                  "n": 3,
+                  "caption": "4.1 라운딩 시 사용하는 도구 (3/5)",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "domoheon-doc-round",
+                    "4.1"
+                  ],
+                  "n": 4,
+                  "caption": "4.1 라운딩 시 사용하는 도구 (4/5)",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "domoheon-doc-round",
+                    "4.1"
+                  ],
+                  "n": 5,
+                  "caption": "4.1 라운딩 시 사용하는 도구 (5/5)",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "domoheon-doc-round",
+                    "6"
+                  ],
+                  "n": 1,
+                  "caption": "6 테이블과 의자 정렬 (1/3)",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "domoheon-doc-round",
+                    "6"
+                  ],
+                  "n": 2,
+                  "caption": "6 테이블과 의자 정렬 (2/3)",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "domoheon-doc-round",
+                    "6"
+                  ],
+                  "n": 3,
+                  "caption": "6 테이블과 의자 정렬 (3/3)",
+                  "wide": false
+                }
+              ],
+              "tobe": [
+                {
+                  "cite": [
+                    "domoheon-doc-round",
+                    "4"
+                  ],
+                  "n": 1,
+                  "caption": "4 공통 라운딩 점검 기준 (1/2)",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "domoheon-doc-round",
+                    "4"
+                  ],
+                  "n": 2,
+                  "caption": "4 공통 라운딩 점검 기준 (2/2)",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "domoheon-doc-round",
+                    "4.1"
+                  ],
+                  "n": 1,
+                  "caption": "용도별 행주·린넨 종합 사진",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "domoheon-doc-round",
+                    "4.1"
+                  ],
+                  "n": 5,
+                  "caption": "4.1 라운딩 시 사용하는 도구 (5/5)",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "domoheon-doc-round",
+                    "6"
+                  ],
+                  "n": 1,
+                  "caption": "6 테이블과 의자 정렬 (1/3)",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "domoheon-doc-round",
+                    "6"
+                  ],
+                  "n": 2,
+                  "caption": "6 테이블과 의자 정렬 (2/3)",
+                  "wide": false
+                },
+                {
+                  "cite": [
+                    "domoheon-doc-round",
+                    "6"
+                  ],
+                  "n": 3,
+                  "caption": "6 테이블과 의자 정렬 (3/3)",
+                  "wide": false
+                }
+              ],
+              "note": "행주 종합사진 4회 중 1회만 유지. 용도 표·다른 사진은 유지"
+            }
+          ]
+        }
+      ],
+      "removed": [],
+      "rules": [
+        "교육 목적의 사진 연결·캡션만 변경. 교육 문구·문항 수·순서·본문 인용·ID·8단계·1.3 서비스 배치·역할 경계·개인 일정·평가 결과 유지.",
+        "이력 이관 코드와 기존 KP_MOVES·고정 호환 지문 변경 없음. 신규 재확인 없음.",
+        "공유 원본 사진은 해당 지점 원본의 절·순번으로 선택. 임의 제작·자르기·다른 지점 소서 사진 대체 없음.",
+        "영도 68번·도모헌 64번의 문항·본문 목적 분류는 별도 작업으로 남기고 이번에는 사진만 정리.",
+        "마린 49번 위치별 가구 재사용, 영도 커피 교육 원본 공용 사진은 유지. 영도 53번 철제문 사진은 원본 확인 필요로 보류."
+      ],
+      "checks": [
+        {
+          "id": "marine-hygiene",
+          "questionCount": 3,
+          "countChanged": false,
+          "reconfirmation": false,
+          "history": "완료·체크·확인자·시각·재확인·저장 일정·평가 보존"
+        },
+        {
+          "id": "yeongdo-pickup-layout",
+          "questionCount": 1,
+          "countChanged": false,
+          "reconfirmation": false,
+          "history": "완료·체크·확인자·시각·재확인·저장 일정·평가 보존"
+        },
+        {
+          "id": "yeongdo-pickup-cup",
+          "questionCount": 2,
+          "countChanged": false,
+          "reconfirmation": false,
+          "history": "완료·체크·확인자·시각·재확인·저장 일정·평가 보존"
+        },
+        {
+          "id": "domoheon-pickup-layout",
+          "questionCount": 1,
+          "countChanged": false,
+          "reconfirmation": false,
+          "history": "완료·체크·확인자·시각·재확인·저장 일정·평가 보존"
+        },
+        {
+          "id": "domoheon-pickup-cup",
+          "questionCount": 1,
+          "countChanged": false,
+          "reconfirmation": false,
+          "history": "완료·체크·확인자·시각·재확인·저장 일정·평가 보존"
+        },
+        {
+          "id": "marine-steaming",
+          "questionCount": 3,
+          "countChanged": false,
+          "reconfirmation": false,
+          "history": "완료·체크·확인자·시각·재확인·저장 일정·평가 보존"
+        },
+        {
+          "id": "yeongdo-steaming",
+          "questionCount": 2,
+          "countChanged": false,
+          "reconfirmation": false,
+          "history": "완료·체크·확인자·시각·재확인·저장 일정·평가 보존"
+        },
+        {
+          "id": "domoheon-floor-round",
+          "questionCount": 5,
+          "countChanged": false,
+          "reconfirmation": false,
+          "history": "완료·체크·확인자·시각·재확인·저장 일정·평가 보존"
+        }
+      ],
+      "validation": {
+        "status": "완료",
+        "sourceIndex": {
+          "documents": 141,
+          "sections": 2270,
+          "approvedSourceFingerprintsUnchanged": true
+        },
+        "build": "통과",
+        "python": {
+          "total": 195,
+          "passed": 195
+        },
+        "javascript": {
+          "total": 91,
+          "passed": 91
+        },
+        "history": {
+          "ready": {
+            "recordsUnchanged": 387,
+            "savedPlansUnchanged": 390,
+            "testsUnchanged": true,
+            "newReconfirmation": 0
+          },
+          "practice": {
+            "recordsUnchanged": 387,
+            "savedPlansUnchanged": 390,
+            "testsUnchanged": true,
+            "newReconfirmation": 0
+          },
+          "review": {
+            "recordsUnchanged": 387,
+            "savedPlansUnchanged": 390,
+            "testsUnchanged": true,
+            "newReconfirmation": 0
+          },
+          "done": {
+            "recordsUnchanged": 387,
+            "savedPlansUnchanged": 390,
+            "testsUnchanged": true,
+            "newReconfirmation": 0
+          },
+          "branchCounts": {
+            "oncheon": 106,
+            "marine": 103,
+            "yeongdo": 105,
+            "domoheon": 95
+          },
+          "totalImagePlacements": 804,
+          "changedEducationCount": 8,
+          "rawDocuments": 141,
+          "newReconfirmation": 0,
+          "productionDatabaseAccessed": false,
+          "sourceIndexAndManifestUnchanged": true,
+          "questionTextsAndCountsUnchanged": true,
+          "eightStageLayoutUnchanged": true
+        },
+        "preview": {
+          "url": "http://127.0.0.1:8766/v1_preview.html",
+          "port": 8766,
+          "observed": [
+            "마린 1번 복장 사진 2장·77번 스티밍 사진 5장",
+            "영도 67번 냅킨 사진 1장·68번 소서/위생 사진 4장·77번 우유 메뉴 사진 4장",
+            "도모헌 8번 반복 행주 사진 축소·63번 커트러리/냅킨 3장·64번 소서/위생 5장"
+          ],
+          "imageLoadsChecked": true
+        },
+        "newReconfirmation": 0,
+        "commit": false,
+        "push": false,
+        "releaseChanged": false
+      }
+    },
+    {
       "id": "2026-12-03-common-source-transition-approved",
       "at": "2026-12-03T15:53:47+09:00",
       "approvedBy": "채수민",
