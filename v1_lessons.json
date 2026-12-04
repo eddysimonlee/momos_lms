@@ -20635,7 +20635,46 @@
       ],
       "curriculum": "2026-10-22",
       "status": "draft",
-      "draftBy": "LLM (Claude) 2026-11-27 · 본점 단원 틀 재구성"
+      "draftBy": "LLM (Claude) 2026-11-27 · 본점 단원 틀 재구성",
+      "toolGuide": {
+        "photo": {
+          "cite": [
+            "yeongdo-doc-materials",
+            "5.1.1"
+          ],
+          "n": 1,
+          "caption": "영도점 제조 도구 안내",
+          "wide": false
+        },
+        "numbers": [
+          3,
+          4,
+          7,
+          10,
+          12,
+          13,
+          14,
+          15
+        ],
+        "names": [
+          "도마",
+          "소도구",
+          "머들러",
+          "저울",
+          "락앤락 통",
+          "소비기한 스티커",
+          "식품건조기",
+          "실리콘 몰드"
+        ],
+        "basis": "원본 표·도구 안내 이미지 대조",
+        "sourceFormat": "grouped",
+        "menu": "오렌지 맛사탕 (1·2배치)",
+        "cite": [
+          "yeongdo-doc-materials",
+          "메뉴별 사용 도구 목록",
+          "t1:r1"
+        ]
+      }
     },
     "yeongdo-material-tea": {
       "title": "냉침티 3종 제조",
@@ -23555,7 +23594,43 @@
       ],
       "curriculum": "2026-10-22",
       "status": "draft",
-      "draftBy": "LLM (Claude) 2026-11-27 · 본점 단원 틀 재구성"
+      "draftBy": "LLM (Claude) 2026-11-27 · 본점 단원 틀 재구성",
+      "toolGuide": {
+        "photo": {
+          "cite": [
+            "yeongdo-doc-materials",
+            "5.1.1"
+          ],
+          "n": 1,
+          "caption": "영도점 제조 도구 안내",
+          "wide": false
+        },
+        "numbers": [
+          4,
+          8,
+          10,
+          12,
+          13
+        ],
+        "names": [
+          "소도구",
+          "계량 저그",
+          "저울",
+          "락앤락 통",
+          "소비기한 스티커"
+        ],
+        "basis": "원본 표·도구 안내 이미지 대조",
+        "sourceFormat": "grouped",
+        "menu": [
+          "쿨타임 베이스",
+          "쿨타임 오트폼"
+        ],
+        "cite": [
+          "yeongdo-doc-materials",
+          "메뉴별 사용 도구 목록",
+          "t1:r2-3"
+        ]
+      }
     },
     "yeongdo-material-matcha": {
       "title": "말차 벌크 제조",
@@ -23604,7 +23679,42 @@
       ],
       "curriculum": "2026-10-22",
       "status": "draft",
-      "draftBy": "LLM (Claude) 2026-11-27 · 본점 단원 틀 재구성"
+      "draftBy": "LLM (Claude) 2026-11-27 · 본점 단원 틀 재구성",
+      "toolGuide": {
+        "photo": {
+          "cite": [
+            "yeongdo-doc-materials",
+            "5.1.1"
+          ],
+          "n": 1,
+          "caption": "영도점 제조 도구 안내",
+          "wide": false
+        },
+        "numbers": [
+          2,
+          8,
+          10,
+          11,
+          12,
+          13
+        ],
+        "names": [
+          "거름망",
+          "계량 저그",
+          "저울",
+          "거품기",
+          "락앤락 통",
+          "소비기한 스티커"
+        ],
+        "basis": "원본 표·도구 안내 이미지 대조",
+        "sourceFormat": "grouped",
+        "menu": "말차라떼 벌크",
+        "cite": [
+          "yeongdo-doc-materials",
+          "메뉴별 사용 도구 목록",
+          "t1:r4"
+        ]
+      }
     },
     "yeongdo-pickup-bakery": {
       "title": "빵포장·매장 제공·주문 유형 구분",

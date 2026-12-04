@@ -19,6 +19,7 @@ import json
 import os
 import re
 import sys
+import unicodedata
 from pathlib import Path
 
 APP = Path(__file__).parent
@@ -130,6 +131,24 @@ def validate_tool_guide(guide, docs):
     if guide.get('cite'):
         doc, no, part = guide['cite']
         tab, _ = table_part(find_section(docs[doc], no), part)
+        if guide.get('sourceFormat') == 'grouped':
+            # 영도 원본은 원문자 번호와 용도별 묶음 이름을 쓴다. 원본 행을 그대로
+            # 검증하고, 화면의 번호별 이름은 같은 표와 도구 안내 사진을 대조한다.
+            menus = guide['menu'] if isinstance(guide['menu'], list) else [guide['menu']]
+            valid = tab['header'] == ['메뉴', '사용 도구 번호', '사용 도구 및 용도']
+            valid = valid and [row[0] for row in tab['rows']] == menus
+            for row in tab['rows']:
+                if len(row) != 3:
+                    valid = False
+                    continue
+                numbered = unicodedata.normalize('NFKC', row[1])
+                valid = valid and bool(re.fullmatch(r'\d+(?:\s*·\s*\d+)*', numbered))
+                valid = valid and [int(n) for n in re.findall(r'\d+', numbered)] == guide['numbers']
+                names = re.sub(r'\s+', '', row[2])
+                valid = valid and all(re.sub(r'\s+', '', name) in names for name in guide['names'])
+            if not valid:
+                raise ValueError('사용 도구가 원본 표의 해당 메뉴 행과 다름')
+            return
         expected = [guide['menu'], ', '.join(map(str, guide['numbers'])), ', '.join(guide['names'])]
         if tab['rows'] != [expected]:
             raise ValueError('사용 도구가 원본 표의 해당 메뉴 행과 다름')
