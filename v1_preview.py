@@ -109,6 +109,7 @@ MOCK = r'''
             const previous = JSON.parse(JSON.stringify(r)); delete previous.history;
             Object.assign(previous, {checkTexts: [...split.previousChecks], splitMigration: marker, splitAt: new Date().toISOString()});
             if (split.previousTitle) previous.lessonTitle = split.previousTitle;
+            if (split.previousSources) previous.sourceSnapshot = JSON.parse(JSON.stringify(split.previousSources));
             r.history = [...(r.history || []), previous];
             for (const [target, indices] of Object.entries(split.transferSteps || {})) {
               if (room.records[target]) continue;

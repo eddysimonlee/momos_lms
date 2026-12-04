@@ -8,6 +8,51 @@ const assert = require('node:assert/strict');
 const {execFileSync} = require('node:child_process');
 const source = readFileSync(join(__dirname, 'v1.js'), 'utf8');
 
+test('preview common-source migrations preserve deleted evidence and reset only changed criteria', () => {
+  const preview = readFileSync(join(__dirname, 'v1_preview.py'), 'utf8');
+  const helper = preview.split('// >>> preview-kp-moves')[1].split('// <<< preview-kp-moves')[0];
+  const {all, changes} = JSON.parse(execFileSync('python3', ['-c',
+    'import json,onboarding as o;print(json.dumps(dict(all=o.KP_MOVES,changes=o._COMMON_SOURCE_20261203_MOVES)))'],
+    {cwd: __dirname, encoding: 'utf8'}));
+  const ctx = vm.createContext({KP_MOVES: all});
+  vm.runInContext(helper + ';globalThis.fit=fitMovedChecks;', ctx);
+  for (const [id, [marker, n, order, policy]] of Object.entries(changes)) {
+    for (const status of ['ready', 'practice', 'review', 'done']) {
+      const record = {status, teacher: Array(n).fill(true), self: Array(n).fill(false),
+        teacherBy: Array(n).fill('retired-checker'), teacherBranch: Array(n).fill('old-branch'),
+        done: status === 'done' ? '2026-12-02' : null, completedBy: 'retired-checker', completedBranch: 'old-branch',
+        checkBasis: 'trainer-2026-10-30', history: [{event: 'old-reconfirmation'}],
+        kpMoves: [all[id], ...(all[id][3]?.next || [])].map(m => m[0]).filter(m => m !== marker)};
+      const before = structuredClone(record), room = {records: {[id]: record}};
+      assert.equal(ctx.fit(room), true);
+      assert.deepEqual(Array.from(record.teacher), order.map(i => i === null ? false : before.teacher[i]));
+      assert.deepEqual(Array.from(record.teacherBy), order.map(i => i === null ? null : before.teacherBy[i]));
+      assert.deepEqual(JSON.parse(JSON.stringify(record.history.at(-1).sourceSnapshot)), policy.previousSources);
+      assert.equal(record.history.at(-1).done, before.done);
+      assert.equal(record.history.at(-1).completedBy, 'retired-checker');
+      assert.equal(record.status, policy.preserveCompletion || !['done', 'review'].includes(status) ? status : 'practice');
+      const once = JSON.stringify(room); assert.equal(ctx.fit(room), false); assert.equal(JSON.stringify(room), once);
+    }
+  }
+});
+
+test('preview Marine material reconfirmation keeps historical completion and clears only changed criteria', () => {
+  const preview=readFileSync(join(__dirname,'v1_preview.py'),'utf8');
+  const helper=preview.split('// >>> preview-kp-moves')[1].split('// <<< preview-kp-moves')[0];
+  const {all,changes}=JSON.parse(execFileSync('python3',['-c','import json,onboarding as o;print(json.dumps(dict(all=o.KP_MOVES,changes=o._MARINE_MATERIALS_20261203_MOVES)))'],{cwd:__dirname,encoding:'utf8'}));
+  const ctx=vm.createContext({KP_MOVES:all});vm.runInContext(helper+';globalThis.fit=fitMovedChecks;',ctx);
+  for(const [id,[marker,n,order]] of Object.entries(changes)){
+    const prior=[all[id],...(all[id][3]?.next||[])].map(m=>m[0]).filter(m=>m!==marker);
+    const r={status:'done',teacher:Array(n).fill(true),self:Array(n).fill(false),teacherBy:Array(n).fill('former-checker'),teacherAt:Array(n).fill('2026-12-01'),teacherBranch:Array(n).fill('marine'),
+      done:'2026-12-01',completedBy:'former-checker',completedBranch:'marine',checkBasis:'trainer-2026-10-30',kpMoves:prior,history:[{event:'old-reconfirmation'}]};
+    const room={records:{[id]:r}},before=structuredClone(r);ctx.fit(room);
+    assert.deepEqual(Array.from(r.teacher),Array(order.length).fill(false));assert.equal(r.status,'practice');
+    const archive=r.history.at(-1);assert.equal(archive.done,before.done);assert.deepEqual(Array.from(archive.teacherBy),before.teacherBy);
+    assert.equal(archive.completedBy,before.completedBy);assert.equal(r.history[0].event,'old-reconfirmation');
+    const once=JSON.stringify(room);assert.equal(ctx.fit(room),false);assert.equal(JSON.stringify(room),once);
+  }
+});
+
 test('preview timing splits inherit each original check and its evidence without changing completion', () => {
   const preview = readFileSync(join(__dirname, 'v1_preview.py'), 'utf8');
   const helper = preview.split('// >>> preview-kp-moves')[1].split('// <<< preview-kp-moves')[0];
@@ -228,7 +273,7 @@ test('preview merges only original OP3 to OP6 checks and does not copy aggregate
   r.teacher[0]=true;const once=JSON.stringify(room);ctx.fit(room);assert.equal(JSON.stringify(room),once);
 });
 
-test('preview transfers facility checks into separate sessions without overwriting saved targets', () => {
+test('preview transfers facility checks then reconfirms changed procedures without overwriting saved targets', () => {
   const preview=readFileSync(join(__dirname,'v1_preview.py'),'utf8');
   const helper=preview.split('// >>> preview-kp-moves')[1].split('// <<< preview-kp-moves')[0];
   const moves=JSON.parse(execFileSync('python3',['-c','import json,onboarding;print(json.dumps(onboarding.KP_MOVES))'],{cwd:__dirname,encoding:'utf8'}));
@@ -237,7 +282,14 @@ test('preview transfers facility checks into separate sessions without overwriti
   for(const status of ['ready','practice','review','done']){
     const r={status,teacher:status==='done'?[true,true,true,true]:[false,true,false,true],teacherBy:['a','b','c','d'],teacherWhen:['t1','t2','t3','t4'],done:status==='done'?'2026-11-25':null,history:[]};
     const before=structuredClone(r),room={records:{[ids[0]]:r}};ctx.fit(room);
-    ids.forEach((id,i)=>{const out=room.records[id];assert.deepEqual(Array.from(out.teacher),[before.teacher[i]]);assert.deepEqual(Array.from(out.teacherBy),[before.teacherBy[i]]);assert.equal(out.status,status);assert.equal(out.done,before.done);assert.deepEqual(Array.from(out.history[0].teacher),before.teacher);});
+    ids.forEach((id,i)=>{const out=room.records[id],changed=i<2;
+      assert.deepEqual(Array.from(out.teacher),[changed?false:before.teacher[i]]);
+      assert.deepEqual(Array.from(out.teacherBy),[changed?null:before.teacherBy[i]]);
+      assert.equal(out.status,changed&&['done','review'].includes(status)?'practice':status);
+      assert.equal(out.done,changed&&['done','review'].includes(status)?null:before.done);
+      assert.deepEqual(Array.from(out.history[0].teacher),before.teacher);
+      if(changed)assert.equal(out.history.at(-1).teacherBy[0],before.teacherBy[i]);
+    });
     const once=JSON.stringify(room);ctx.fit(room);assert.equal(JSON.stringify(room),once);
   }
   const saved={status:'practice',teacher:[false],memo:'keep'},room={records:{[ids[0]]:{status:'done',teacher:Array(4).fill(true),history:[]},[ids[1]]:saved}};

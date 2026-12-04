@@ -12,6 +12,61 @@ ARRAYS = ('self', 'teacher', 'selfAt', 'teacherAt', 'selfBy', 'teacherBy',
           'teacherName', 'teacherWhen', 'teacherBranch')
 
 
+class CommonSourceTransitionTests(unittest.TestCase):
+    def test_changed_criteria_and_deletion_archive_evidence_without_touching_other_records_or_plans(self):
+        for status in ('ready', 'practice', 'review', 'done'):
+            learner = ob.fit(ob.blank('2026-01-01'))
+            for ident, (marker, n, order, policy) in ob._COMMON_SOURCE_20261203_MOVES.items():
+                r = learner['records'][ident]
+                r.update(status=status, teacher=[True] * n, self=[False] * n,
+                         done='2026-12-02' if status == 'done' else None,
+                         completedBy='retired-checker', completedBranch='old-branch',
+                         history=[dict(event='old-reconfirmation')],
+                         kpMoves=[m[0] for m in ob._check_moves(ident) if m[0] != marker])
+                for key in ARRAYS[2:]:
+                    r[key] = [f'{key}-{i}' for i in range(n)]
+            learner['tests'] = {'esp-test': dict(result='pass', at='2026-12-01')}
+            before = copy.deepcopy(learner)
+            ob.fit(learner)
+            for ident, old in before['records'].items():
+                r = learner['records'][ident]
+                if ident not in ob._COMMON_SOURCE_20261203_MOVES:
+                    self.assertEqual(r, old, ident)
+                    continue
+                marker, n, order, policy = ob._COMMON_SOURCE_20261203_MOVES[ident]
+                archive = r['history'][-1]
+                self.assertEqual(r['history'][:-1], old['history'])
+                self.assertEqual(archive['sourceSnapshot'], policy['previousSources'])
+                self.assertEqual(archive['checkTexts'], policy['previousChecks'])
+                self.assertEqual(archive['done'], old['done'])
+                self.assertEqual(archive['completedBy'], 'retired-checker')
+                for key in ARRAYS:
+                    self.assertEqual(archive[key], old[key])
+                    empty = False if key in ('self', 'teacher') else None
+                    self.assertEqual(r[key], [empty if i is None else old[key][i] for i in order])
+                expected = status if policy.get('preserveCompletion') or status not in ('done', 'review') else 'practice'
+                self.assertEqual(r['status'], expected)
+            self.assertEqual(learner['planDates'], before['planDates'])
+            self.assertEqual(learner['tests'], before['tests'])
+            self.assertEqual(ob.fit(copy.deepcopy(learner)), learner)
+
+    def test_active_sources_are_common_and_domoheon_phone_is_removed(self):
+        mf = json.loads((ROOT / 'source_manifest.json').read_text(encoding='utf-8'))
+        docs = {d['id']: d for d in mf['documents']}
+        for ident in ('마노-자동-탬핑기-데일리-청소-절차', 'marine-doc-tamper', 'yeongdo-doc-puqpress'):
+            self.assertEqual(docs[ident]['folder'], '매장사업부 공통/장비 기기 관리')
+            self.assertEqual(docs[ident]['file'], '마노_자동_탬핑기_데일리_청소_절차_261118_SOP.docx')
+        self.assertNotIn('domoheon-doc-phone', docs)
+        lessons = json.loads((ROOT / 'v1_lessons.json').read_text(encoding='utf-8'))['lessons']
+        self.assertEqual(len(lessons['domoheon-floor-facility']['keyPoints']), 2)
+        self.assertEqual(len(lessons['yeongdo-puqpress']['keyPoints']), 4)
+        self.assertEqual(lessons['yeongdo-puqpress']['photos'], [])
+        self.assertFalse(any(c[0] == 'domoheon-doc-phone' for p in lessons['domoheon-floor-facility']['keyPoints'] for c in p['cites']))
+        assets = ob._COMMON_SOURCE_20261203_MOVES['yeongdo-puqpress'][3]['previousSources'][0]['photoAssets']
+        self.assertEqual(len(assets), 5)
+        self.assertTrue(all((ROOT / p['src']).is_file() for p in assets))
+
+
 class EightStageTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -40,6 +95,53 @@ class EightStageTests(unittest.TestCase):
                 self.assertTrue(all('에스프레소 테스트 합격' in u['stage']['summary'] for u in course['units'] if u['stage']['order'] == 8))
                 cfg = self.config if branch == 'oncheon' else self.config['branches'][branch]
                 self.assertEqual([s['targetMonth'] for s in cfg['stages']], [2, 2, 2, 2, 3, 4, 5, 6])
+
+    def test_marine_recipe_replacement_keeps_retired_history_and_starts_new_lessons_unchecked(self):
+        retired=['marine-material-1','marine-material-2','marine-material-4','marine-material-6','marine-materials-other']
+        new=['marine-material-iced-tea-syrup','marine-material-iced-tea-base','marine-material-marron-cream',
+             'marine-material-hazelnut','marine-material-thyme','marine-material-cacao-nibs','marine-material-pumpkin-tea']
+        course=self.content['branches']['marine']
+        unit=next(u for u in course['units'] if u['no']=='M3.2')
+        self.assertEqual(len(unit['steps']),11)
+        self.assertEqual(len({s['id'] for s in unit['steps']}),11)
+        self.assertTrue(set(retired)<=set(course['retiredSteps']))
+        self.assertTrue(all(ob.STEPS[i]['archived'] for i in retired))
+        learner=ob.fit(ob.blank('2026-01-01'))
+        for ident in new:learner['records'].pop(ident);learner['planDates'].pop(ident)
+        for ident in retired:
+            record=learner['records'][ident];n=len(record['teacher'])
+            record.update(status='done',teacher=[True]*n,teacherBy=['former-checker']*n,teacherAt=['2026-12-01']*n,
+                          teacherBranch=['marine']*n,done='2026-12-01',completedBy='former-checker',history=[dict(event='old-reconfirmation')])
+        before=copy.deepcopy(learner)
+        ob.fit(learner)
+        for ident in retired:self.assertEqual(learner['records'][ident],before['records'][ident])
+        for ident,dates in before['planDates'].items():self.assertEqual(learner['planDates'][ident],dates)
+        for ident in new:
+            self.assertEqual(learner['records'][ident]['teacher'],[False])
+            self.assertEqual(learner['records'][ident]['history'],[])
+        self.assertEqual(learner['tests'],before['tests'])
+        self.assertEqual(ob.fit(copy.deepcopy(learner)),learner)
+
+    def test_marine_confirmed_quantities_and_reconfirmation_preserve_old_evidence(self):
+        course=self.content['branches']['marine'];sections=course['sections'];doc='marine-doc-materials|'
+        self.assertEqual(sections[doc+'5.1.2']['tables'][0]['rows'][1][1].splitlines()[-1],'락토프리 우유 900g')
+        self.assertEqual(sections[doc+'6.5']['tables'][0]['rows'][5][1],'1,800ml')
+        self.assertEqual(sections[doc+'6.5']['tables'][0]['rows'][6][1],'660g')
+        self.assertEqual(sections[doc+'6.6']['tables'][0]['rows'][7][1],'3g')
+        for ident,(marker,n,order,policy) in ob._MARINE_MATERIALS_20261203_MOVES.items():
+            learner=ob.fit(ob.blank('2026-01-01'));r=learner['records'][ident]
+            r.update(status='done',teacher=[True]*n,teacherAt=['2026-12-01']*n,teacherBy=['former-checker']*n,
+                     teacherBranch=['marine']*n,done='2026-12-01',completedBy='former-checker',history=[dict(event='old')],
+                     kpMoves=[m[0] for m in ob._check_moves(ident) if m[0]!=marker])
+            old=copy.deepcopy(learner);ob.fit(learner)
+            self.assertEqual(r['teacher'],[False]*len(order));self.assertEqual(r['status'],'practice')
+            archive=r['history'][-1]
+            self.assertEqual(archive['teacher'],old['records'][ident]['teacher'])
+            self.assertEqual(archive['teacherBy'],old['records'][ident]['teacherBy'])
+            self.assertEqual(archive['done'],'2026-12-01')
+            self.assertEqual(learner['planDates'],old['planDates'])
+            self.assertEqual(learner['tests'],old['tests'])
+            self.assertEqual(ob.fit(copy.deepcopy(learner)),learner)
 
     def test_early_service_topics_are_in_first_stage_once_in_every_branch(self):
         targets = {
@@ -313,7 +415,7 @@ class EightStageTests(unittest.TestCase):
 
     def test_new_common_documents_have_one_shared_lesson_per_branch_in_approved_stages(self):
         expected = {'workly-attendance': 1, 'brewing-practice-log': 6, 'espresso-practice-log': 7}
-        counts = {'oncheon': 106, 'marine': 101, 'yeongdo': 105, 'domoheon': 95}
+        counts = {'oncheon': 106, 'marine': 103, 'yeongdo': 105, 'domoheon': 95}
         for branch, course in [('oncheon', self.content), *self.content['branches'].items()]:
             steps = [s for u in course['units'] for s in u['steps']]
             self.assertEqual(len(steps), counts[branch])

@@ -13,6 +13,29 @@ import source_parse
 
 
 class SectionNumberTests(unittest.TestCase):
+    def test_wrapped_manufacturing_instructions_stay_inside_their_recipe(self):
+        from docx.enum.style import WD_STYLE_TYPE
+        doc=Document()
+        for name in ['SOP 본문','SOP STEP']:
+            doc.styles.add_style(name,WD_STYLE_TYPE.PARAGRAPH)
+        doc.add_paragraph('6.1 바닐라 연유','SOP STEP')
+        doc.add_paragraph('제조 순서','SOP STEP')
+        doc.add_paragraph('4. 얼음물에 냄비째 담근 후 저어주며 식힌다.','SOP 본문')
+        doc.add_paragraph('5. 식힌 연유가 차가워지면, 한 병당 연유와 바닐라빈','SOP 본문')
+        doc.add_paragraph('을 담아 휘핑한다.','SOP 본문')
+        doc.add_paragraph('6. 완성된 연유를 숙성한 뒤 사용한다.','SOP 본문')
+        doc.add_paragraph('6.2 말차 베이스','SOP STEP')
+        doc.add_paragraph('제조 순서','SOP 본문')
+        doc.add_paragraph('1. 재료를 넣는다.','SOP 본문')
+        doc.add_paragraph('2. 속도 3, 30초 혼합','SOP 본문')
+        doc.add_paragraph('7. 안전 및 주의사항','Heading 1')
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp)/'제조_SOP.docx';doc.save(path);parsed=source_parse.parse(path)
+        self.assertEqual([(s['no'],s['title']) for s in parsed['sections']],
+                         [('6.1','바닐라 연유'),('','제조 순서'),('6.2','말차 베이스'),('7','안전 및 주의사항')])
+        self.assertEqual(len(parsed['sections'][1]['paragraphs']),4)
+        self.assertIn('2. 속도 3, 30초 혼합',parsed['sections'][2]['paragraphs'])
+
     def test_common_file_preserves_every_manifest_document_id(self):
         # 지점 원본 여러 편이 공통 파일 하나로 이동해도 과거 인용/티켓 ID는 그대로다.
         with tempfile.TemporaryDirectory() as tmp:
@@ -106,6 +129,21 @@ class SectionNumberTests(unittest.TestCase):
 
 
 class ExecutionTimingTests(unittest.TestCase):
+    def test_confirmed_quantities_are_display_only_and_reject_stale_source_or_text(self):
+        import copy
+        import v1_build as vb
+        doc=dict(id='d',file_sha1='raw-sha',sections=[dict(no='6',title='배합',paragraphs=['계량한다.'],tables=[dict(header=['재료','용량'],rows=[['소금','2g']])])])
+        approval=dict(sourceSha1='raw-sha',approvedBy='확인자',approvedAt='2026-12-03',reason='사용자 확정',changes=[dict(kind='cell',section='6',table=1,row=1,column=2,asis='2g',tobe='3g')])
+        manifest={'d':dict(sha1='raw-sha',confirmedSourceCorrections=approval)}
+        before=copy.deepcopy(doc)
+        shown=vb.confirmed_source_display({'d':doc},manifest)
+        self.assertEqual(shown['d']['sections'][0]['tables'][0]['rows'][0][1],'3g')
+        self.assertEqual(doc,before)
+        approval['sourceSha1']='new-edition'
+        with self.assertRaisesRegex(ValueError,'원본 판'):vb.confirmed_source_display({'d':doc},manifest)
+        approval['sourceSha1']='raw-sha';approval['changes'][0]['asis']='1g'
+        with self.assertRaisesRegex(ValueError,'AS-IS'):vb.confirmed_source_display({'d':doc},manifest)
+
     def setUp(self):
         import v1_build as vb
         self.vb = vb

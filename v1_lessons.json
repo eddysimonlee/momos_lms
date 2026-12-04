@@ -12146,69 +12146,11 @@
       "purpose": "라운지와 직원 공간, 창고별 보관 품목 및 주요 시설 위치를 확인해 필요한 공간과 물품을 찾을 수 있다.",
       "keyPoints": [
         {
-          "text": "교육 담당자와 매장 구역과 직원 공간의 위치·이용 기준을 확인한다.",
+          "text": "[출근 준비·공간 확인] 교육 담당자와 매장 구역과 직원 공간의 위치·이용 기준을 확인한다.",
           "cites": [
             [
               "marine-doc-space",
-              "3"
-            ],
-            [
-              "marine-doc-space",
-              "3.1"
-            ],
-            [
-              "marine-doc-space",
-              "3.2"
-            ]
-          ]
-        },
-        {
-          "text": "창고 위치와 보관 품목을 구분하고 필요한 비품을 찾는다.",
-          "cites": [
-            [
-              "marine-doc-space",
-              "4.3"
-            ],
-            [
-              "marine-doc-space",
-              "4.1"
-            ],
-            [
-              "marine-doc-space",
-              "4.2.1"
-            ],
-            [
-              "marine-doc-space",
-              "4.2.2"
-            ],
-            [
-              "marine-doc-space",
-              "4.2.3"
-            ],
-            [
-              "marine-doc-space",
-              "4.2.4"
-            ]
-          ]
-        },
-        {
-          "text": "주요 시설과 스위치 위치를 확인하고 조작 절차가 필요한 원본을 찾는다.",
-          "cites": [
-            [
-              "marine-doc-space",
-              "5.2"
-            ],
-            [
-              "marine-doc-space",
-              "5.3"
-            ],
-            [
-              "marine-doc-space",
-              "5.4"
-            ],
-            [
-              "marine-doc-space",
-              "5"
+              "3 매장 공간 구성"
             ],
             [
               "marine-doc-space",
@@ -12216,55 +12158,120 @@
             ],
             [
               "marine-doc-space",
-              "관수 시설 위치 및 관리 주체 안내"
+              "5.2"
             ]
-          ]
+          ],
+          "timing": {
+            "kind": "linked",
+            "reason": "2026-12-03 승인안: 문항 추가·분리 없이 같은 시설의 연속 절차 또는 위치·안전 기준을 한 문항으로 유지. 실행 시점은 연결 원문의 표·절에서 구분하고 원문에 없는 시간은 추가하지 않음.",
+            "approvedBy": "채수민"
+          }
+        },
+        {
+          "text": "[보관 위치·품목 확인] 창고 위치와 보관 품목을 구분하고 필요한 비품을 찾는다.",
+          "cites": [
+            [
+              "marine-doc-space",
+              "6.1"
+            ],
+            [
+              "marine-doc-space",
+              "6.2.1"
+            ],
+            [
+              "marine-doc-space",
+              "6.2.2"
+            ],
+            [
+              "marine-doc-space",
+              "6.2.3"
+            ],
+            [
+              "marine-doc-space",
+              "6.2.4"
+            ],
+            [
+              "marine-doc-space",
+              "6.3"
+            ]
+          ],
+          "timing": {
+            "kind": "linked",
+            "reason": "2026-12-03 승인안: 문항 추가·분리 없이 같은 시설의 연속 절차 또는 위치·안전 기준을 한 문항으로 유지. 실행 시점은 연결 원문의 표·절에서 구분하고 원문에 없는 시간은 추가하지 않음.",
+            "approvedBy": "채수민"
+          }
+        },
+        {
+          "text": "주요 시설과 스위치 위치를 확인하고 조작 절차가 필요한 원본을 찾는다.",
+          "cites": [
+            [
+              "marine-doc-space",
+              "7.1"
+            ],
+            [
+              "marine-doc-space",
+              "7.2"
+            ],
+            [
+              "marine-doc-space",
+              "7.3"
+            ],
+            [
+              "marine-doc-space",
+              "7.4"
+            ]
+          ],
+          "timing": {
+            "kind": "linked",
+            "reason": "2026-12-03 승인안: 문항 추가·분리 없이 같은 시설의 연속 절차 또는 위치·안전 기준을 한 문항으로 유지. 실행 시점은 연결 원문의 표·절에서 구분하고 원문에 없는 시간은 추가하지 않음.",
+            "approvedBy": "채수민"
+          }
         }
       ],
       "checks": [
         {
-          "text": "교육 담당자와 매장 구역과 직원 공간의 위치·이용 기준을 확인한다.",
+          "text": "[출근 준비·공간 확인] 교육 담당자와 매장 구역과 직원 공간의 위치·이용 기준을 확인한다.",
           "cites": [
             [
               "marine-doc-space",
-              "3"
+              "3 매장 공간 구성"
             ],
             [
               "marine-doc-space",
-              "3.1"
+              "5.1"
             ],
             [
               "marine-doc-space",
-              "3.2"
+              "5.2"
             ]
           ]
         },
         {
-          "text": "창고 위치와 보관 품목을 구분하고 필요한 비품을 찾는다.",
+          "text": "[보관 위치·품목 확인] 창고 위치와 보관 품목을 구분하고 필요한 비품을 찾는다.",
           "cites": [
             [
               "marine-doc-space",
-              "4.3"
+              "6.1"
             ],
             [
               "marine-doc-space",
-              "4.1"
+              "6.2.1"
             ],
             [
               "marine-doc-space",
-              "4.2.1"
+              "6.2.2"
             ],
             [
               "marine-doc-space",
-              "4.2.2"
+              "6.2.3"
             ],
             [
               "marine-doc-space",
-              "4.2.3"
+              "6.2.4"
             ],
             [
               "marine-doc-space",
-              "4.2.4"
+              "6.3"
             ]
           ]
         },
@@ -12273,27 +12280,19 @@
           "cites": [
             [
               "marine-doc-space",
-              "5.2"
+              "7.1"
             ],
             [
               "marine-doc-space",
-              "5.3"
+              "7.2"
             ],
             [
               "marine-doc-space",
-              "5.4"
+              "7.3"
             ],
             [
               "marine-doc-space",
-              "5"
-            ],
-            [
-              "marine-doc-space",
-              "5.1"
-            ],
-            [
-              "marine-doc-space",
-              "관수 시설 위치 및 관리 주체 안내"
+              "7.4"
             ]
           ]
         }
@@ -12302,16 +12301,16 @@
         {
           "cite": [
             "marine-doc-space",
-            "3.1"
+            "5.1"
           ],
           "n": 1,
-          "caption": "3.1 구역별 주요 위치",
+          "caption": "5.1 구역별 주요 위치",
           "wide": false
         },
         {
           "cite": [
             "marine-doc-space",
-            "3.2"
+            "5.2"
           ],
           "n": 1,
           "caption": "사진 · 포세이돈 직원 휴게공간 내 옷방",
@@ -13876,30 +13875,35 @@
       "purpose": "정원과 실내 조명 위치와 조작 기준을 확인하고 전원을 관리할 수 있다.",
       "keyPoints": [
         {
-          "text": "정원과 실내 조명 위치를 확인하고 전원을 조작한다.",
+          "text": "[조명 조작·퇴근 시] 정원과 실내 조명을 상황별 기준에 맞게 조작하고, 조작 종료·퇴근 시 지정된 설정과 소등 상태를 확인한다.",
           "cites": [
             [
               "marine-doc-facilities",
-              "5.1"
+              "7.2.1"
             ],
             [
               "marine-doc-facilities",
-              "5.2"
+              "7.2.2"
             ]
-          ]
+          ],
+          "timing": {
+            "kind": "linked",
+            "reason": "2026-12-03 승인안: 문항 추가·분리 없이 같은 시설의 연속 절차 또는 위치·안전 기준을 한 문항으로 유지. 실행 시점은 연결 원문의 표·절에서 구분하고 원문에 없는 시간은 추가하지 않음.",
+            "approvedBy": "채수민"
+          }
         }
       ],
       "checks": [
         {
-          "text": "정원과 실내 조명 위치를 확인하고 전원을 조작한다.",
+          "text": "[조명 조작·퇴근 시] 정원과 실내 조명을 상황별 기준에 맞게 조작하고, 조작 종료·퇴근 시 지정된 설정과 소등 상태를 확인한다.",
           "cites": [
             [
               "marine-doc-facilities",
-              "5.1"
+              "7.2.1"
             ],
             [
               "marine-doc-facilities",
-              "5.2"
+              "7.2.2"
             ]
           ]
         }
@@ -13908,7 +13912,7 @@
         {
           "cite": [
             "marine-doc-facilities",
-            "5.1"
+            "7.2.1"
           ],
           "n": 1,
           "caption": "수목등 그룹 조작 화면 (비·흐린 날 ON)",
@@ -13917,7 +13921,7 @@
         {
           "cite": [
             "marine-doc-facilities",
-            "5.2"
+            "7.2.2"
           ],
           "n": 1,
           "caption": "사진 1. 구역별 조명 배치도",
@@ -13926,7 +13930,7 @@
         {
           "cite": [
             "marine-doc-facilities",
-            "5.2"
+            "7.2.2"
           ],
           "n": 2,
           "caption": "사진 2. 퇴근 시 OFF로 전환하는 스위치 (3번·9번·10번 빨간 테두리 표시)",
@@ -13935,7 +13939,7 @@
         {
           "cite": [
             "marine-doc-facilities",
-            "5.2"
+            "7.2.2"
           ],
           "n": 3,
           "caption": "사진 3. 실내 조명 스위치 및 장면 조작 버튼 (오른쪽 상단 「3 night」 표시)",
@@ -13944,7 +13948,7 @@
         {
           "cite": [
             "marine-doc-facilities",
-            "5.2"
+            "7.2.2"
           ],
           "n": 4,
           "caption": "사진 4. 매장 오픈 시 「고정(평소)」 장면 선택",
@@ -15497,7 +15501,7 @@
       "purpose": "재료 제조 전 준비와 공통 원칙을 확인하고 제조량 전달·라벨 부착·보관을 수행할 수 있다.",
       "keyPoints": [
         {
-          "text": "제조할 품목의 재료와 준비 사항을 확인한다.",
+          "text": "[제조 전 준비] 제조할 품목과 수량을 확인하고 재료·도구·기준표를 준비한다.",
           "cites": [
             [
               "marine-doc-materials",
@@ -15514,7 +15518,7 @@
           ]
         },
         {
-          "text": "제조량 전달과 선입선출 등 공통 원칙을 지킨다.",
+          "text": "[제조량 전달 기준·역할 개요] OP2의 출근 시 제조량 전달과 OP1 확인 기준을 알고, 제조할 때 선입선출과 상미기한을 지킨다.",
           "cites": [
             [
               "marine-doc-materials",
@@ -15524,10 +15528,15 @@
               "marine-doc-materials",
               "5.3"
             ]
-          ]
+          ],
+          "timing": {
+            "kind": "overview",
+            "reason": "제조량 전달 담당과 제조 공통 원칙의 개요. 근무조 배치·권한은 기존 2단계/8단계를 유지.",
+            "approvedBy": "채수민"
+          }
         },
         {
-          "text": "제조한 재료에 라벨을 부착하고 보관 기준을 지킨다.",
+          "text": "[소분·보관 시] 확정된 품목별 기준으로 소비기한 스티커를 작성하고 선입선출로 보관한다.",
           "cites": [
             [
               "marine-doc-materials",
@@ -15541,12 +15550,17 @@
               "marine-doc-materials",
               "7"
             ]
-          ]
+          ],
+          "timing": {
+            "kind": "linked",
+            "reason": "소분 후 라벨 작성과 보관은 한 재료의 연속된 완료 절차.",
+            "approvedBy": "채수민"
+          }
         }
       ],
       "checks": [
         {
-          "text": "제조할 품목의 재료와 준비 사항을 확인한다.",
+          "text": "[제조 전 준비] 제조할 품목과 수량을 확인하고 재료·도구·기준표를 준비한다.",
           "cites": [
             [
               "marine-doc-materials",
@@ -15563,7 +15577,7 @@
           ]
         },
         {
-          "text": "제조량 전달과 선입선출 등 공통 원칙을 지킨다.",
+          "text": "[제조량 전달 기준·역할 개요] OP2의 출근 시 제조량 전달과 OP1 확인 기준을 알고, 제조할 때 선입선출과 상미기한을 지킨다.",
           "cites": [
             [
               "marine-doc-materials",
@@ -15573,10 +15587,15 @@
               "marine-doc-materials",
               "5.3"
             ]
-          ]
+          ],
+          "timing": {
+            "kind": "overview",
+            "reason": "제조량 전달 담당과 제조 공통 원칙의 개요. 근무조 배치·권한은 기존 2단계/8단계를 유지.",
+            "approvedBy": "채수민"
+          }
         },
         {
-          "text": "제조한 재료에 라벨을 부착하고 보관 기준을 지킨다.",
+          "text": "[소분·보관 시] 확정된 품목별 기준으로 소비기한 스티커를 작성하고 선입선출로 보관한다.",
           "cites": [
             [
               "marine-doc-materials",
@@ -15590,7 +15609,12 @@
               "marine-doc-materials",
               "7"
             ]
-          ]
+          ],
+          "timing": {
+            "kind": "linked",
+            "reason": "소분 후 라벨 작성과 보관은 한 재료의 연속된 완료 절차.",
+            "approvedBy": "채수민"
+          }
         }
       ],
       "photos": [
@@ -15600,9 +15624,8 @@
             "5.4"
           ],
           "n": 1,
-          "caption": "라벨 부착",
-          "wide": false,
-          "captionCols": []
+          "caption": "소비기한 스티커 작성 예시",
+          "wide": false
         },
         {
           "cite": [
@@ -15610,9 +15633,8 @@
             "5.4"
           ],
           "n": 2,
-          "caption": "라벨 부착",
-          "wide": false,
-          "captionCols": []
+          "caption": "소비기한 스티커 작성 예시",
+          "wide": false
         }
       ],
       "curriculum": "2026-10-22",
@@ -15748,81 +15770,33 @@
     },
     "marine-material-3": {
       "title": "바닐라 연유 제조·소분",
-      "purpose": "바닐라 연유의 원본 기준을 확인하고 제조·소분 작업을 수행할 수 있다.",
+      "purpose": "바닐라 연유의 원본 기준에 따라 제조·소분하고 보관할 수 있다.",
       "keyPoints": [
         {
-          "text": "바닐라 연유의 재료·계량·작업 순서와 완료 기준을 확인해 제조·소분한다.",
+          "text": "[제조 시] 바닐라 연유의 배합·제조 순서와 완료·보관 기준을 확인해 제조한다.",
           "cites": [
             [
               "marine-doc-materials",
-              "6.3"
+              "6.1"
             ],
             [
               "marine-doc-materials",
-              "① 재료 계량·혼합"
-            ],
-            [
-              "marine-doc-materials",
-              "② 가열·바닐라빈 손질"
-            ],
-            [
-              "marine-doc-materials",
-              "③ 냉각"
-            ],
-            [
-              "marine-doc-materials",
-              "④ 바닐라빈 투입·휘핑"
-            ],
-            [
-              "marine-doc-materials",
-              "⑤ 소분·보관"
-            ],
-            [
-              "marine-doc-materials",
-              "6.3 › 완료 기준"
-            ],
-            [
-              "marine-doc-materials",
-              "추가 소분 조건"
+              "6.1 › 제조 순서"
             ]
           ]
         }
       ],
       "checks": [
         {
-          "text": "바닐라 연유의 재료·계량·작업 순서와 완료 기준을 확인해 제조·소분한다.",
+          "text": "[제조 시] 바닐라 연유의 배합·제조 순서와 완료·보관 기준을 확인해 제조한다.",
           "cites": [
             [
               "marine-doc-materials",
-              "6.3"
+              "6.1"
             ],
             [
               "marine-doc-materials",
-              "① 재료 계량·혼합"
-            ],
-            [
-              "marine-doc-materials",
-              "② 가열·바닐라빈 손질"
-            ],
-            [
-              "marine-doc-materials",
-              "③ 냉각"
-            ],
-            [
-              "marine-doc-materials",
-              "④ 바닐라빈 투입·휘핑"
-            ],
-            [
-              "marine-doc-materials",
-              "⑤ 소분·보관"
-            ],
-            [
-              "marine-doc-materials",
-              "6.3 › 완료 기준"
-            ],
-            [
-              "marine-doc-materials",
-              "추가 소분 조건"
+              "6.1 › 제조 순서"
             ]
           ]
         }
@@ -15831,22 +15805,20 @@
         {
           "cite": [
             "marine-doc-materials",
-            "6.3"
+            "6.1"
           ],
           "n": 1,
-          "caption": "제조 완료 모습",
-          "wide": false,
-          "captionCols": []
+          "caption": "바닐라 연유 — 제조 완료 모습",
+          "wide": false
         },
         {
           "cite": [
             "marine-doc-materials",
-            "6.3 › 완료 기준"
+            "6.1 › 제조 순서"
           ],
           "n": 1,
-          "caption": "완료 기준",
-          "wide": false,
-          "captionCols": []
+          "caption": "바닐라빈 손질 참고",
+          "wide": false
         }
       ],
       "curriculum": "2026-10-22",
@@ -15910,33 +15882,25 @@
     },
     "marine-material-5": {
       "title": "말차 베이스 제조·소분",
-      "purpose": "말차 베이스의 원본 기준을 확인하고 제조·소분 작업을 수행할 수 있다.",
+      "purpose": "말차 베이스의 원본 기준에 따라 제조·소분하고 보관할 수 있다.",
       "keyPoints": [
         {
-          "text": "말차 베이스의 재료·계량·작업 순서와 완료 기준을 확인해 제조·소분한다.",
+          "text": "[제조 시] 말차 베이스의 배합·제조 순서와 완료·보관 기준을 확인해 제조한다.",
           "cites": [
             [
               "marine-doc-materials",
-              "6.5"
-            ],
-            [
-              "marine-doc-materials",
-              "6.5 › 제조 순서"
+              "6.2"
             ]
           ]
         }
       ],
       "checks": [
         {
-          "text": "말차 베이스의 재료·계량·작업 순서와 완료 기준을 확인해 제조·소분한다.",
+          "text": "[제조 시] 말차 베이스의 배합·제조 순서와 완료·보관 기준을 확인해 제조한다.",
           "cites": [
             [
               "marine-doc-materials",
-              "6.5"
-            ],
-            [
-              "marine-doc-materials",
-              "6.5 › 제조 순서"
+              "6.2"
             ]
           ]
         }
@@ -15945,12 +15909,11 @@
         {
           "cite": [
             "marine-doc-materials",
-            "6.5"
+            "6.2"
           ],
           "n": 1,
-          "caption": "제조 완료 모습",
-          "wide": false,
-          "captionCols": []
+          "caption": "말차 베이스 — 제조 완료 모습",
+          "wide": false
         }
       ],
       "curriculum": "2026-10-22",
@@ -16014,10 +15977,10 @@
     },
     "marine-material-7": {
       "title": "주스 소분 제조·소분",
-      "purpose": "주스 소분의 원본 기준을 확인하고 제조·소분 작업을 수행할 수 있다.",
+      "purpose": "주스 소분의 원본 기준에 따라 제조·소분하고 보관할 수 있다.",
       "keyPoints": [
         {
-          "text": "주스 소분의 재료·계량·작업 순서와 완료 기준을 확인해 제조·소분한다.",
+          "text": "[소분 시] 주스 소분의 원본 수량·소분·라벨 기준을 확인해 작업한다.",
           "cites": [
             [
               "marine-doc-materials",
@@ -16028,7 +15991,7 @@
       ],
       "checks": [
         {
-          "text": "주스 소분의 재료·계량·작업 순서와 완료 기준을 확인해 제조·소분한다.",
+          "text": "[소분 시] 주스 소분의 원본 수량·소분·라벨 기준을 확인해 작업한다.",
           "cites": [
             [
               "marine-doc-materials",
@@ -16044,9 +16007,8 @@
             "6.7"
           ],
           "n": 1,
-          "caption": "제조 완료 모습",
-          "wide": false,
-          "captionCols": []
+          "caption": "주스 소분 — 제조 완료 모습",
+          "wide": false
         }
       ],
       "curriculum": "2026-10-22",
@@ -16054,10 +16016,10 @@
     },
     "marine-material-8": {
       "title": "설탕시럽 소분 제조·소분",
-      "purpose": "설탕시럽 소분의 원본 기준을 확인하고 제조·소분 작업을 수행할 수 있다.",
+      "purpose": "설탕시럽 소분의 원본 기준에 따라 제조·소분하고 보관할 수 있다.",
       "keyPoints": [
         {
-          "text": "설탕시럽 소분의 재료·계량·작업 순서와 완료 기준을 확인해 제조·소분한다.",
+          "text": "[소분 시] 설탕시럽 소분의 원본 수량·소분·라벨 기준을 확인해 작업한다.",
           "cites": [
             [
               "marine-doc-materials",
@@ -16068,7 +16030,7 @@
       ],
       "checks": [
         {
-          "text": "설탕시럽 소분의 재료·계량·작업 순서와 완료 기준을 확인해 제조·소분한다.",
+          "text": "[소분 시] 설탕시럽 소분의 원본 수량·소분·라벨 기준을 확인해 작업한다.",
           "cites": [
             [
               "marine-doc-materials",
@@ -16084,9 +16046,8 @@
             "6.8"
           ],
           "n": 1,
-          "caption": "제조 완료 모습",
-          "wide": false,
-          "captionCols": []
+          "caption": "설탕시럽 소분 — 제조 완료 모습",
+          "wide": false
         }
       ],
       "curriculum": "2026-10-22",
@@ -18410,25 +18371,38 @@
     },
     "marine-automatic-door": {
       "title": "정문 자동문 확인",
-      "purpose": "정문 자동문의 확인된 설치 현황과 미확정 조작 항목을 구분하고 임의 조작을 피할 수 있다.",
+      "purpose": "리모컨으로 정문 자동문을 조작하고, 작동 이상 시 원본 절차에 따라 조치·보고할 수 있다.",
       "keyPoints": [
         {
-          "text": "정문 자동문의 작동 기준을 확인한다.",
+          "text": "[자동문 조작·이상 발생 시] 정문 자동문을 리모컨으로 열고 고정하며, 작동하지 않으면 원본의 전환 절차와 이상 보고 기준을 따른다.",
           "cites": [
             [
               "marine-doc-facilities",
-              "5.3"
+              "8.1"
+            ],
+            [
+              "marine-doc-facilities",
+              "9"
             ]
-          ]
+          ],
+          "timing": {
+            "kind": "linked",
+            "reason": "2026-12-03 승인안: 문항 추가·분리 없이 같은 시설의 연속 절차 또는 위치·안전 기준을 한 문항으로 유지. 실행 시점은 연결 원문의 표·절에서 구분하고 원문에 없는 시간은 추가하지 않음.",
+            "approvedBy": "채수민"
+          }
         }
       ],
       "checks": [
         {
-          "text": "정문 자동문의 작동 기준을 확인한다.",
+          "text": "[자동문 조작·이상 발생 시] 정문 자동문을 리모컨으로 열고 고정하며, 작동하지 않으면 원본의 전환 절차와 이상 보고 기준을 따른다.",
           "cites": [
             [
               "marine-doc-facilities",
-              "5.3"
+              "8.1"
+            ],
+            [
+              "marine-doc-facilities",
+              "9"
             ]
           ]
         }
@@ -18447,17 +18421,22 @@
           "cites": [
             [
               "marine-doc-facilities",
-              "5.4"
+              "8.2"
             ],
             [
               "marine-doc-facilities",
-              "5.4.1"
+              "8.2.1"
             ],
             [
               "marine-doc-facilities",
-              "5.4.2"
+              "8.2.2"
             ]
-          ]
+          ],
+          "timing": {
+            "kind": "linked",
+            "reason": "2026-12-03 승인안: 문항 추가·분리 없이 같은 시설의 연속 절차 또는 위치·안전 기준을 한 문항으로 유지. 실행 시점은 연결 원문의 표·절에서 구분하고 원문에 없는 시간은 추가하지 않음.",
+            "approvedBy": "채수민"
+          }
         }
       ],
       "checks": [
@@ -18466,15 +18445,15 @@
           "cites": [
             [
               "marine-doc-facilities",
-              "5.4"
+              "8.2"
             ],
             [
               "marine-doc-facilities",
-              "5.4.1"
+              "8.2.1"
             ],
             [
               "marine-doc-facilities",
-              "5.4.2"
+              "8.2.2"
             ]
           ]
         }
@@ -18483,7 +18462,7 @@
         {
           "cite": [
             "marine-doc-facilities",
-            "5.4.2"
+            "8.2.2"
           ],
           "n": 1,
           "caption": "폴딩도어 조작 예시 (왼쪽: 올바른 파지 위치 / 오른쪽: 잠금 레버)",
@@ -18492,7 +18471,7 @@
         {
           "cite": [
             "marine-doc-facilities",
-            "5.4.2"
+            "8.2.2"
           ],
           "n": 2,
           "caption": "폴딩도어 조작 예시 (왼쪽: 올바른 파지 위치 / 오른쪽: 잠금 레버)",
@@ -18501,7 +18480,7 @@
         {
           "cite": [
             "marine-doc-facilities",
-            "5.4.2"
+            "8.2.2"
           ],
           "n": 3,
           "caption": "폴딩도어 조작 예시 (왼쪽: 올바른 파지 위치 / 오른쪽: 잠금 레버)",
@@ -18510,7 +18489,7 @@
         {
           "cite": [
             "marine-doc-facilities",
-            "5.4.2"
+            "8.2.2"
           ],
           "n": 4,
           "caption": "폴딩도어 조작 예시 (왼쪽: 올바른 파지 위치 / 오른쪽: 잠금 레버)",
@@ -18526,30 +18505,35 @@
       "purpose": "점장의 판단에 따라 차수막을 설치·철거하고 보관하며 이상 발생 시 보고할 수 있다.",
       "keyPoints": [
         {
-          "text": "차수막 설치 절차와 이상 발생 시 조치를 확인한다.",
+          "text": "[차수막 설치·철거·이상 보고] 차수막 설치 절차와 이상 발생 시 조치를 확인한다.",
           "cites": [
             [
               "marine-doc-facilities",
-              "5.5"
+              "8.3"
             ],
             [
               "marine-doc-facilities",
-              "6"
+              "9"
             ]
-          ]
+          ],
+          "timing": {
+            "kind": "linked",
+            "reason": "2026-12-03 승인안: 문항 추가·분리 없이 같은 시설의 연속 절차 또는 위치·안전 기준을 한 문항으로 유지. 실행 시점은 연결 원문의 표·절에서 구분하고 원문에 없는 시간은 추가하지 않음.",
+            "approvedBy": "채수민"
+          }
         }
       ],
       "checks": [
         {
-          "text": "차수막 설치 절차와 이상 발생 시 조치를 확인한다.",
+          "text": "[차수막 설치·철거·이상 보고] 차수막 설치 절차와 이상 발생 시 조치를 확인한다.",
           "cites": [
             [
               "marine-doc-facilities",
-              "5.5"
+              "8.3"
             ],
             [
               "marine-doc-facilities",
-              "6"
+              "9"
             ]
           ]
         }
@@ -18558,7 +18542,7 @@
         {
           "cite": [
             "marine-doc-facilities",
-            "5.5"
+            "8.3"
           ],
           "n": 1,
           "caption": "차수막 설치 사진 (원본 가이드 순서)",
@@ -18567,7 +18551,7 @@
         {
           "cite": [
             "marine-doc-facilities",
-            "5.5"
+            "8.3"
           ],
           "n": 2,
           "caption": "차수막 설치 사진 (원본 가이드 순서)",
@@ -18576,7 +18560,7 @@
         {
           "cite": [
             "marine-doc-facilities",
-            "5.5"
+            "8.3"
           ],
           "n": 3,
           "caption": "차수막 설치 사진 (원본 가이드 순서)",
@@ -18585,7 +18569,7 @@
         {
           "cite": [
             "marine-doc-facilities",
-            "5.5"
+            "8.3"
           ],
           "n": 4,
           "caption": "차수막 설치 사진 (원본 가이드 순서)",
@@ -18594,7 +18578,7 @@
         {
           "cite": [
             "marine-doc-facilities",
-            "5.5"
+            "8.3"
           ],
           "n": 5,
           "caption": "차수막 설치 사진 (원본 가이드 순서)",
@@ -19480,37 +19464,95 @@
       "draftBy": "LLM (Claude) 2026-11-27 · 본점 단원 틀 재구성"
     },
     "yeongdo-puqpress": {
-      "title": "푹프레스 Q 시리즈 데일리 청소",
-      "purpose": "푹프레스를 청소 위치로 내려 탬퍼를 분리·청소하고 다시 장착할 수 있다.",
+      "title": "마노 자동 탬핑기 데일리 청소",
+      "purpose": "영업 종료 후 마노 자동 탬핑기를 안전하게 청소하고, 받침판 재장착과 완료 상태를 확인할 수 있다.",
       "keyPoints": [
         {
-          "text": "육각렌치·청소 솔·마른 행주를 준비하고, SET 버튼으로 탬퍼를 청소 위치까지 내린 뒤 전원을 끄고 플러그를 뽑는다.",
+          "text": "[영업 종료 후] 청소 도구를 준비하고 마노 탬핑기의 전원을 차단한다.",
           "cites": [
             [
               "yeongdo-doc-puqpress",
               "5.1"
-            ],
-            [
-              "yeongdo-doc-puqpress",
-              "5.2.2"
             ]
-          ]
+          ],
+          "timing": {
+            "kind": "linked",
+            "reason": "2026-12-03 승인안: 문항 추가·분리 없이 같은 시설의 연속 절차 또는 위치·안전 기준을 한 문항으로 유지. 실행 시점은 연결 원문의 표·절에서 구분하고 원문에 없는 시간은 추가하지 않음.",
+            "approvedBy": "채수민"
+          }
         },
         {
-          "text": "상단 덮개를 열고 육각렌치로 고정 볼트를 풀어 탬퍼를 분리해, 탬퍼·장착부·감지 센서·삽입 공간의 가루를 제거한다.",
+          "text": "[전원 차단 후] 탬퍼 주변과 기기 내부·하단을 청소하고 받침판을 세척·건조해 재장착한다.",
           "cites": [
             [
               "yeongdo-doc-puqpress",
-              "5.2.1"
+              "5.2"
+            ]
+          ],
+          "timing": {
+            "kind": "linked",
+            "reason": "2026-12-03 승인안: 문항 추가·분리 없이 같은 시설의 연속 절차 또는 위치·안전 기준을 한 문항으로 유지. 실행 시점은 연결 원문의 표·절에서 구분하고 원문에 없는 시간은 추가하지 않음.",
+            "approvedBy": "채수민"
+          }
+        },
+        {
+          "text": "[청소 후] 탬퍼·기기 하단·받침판·외부의 청결과 장착 상태를 확인한다.",
+          "cites": [
+            [
+              "yeongdo-doc-puqpress",
+              "6"
+            ]
+          ],
+          "timing": {
+            "kind": "linked",
+            "reason": "2026-12-03 승인안: 문항 추가·분리 없이 같은 시설의 연속 절차 또는 위치·안전 기준을 한 문항으로 유지. 실행 시점은 연결 원문의 표·절에서 구분하고 원문에 없는 시간은 추가하지 않음.",
+            "approvedBy": "채수민"
+          }
+        },
+        {
+          "text": "[청소 중·이상 발견 시] 안전 기준을 지키고, 임의 분해·작동 없이 메인 담당자에게 보고한다.",
+          "cites": [
+            [
+              "yeongdo-doc-puqpress",
+              "4"
             ],
             [
               "yeongdo-doc-puqpress",
-              "5.2.2"
+              "7"
+            ],
+            [
+              "yeongdo-doc-puqpress",
+              "8"
+            ]
+          ],
+          "timing": {
+            "kind": "linked",
+            "reason": "2026-12-03 승인안: 문항 추가·분리 없이 같은 시설의 연속 절차 또는 위치·안전 기준을 한 문항으로 유지. 실행 시점은 연결 원문의 표·절에서 구분하고 원문에 없는 시간은 추가하지 않음.",
+            "approvedBy": "채수민"
+          }
+        }
+      ],
+      "checks": [
+        {
+          "text": "[영업 종료 후] 청소 도구를 준비하고 마노 탬핑기의 전원을 차단한다.",
+          "cites": [
+            [
+              "yeongdo-doc-puqpress",
+              "5.1"
             ]
           ]
         },
         {
-          "text": "탬퍼·볼트·덮개를 다시 장착하고 청소 모드 종료 후 탬퍼가 원위치로 돌아오는지 확인한다.",
+          "text": "[전원 차단 후] 탬퍼 주변과 기기 내부·하단을 청소하고 받침판을 세척·건조해 재장착한다.",
+          "cites": [
+            [
+              "yeongdo-doc-puqpress",
+              "5.2"
+            ]
+          ]
+        },
+        {
+          "text": "[청소 후] 탬퍼·기기 하단·받침판·외부의 청결과 장착 상태를 확인한다.",
           "cites": [
             [
               "yeongdo-doc-puqpress",
@@ -19519,8 +19561,12 @@
           ]
         },
         {
-          "text": "탬퍼 청소에는 마른 행주만 쓰고 전기부에 물을 뿌리지 않는다. 장착·복귀·센서 이상은 사용을 멈추고 메인 바리스타에게 보고한다.",
+          "text": "[청소 중·이상 발견 시] 안전 기준을 지키고, 임의 분해·작동 없이 메인 담당자에게 보고한다.",
           "cites": [
+            [
+              "yeongdo-doc-puqpress",
+              "4"
+            ],
             [
               "yeongdo-doc-puqpress",
               "7"
@@ -19532,86 +19578,7 @@
           ]
         }
       ],
-      "checks": [
-        {
-          "text": "청소 위치 이동과 전원 차단을 했다",
-          "cites": [
-            [
-              "yeongdo-doc-puqpress",
-              "5.2.2"
-            ]
-          ]
-        },
-        {
-          "text": "탬퍼를 분리해 청소하고 다시 장착했다",
-          "cites": [
-            [
-              "yeongdo-doc-puqpress",
-              "5.2.2"
-            ],
-            [
-              "yeongdo-doc-puqpress",
-              "6"
-            ]
-          ]
-        },
-        {
-          "text": "이상 시 사용 중단·보고 기준을 말했다",
-          "cites": [
-            [
-              "yeongdo-doc-puqpress",
-              "7"
-            ]
-          ]
-        }
-      ],
-      "photos": [
-        {
-          "cite": [
-            "yeongdo-doc-puqpress",
-            "5.2.1"
-          ],
-          "n": 1,
-          "caption": "5.2.1 청소 단계 사진 안내 (1/5)",
-          "wide": false
-        },
-        {
-          "cite": [
-            "yeongdo-doc-puqpress",
-            "5.2.1"
-          ],
-          "n": 2,
-          "caption": "5.2.1 청소 단계 사진 안내 (2/5)",
-          "wide": false
-        },
-        {
-          "cite": [
-            "yeongdo-doc-puqpress",
-            "5.2.1"
-          ],
-          "n": 3,
-          "caption": "5.2.1 청소 단계 사진 안내 (3/5)",
-          "wide": false
-        },
-        {
-          "cite": [
-            "yeongdo-doc-puqpress",
-            "5.2.1"
-          ],
-          "n": 4,
-          "caption": "5.2.1 청소 단계 사진 안내 (4/5)",
-          "wide": false
-        },
-        {
-          "cite": [
-            "yeongdo-doc-puqpress",
-            "5.2.1"
-          ],
-          "n": 5,
-          "caption": "5.2.1 청소 단계 사진 안내 (5/5)",
-          "wide": false
-        }
-      ],
+      "photos": [],
       "curriculum": "2026-10-22",
       "status": "draft",
       "draftBy": "LLM (Claude) 2026-11-27 · 본점 단원 틀 재구성"
@@ -29423,11 +29390,11 @@
       "draftBy": "LLM (Claude) 2026-11-27 · 본점 단원 틀 재구성"
     },
     "domoheon-floor-facility": {
-      "title": "시설 조작·이상 보고·전화 연결 이상",
-      "purpose": "조명·폴딩도어·출입 카드 기준을 지키고, 바리스타 전화기 통화가 끊기면 정해진 순서로 조치·보고할 수 있다.",
+      "title": "시설 조작·이상 보고",
+      "purpose": "조명·폴딩도어·출입 카드 기준과 주요 시설 위치를 확인하고, 시설 이상을 메인 바리스타에게 보고할 수 있다.",
       "keyPoints": [
         {
-          "text": "조명은 오픈 때 켜고 마감 때 끄며 타이머는 바꾸지 않는다. 폴딩도어는 안전한 위치를 잡고 움직여 밀착 후 잠근다. 출입 카드 3개는 포스 돈통 아래 보관함에 두고, 분실 시 바로 보고한다.",
+          "text": "[시설 조작·분실 발견 시] 조명은 오픈 때 켜고 마감 때 끄며 타이머는 바꾸지 않는다. 폴딩도어는 안전한 위치를 잡고 움직여 밀착 후 잠근다. 출입 카드 3개는 포스 돈통 아래 보관함에 두고, 분실 시 바로 보고한다.",
           "cites": [
             [
               "domoheon-doc-space",
@@ -29441,10 +29408,15 @@
               "domoheon-doc-space",
               "5.3"
             ]
-          ]
+          ],
+          "timing": {
+            "kind": "linked",
+            "reason": "2026-12-03 승인안: 문항 추가·분리 없이 같은 시설의 연속 절차 또는 위치·안전 기준을 한 문항으로 유지. 실행 시점은 연결 원문의 표·절에서 구분하고 원문에 없는 시간은 추가하지 않음.",
+            "approvedBy": "채수민"
+          }
         },
         {
-          "text": "정수기는 픽업대 옆, 구급함은 백바, 담요는 바 정수기 아래 수납함에 있다. 시설 이상은 메인 바리스타에게 먼저 보고한다.",
+          "text": "[시설 위치 확인·이상 보고] 정수기는 픽업대 옆, 구급함은 백바, 담요는 바 정수기 아래 수납함에 있다. 시설 이상은 메인 바리스타에게 먼저 보고한다.",
           "cites": [
             [
               "domoheon-doc-space",
@@ -29462,72 +29434,17 @@
               "domoheon-doc-space",
               "7"
             ]
-          ]
-        },
-        {
-          "text": "「09 시스템정보 → 1 무선랜 정보」에서 연결된 네트워크를 확인하고, 손님용 와이파이에 붙어 있으면 전용 무선랜으로 바꾼다.",
-          "cites": [
-            [
-              "domoheon-doc-phone",
-              "2"
-            ],
-            [
-              "domoheon-doc-phone",
-              "① 현재 연결된 와이파이 확인"
-            ]
-          ]
-        },
-        {
-          "text": "「08 환경설정 → 1 무선랜 설정 → 2 무선랜 검색」에서 전용 무선랜을 연결 기준과 대조해 선택·연결한다. 식별 정보가 확인되지 않으면 메인 바리스타에게 먼저 확인한다.",
-          "cites": [
-            [
-              "domoheon-doc-phone",
-              "② 무선랜 설정 열기"
-            ],
-            [
-              "domoheon-doc-phone",
-              "③ 무선랜 검색 실행"
-            ],
-            [
-              "domoheon-doc-phone",
-              "④ 전화기 전용 무선랜 선택"
-            ],
-            [
-              "domoheon-doc-phone",
-              "⑤ 연결 누르기"
-            ]
-          ]
-        },
-        {
-          "text": "연결 상태를 다시 확인하고 통화 시험을 한다. 안 되면 전화기 재시작 → 처음부터 다시 → 공유기 재부팅 순으로 조치한다.",
-          "cites": [
-            [
-              "domoheon-doc-phone",
-              "⑥ 연결 상태 재확인"
-            ],
-            [
-              "domoheon-doc-phone",
-              "⑦ 통화 테스트 및 재조치"
-            ]
-          ]
-        },
-        {
-          "text": "「설정값 초기화」는 누르지 않는다. 해결되지 않으면 메인 바리스타에게 알리고 증상을 네이버웍스에 남긴다.",
-          "cites": [
-            [
-              "domoheon-doc-phone",
-              "4"
-            ],
-            [
-              "domoheon-doc-phone",
-              "6"
-            ]
-          ]
+          ],
+          "timing": {
+            "kind": "linked",
+            "reason": "2026-12-03 승인안: 문항 추가·분리 없이 같은 시설의 연속 절차 또는 위치·안전 기준을 한 문항으로 유지. 실행 시점은 연결 원문의 표·절에서 구분하고 원문에 없는 시간은 추가하지 않음.",
+            "approvedBy": "채수민"
+          }
         }
       ],
       "checks": [
         {
-          "text": "조명·폴딩도어를 기준대로 조작했다",
+          "text": "[시설 조작·분실 발견 시] 조명은 오픈 때 켜고 마감 때 끄며 타이머는 바꾸지 않는다. 폴딩도어는 안전한 위치를 잡고 움직여 밀착 후 잠근다. 출입 카드 3개는 포스 돈통 아래 보관함에 두고, 분실 시 바로 보고한다.",
           "cites": [
             [
               "domoheon-doc-space",
@@ -29536,12 +29453,7 @@
             [
               "domoheon-doc-space",
               "5.2"
-            ]
-          ]
-        },
-        {
-          "text": "출입 카드 보관 위치와 분실 시 조치를 말했다",
-          "cites": [
+            ],
             [
               "domoheon-doc-space",
               "5.3"
@@ -29549,24 +29461,23 @@
           ]
         },
         {
-          "text": "시설 이상 시 보고 순서를 말했다",
+          "text": "[시설 위치 확인·이상 보고] 정수기는 픽업대 옆, 구급함은 백바, 담요는 바 정수기 아래 수납함에 있다. 시설 이상은 메인 바리스타에게 먼저 보고한다.",
           "cites": [
             [
               "domoheon-doc-space",
-              "7"
-            ]
-          ]
-        },
-        {
-          "text": "전용 무선랜으로 다시 연결하고 통화를 시험했다",
-          "cites": [
-            [
-              "domoheon-doc-phone",
-              "⑤ 연결 누르기"
+              "5.4"
             ],
             [
-              "domoheon-doc-phone",
-              "⑦ 통화 테스트 및 재조치"
+              "domoheon-doc-space",
+              "5.5"
+            ],
+            [
+              "domoheon-doc-space",
+              "6"
+            ],
+            [
+              "domoheon-doc-space",
+              "7"
             ]
           ]
         }
@@ -37214,6 +37125,279 @@
       "curriculum": "2026-10-22",
       "status": "draft",
       "draftBy": "채수민 승인 2026-12-02 · 영도 시설·장비 관리 교육 분리"
+    },
+    "marine-material-iced-tea-syrup": {
+      "title": "아이스티 시럽 제조·소분",
+      "purpose": "아이스티 시럽의 원본 기준에 따라 제조·소분하고 보관할 수 있다.",
+      "keyPoints": [
+        {
+          "text": "[제조 시] 아이스티 시럽의 배합·제조 순서와 완료·보관 기준을 확인해 제조한다.",
+          "cites": [
+            [
+              "marine-doc-materials",
+              "6.3"
+            ]
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "text": "[제조 시] 아이스티 시럽의 배합·제조 순서와 완료·보관 기준을 확인해 제조한다.",
+          "cites": [
+            [
+              "marine-doc-materials",
+              "6.3"
+            ]
+          ]
+        }
+      ],
+      "photos": [
+        {
+          "cite": [
+            "marine-doc-materials",
+            "6.3"
+          ],
+          "n": 1,
+          "caption": "아이스티 시럽 — 제조 완료 모습",
+          "wide": false
+        }
+      ],
+      "curriculum": "2026-10-22",
+      "status": "draft"
+    },
+    "marine-material-iced-tea-base": {
+      "title": "아이스티 베이스 제조·소분",
+      "purpose": "아이스티 베이스의 원본 기준에 따라 제조·소분하고 보관할 수 있다.",
+      "keyPoints": [
+        {
+          "text": "[제조 시] 아이스티 베이스의 배합·제조 순서와 완료·보관 기준을 확인해 제조한다.",
+          "cites": [
+            [
+              "marine-doc-materials",
+              "6.4"
+            ]
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "text": "[제조 시] 아이스티 베이스의 배합·제조 순서와 완료·보관 기준을 확인해 제조한다.",
+          "cites": [
+            [
+              "marine-doc-materials",
+              "6.4"
+            ]
+          ]
+        }
+      ],
+      "photos": [
+        {
+          "cite": [
+            "marine-doc-materials",
+            "6.4"
+          ],
+          "n": 1,
+          "caption": "아이스티 베이스 — 제조 완료 모습",
+          "wide": false
+        }
+      ],
+      "curriculum": "2026-10-22",
+      "status": "draft"
+    },
+    "marine-material-marron-cream": {
+      "title": "마롱크림 제조·소분",
+      "purpose": "마롱크림의 원본 기준에 따라 제조·소분하고 보관할 수 있다.",
+      "keyPoints": [
+        {
+          "text": "[제조 시] 마롱크림의 배합·제조 순서와 완료·보관 기준을 확인해 제조한다.",
+          "cites": [
+            [
+              "marine-doc-materials",
+              "6.5"
+            ]
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "text": "[제조 시] 마롱크림의 배합·제조 순서와 완료·보관 기준을 확인해 제조한다.",
+          "cites": [
+            [
+              "marine-doc-materials",
+              "6.5"
+            ]
+          ]
+        }
+      ],
+      "photos": [
+        {
+          "cite": [
+            "marine-doc-materials",
+            "6.5"
+          ],
+          "n": 1,
+          "caption": "마롱크림 — 제조 완료 모습",
+          "wide": false
+        }
+      ],
+      "curriculum": "2026-10-22",
+      "status": "draft"
+    },
+    "marine-material-hazelnut": {
+      "title": "헤이즐넛 분태 제조·소분",
+      "purpose": "헤이즐넛 분태의 원본 기준에 따라 제조·소분하고 보관할 수 있다.",
+      "keyPoints": [
+        {
+          "text": "[제조 시] 헤이즐넛 분태의 배합·제조 순서와 완료·보관 기준을 확인해 제조한다.",
+          "cites": [
+            [
+              "marine-doc-materials",
+              "6.6"
+            ]
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "text": "[제조 시] 헤이즐넛 분태의 배합·제조 순서와 완료·보관 기준을 확인해 제조한다.",
+          "cites": [
+            [
+              "marine-doc-materials",
+              "6.6"
+            ]
+          ]
+        }
+      ],
+      "photos": [
+        {
+          "cite": [
+            "marine-doc-materials",
+            "6.6"
+          ],
+          "n": 1,
+          "caption": "헤이즐넛 분태 — 제조 완료 모습",
+          "wide": false
+        }
+      ],
+      "curriculum": "2026-10-22",
+      "status": "draft"
+    },
+    "marine-material-thyme": {
+      "title": "타임 제조·소분",
+      "purpose": "타임의 원본 기준에 따라 제조·소분하고 보관할 수 있다.",
+      "keyPoints": [
+        {
+          "text": "[손질·소분 시] 타임을 손질해 원본의 보관·소분 기준에 따라 관리한다.",
+          "cites": [
+            [
+              "marine-doc-materials",
+              "6.10"
+            ]
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "text": "[손질·소분 시] 타임을 손질해 원본의 보관·소분 기준에 따라 관리한다.",
+          "cites": [
+            [
+              "marine-doc-materials",
+              "6.10"
+            ]
+          ]
+        }
+      ],
+      "photos": [
+        {
+          "cite": [
+            "marine-doc-materials",
+            "6.10"
+          ],
+          "n": 1,
+          "caption": "타임 — 제조 완료 모습",
+          "wide": false
+        }
+      ],
+      "curriculum": "2026-10-22",
+      "status": "draft"
+    },
+    "marine-material-cacao-nibs": {
+      "title": "카카오닙스 제조·소분",
+      "purpose": "카카오닙스의 원본 기준에 따라 제조·소분하고 보관할 수 있다.",
+      "keyPoints": [
+        {
+          "text": "[소분 시] 카카오닙스를 소분하고 기존 재료와 새 재료가 선입선출되도록 정리한다.",
+          "cites": [
+            [
+              "marine-doc-materials",
+              "6.11"
+            ]
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "text": "[소분 시] 카카오닙스를 소분하고 기존 재료와 새 재료가 선입선출되도록 정리한다.",
+          "cites": [
+            [
+              "marine-doc-materials",
+              "6.11"
+            ]
+          ]
+        }
+      ],
+      "photos": [
+        {
+          "cite": [
+            "marine-doc-materials",
+            "6.11"
+          ],
+          "n": 1,
+          "caption": "카카오닙스 — 제조 완료 모습",
+          "wide": false
+        }
+      ],
+      "curriculum": "2026-10-22",
+      "status": "draft"
+    },
+    "marine-material-pumpkin-tea": {
+      "title": "호박차 제조·소분",
+      "purpose": "호박차의 원본 기준에 따라 제조·소분하고 보관할 수 있다.",
+      "keyPoints": [
+        {
+          "text": "[소분 시] 호박차를 소분하고 기존 재료와 새 재료가 선입선출되도록 정리한다.",
+          "cites": [
+            [
+              "marine-doc-materials",
+              "6.12"
+            ]
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "text": "[소분 시] 호박차를 소분하고 기존 재료와 새 재료가 선입선출되도록 정리한다.",
+          "cites": [
+            [
+              "marine-doc-materials",
+              "6.12"
+            ]
+          ]
+        }
+      ],
+      "photos": [
+        {
+          "cite": [
+            "marine-doc-materials",
+            "6.12"
+          ],
+          "n": 1,
+          "caption": "호박차 — 제조 완료 모습",
+          "wide": false
+        }
+      ],
+      "curriculum": "2026-10-22",
+      "status": "draft"
     }
   },
   "curriculum": "2026-10-22",
