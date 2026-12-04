@@ -12,12 +12,33 @@ import uuid
 from pathlib import Path
 from unittest.mock import patch
 import onboarding as ob
+import functools
+from unittest import mock
+
+
+def historical_before_december4(test):
+    """과거 이관 자체의 단위 검증. 최신 이관은 별도의 전체 체인 회귀 테스트에서 검증한다."""
+    @functools.wraps(test)
+    def run(*args, **kwargs):
+        names = [name for name in vars(ob) if name == 'KP_MOVES' or name == '_DEDUP_CHECK_REMOVALS'
+                 or name.startswith('_') and name.endswith('_MOVES') and name != '_DRIVE_SOURCE_20261204_MOVES']
+        state = copy.deepcopy({name: getattr(ob, name) for name in [*names, 'STEPS']})
+        for name in names:
+            for move in state[name].values():
+                if len(move) > 3 and move[3].get('next'):
+                    move[3]['next'] = [m for m in move[3]['next'] if not m[0].startswith('kp-2026-12-04-drive-')]
+        for ident, move in ob._DRIVE_SOURCE_20261204_MOVES.items():
+            state['STEPS'][ident]['checks'] = list(move[3]['previousChecks'])
+        with mock.patch.multiple(ob, **state):
+            return test(*args, **kwargs)
+    return run
 import server
 import access
 import lms_store as projects
 
 
 class EducationTests(unittest.TestCase):
+    @historical_before_december4
     def test_duplicate_check_removal_preserves_completion_and_every_checkers_evidence_once(self):
         entry = next(e for e in json.loads(Path(__file__).with_name('source_log.json').read_text(encoding='utf-8'))['entries']
                      if e['id']=='2026-12-01-alpha-deduplicate-checks')
@@ -60,6 +81,7 @@ class EducationTests(unittest.TestCase):
                     saved = copy.deepcopy(learner)
                     self.assertEqual(ob.fit(json.loads(json.dumps(learner))), saved)
 
+    @historical_before_december4
     def test_duplicate_removal_never_completes_practice_and_does_not_reset_new_completions(self):
         learner = ob.fit(ob.blank('2026-12-01'))
         for ident, (marker, n, order, policy) in ob._DEDUP_CHECK_REMOVALS.items():
@@ -659,6 +681,7 @@ class EducationTests(unittest.TestCase):
             self.service.get(user)
         self.service.get(self.trainer,self.learner['id'])
 
+    @historical_before_december4
     def test_open_roles_merge_original_checks_and_keep_retired_history(self):
         ident='marine-open-overview'
         retired=['marine-op3','marine-op4','marine-op5','marine-op6']
@@ -700,6 +723,7 @@ class EducationTests(unittest.TestCase):
         with self.assertRaises(PermissionError):
             self.act(self.other,'step.mark',dict(step='marine-op3',index=0,on=True),self.learner['id'])
 
+    @historical_before_december4
     def test_facility_sessions_transfer_each_checker_completion_and_schedule_once(self):
         source='marine-facilities'
         targets=[source,'marine-automatic-door','marine-folding-door','marine-flood-barrier']
@@ -746,6 +770,7 @@ class EducationTests(unittest.TestCase):
         self.assertEqual(existing['status'],'practice')
         self.assertEqual(existing['memo'],'새 세션에서 이미 기록함')
 
+    @historical_before_december4
     def test_marine_op2_revision_preserves_selected_checks_and_branch_history_once(self):
         expected = {'marine-op2-restock': [None, 1, 2],
                     'marine-open-leave': [None, 1, None, None, None]}
@@ -789,6 +814,7 @@ class EducationTests(unittest.TestCase):
                     once = copy.deepcopy(learner)
                     self.assertEqual(ob.fit(json.loads(json.dumps(learner))), once)
 
+    @historical_before_december4
     def test_marine_op2_revision_keeps_new_completion_and_handles_older_metadata(self):
         learner = ob.fit(ob.blank('2026-11-30'))
         for ident, n in [('marine-op2-restock', 3), ('marine-open-leave', 5)]:
@@ -839,6 +865,7 @@ class EducationTests(unittest.TestCase):
         r.update(status='done',teacher=[True]*8,done='2026-11-26')
         self.assertEqual(ob.fit(fresh)['records'][ident]['status'],'done')
 
+    @historical_before_december4
     def test_split_op1_keeps_original_record_history_and_requires_new_checks(self):
         ident = 'esp-shift'
         move = ob.KP_MOVES[ident]
