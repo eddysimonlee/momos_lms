@@ -61,6 +61,40 @@ class AccountRouteTests(unittest.TestCase):
         self.assertEqual(self.req('GET', '/api/auth/users')[0], 401)
         self.assertEqual(self.req('GET', '/server.py')[0], 404)
 
+    def test_catalog_is_authenticated_cached_and_preserves_all_search_and_course_metadata(self):
+        import copy
+        self.assertEqual(self.req('GET', '/v1_content.json?view=catalog')[0], 401)
+        cookie, _ = self.login('admin@example.test')
+        code, headers, catalog = self.req('GET', '/v1_content.json?view=catalog', cookie=cookie)
+        self.assertEqual(code, 200)
+        self.assertIn('ETag', headers); self.assertIn('Server-Timing', headers)
+        _, _, full = self.req('GET', '/v1_content.json', cookie=cookie)
+        original = copy.deepcopy(full)
+        self.assertTrue(catalog.pop('catalog'))
+        for course in [original, *original.get('branches', {}).values()]:
+            for field in ('documents', 'sections', 'photos'): course[field] = {}
+        self.assertEqual(catalog, original)
+        self.assertLess(len(json.dumps(catalog)), len(json.dumps(full)) * .5)
+        conn = http.client.HTTPConnection('127.0.0.1', self.httpd.server_port, timeout=10)
+        try:
+            conn.request('GET', '/v1_content.json?view=catalog', headers={'Cookie': 'erp_session=' + cookie, 'If-None-Match': headers['ETag']})
+            response = conn.getresponse(); self.assertEqual(response.status, 304); self.assertEqual(response.read(), b'')
+        finally: conn.close()
+
+    def test_scoped_http_reads_validate_permission_and_expose_numeric_phase_timings(self):
+        cookie, _ = self.login('admin@example.test')
+        for screen in ('home', 'learner', 'opinions'):
+            code, headers, body = self.req('GET', '/api/onboarding?view=' + screen, cookie=cookie)
+            self.assertEqual(code, 200, body)
+            self.assertEqual(body['screen'], screen)
+            self.assertNotIn('sourceLog', body)
+            self.assertIn('auth;dur=', headers['Server-Timing'])
+            self.assertIn('onboarding;dur=', headers['Server-Timing'])
+            self.assertNotIn(self.admin['id'], headers['Server-Timing'])
+        self.assertEqual(self.req('GET', '/api/onboarding?view=admin', cookie=cookie)[0], 403)
+        self.assertEqual(self.req('GET', '/api/onboarding?view=unknown', cookie=cookie)[0], 400)
+        self.assertEqual(self.req('GET', '/api/onboarding?view=learner')[0], 401)
+
     def test_login_logout_and_wrong_password(self):
         self.assertEqual(self.req('POST', '/api/auth/login', dict(email='admin@example.test', password='wrong'))[0], 401)
         cookie, csrf = self.login('admin@example.test')

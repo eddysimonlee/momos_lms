@@ -381,12 +381,38 @@ MOCK = r'''
   }
   const json = (obj, status = 200) => new Response(JSON.stringify(obj), {status, headers: {'Content-Type': 'application/json'}});
   const realFetch = window.fetch.bind(window);
+  function screenReply(data, screen) {
+    if (!['home', 'learner', 'admin', 'opinions'].includes(screen)) return data;
+    const pendingRequests = (data.contentRequests || []).filter(r => r.status === '진행중').map(r => ({id: r.id, no: r.no, status: r.status, target: r.target,
+      ...(r.drive ? {relatedSteps: [...new Set((r.drive.cited || []).flatMap(c => (c.lessons || []).map(l => l.id)))]} : {}),
+      ...(r.edit ? {edit: {part: r.edit.part, index: r.edit.index}} : {})}));
+    if (screen === 'home') {
+      for (const field of ['feedback', 'sourceLog', 'contentRequests', 'lmsAdmins', 'myFeedback', 'configuration']) delete data[field];
+      return {...data, screen, pendingRequests};
+    }
+    if (screen === 'learner') {
+      const fields = ['user', 'target', 'rootRevision', 'lmsAdmin', 'lmsLevel', 'profile', 'targetBranch', 'name', 'permissions', 'myDates', 'profileMissing', 'enrolled', 'scheduled', 'today', 'stamps', 'learnerKey', 'learner', 'assignments'];
+      const out = Object.fromEntries(fields.filter(k => k in data).map(k => [k, data[k]]));
+      if (out.stamps) { out.stamps = {...out.stamps}; delete out.stamps.all; }
+      return {...out, screen, pendingRequests};
+    }
+    if (screen === 'admin' && !data.lmsAdmin) throw {status: 403, error: 'LMS관리자만 관리 자료를 볼 수 있습니다.'};
+    const fields = ['user', 'target', 'rootRevision', 'lmsAdmin', 'lmsLevel', 'profile', 'targetBranch', 'myFeedback', 'ticketSeen', 'ticketSeenSince'];
+    if (data.lmsAdmin) fields.push('feedback', 'contentRequests', 'lmsAdmins', ...(screen === 'admin' ? ['sourceLog'] : []));
+    return {...Object.fromEntries(fields.filter(k => k in data).map(k => [k, data[k]])), screen, pendingRequests};
+  }
   window.fetch = async function (input, init = {}) {
     const url = new URL(typeof input === 'string' ? input : input.url, 'http://preview.local');
     const method = (init.method || 'GET').toUpperCase();
     try {
       state = load();  // 다른 탭의 변경을 반영
-      if (url.pathname === '/v1_content.json') return json(CONTENT);
+      if (init.signal?.aborted) throw new DOMException('취소한 조회', 'AbortError');
+      if (url.pathname === '/v1_content.json') {
+        if (url.searchParams.get('view') !== 'catalog') return json(CONTENT);
+        const out = {...CONTENT, branches: {...CONTENT.branches}, catalog: true};
+        for (const [id, c] of Object.entries(CONTENT.branches || {})) out.branches[id] = {...c, documents: {}, sections: {}, photos: {}};
+        Object.assign(out, {documents: {}, sections: {}, photos: {}}); return json(out);
+      }
       if (url.pathname === '/api/auth/status') return json({user: user(), works: false});
       if (url.pathname === '/api/auth/logout') return json({status: 'signed_out'});
       if (url.pathname === '/api/dev/accounts') {
@@ -413,8 +439,10 @@ MOCK = r'''
       }
       if (url.pathname === '/api/onboarding') {
         const target = url.searchParams.get('target') || undefined;
-        if (method === 'GET') return json(context(user(), target));
-        return json(update(user(), JSON.parse(init.body || '{}')));
+        if (url.searchParams.has('peek')) return json({stamps: context(user(), target).stamps});
+        if (method === 'GET') return json(screenReply(context(user(), target), url.searchParams.get('view')));
+        const value = JSON.parse(init.body || '{}');
+        return json(screenReply(update(user(), value), value.reply));
       }
     } catch (e) { if (e && e.status) return json({error: e.error}, e.status); throw e; }
     return realFetch(input, init);

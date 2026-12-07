@@ -1,0 +1,173 @@
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const vm = require('node:vm');
+const {readFileSync} = require('node:fs');
+const {join} = require('node:path');
+const source = readFileSync(join(__dirname, 'v1.js'), 'utf8').replace(/\r\n/g, '\n');
+const auth = readFileSync(join(__dirname, 'auth.js'), 'utf8').replace(/\r\n/g, '\n');
+function between(text, start, end) {
+  const a = text.indexOf(start), b = text.indexOf(end, a + start.length);
+  assert.ok(a >= 0 && b > a, start); return text.slice(a, b);
+}
+const plain = value => JSON.parse(JSON.stringify(value));
+const tick = async () => { await new Promise(setImmediate); await new Promise(setImmediate); };
+function room(target = 'self', revision = 1) {
+  return {revision, records: {lesson: {status: 'ready', teacher: [false, false], teacherAt: [null, null], teacherName: [null, null], teacherWhen: [null, null]}}};
+}
+function state() {
+  return {screen: 'home', user: {id: 'self', name: '교사'}, target: 'self', name: '교사', profile: {branch: 'yeongdo'},
+    targetBranch: 'yeongdo', lmsAdmin: true, lmsLevel: 'admin', rootRevision: 1, today: '2026-12-07',
+    stamps: {root: 'root1', learner: 'self1', all: 'all1'}, learnerKey: 10,
+    learner: room(), permissions: {trainer: false}, educationSummary: [{id: 'A', name: '가'}, {id: 'B', name: '나'}]};
+}
+function detail(id, revision = 2) {
+  return {...state(), screen: 'learner', target: id, name: id, learner: room(id, revision), permissions: {trainer: id !== 'self'},
+    stamps: {root: 'root1', learner: id + revision}};
+}
+function harness() {
+  const requests = [], renders = [], nodes = new Map();
+  const node = id => {
+    if (!nodes.has(id)) nodes.set(id, {innerHTML: '', textContent: '', hidden: false, querySelector: () => null});
+    return nodes.get(id);
+  };
+  const fetch = (url, options = {}) => new Promise(resolve => {
+    // 취소된 연결도 늦게 응답할 수 있게 한다. Abort만으로 경쟁 상태를 가렸다고 착각하지 않도록 검증한다.
+    requests.push({url, options, resolve: (data, status = 200) => resolve({status, ok: status >= 200 && status < 300, json: async () => data})});
+  });
+  const ctx = vm.createContext({requests, renders, nodes, fetch, AbortController, DOMException, URLSearchParams, performance, console,
+    setTimeout, clearTimeout, location: {search: ''}, window: {scrollTo() {}},
+    document: {visibilityState: 'visible', activeElement: null, body: {style: {}}},
+    $: node, toast() {}, esc: value => String(value), ERPAuth: {csrfToken: 'test'}, refreshCsrf: async () => false,
+    seed: state(), structuredClone, Map});
+  vm.runInContext(`let cloud=seed, view='home', content={}, contentRoot={}, busy=false, selfPending=0, selfQueue=Promise.resolve(), pop=false;
+    const feedbackDrafts=new Map(), selectedBranch=()=>cloud.profile.branch, profile=()=>cloud.profile;
+    const record=id=>cloud.learner.records[id], checkItems=s=>s.keyPoints; let nonce=0; const uid=()=>String(++nonce);`, ctx);
+  vm.runInContext(between(source, '// >>> scoped-loading', '// <<< scoped-loading') +
+    between(source, '// >>> view-reads', '// <<< view-reads') +
+    between(source, '  const screenReply =', '  // 11/25 저장 재시도') +
+    between(source, '  const transient =', '  async function load(') +
+    between(source, '  function toggleMark(', '  async function act(') +
+    between(source, '  let lastFull =', '  setInterval(refreshVisible'), ctx);
+  vm.runInContext(`function render(){renders.push({view,target:cloud?.target,loading:!!routeLoading,title:routeLoading?.name});}
+    rememberHome(cloud);
+    globalThis.h={open:openLearner,home:showHome,poll:refreshVisible,mark:toggleMark,
+      cloud:()=>cloud,view:()=>view,homeCache:()=>homeCloud,merge:mergeScreen,
+      extra:scope=>loadExtra(scope,extraKey(scope)),
+      setCloud:x=>cloud=x,setView:x=>view=x,queue:p=>selfQueue=p,queueDone:()=>selfQueue,loading:()=>routeLoading};`, ctx);
+  return {h: ctx.h, requests, renders, nodes, ctx};
+}
+
+test('rapid learner selections show loading immediately, deduplicate, and ignore late older responses', async () => {
+  const {h, requests, renders} = harness();
+  const first = h.open('A');
+  assert.equal(renders.at(-1).loading, true);
+  await h.open('A'); await tick(); assert.equal(requests.length, 1);
+  const second = h.open('B'); await tick(); assert.equal(requests.length, 2);
+  assert.equal(requests[0].options.signal.aborted, true);
+  assert.match(requests[1].url, /target=B&view=learner/);
+  requests[1].resolve(detail('B')); await second;
+  requests[0].resolve(detail('A')); await first;
+  assert.equal(h.cloud().target, 'B'); assert.equal(h.loading(), null);
+  assert.deepEqual(plain(h.cloud().educationSummary), state().educationSummary);
+});
+
+test('back while a learner is loading restores the list before network and rejects the obsolete response', async () => {
+  const {h, requests} = harness(); const loading = h.open('A'); await tick();
+  h.home();
+  assert.equal(h.view(), 'home'); assert.equal(h.cloud().target, 'self');
+  await tick(); assert.equal(requests.length, 2);
+  requests[0].resolve(detail('A')); await loading;
+  assert.equal(h.cloud().target, 'self'); assert.equal(h.view(), 'home');
+  const fresh = state(); fresh.educationSummary[0].done = 3;
+  requests[1].resolve(fresh); await tick(); assert.equal(h.cloud().educationSummary[0].done, 3);
+});
+
+test('new learner fetch waits for pending saves while the loading view responds immediately', async () => {
+  const {h, requests, renders} = harness(); let saved;
+  h.queue(new Promise(resolve => saved = resolve));
+  const opening = h.open('B'); await tick();
+  assert.equal(renders.at(-1).loading, true); assert.equal(requests.length, 0);
+  saved(); await tick(); assert.equal(requests.length, 1);
+  requests[0].resolve(detail('B')); await opening; assert.equal(h.cloud().target, 'B');
+});
+
+test('back during a queued checkbox save keeps the original learner, branch and request body', async () => {
+  const {h, requests} = harness(); h.setCloud({...state(), ...detail('A')});
+  h.mark({id: 'lesson', keyPoints: [{}, {}]}, 0, true); h.home(); await tick();
+  assert.equal(h.cloud().target, 'self');
+  const post = requests.find(r => r.options.method === 'POST'); assert.ok(post);
+  const payload = JSON.parse(post.options.body);
+  assert.equal(payload.target, 'A'); assert.equal(payload.data.branch, 'yeongdo'); assert.equal(payload.reply, 'light');
+  assert.equal(requests.filter(r => r.options.method === 'GET').length, 0);
+  const saved = room('A', 2); saved.records.lesson.teacher[0] = true;
+  post.resolve({light: true, target: 'A', learner: saved, rootRevision: 1, stamps: {learner: 'A2'}});
+  await h.queueDone(); await tick();
+  assert.equal(h.cloud().target, 'self'); assert.equal(h.cloud().learner.records.lesson.teacher[0], false);
+  requests.find(r => r.options.method === 'GET').resolve(state()); await tick();
+});
+
+test('permission revocation removes cached private views instead of falling back to stale learner data', async () => {
+  const {h, requests, nodes} = harness(); const opening = h.open('A'); await tick();
+  requests[0].resolve({error: '권한 회수', code: 'permission'}, 403); await opening;
+  assert.equal(h.cloud(), null); assert.equal(h.homeCache(), null);
+  assert.match(nodes.get('app').innerHTML, /권한 회수/);
+  assert.equal(nodes.get('v1Find').hidden, true);
+});
+
+test('a canceled older permission failure cannot erase a newer authorized learner screen', async () => {
+  const {h, requests} = harness(); const first = h.open('A'); await tick();
+  const second = h.open('B'); await tick(); requests[1].resolve(detail('B')); await second;
+  requests[0].resolve({error: '이전 대상 권한 회수', code: 'permission'}, 403); await first;
+  assert.equal(h.cloud().target, 'B');
+});
+
+test('a response from a previous branch cannot replace the currently selected branch', async () => {
+  const {h, requests} = harness(); const opening = h.open('A'); await tick();
+  h.setCloud({...state(), profile: {branch: 'marine'}}); requests[0].resolve(detail('A')); await opening;
+  assert.equal(h.cloud().profile.branch, 'marine'); assert.equal(h.cloud().target, 'self');
+});
+
+test('back during deferred admin loading cannot restore its late private payload', async () => {
+  const {h, requests} = harness(); h.setView('admin');
+  const opening = h.extra('admin'); await tick(); h.home(); await tick();
+  requests[0].resolve({...state(), screen: 'admin', sourceLog: ['late admin payload']}); await opening;
+  assert.equal(h.view(), 'home'); assert.equal(h.cloud().sourceLog, undefined);
+  requests[1].resolve(state()); await tick();
+});
+
+test('polling incorporates another staff members latest check without fetching admin payload', async () => {
+  const {h, requests} = harness(); h.setCloud({...state(), ...detail('A', 1)});
+  h.setView('person');
+  const checking = h.poll(); await tick();
+  requests[0].resolve({stamps: {root: 'root1', learner: 'A2', all: 'all2'}}); await tick();
+  assert.match(requests[1].url, /view=learner/);
+  const fresh = detail('A', 2); fresh.learner.records.lesson.teacher[0] = true;
+  fresh.learner.records.lesson.teacherName[0] = '다른 교육자'; requests[1].resolve(fresh); await checking;
+  assert.equal(h.cloud().learner.records.lesson.teacher[0], true);
+  assert.equal(h.cloud().learner.records.lesson.teacherName[0], '다른 교육자');
+});
+
+test('account and LMS admin boundaries cannot be crossed by merged screen data', () => {
+  const {h} = harness(); const revoked = detail('A'); revoked.lmsAdmin = false; revoked.lmsLevel = null;
+  const old = {...state(), sourceLog: ['secret'], feedback: ['secret'], contentRequests: ['secret']};
+  const next = h.merge(old, revoked);
+  for (const field of ['sourceLog', 'feedback', 'contentRequests']) assert.equal(field in next, false);
+  assert.throws(() => h.merge(old, {...revoked, user: {id: 'different'}}), /계정/);
+});
+
+test('authenticated status is reused for activation without a second login-status request', async () => {
+  let calls = 0;
+  const status = {user: {id: 'self'}, csrfToken: 'token', setupRequired: false, works: false};
+  const ctx = vm.createContext({location: {protocol: 'https:', hash: ''},
+    request: async () => { calls++; return status; }, setCompanies() {}, layout() {},
+    renderForm() {}, renderPasswordSetup() {}, renderInvitation() {},
+    sessionStorage: {getItem: () => null}, document: {}, window: {},
+    fetch: () => { throw Error('duplicate status fetch'); }});
+  vm.runInContext(`let waiting,resolveReady,setupRequired=false;const Auth={user:null};const ERPAuth=Auth;
+    Auth.sessionStatus=()=>request('/api/auth/status');function activate(r){Auth.user=r.user;resolveReady(r.user);}`, ctx);
+  vm.runInContext(between(auth, '  async function checkStatus(', '  function dialog(') +
+    between(source, '  async function devAutoLogin()', '  // 같은 자리에서 함께 보는 현장:') +
+    'globalThis.ready=()=>devAutoLogin().then(result=>ensureSession(result));', ctx);
+  assert.equal((await ctx.ready()).id, 'self'); assert.equal(calls, 1);
+});

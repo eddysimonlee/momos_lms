@@ -710,7 +710,7 @@ def read_org(db):
     return row if row and row.get('kind') == 'works-org' else None
 
 
-def refresh_org(store, user_id, now=None):
+def refresh_org(store, user_id, now=None, *, background=False):
     """조직도가 없거나 10분이 지났으면 이 사람의 토큰으로 다시 받는다. 토큰이 없거나 실패하면 저장된 것을 그대로 쓴다."""
     import lms_store as projects
     if not enabled() or user_id not in _TOKENS:
@@ -735,7 +735,7 @@ def refresh_org(store, user_id, now=None):
             _log_failure('org', e)
         finally:
             _ORG_LOCK.release()
-    if old:
+    if old or background:
         __import__('threading').Thread(target=run, daemon=True).start()
     else:
         run()
