@@ -30,12 +30,13 @@ class Rules(unittest.TestCase):
 
     def test_real_lesson(self):
         l = json.loads((APP / 'v1_lessons.json').read_text(encoding='utf-8'))['lessons']['materials-product-1']
-        a = l['keyPoints'][1]['text']
-        r = ce.review(APP, 'materials-product-1', 'kp', 1, a, a.replace('1000g', '1200g'))
+        a = l['keyPoints'][0]['text']
+        # Recipe quantities now live in the one manufacturing question's cited body.
+        r = ce.review(APP, 'materials-product-1', 'kp', 0, a, a + ' 생크림 1200g.')
         self.assertEqual((r['items'], r['suggest']), ([], '재확인 필요'))
-        self.assertTrue(any('1000g' in t for _, t in ce.cited(APP, 'materials-product-1', 'kp', 1)))
-        self.assertEqual(ce.review(APP, 'materials-product-1', 'kp', 1, a, a.replace('넣는다', '부어 넣는다'))['suggest'], '단순 수정')
-        with self.assertRaises(ValueError): ce.review(APP, 'materials-product-1', 'kp', 1, a + 'x', a)
+        self.assertTrue(any('1000g' in t for _, t in ce.cited(APP, 'materials-product-1', 'kp', 0)))
+        self.assertEqual(ce.review(APP, 'materials-product-1', 'kp', 0, a, a.replace('제조하고', '제조한 뒤'))['suggest'], '단순 수정')
+        with self.assertRaises(ValueError): ce.review(APP, 'materials-product-1', 'kp', 0, a + 'x', a)
         with self.assertRaises(ValueError): ce.review(APP, 'materials-product-1', 'kp', 99, a, a)
         p = l['purpose']
         self.assertEqual(ce.review(APP, 'materials-product-1', 'purpose', None, p, p.replace('직접 ', ''))['items'], [])
@@ -60,13 +61,13 @@ class Server(unittest.TestCase):
 
     def test_saved_with_checks(self):
         root = {}
-        r = self.req(root, lambda a: a.replace('넣는다', '부어 넣는다'))
+        r = self.req(root, lambda a: a.replace('붙이고', '부착하고'))
         self.assertEqual((r['no'], r['field'], r['edit']['part'], r['edit']['index'], r['edit']['kind'], r['status']), ('REQ-1', '교육 내용 2', 'kp', 1, '단순 수정', '진행중'))
         self.assertNotIn('checks', r['edit'])
         # 같은 줄에 검토 중인 요청이 있으면 막는다
-        with self.assertRaisesRegex(ValueError, 'REQ-1 로 이미 반영 대기'): self.req(root, lambda a: a.replace('넣는다', '넣어 둔다'))
+        with self.assertRaisesRegex(ValueError, 'REQ-1 로 이미 반영 대기'): self.req(root, lambda a: a.replace('붙이고', '부착해 둔다'))
         # 다른 줄은 된다
-        self.assertEqual(self.req(root, lambda a: a.replace('완료', '끝'), index=2)['no'], 'REQ-2')
+        self.assertEqual(self.req(root, lambda a: a.replace('제조하고', '제조한 뒤'), index=0)['no'], 'REQ-2')
 
     def test_blocked(self):
         with self.assertRaisesRegex(ValueError, '태그·링크'): self.req({}, lambda a: a + ' https://x.y')
@@ -74,7 +75,7 @@ class Server(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, '변경 종류'): self.req({}, lambda a: a + ' 확인', kind='아무거나')
         # 변경 종류는 서버 자동 추천으로 저장(화면이 보낸 값보다 우선)
         # 수치가 바뀌면(근거 원문에 있는 값) 화면이 '단순 수정'을 보내도 서버 추천 '재확인 필요'로 저장
-        self.assertEqual(self.req({}, lambda a: a.replace('설탕 500g', '설탕 330g'), kind='단순 수정')['edit']['kind'], '재확인 필요')
+        self.assertEqual(self.req({}, lambda a: a + ' 생크림 1200g.', kind='단순 수정')['edit']['kind'], '재확인 필요')
         with self.assertRaisesRegex(ValueError, '바뀌었어요'):
             self.svc.content_request({}, self.user, dict(target=dict(kind='item', id='materials-product-1', title='x'), type='문구 수정', asis='옛 문구', tobe='새 문구다.',
                                                           note='x', edit=dict(part='kp', index=1, kind='단순 수정')))
@@ -115,8 +116,8 @@ class ApplyAndClose(unittest.TestCase):
 
     def test_apply_then_close(self):
         a1 = self.l['keyPoints'][1]['text']
-        ok = self.edit('REQ-5', 1, a1.replace('넣는다', '차례로 넣는다'))
-        bad = self.edit('REQ-6', 2, '휘핑 <b>세게</b>한다.', None)
+        ok = self.edit('REQ-5', 1, a1.replace('붙이고', '부착하고'))
+        bad = self.edit('REQ-6', 0, '휘핑 <b>세게</b>한다.', None)
         stale = self.edit('REQ-7', 3, '아무거나다.', asis='옛 문구')
         out = self.run_apply([ok, bad, stale], '--check')
         self.assertIn('확인만', out); self.assertIn('근거 [', out)  # --check 는 근거 원문을 함께 보여 준다
@@ -146,7 +147,7 @@ class ApplyAndClose(unittest.TestCase):
                 return contextlib.nullcontext(Db())
         st = Store()
         root = dict(contentRequests=[dict(no='REQ-5', status='진행중', target=dict(kind='item', id='materials-product-1'), tobe=ok['tobe'], edit=dict(part='kp', index=1)),
-                                     dict(no='REQ-6', status='진행중', target=dict(kind='item', id='materials-product-1'), tobe=bad['tobe'], edit=dict(part='kp', index=2)),
+                                     dict(no='REQ-6', status='진행중', target=dict(kind='item', id='materials-product-1'), tobe=bad['tobe'], edit=dict(part='kp', index=0)),
                                      dict(no='REQ-8', status='진행중', target=dict(kind='item', id='materials-product-1'), tobe='x', type='사진 교체')])
         st.body = json.dumps(root, ensure_ascii=False)
         orig = onboarding.content_edit.load
@@ -166,7 +167,7 @@ class ApplyAndClose(unittest.TestCase):
         g('init', '-q', '-b', 'alpha'); g('config', 'user.email', 't@x'); g('config', 'user.name', 't')
         g('add', '.'); g('commit', '-q', '-m', 'init')
         a1 = self.l['keyPoints'][1]['text']
-        ok = self.edit('REQ-5', 1, a1.replace('넣는다', '차례로 넣는다'))
+        ok = self.edit('REQ-5', 1, a1.replace('붙이고', '부착하고'))
         import importlib.util, io, contextlib
         f = self.dir / 'edits.json'
         f.write_text(json.dumps(dict(format='momos-lms-content-edits', version=1, edits=[ok]), ensure_ascii=False), encoding='utf-8')

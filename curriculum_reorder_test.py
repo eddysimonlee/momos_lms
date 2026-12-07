@@ -1,5 +1,6 @@
 """Eight-stage curriculum and history migration use isolated learners, never a live DB."""
 import copy
+import functools
 import json
 import unittest
 from pathlib import Path
@@ -10,6 +11,22 @@ import onboarding as ob
 ROOT = Path(__file__).parent
 ARRAYS = ('self', 'teacher', 'selfAt', 'teacherAt', 'selfBy', 'teacherBy',
           'teacherName', 'teacherWhen', 'teacherBranch')
+
+
+def before_material_restructure(test):
+    """Keep prior migration assertions at their original date; latest chain has its own tests."""
+    @functools.wraps(test)
+    def run(*args, **kwargs):
+        moves, steps = copy.deepcopy(ob.KP_MOVES), copy.deepcopy(ob.STEPS)
+        for ident, new in ob._MATERIAL_MANUFACTURE_20261207_MOVES.items():
+            if moves[ident][0] == new[0]:
+                moves.pop(ident)
+            elif len(moves[ident]) > 3:
+                moves[ident][3]['next'] = [m for m in moves[ident][3].get('next', []) if m[0] != new[0]]
+            steps[ident]['checks'] = list(new[3]['previousChecks'])
+        with patch.object(ob, 'KP_MOVES', moves), patch.object(ob, 'STEPS', steps):
+            return test(*args, **kwargs)
+    return run
 
 
 class CommonSourceTransitionTests(unittest.TestCase):
@@ -96,6 +113,7 @@ class EightStageTests(unittest.TestCase):
                 cfg = self.config if branch == 'oncheon' else self.config['branches'][branch]
                 self.assertEqual([s['targetMonth'] for s in cfg['stages']], [2, 2, 2, 2, 3, 4, 5, 6])
 
+    @before_material_restructure
     def test_marine_recipe_replacement_keeps_retired_history_and_starts_new_lessons_unchecked(self):
         retired=['marine-material-1','marine-material-2','marine-material-4','marine-material-6','marine-materials-other']
         new=['marine-material-iced-tea-syrup','marine-material-iced-tea-base','marine-material-marron-cream',
@@ -122,6 +140,7 @@ class EightStageTests(unittest.TestCase):
         self.assertEqual(learner['tests'],before['tests'])
         self.assertEqual(ob.fit(copy.deepcopy(learner)),learner)
 
+    @before_material_restructure
     def test_marine_confirmed_quantities_and_reconfirmation_preserve_old_evidence(self):
         course=self.content['branches']['marine'];sections=course['sections'];doc='marine-doc-materials|'
         self.assertEqual(sections[doc+'5.1.2']['tables'][0]['rows'][1][1].splitlines()[-1],'락토프리 우유 900g')
@@ -311,6 +330,7 @@ class EightStageTests(unittest.TestCase):
         saved = copy.deepcopy(old)
         self.assertEqual(ob.fit(old), saved)
 
+    @before_material_restructure
     def test_drive_sync_changes_only_approved_checks_and_keeps_history_and_saved_plans(self):
         expected = {
             'marine-pos': [0, None, 2],
@@ -690,6 +710,7 @@ class ApprovedDriveDecember4Tests(unittest.TestCase):
         once=copy.deepcopy(learner)
         self.assertEqual(ob.fit(learner), once)
 
+    @before_material_restructure
     def test_explicit_moves_preserve_evidence_plans_and_tests_and_do_not_repeat(self):
         for ident, (marker, n, order, policy) in ob._DRIVE_SOURCE_20261204_MOVES.items():
             for status in ('ready', 'practice', 'review', 'done'):
@@ -748,6 +769,118 @@ class ApprovedDriveDecember4Tests(unittest.TestCase):
                         self.assertTrue(unit['no'].endswith('1.3'))
         self.assertEqual(marine['sections']['marine-doc-materials|6.5']['tables'][0]['rows'][5][1], '1,800g')
         self.assertIn('900g', json.dumps(marine['sections']['marine-doc-materials|5.1.2'], ensure_ascii=False))
+
+
+class MaterialManufactureUnitsTests(unittest.TestCase):
+    """Approved December 7 units: one full recipe, explicit record migration, no live DB."""
+
+    def test_counts_and_exact_retained_check_mapping(self):
+        content = json.loads((ROOT / 'v1_content.json').read_text(encoding='utf-8'))
+        expected = {'oncheon': (7, 15, 6), 'marine': (11, 17, 6),
+                    'yeongdo': (4, 10, 3), 'domoheon': (6, 20, 6)}
+        for branch, course in [('oncheon', content), *content['branches'].items()]:
+            unit = next(u for u in course['units'] if u['id'].endswith('3.2'))
+            changed = [s for s in unit['steps'] if s['id'] in ob._MATERIAL_MANUFACTURE_20261207_MOVES]
+            self.assertEqual((len(unit['steps']), sum(len(s['keyPoints']) for s in unit['steps']), len(changed)), expected[branch])
+        moves = ob._MATERIAL_MANUFACTURE_20261207_MOVES
+        self.assertEqual(len(moves), 21)
+        self.assertEqual(sum(sum(i is None for i in m[2]) for m in moves.values()), 44)
+        retained = {ident: m[2] for ident, m in moves.items() if any(i is not None for i in m[2])}
+        self.assertEqual(retained, {
+            'materials-product-0': [None, 3], 'materials-product-1': [None, 4],
+            'materials-product-2': [None, 4], 'materials-product-3': [None, 2],
+            'materials-product-4': [None, 3], 'materials-product-5': [None, 3],
+            'domoheon-materials-label': [0, 1, None, None]})
+        self.assertEqual(moves['yeongdo-material-candy'][1:3], (2, [None, None]))
+
+    def test_new_criteria_remain_unchecked_and_old_evidence_is_archived_once(self):
+        for ident, (marker, n, order, policy) in ob._MATERIAL_MANUFACTURE_20261207_MOVES.items():
+            for status in ('ready', 'practice', 'review', 'done'):
+                with self.subTest(ident=ident, status=status):
+                    learner = ob.fit(ob.blank('2026-01-01'))
+                    r = learner['records'][ident]
+                    r.update(status=status, self=[i % 2 == 0 for i in range(n)],
+                        teacher=[status == 'done' or i % 2 == 0 for i in range(n)],
+                        teacherBy=['retired-checker'] * n, teacherName=['퇴사한 교육자'] * n,
+                        teacherAt=['2026-12-01T09:00:00+09:00'] * n,
+                        teacherWhen=['2026-12-01T09:00:00+09:00'] * n, teacherBranch=['old-branch'] * n,
+                        selfAt=['2026-12-01'] * n, selfBy=['learner'] * n,
+                        completedBy='retired-checker', completedByName='퇴사한 교육자', completedBranch='old-branch',
+                        done='2026-12-01', request='2026-11-30', memo='keep memo', feedback='keep feedback',
+                        history=[{'event': 'old-reconfirmation', 'done': '2026-11-01'}],
+                        kpMoves=[m[0] for m in ob._check_moves(ident) if m[0] != marker])
+                    learner['planDates'][ident] = dict(start='2026-01-01', end='2026-02-15', edited=True)
+                    learner['tests']['espresso']['attempts'] = [dict(result='pass', by='retired-checker')]
+                    before = copy.deepcopy(learner)
+                    ob.fit(learner)
+                    now = learner['records'][ident]
+                    for field in ARRAYS:
+                        if field not in before['records'][ident]:
+                            continue
+                        empty = False if field in ('self', 'teacher') else None
+                        self.assertEqual(now[field], [empty if i is None else before['records'][ident][field][i] for i in order])
+                    archived = now['history'][-1]
+                    for field, value in before['records'][ident].items():
+                        if field != 'history':
+                            self.assertEqual(archived[field], value, field)
+                    self.assertEqual(now['history'][:-1], before['records'][ident]['history'])
+                    self.assertEqual(archived['checkTexts'], policy['previousChecks'])
+                    self.assertEqual(archived['sourceSnapshot'], policy['previousSources'])
+                    self.assertEqual(now['status'], 'practice' if status in ('review', 'done') else status)
+                    if status in ('review', 'done'):
+                        self.assertIsNone(now['done'])
+                        self.assertIsNone(now['request'])
+                        for field in ('completedBy', 'completedByName', 'completedBranch'):
+                            self.assertNotIn(field, now)
+                    self.assertEqual(learner['planDates'], before['planDates'])
+                    self.assertEqual(learner['tests'], before['tests'])
+                    self.assertEqual({k:v for k,v in learner['records'].items() if k != ident},
+                                     {k:v for k,v in before['records'].items() if k != ident})
+                    self.assertEqual(ob.fit(copy.deepcopy(learner)), learner)
+                    # Finishing new checks later is never undone by a repeat fit.
+                    now.update(status='done', teacher=[True] * len(order), done='2026-12-07', completedBy='new-checker')
+                    self.assertEqual(ob.fit(copy.deepcopy(learner)), learner)
+
+    def test_fresh_learners_skip_old_migrations_and_old_chain_keeps_evidence(self):
+        fresh = ob.fit(ob.blank('2026-12-07'))
+        for ident, (marker, _, order, _) in ob._MATERIAL_MANUFACTURE_20261207_MOVES.items():
+            r = fresh['records'][ident]
+            self.assertEqual(r['teacher'], [False] * len(order))
+            self.assertEqual(r['history'], [])
+            self.assertIn(marker, r['kpMoves'])
+        for ident, n in [('marine-material-3', 1), ('yeongdo-material-cooltime', 2)]:
+            learner = ob.fit(ob.blank('2026-01-01'))
+            learner['records'][ident].update(status='done', teacher=[True] * n,
+                teacherBy=['retired-checker'] * n, teacherAt=['2026-11-30'] * n,
+                checkBasis=ob.CHECK_BASIS, kpMoves=[], done='2026-11-30', history=[])
+            ob.fit(learner)
+            r = learner['records'][ident]
+            self.assertFalse(any(r['teacher']))
+            self.assertEqual(r['history'][0]['teacherBy'], ['retired-checker'] * n)
+            self.assertEqual(r['history'][0]['done'], '2026-11-30')
+            self.assertTrue(r['history'][-1]['splitMigration'].startswith('kp-2026-12-07-material-manufacture-'))
+            self.assertEqual(ob.fit(copy.deepcopy(learner)), learner)
+
+    def test_complete_recipe_is_one_question_and_other_product_procedure_is_excluded(self):
+        c = json.loads((ROOT / 'v1_content.json').read_text(encoding='utf-8'))
+        def course(branch): return c if branch == 'oncheon' else c['branches'][branch]
+        def point(branch, ident, index):
+            local = course(branch)
+            s = next(s for u in local['units'] for s in u['steps'] if s['id'] == ident)
+            return s['keyPoints'][index], [local['sections'][k] for k in s['keyPoints'][index]['cites']]
+        p, secs = point('oncheon', 'materials-product-2', 0)
+        self.assertEqual([s['title'] for s in secs], ['바닐라 연유', '제조 순서', '① 재료 계량·혼합',
+            '② 가열·바닐라빈 손질', '③ 냉각', '④ 바닐라빈 투입·휘핑', '⑤ 소분·냉장 보관', '완료 기준', '추가 소분 조건'])
+        lessons = json.loads((ROOT / 'v1_lessons.json').read_text(encoding='utf-8'))['lessons']
+        self.assertEqual(lessons['materials-product-2']['keyPoints'][0]['timing']['kind'], 'linked')
+        _, marine = point('marine', 'marine-material-3', 0)
+        self.assertTrue(any('24시간 숙성' in text for s in marine for text in s['paragraphs']))
+        _, syrup = point('domoheon', 'domoheon-material-icetea', 0)
+        _, base = point('domoheon', 'domoheon-material-icetea', 2)
+        self.assertIn('시럽 제조 순서', [s['title'] for s in syrup])
+        self.assertNotIn('베이스 제조 순서', [s['title'] for s in syrup])
+        self.assertIn('베이스 제조 순서', [s['title'] for s in base])
+        self.assertNotIn('시럽 제조 순서', [s['title'] for s in base])
 
 
 if __name__ == '__main__':
