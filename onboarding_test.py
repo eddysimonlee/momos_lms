@@ -583,7 +583,11 @@ class EducationTests(unittest.TestCase):
             self.assertEqual(set(slice_['photos']),{p for s in live for p in s['photos']})
             one=next(iter(slice_['photos'].values()))['src']
             self.assertEqual(req('GET','/'+one,cookie=False)[0],401)  # 사진도 교육 내용과 같은 로그인 기준
-            code,h,b=req('GET','/'+one);self.assertEqual(code,200);self.assertTrue(b.startswith(b'\xff\xd8'))
+            code,h,b=req('GET','/'+one);self.assertEqual(code,200)
+            if one.endswith('.webp'):
+                self.assertEqual(h['Content-Type'],'image/webp');self.assertEqual(b[:4],b'RIFF');self.assertEqual(b[8:12],b'WEBP')
+            else:
+                self.assertTrue(b.startswith(b'\xff\xd8'))
             self.assertEqual(req('GET','/v1_photos/000000000000.jpg')[0],404)
             steps=live
             cited=set(c for s in steps for k in s['keyPoints'] for c in k['cites'])|set(c for s in steps for c in s['sources'])

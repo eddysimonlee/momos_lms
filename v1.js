@@ -1405,12 +1405,34 @@
   }
   // <<< photo-alignment-caption
 
+  // >>> responsive-photos
+  function photoImageHTML(photo) {
+    const variants = photo.variants || [];
+    const sizes = photo.wide || photo.readable ? '(max-width: 600px) calc(100vw - 80px), 534px'
+      : '(max-width: 570px) calc(100vw - 80px), 261px';
+    const set = variants.length ? ` srcset="${esc(variants.map(v => `${v.src} ${v.width}w`).join(', '))}" sizes="${sizes}"` : '';
+    const size = photo.width && photo.height ? ` width="${photo.width}" height="${photo.height}"` : '';
+    const limit = photo.width && photo.height ? ` style="max-width:min(100%, ${photo.width}px);max-height:min(100%, ${photo.height}px)"` : ''; // wds-allow: 원본 이미지 픽셀에 따른 확대 상한
+    return `<img src="${esc(photo.src)}"${set}${size}${limit} alt="${esc(photo.caption)}" loading="lazy" decoding="async">`;
+  }
+  function photoFigureHTML(photo, key, caption, forceWide = false) {
+    const wide = forceWide || photo.wide || photo.readable;
+    return `<figure class="v1-photo${wide ? ' v1-photo-wide' : ''}"><button type="button" class="v1-photo-open${wide ? ' v1-photo-document' : ''}" data-photo-open="${esc(key)}" aria-haspopup="dialog" aria-label="${esc(photo.caption || '교육 사진')} 확대 보기">${photoImageHTML(photo)}</button>${caption}</figure>`;
+  }
+  function photoZoomHTML(photo) {
+    const large = photo.zoom || photo;
+    return `<h2 id="v1PopTitle">사진 확대 보기</h2><p class="v1-muted">${esc(photo.caption)}</p>` +
+      `<div class="v1-photo-zoom"><img src="${esc(large.src)}" alt="${esc(photo.caption)}" decoding="async"></div>` +
+      '<div class="v1-actions"><button type="button" class="v1-btn" data-photo-size>실제 크기 보기</button><button type="button" class="v1-btn primary" data-pop-close>닫기</button></div>';
+  }
+  // <<< responsive-photos
+
   // >>> tool-guide
   function toolGuideHTML(s) {
     const guide = s.toolGuide, photo = guide && content.photos[guide.photo];
     if (!photo) return '';
     const tools = guide.numbers.length ? guide.numbers.map((number, i) => `${number} ${guide.names[i]}`).join(', ') : '사용 도구 없음';
-    return `<figure class="v1-photo v1-photo-wide"><img src="${esc(photo.src)}" alt="${esc(photo.caption)}" loading="lazy"><figcaption>[사용 도구 목록] (${esc(tools)})</figcaption></figure>`;
+    return photoFigureHTML(photo, guide.photo, `<figcaption>[사용 도구 목록] (${esc(tools)})</figcaption>`, true);
   }
   // <<< tool-guide
 
@@ -1437,9 +1459,10 @@
     // 교육 내용이 없는 항목(첫날 OJT 17항목)은 그 체크 목록을 교육 내용으로 보여 준다.
     const items = checkItems(s);
     const shots = s.photos.map(p => content.photos[p]).filter(Boolean);
-    const photos = (shots.length > 1 ? '<div class="v1-photos">' : '') + shots.map((p, n) =>
+    const portrait = shots.length > 1 && shots.filter(p => !p.wide && !p.readable).every(p => p.height > 1.2 * p.width);
+    const photos = (shots.length > 1 ? `<div class="v1-photos${portrait ? ' v1-photos-portrait' : ''}">` : '') + shots.map((p, n) =>
       // 사진도 원본 docx 의 절에서만 가져온다. 아래 토글 = 그 사진이 들어 있는 절(펼치면 사진 칸이 한 줄 전체로 넓어진다).
-      `<figure class="v1-photo${p.wide ? ' v1-photo-wide' : ''}"><img src="${p.src}" alt="${esc(p.caption)}" loading="lazy">${photoCaptionHTML(p, s.id)}</figure>`).join('') + (shots.length > 1 ? '</div>' : '');
+      photoFigureHTML(p, s.photos[n], photoCaptionHTML(p, s.id))).join('') + (shots.length > 1 ? '</div>' : '');
     // 교육 내용: 요약 카드 전체가 토글(근거 본문 펼치기). 체크 상자는 카드 오른쪽 위 — 상자만 눌러야 체크된다.
     // 교육 내용 카드(번호는 왼쪽 그대로): 위 = 교육 체크 줄, 가운데 = 글, 아래 = 본문 펼치기.
     // 관리자: 체크 상자 + (체크하면) 체크한 관리자·일시. 교육생: 체크된 항목에만 체크한 관리자·일시
@@ -1543,12 +1566,32 @@
   // --- 확인 팝업(완료 취소)
   let pop = null;  // {kind:'reopen', step}
   const popEl = () => $('v1Pop');
-  function closePop() { pop = null; popEl().hidden = true; document.body.style.overflow = ''; }
+  function closePop() { const origin = pop?.origin; pop = null; popEl().hidden = true; popEl().querySelector('.v1-pop-panel').classList.remove('v1-pop-photo'); document.body.style.overflow = ''; if (origin?.isConnected) origin.focus({preventScroll: true}); }
   function drawPop() {
     if (!pop) return;
+    if (pop.kind === 'photo') { popEl().querySelector('.v1-pop-panel').innerHTML = photoZoomHTML(pop.photo); return; }
     popEl().querySelector('.v1-pop-panel').innerHTML = '<h2 id="v1PopTitle">완료를 취소할까요?</h2><p class="v1-muted">체크한 내용은 그대로 남아요. 고친 뒤 다시 「완료」를 누르면 됩니다.</p>' +
       `<div class="v1-actions"><button type="button" class="v1-btn" data-pop-close>닫기</button><button type="button" class="v1-btn primary" data-pop-reopen ${busy ? 'disabled' : ''}>완료 취소</button></div>`;
   }
+  $('app').addEventListener('click', e => {
+    const origin = e.target.closest('[data-photo-open]'); if (!origin || !cloud) return;
+    const photo = content.photos[origin.dataset.photoOpen]; if (!photo) return;
+    pop = {kind: 'photo', photo, origin}; drawPop();
+    popEl().querySelector('.v1-pop-panel').classList.add('v1-pop-photo');
+    popEl().hidden = false; document.body.style.overflow = 'hidden';
+    popEl().querySelector('[data-pop-close]').focus();
+  });
+  popEl().addEventListener('click', e => {
+    const b = e.target.closest('[data-photo-size]'); if (!b || pop?.kind !== 'photo') return;
+    const box = popEl().querySelector('.v1-photo-zoom');
+    b.textContent = box.classList.toggle('v1-photo-actual') ? '화면에 맞추기' : '실제 크기 보기';
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Tab' || pop?.kind !== 'photo') return;
+    const buttons = [...popEl().querySelectorAll('button')], first = buttons[0], last = buttons.at(-1);
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
   function openReopen(step) {
     pop = {kind: 'reopen', step}; drawPop(); popEl().hidden = false; document.body.style.overflow = 'hidden';
     popEl().querySelector('[data-pop-close]').focus();

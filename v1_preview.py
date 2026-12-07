@@ -1,6 +1,7 @@
-"""v1 화면 미리보기 HTML 한 장 만들기 — 서버·로그인·VPN 없이, 실제 화면 그대로.
+"""v1 화면 미리보기 HTML 만들기 — 로그인·VPN 없이, 실제 화면 그대로.
 
-    python3 v1_preview.py            → v1_preview.html 생성 (브라우저로 열기)
+    python3 v1_preview.py            → v1_preview.html + 기존 v1_photos/ 사용 (웹 미리보기)
+    python3 v1_preview.py --embed-images → 사진을 포함한 단일 HTML (오프라인용, 큰 파일)
 
 실제 v1.html·v1.js·CSS 를 그대로 쓰고, 서버(/api/onboarding, 로그인)만 브라우저 안의 가짜 서버로 바꾼다.
 지점·역할 선택, 체크, 확인 요청, 관리자 확인 완료·재교육까지 서버 배포본과 같게 동작한다.
@@ -21,17 +22,21 @@ def inline_file(path):
     return path.read_text(encoding='utf-8') if path.exists() else ''
 
 
-def main():
+def main(external_images=True):
     # 서버와 똑같은 내용: 빌드 산출물(v1_content.json) 위에 v1_lessons.json 을 덮는 것은 server.v1_content() 하나로만 한다.
     import server
     import onboarding
     content = server.v1_content()
     from v1_build import branch_contents
-    for _, local in branch_contents(content):
-        for ph in local.get('photos', {}).values():  # 미리보기는 한 파일이므로 사진을 안에 넣는다
-            f = APP / ph['src']
-            if f.exists():
-                ph['src'] = 'data:image/jpeg;base64,' + base64.b64encode(f.read_bytes()).decode()
+    assets = {}
+    for _, local in ([] if external_images else branch_contents(content)):
+        for ph in local.get('photos', {}).values():
+            # 같은 파일은 HTML에 한 번만 저장한다. 확대본은 확대 UI를 열 때에만 img에 연결한다.
+            for image in [ph, *ph.get('variants', []), *([ph['zoom']] if ph.get('zoom') else [])]:
+                src = image['src']; f = APP / src
+                if f.exists() and src not in assets:
+                    mime = 'image/webp' if f.suffix == '.webp' else 'image/jpeg'
+                    assets[src] = 'data:' + mime + ';base64,' + base64.b64encode(f.read_bytes()).decode()
     page = (APP / 'v1.html').read_text(encoding='utf-8')
     # 외부 파일을 전부 안에 넣는다
     font = APP / 'assets/PretendardVariable.woff2'  # v1.html 의 @font-face 주소를 data URI 로(ERP styles.css 는 v1 에서 쓰지 않는다)
@@ -48,7 +53,9 @@ def main():
                     lessons=[dict(no=86, id='stock-ecount', title='재고 전산 처리', changes=[dict(item='교육 제목 (REQ-1)', cite='', asis='재고 전산 처리', tobe='(요청한 TO-BE)', note='예시')])])] + entries
     log = json.dumps(entries, ensure_ascii=False).replace('</', '<\\/')
     moves = json.dumps(onboarding.KP_MOVES, ensure_ascii=False)
-    mock = MOCK.replace('/*CONTENT*/', 'const CONTENT=' + data + ';const SOURCE_LOG=' + log + ';const KP_MOVES=' + moves + ';')
+    image_data = json.dumps(assets).replace('</', '<\\/')
+    image_mock = 'const PHOTO_ASSETS=' + image_data + ';for(const c of [CONTENT,...Object.values(CONTENT.branches||{})])for(const p of Object.values(c.photos||{}))for(const v of [p,...(p.variants||[]),...(p.zoom?[p.zoom]:[])])v.src=PHOTO_ASSETS[v.src]||v.src;'
+    mock = MOCK.replace('/*CONTENT*/', 'const CONTENT=' + data + ';const SOURCE_LOG=' + log + ';const KP_MOVES=' + moves + ';' + image_mock)
     page = page.replace('<script src="/auth.js"></script>', '<script>' + mock + '</script>')
     page = page.replace('<script src="/v1.js"></script>', '<script>' + (APP / 'v1.js').read_text(encoding='utf-8').replace('</script', '<\\/script') + '</script>')
     page = page.replace('<body class="auth-pending v1-booting">', '<body class="auth-pending v1-booting">' + BANNER, 1)
@@ -468,4 +475,9 @@ MOCK = r'''
 
 
 if __name__ == '__main__':
-    main()
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    images = parser.add_mutually_exclusive_group()
+    images.add_argument('--external-images', action='store_true', default=True, help='기본값: v1_photos/를 따로 제공하여 대용량 HTML을 피한다')
+    images.add_argument('--embed-images', action='store_false', dest='external_images', help='오프라인용 단일 HTML에 모든 사진 포함')
+    main(external_images=parser.parse_args().external_images)
