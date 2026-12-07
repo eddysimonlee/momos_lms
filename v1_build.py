@@ -34,6 +34,19 @@ def branch_contents(content):
     return [('oncheon', content), *list((content.get('branches') or {}).items())]
 
 
+def write_photo_assets(names, images_dir, out_dir):
+    """생성 정책/내용이 달라지면 기존 파일도 갱신하고, 승인된 이력 파일은 names에 포함해 보존한다."""
+    out_dir.mkdir(exist_ok=True)
+    for old in out_dir.iterdir():
+        if re.fullmatch(r'[0-9a-f]{12,40}(?:-(?:480|960|1440|zoom))?\.(?:jpg|webp)', old.name) and old.name not in names:
+            old.unlink()
+    for name in names:
+        dest, source = out_dir / name, images_dir / name
+        data = source.read_bytes()
+        if not dest.exists() or dest.read_bytes() != data:
+            dest.write_bytes(data)
+
+
 def merged_content(content):
     """근거 검색·동기화용 전체 지점 보기. 화면에는 각 지점 데이터를 따로 보낸다."""
     out = dict(content, units=[], documents={}, sections={}, photos={})
@@ -378,7 +391,7 @@ def main(curriculum_override=None, *, write=True):
     photos, used_sections, used_docs = {}, {}, set()
     images_dir = Path(os.environ.get('LMS_SOURCE_IMAGES', APP / 'source_images'))
 
-    def lesson_photos(l):
+    def lesson_photos(l, lesson_id=None):
         """교육안의 photos: [{cite: [문서, 절], n: 절 안의 몇 번째 사진(1부터), caption}] → 사진 키 목록.
         사진은 원본 절에서만 가져오고, 키는 원본 이미지의 sha1 이라 같은 사진은 한 번만 싣는다."""
         keys = []
@@ -393,6 +406,9 @@ def main(curriculum_override=None, *, write=True):
             if not f.exists():
                 sys.exit(f'사진 파일이 없습니다: {f}\n  python3 source_parse.py <원본 폴더> --images source_images  로 먼저 꺼내세요.')
             item = items[ph['n'] - 1]
+            # 도모헌 8번은 개별 행주 crop 대신 승인된 종합 사진을 유지한다.
+            full = (lesson_id or l.get('id'), pid) == ('domoheon-floor-round', '8e31db986172') or ph.get('imageView') == 'full'
+            image = item.get('fullImage' if full else 'image')
             caption = ph.get('caption') or sec['title']
             # 원본 표의 '사진' 열에 든 사진(예: 베이커리 접시 매칭표): 그 행이 곧 사진의 설명이다.
             # 자동 캡션(절 제목 그대로)이면 행의 첫 칸(접시 이름 등)으로 바꾸고, 본문 펼치기에는 머리글+그 행만 싣는다.
@@ -413,6 +429,16 @@ def main(curriculum_override=None, *, write=True):
                                caption=caption, cite=section_key(doc, no), n=ph['n'], hideCaption=ph.get('showCaption') is False,  # 그림 안에 제목이 있으면 설명을 숨긴다(대체 글로만)
                                row=dict(header=row['header'], cells=row['cells']) if data_row else None,
                                wide=ph.get('wide', bool(item.get('w') and item['w'] > 1.2 * item['h'])))  # 기본은 가로 그림 전체 폭. 절차 사진은 wide:false로 기존 반응형 그리드 사용
+            if image:
+                variants = [dict(v, src='v1_photos/' + v['file']) for v in image['variants']]
+                screen = next((v for v in variants if v['width'] >= min(960, image['width'])), variants[-1])
+                readable = bool(ph.get('readable') or pid in {'115b07b38171', 'af02068a2931'} or re.search(
+                    r'Workly|제조 도구|제조도구|배치도|동선 요약도|스프레드|라벨 작성|스티커|크린콜|'
+                    r'잔 상태 확인|잔을 잡는|메이킹 실습|리드 장착|세척 절차 안내|페이히어|포스키|포스의 전달', caption))
+                photos[item_key].update(src=screen['src'], width=image['width'], height=image['height'],
+                    variants=variants, zoom=dict(image['zoom'], src='v1_photos/' + image['zoom']['file']),
+                    imagePolicy=image['policy'], readable=readable,
+                    wide=ph.get('wide', image['width'] > 1.2 * image['height']))
             keys.append(item_key)
         return keys
     course_steps = {s['id']: (u, s) for u in course['units'] for s in u['steps']}
@@ -452,7 +478,7 @@ def main(curriculum_override=None, *, write=True):
         step = dict(id=s['id'], title=l.get('title') or s['title'], copy=s['copy'],
                     checks=[c['text'] for c in checks] if checks else s['checks'],
                     checkCites=[[section_key(*c) for c in k['cites']] for k in checks] if checks else [],
-                    photos=lesson_photos(l),  # 원본 docx 의 사진만(예전 원고 사진은 쓰지 않음). 교육별 보충 안내는 발행하지 않음.
+                    photos=lesson_photos(l, s['id']),  # 원본 docx 의 사진만(예전 원고 사진은 쓰지 않음). 교육별 보충 안내는 발행하지 않음.
                     purpose=l.get('purpose', ''),
                     keyPoints=[dict(text=kp['text'], cites=[section_key(*c) for c in kp['cites']]) for kp in l.get('keyPoints', [])],
                     sources=[section_key(*c) for c in sources],
@@ -556,7 +582,13 @@ def main(curriculum_override=None, *, write=True):
         branches[ident].update(branch=ident, branchName=spec['name'])
     if branches:
         out['branches'] = branches
-    photo_ids = {Path(p['src']).stem for _, c in branch_contents(out) for p in (c.get('photos') or {}).values()}
+    photo_files = set()
+    for _, c in branch_contents(out):
+        for p in (c.get('photos') or {}).values():
+            photo_files.add(Path(p['src']).name)
+            photo_files.update(v['file'] for v in p.get('variants', []))
+            if p.get('zoom'):
+                photo_files.add(p['zoom']['file'])
     # 현재 교육과 승인된 이전 이력의 근거 사진을 보존한다. 이력용 사진은 교육 화면에는 추가하지 않는다.
     history_log = APP / 'source_log.json'
     if history_log.exists():
@@ -565,16 +597,9 @@ def main(curriculum_override=None, *, write=True):
                 src = photo.get('src', '')
                 if not re.fullmatch(r'v1_photos/[0-9a-f]{12,40}\.jpg', src):
                     raise ValueError(f'이력 보존 사진 경로가 올바르지 않습니다: {src}')
-                photo_ids.add(Path(src).stem)
+                photo_files.add(Path(src).name)
     out_dir = APP / 'v1_photos'
-    out_dir.mkdir(exist_ok=True)
-    for old in out_dir.glob('*.jpg'):
-        if old.stem not in photo_ids:
-            old.unlink()
-    for pid in photo_ids:
-        dest = out_dir / f'{pid}.jpg'
-        if not dest.exists():
-            dest.write_bytes((images_dir / f'{pid}.jpg').read_bytes())
+    write_photo_assets(photo_files, images_dir, out_dir)
     (APP / 'v1_content.json').write_text(json.dumps(out, ensure_ascii=False), encoding='utf-8')
     write_source_sections(index, manifest)
     print('v1_content.json:', sum(len(u['steps']) for u in units), 'steps,', len(out['documents']), 'documents,', len(out['sections']), 'sections,', len(out['photos']), 'photos')

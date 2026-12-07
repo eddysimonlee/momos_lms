@@ -81,6 +81,26 @@ class AccountRouteTests(unittest.TestCase):
             response = conn.getresponse(); self.assertEqual(response.status, 304); self.assertEqual(response.read(), b'')
         finally: conn.close()
 
+    def test_image_variants_and_zoom_require_login_even_when_cached(self):
+        content=server.v1_content()
+        photo=next(p for p in content['photos'].values() if p.get('variants') and p.get('zoom'))
+        paths=['/'+photo['src'],'/'+photo['variants'][0]['src'],'/'+photo['zoom']['src']]
+        cookie,csrf=self.login('admin@example.test')
+        for path in paths:
+            self.assertEqual(self.req('GET',path)[0],401)
+            code,headers,body=self.req('GET',path,cookie=cookie)
+            self.assertEqual(code,200);self.assertEqual(headers['Content-Type'],'image/webp')
+            self.assertEqual(body[:4],b'RIFF');self.assertEqual(body[8:12],b'WEBP')
+            self.assertEqual(headers['Cache-Control'],'private, no-cache')
+            conn=http.client.HTTPConnection('127.0.0.1',self.httpd.server_port,timeout=10)
+            try:
+                conn.request('GET',path,headers={'Cookie':'erp_session='+cookie,'If-None-Match':headers['ETag']})
+                r=conn.getresponse();self.assertEqual(r.status,304);self.assertEqual(r.read(),b'')
+            finally:conn.close()
+        self.assertEqual(self.req('POST','/api/auth/logout',{},cookie=cookie,csrf=csrf)[0],200)
+        self.assertEqual(self.req('GET',paths[-1],cookie=cookie)[0],401)
+        self.assertEqual(self.req('GET','/v1_photos/../server.py',cookie=cookie)[0],404)
+
     def test_scoped_http_reads_validate_permission_and_expose_numeric_phase_timings(self):
         cookie, _ = self.login('admin@example.test')
         for screen in ('home', 'learner', 'opinions'):

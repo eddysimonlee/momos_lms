@@ -320,7 +320,7 @@ class Handler(BaseHTTPRequestHandler):
         tags = [tag.strip().removeprefix('W/') for tag in self.headers.get('If-None-Match', '').split(',')]
         unchanged = etag is not None and (etag in tags or '*' in tags)
         self.send_response(304 if unchanged else 200)
-        types = {'.webmanifest': 'application/manifest+json', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png'}
+        types = {'.webmanifest': 'application/manifest+json', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp'}
         self.send_header('Content-Type', preview_type or ('application/octet-stream' if name else types.get(path.suffix.lower(), mimetypes.guess_type(path.name)[0] or 'application/octet-stream')))
         if not unchanged:
             self.send_header('Content-Length', str(len(data)))
@@ -522,11 +522,11 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_header('Content-Disposition', ('inline' if query.get('inline') else 'attachment') + f'; filename="momos_{name.split("_", 1)[0]}.pdf"' + "; filename*=UTF-8''" + quote(name))
                 self.end_headers()
                 return self.wfile.write(data)
-            m = re.fullmatch(r'/v1_photos/([0-9a-f]{12})\.jpg', path)
+            m = re.fullmatch(r'/v1_photos/([0-9a-f]{12,40}(?:-(?:480|960|1440|zoom))?\.(?:jpg|webp))', path)
             if m and method == 'GET':  # 교육 화면의 원본 사진(v1_build.py 가 고른 것만). 교육 내용과 같은 로그인 기준
                 if not user:
                     raise access.LoginRequired()
-                f = APP / 'v1_photos' / f'{m.group(1)}.jpg'
+                f = APP / 'v1_photos' / m.group(1)
                 if not f.exists():
                     raise FileNotFoundError()
                 return self.file(f, cacheable=True)

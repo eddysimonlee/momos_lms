@@ -491,7 +491,8 @@ test('tool guide renders numbered tools as an image caption, including no-tools 
   const helper = source.split('// >>> tool-guide')[1].split('// <<< tool-guide')[0];
   const context = vm.createContext({content: {photos: {guide: {src: 'v1_photos/fixture.jpg', caption: '제조 도구 안내'}}}});
   const escapeLine = source.split('\n').find(line => line.trimStart().startsWith('const esc ='));
-  vm.runInContext(escapeLine + '\n' + helper + '\nglobalThis.renderGuide = toolGuideHTML;', context);
+  const photos = source.split('// >>> responsive-photos')[1].split('// <<< responsive-photos')[0];
+  vm.runInContext(escapeLine + '\n' + photos + '\n' + helper + '\nglobalThis.renderGuide = toolGuideHTML;', context);
   const html = context.renderGuide({toolGuide: {photo: 'guide', numbers: [2, 3], names: ['거름망', '스푼']}});
   assert.ok(html.indexOf('<img ') < html.indexOf('[사용 도구 목록]'));
   assert.match(html, /<figcaption>\[사용 도구 목록\] \(2 거름망, 3 스푼\)<\/figcaption>/);

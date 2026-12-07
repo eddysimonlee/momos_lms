@@ -35,6 +35,8 @@ BLIP = './/{http://schemas.openxmlformats.org/drawingml/2006/main}blip'
 EMBED = '{http://schemas.openxmlformats.org/officeDocument/2006/relationships}embed'
 DOCPR = '{http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing}docPr'
 IMAGES_DIR = None  # --images 로 지정하면 절마다 사진을 꺼내 <id>.jpg 로 저장한다(교육 화면의 사진 출처)
+IMAGE_POLICY = 'image-v3-webp-20261207'  # 설정 변경도 자산 지문에 포함: 과거 960px JPEG를 재사용하지 않는다.
+_PICTURE_ASSETS = {}  # 공통 문서·같은 그림의 반복 인용은 한 번만 인코딩한다.
 TYPE_WORDS = {'SOP': '작업 절차서', 'GUI': '업무 가이드', 'FRM': '기록 양식'}
 
 
@@ -47,6 +49,85 @@ W = '{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
 
 def _text(el):
     return nfc(''.join(t.text or '' for t in el.iter(W + 't'))).strip()
+
+
+def picture_transform(blip):
+    """같은 media 파일도 Word의 사용 위치마다 회전·자르기가 다르다."""
+    a = '{http://schemas.openxmlformats.org/drawingml/2006/main}'
+    pic = next((p for p in blip.iterancestors() if p.tag.endswith('}pic')), None)
+    if pic is None:
+        return dict(rotation=0, flipH=False, flipV=False, crop={})
+    xf, rect = pic.find('.//' + a + 'xfrm'), pic.find('.//' + a + 'srcRect')
+    return dict(rotation=(float(xf.get('rot', '0')) / 60000) % 360 if xf is not None else 0,
+                flipH=xf is not None and xf.get('flipH') in ('1', 'true'),
+                flipV=xf is not None and xf.get('flipV') in ('1', 'true'),
+                crop={k: int(v) for k, v in (rect.attrib if rect is not None else {}).items() if int(v)})
+
+
+def picture_assets(blob, transform, crop=True):
+    """원본보다 키우지 않는 반응형 화면본과 클릭 시에만 받는 확대본. 기존 이력 JPG는 별도 유지."""
+    from PIL import Image, ImageOps
+    from pathlib import Path
+    import io
+    policy = dict(transform, crop=transform['crop'] if crop else {})
+    ident = hashlib.sha1(blob + json.dumps([IMAGE_POLICY, policy], sort_keys=True).encode()).hexdigest()[:20]
+    cache_key = (str(IMAGES_DIR), ident)
+    cached = _PICTURE_ASSETS.get(cache_key)
+    if cached and all((Path(IMAGES_DIR) / v['file']).exists() for v in [*cached['variants'], cached['zoom']]):
+        return cached
+    im = ImageOps.exif_transpose(Image.open(io.BytesIO(blob))).convert('RGBA')
+    rect = policy['crop']
+    if rect:
+        w, h = im.size
+        box = (round(w * rect.get('l', 0) / 100000), round(h * rect.get('t', 0) / 100000),
+               round(w * (1 - rect.get('r', 0) / 100000)), round(h * (1 - rect.get('b', 0) / 100000)))
+        if box[2] <= box[0] or box[3] <= box[1]:
+            raise ValueError('원본 사진의 자르기 범위를 확인하세요.')
+        # 음수 자르기는 Word의 바깥 여백이다. 검은 영역을 만들지 않는다.
+        cut = Image.new('RGBA', (box[2] - box[0], box[3] - box[1]), 'white')
+        cut.alpha_composite(im, (-box[0], -box[1]))
+        im = cut
+    if policy['flipH']:
+        im = ImageOps.mirror(im)
+    if policy['flipV']:
+        im = ImageOps.flip(im)
+    if policy['rotation']:
+        im = im.rotate(-policy['rotation'], expand=True, resample=Image.Resampling.BICUBIC, fillcolor='white')
+    bg = Image.new('RGB', im.size, 'white'); bg.paste(im, mask=im.getchannel('A')); im = bg
+    # PNG 컨테이너에 들어 있는 현장 사진까지 무손실로 저장하면 수 MB로 커진다.
+    # 문자/도표의 넓은 흰 배경·적은 색을 구분하고, 사진은 고품질 WebP로 제공한다.
+    from collections import Counter
+    sample = im.copy(); sample.thumbnail((128, 128))
+    samples = sample.tobytes()
+    pixels = list(zip(samples[::3], samples[1::3], samples[2::3]))
+    white = sum(min(p) >= 242 for p in pixels) / len(pixels)
+    lossless = Image.open(io.BytesIO(blob)).format == 'PNG' and (white >= .4 or len(Counter(pixels)) <= 512 or sample.entropy() < 5.5)
+    directory = Path(IMAGES_DIR)
+    def save(label, size, budget):
+        dest = directory / f'{ident}-{label}.webp'
+        view = im.copy(); view.thumbnail(size, Image.Resampling.LANCZOS)
+        if not dest.exists() or dest.stat().st_size > budget and dest.read_bytes()[12:16] == b'VP8L':
+            out = io.BytesIO()
+            view.save(out, 'WEBP', lossless=lossless, quality=90 if label == 'zoom' else 86, method=4)
+            # 사진이 섞인 안내 그림은 무손실 파일이 수 MB일 수 있다.
+            # 이때 해상도를 낮추는 대신 품질94로 저장한다. 단순 문자/도표는 무손실 유지.
+            if out.tell() > budget:
+                out = io.BytesIO(); view.save(out, 'WEBP', quality=94 if lossless else 80, method=4)
+            dest.write_bytes(out.getvalue())
+        return dict(file=dest.name, width=view.width, height=view.height, bytes=dest.stat().st_size,
+                    lossless=dest.read_bytes()[12:16] == b'VP8L')
+    variants = []
+    for width in (480, 960, 1440):
+        size = (min(width, im.width), min(round(im.height * min(1, width / im.width)), 2560))
+        # 작은 원본의 같은 크기 파일을 여러 개 만들지 않는다.
+        if variants and (variants[-1]['width'], variants[-1]['height']) == size:
+            continue
+        variants.append(save(str(width), size, 200 * 1024))
+    zoom = save('zoom', (2560, 2560), 500 * 1024)
+    result = dict(policy=IMAGE_POLICY, id=ident, width=im.width, height=im.height,
+                  variants=variants, zoom=zoom, lossless=all(v['lossless'] for v in [*variants, zoom]), transform=policy)
+    _PICTURE_ASSETS[cache_key] = result
+    return result
 
 
 def photos_in(element, document, near=''):
@@ -89,6 +170,11 @@ def photos_in(element, document, near=''):
         # 아니면 사진이 든 단락의 글자, 그것도 없으면 바로 앞 단락(near 인자).
         # (예전에는 셀 안의 빈 단락을 먼저 집어 표 사진의 설명이 비고 절 제목으로 채워졌다)
         item = {'id': pid, 'w': w, 'h': h, 'alt': alt}
+        transform = picture_transform(blip)
+        if w and h and IMAGES_DIR:
+            item['image'] = picture_assets(blob, transform)
+            if transform['crop']:
+                item['fullImage'] = picture_assets(blob, transform, crop=False)
         tr = next((a for a in blip.iterancestors() if a.tag == W + 'tr'), None)
         para = next((a for a in blip.iterancestors() if a.tag == W + 'p'), None)
         if tr is not None:
@@ -396,7 +482,11 @@ def main():
                             and (f.lower().endswith('.docx') or ('.' not in f and zipfile.is_zipfile(os.path.join(p, f)))))
         else:
             files.append(p)
-    docs = [parse(f) for f in files]
+    docs = []
+    for f in files:
+        docs.append(parse(f))
+        if a.images:
+            print(f'색인 {len(docs)}/{len(files)}: {os.path.basename(f)}', flush=True)
     from v1_build import execution_timing_draft
     for i, (f, d) in enumerate(zip(files, docs)):
         if f in folders:

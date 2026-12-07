@@ -12,6 +12,90 @@ from docx import Document
 import source_parse
 
 
+class PictureAssetTests(unittest.TestCase):
+    def blob(self, size=(12, 8)):
+        from PIL import Image
+        im = Image.new('RGB', size, 'white')
+        for y in range(size[1]):
+            for x in range(size[0]):
+                im.putpixel((x,y), (240,0,0) if x < size[0]//2 else (0,0,240))
+        out=io.BytesIO(); im.save(out,'PNG'); return out.getvalue(), im
+
+    def test_word_rotations_match_clockwise_pixels_and_never_upscale(self):
+        from PIL import Image
+        blob, im = self.blob()
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(source_parse,'IMAGES_DIR',tmp):
+            for rotation, transpose in [(90,Image.Transpose.ROTATE_270),(180,Image.Transpose.ROTATE_180),(270,Image.Transpose.ROTATE_90)]:
+                result=source_parse.picture_assets(blob,dict(rotation=rotation,flipH=False,flipV=False,crop={}))
+                actual=Image.open(Path(tmp)/result['zoom']['file']).convert('RGB')
+                expected=im.transpose(transpose)
+                self.assertEqual(actual.size,expected.size); self.assertEqual(actual.tobytes(),expected.tobytes())
+                self.assertEqual(len(result['variants']),1)
+                self.assertEqual(actual.size,(result['width'],result['height']))
+
+    def test_per_use_crop_and_full_view_are_distinct_and_negative_crop_is_white(self):
+        from PIL import Image
+        blob,im=self.blob()
+        transform=dict(rotation=0,flipH=False,flipV=False,crop={'l':50000})
+        with tempfile.TemporaryDirectory() as tmp,mock.patch.object(source_parse,'IMAGES_DIR',tmp):
+            cropped=source_parse.picture_assets(blob,transform)
+            full=source_parse.picture_assets(blob,transform,crop=False)
+            self.assertNotEqual(cropped['id'],full['id']);self.assertEqual(cropped['width'],6);self.assertEqual(full['width'],12)
+            self.assertEqual(Image.open(Path(tmp)/cropped['zoom']['file']).getpixel((0,0)),(0,0,240))
+            transform['crop']={'l':-50000}
+            padded=source_parse.picture_assets(blob,transform)
+            actual=Image.open(Path(tmp)/padded['zoom']['file'])
+            self.assertEqual(actual.size,(18,8));self.assertEqual(actual.getpixel((0,0)),(255,255,255))
+
+    def test_policy_change_invalidates_existing_assets_and_png_is_lossless(self):
+        from PIL import Image
+        blob,im=self.blob();transform=dict(rotation=0,flipH=False,flipV=False,crop={})
+        with tempfile.TemporaryDirectory() as tmp,mock.patch.object(source_parse,'IMAGES_DIR',tmp):
+            first=source_parse.picture_assets(blob,transform)
+            self.assertTrue(first['lossless'])
+            self.assertEqual(Image.open(Path(tmp)/first['zoom']['file']).convert('RGB').tobytes(),im.tobytes())
+            self.assertEqual(source_parse.picture_assets(blob,transform),first)
+            with mock.patch.object(source_parse,'IMAGE_POLICY','test-new-policy'):
+                self.assertNotEqual(first['id'],source_parse.picture_assets(blob,transform)['id'])
+
+    def test_photographic_png_does_not_use_expensive_lossless_encoding(self):
+        from PIL import Image
+        import random
+        rng=random.Random(42);im=Image.new('RGB',(128,128));im.putdata([tuple(rng.randrange(256) for _ in range(3)) for _ in range(128*128)])
+        blob=io.BytesIO();im.save(blob,'PNG')
+        with tempfile.TemporaryDirectory() as tmp,mock.patch.object(source_parse,'IMAGES_DIR',tmp):
+            result=source_parse.picture_assets(blob.getvalue(),dict(rotation=0,flipH=False,flipV=False,crop={}))
+            self.assertFalse(result['lossless']);self.assertLess(result['variants'][0]['bytes'],200*1024)
+
+    def test_approved_full_towel_photo_and_marine_pos_readability_are_published(self):
+        content=json.loads(Path('v1_content.json').read_text(encoding='utf-8'))
+        domo=content['branches']['domoheon'];lesson=next(s for u in domo['units'] for s in u['steps'] if s['id']=='domoheon-floor-round')
+        towel=next(domo['photos'][k] for k in lesson['photos'] if domo['photos'][k]['caption']=='용도별 행주·린넨 종합 사진')
+        self.assertEqual((towel['width'],towel['height']),(1212,910))
+        marine=content['branches']['marine'];lesson=next(s for u in marine['units'] for s in u['steps'] if s['id']=='marine-bakery-showcase')
+        self.assertTrue(marine['photos'][lesson['photos'][0]]['readable'])
+
+    def test_parser_preserves_raw_id_and_reads_word_transform_per_occurrence(self):
+        from docx.oxml import OxmlElement
+        doc=Document();doc.add_paragraph('5. 사진','Heading 1');blob,_=self.blob()
+        shape=doc.add_picture(io.BytesIO(blob));shape._inline.graphic.graphicData.pic.spPr.xfrm.set('rot','5400000')
+        crop=OxmlElement('a:srcRect');crop.set('l','25000');shape._inline.graphic.graphicData.pic.blipFill.append(crop)
+        with tempfile.TemporaryDirectory() as tmp,mock.patch.object(source_parse,'IMAGES_DIR',tmp):
+            path=Path(tmp)/'사진.docx';doc.save(path);photo=source_parse.parse(path)['sections'][0]['photos'][0]
+        import hashlib
+        self.assertEqual(photo['id'],hashlib.sha1(blob).hexdigest()[:12]);self.assertEqual(photo['image']['transform']['rotation'],90)
+        self.assertEqual(photo['image']['transform']['crop'],{'l':25000});self.assertIn('fullImage',photo)
+
+    def test_build_refreshes_stale_file_and_retains_history_asset(self):
+        import v1_build as vb
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);source=root/'source';dest=root/'out';source.mkdir();dest.mkdir()
+            name='a'*20+'-960.webp';history='b'*12+'.jpg';old='c'*12+'.jpg'
+            (source/name).write_bytes(b'new');(dest/name).write_bytes(b'old');(source/history).write_bytes(b'history');(dest/history).write_bytes(b'history');(dest/old).write_bytes(b'unused')
+            vb.write_photo_assets({name,history},source,dest)
+            self.assertEqual((dest/name).read_bytes(),b'new');self.assertEqual((dest/history).read_bytes(),b'history');self.assertFalse((dest/old).exists())
+
+
 class SectionNumberTests(unittest.TestCase):
     def test_wrapped_manufacturing_instructions_stay_inside_their_recipe(self):
         from docx.enum.style import WD_STYLE_TYPE
