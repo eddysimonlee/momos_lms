@@ -22,6 +22,133 @@
   const feedbackDrafts = new Map();
   let noticeBusy = false;
 
+  // >>> scoped-loading
+  // 읽기만 취소한다. 저장 요청·저장 큐는 AbortController로 끊지 않는다.
+  function createReadGate() {
+    let serial = 0, pending = null;
+    return {
+      begin(key) {
+        if (pending && pending.key === key) return null;
+        if (pending) pending.controller.abort();
+        pending = {key, serial: ++serial, controller: new AbortController()};
+        return pending;
+      },
+      current(job) { return Boolean(job && pending === job && job.serial === serial); },
+      finish(job) { if (pending === job) pending = null; },
+      cancel() { serial++; if (pending) pending.controller.abort(); pending = null; },
+      get pending() { return pending; }
+    };
+  }
+  function mergeScreen(base, fresh) {
+    if (base && fresh.user && base.user.id !== fresh.user.id) {
+      const error = new Error('로그인 계정이 바뀌었습니다. 다시 열어 주세요.'); error.status = 401; throw error;
+    }
+    if (!fresh.screen) return fresh;
+    const merged = {...base, ...fresh, stamps: {...base?.stamps, ...fresh.stamps}};
+    if (!merged.lmsAdmin) {
+      for (const key of ['feedback', 'contentRequests', 'sourceLog', 'lmsAdmins', 'ticketSeen', 'ticketSeenSince']) delete merged[key];
+      merged.pendingRequests = [];
+    }
+    return merged;
+  }
+  // <<< scoped-loading
+  // >>> view-reads
+  const readGate = createReadGate(), extraGate = createReadGate();
+  let homeCloud = null, routeLoading = null, extraCache = null, extraLoading = null, readError = null;
+  let materialsPromise = null, materialsError = null;
+  const timing = (phase, started) => {
+    const duration = performance.now() - started;
+    try { performance.clearMeasures('lms.' + phase); performance.measure('lms.' + phase, {start: started, end: performance.now()}); } catch {}
+    if (new URLSearchParams(location.search).has('timing')) console.debug('[LMS timing]', {phase, ms: Math.round(duration)});
+  };
+  const extraScope = () => view === 'admin' || view.startsWith('req:') || view.startsWith('log:') ? 'admin'
+    : view === 'opinions' || view.startsWith('fb:') ? 'opinions' : null;
+  const extraKey = scope => [scope, cloud.user.id, selectedBranch(), cloud.rootRevision].join('|');
+  function forgetPrivateViews(message) {
+    readGate.cancel(); extraGate.cancel(); homeCloud = extraCache = routeLoading = extraLoading = null;
+    feedbackDrafts.clear(); cloud = null;
+    $('v1Title').textContent = '접근 권한 확인';
+    for (const id of ['v1Who', 'v1MeName', 'v1MeMail']) $(id).textContent = '';
+    for (const id of ['v1Nav', 'v1Search', 'v1Notices', 'v1Sheet', 'v1Pop', 'v1MeMenu']) $(id).hidden = true;
+    for (const id of ['v1Back', 'v1Ham', 'v1Find', 'v1More', 'v1BranchSw', 'v1NoticeToggle']) $(id).hidden = true;
+    document.body.style.overflow = '';
+    $('app').innerHTML = `<section class="v1-card" role="alert"><p>${esc(message)}</p><button type="button" class="v1-btn" onclick="location.reload()">다시 확인</button></section>`;
+  }
+  function rememberHome(fresh) {
+    if (fresh.screen && fresh.screen !== 'home') return;
+    if (fresh.target === fresh.user.id && fresh.educationSummary) homeCloud = {...fresh};
+    else if (homeCloud && homeCloud.user.id === fresh.user.id && fresh.educationSummary) {
+      for (const key of ['educationSummary', 'roster', 'orgChart', 'notifications', 'profile', 'lmsAdmin', 'lmsLevel', 'pendingRequests', 'rootRevision'])
+        if (key in fresh) homeCloud[key] = fresh[key];
+      homeCloud.stamps = {...homeCloud.stamps, root: fresh.stamps?.root, all: fresh.stamps?.all};
+    }
+  }
+  function loadingCard(label, retry = false) {
+    return `<section class="v1-card" role="status" aria-live="polite" aria-busy="${!retry}"><p class="v1-muted">${esc(label)}</p>` +
+      (retry ? '<button type="button" class="v1-btn" data-read-retry>다시 시도</button>' : '') + '</section>';
+  }
+  async function openLearner(target, next = 'person') {
+    if (busy) return toast('저장이 끝난 뒤 이동해 주세요.');
+    const job = readGate.begin('learner:' + target + ':' + next); if (!job) return;
+    extraGate.cancel(); extraLoading = extraCache = null; readError = null;
+    const actor = cloud.user.id, branch = selectedBranch();
+    const row = (cloud.educationSummary || []).find(x => x.id === target);
+    routeLoading = {target, name: target === actor ? '내 교육' : row?.name || '교육생'};
+    view = next; render();
+    try {
+      await selfQueue;
+      if (!readGate.current(job)) return;
+      const fresh = await api('GET', null, target, false, {screen: 'learner', raw: true, signal: job.controller.signal});
+      if (!readGate.current(job) || !cloud || cloud.user.id !== actor || selectedBranch() !== branch) return;
+      cloud = mergeScreen(cloud, fresh); routeLoading = null; render(); window.scrollTo({top: 0, behavior: 'instant'});
+    } catch (error) {
+      if (readGate.current(job) && cloud && error.name !== 'AbortError') { readError = error.message; render(); }
+    } finally { readGate.finish(job); }
+  }
+  function showHome(next = 'home') {
+    if (busy) return toast('저장이 끝난 뒤 이동해 주세요.');
+    readGate.cancel(); extraGate.cancel(); routeLoading = extraLoading = extraCache = null; readError = null;
+    if (!homeCloud || homeCloud.user.id !== cloud.user.id || homeCloud.profile?.branch !== profile()?.branch)
+      return openLearner(cloud.user.id, next);
+    cloud = {...homeCloud}; view = next; render();
+    // 기존 목록을 먼저 보여 주고, 저장 큐가 끝난 뒤 서버에서 권한과 요약을 다시 확인한다.
+    if (next === 'home') refreshHome();
+  }
+  async function refreshHome() {
+    const job = readGate.begin('home'); if (!job) return;
+    const actor = cloud.user.id, branch = selectedBranch();
+    try {
+      await selfQueue;
+      if (!readGate.current(job)) return;
+      const fresh = await api('GET', null, null, false, {screen: 'home', raw: true, signal: job.controller.signal});
+      if (!readGate.current(job) || !cloud || cloud.user.id !== actor || selectedBranch() !== branch || view !== 'home') return;
+      cloud = mergeScreen(cloud, fresh); rememberHome(cloud); render();
+    } catch (error) { if (readGate.current(job) && cloud && error.name !== 'AbortError') toast(error.message); }
+    finally { readGate.finish(job); }
+  }
+  async function loadExtra(scope, key) {
+    const job = extraGate.begin(key); if (!job) return;
+    extraLoading = key;
+    try {
+      const fresh = await api('GET', null, cloud.target, false, {screen: scope, raw: true, signal: job.controller.signal});
+      if (!extraGate.current(job) || !cloud || extraScope() !== scope || extraKey(scope) !== key) return;
+      cloud = mergeScreen(cloud, fresh); extraCache = {key: extraKey(scope)}; readError = null;
+    } catch (error) { if (extraGate.current(job) && cloud && error.name !== 'AbortError') readError = error.message; }
+    finally { if (extraGate.current(job)) { extraLoading = null; extraGate.finish(job); if (cloud) render(); } }
+  }
+  function loadMaterials() {
+    if (materialsPromise || !contentRoot?.catalog || materialsError) return;
+    const actor = cloud.user.id, started = performance.now();
+    materialsPromise = fetch('/v1_content.json', {credentials: 'same-origin', cache: 'no-cache'}).then(async response => {
+      if (!response.ok) { const error = new Error('교육 본문을 불러오지 못했습니다.'); error.status = response.status; throw error; }
+      const fresh = await response.json(); if (cloud?.user.id === actor) { contentRoot = fresh; timing('materials', started); }
+    }).catch(error => {
+      if (error.status === 401 || error.status === 403) forgetPrivateViews('교육을 볼 권한을 다시 확인해 주세요.');
+      else materialsError = error.message;
+    }).finally(() => { materialsPromise = null; if (cloud) render(); });
+  }
+  // <<< view-reads
+
   function toast(message) {
     const el = $('v1Toast'); el.textContent = message; el.classList.add('show');
     clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
@@ -35,24 +162,42 @@
     if (cloud && cloud.user && status.user.id !== cloud.user.id) { location.reload(); return false; }  // 다른 계정으로 바뀌었으면 화면을 새로
     ERPAuth.csrfToken = status.csrfToken; return true;
   }
-  async function api(method, value, target, retried) {
-    const url = '/api/onboarding' + (target ? '?target=' + encodeURIComponent(target) : '');
+  const screenReply = value => !value || value.reply ? value : {...value,
+    reply: value.action.startsWith('content.') || value.action === 'notification.ticket' ? 'admin'
+      : value.action.startsWith('feedback.') && value.action !== 'feedback.send' ? 'opinions'
+      : /^(profile\.|config\.|lms\.)/.test(value.action) ? 'home' : 'learner'};
+  async function api(method, value, target, retried, options = {}) {
+    const started = performance.now(), base = cloud;
+    const screen = options.screen || (target ? 'learner' : 'home');
+    const query = new URLSearchParams();
+    if (target) query.set('target', target);
+    if (method === 'GET') query.set('view', screen);
+    value = screenReply(value);
+    const url = '/api/onboarding' + (query.size ? '?' + query : '');
     const response = await fetch(url, {method, credentials: 'same-origin', cache: 'no-store',
       headers: {'Content-Type': 'application/json', 'X-CSRF-Token': ERPAuth.csrfToken || ''},
-      ...(value ? {body: JSON.stringify(value)} : {})});
+      ...(value ? {body: JSON.stringify(value)} : {}), ...(options.signal ? {signal: options.signal} : {})});
+    timing('headers.' + (method === 'GET' ? screen : 'save'), started);
+    const bodyStarted = performance.now();
     let data; try { data = await response.json(); } catch { throw new Error('서버 응답을 확인하지 못했습니다.'); }
+    timing('body.' + (method === 'GET' ? screen : 'save'), bodyStarted);
+    if (options.signal?.aborted) throw new DOMException('취소한 조회', 'AbortError');
     if (response.status === 403 && data.code === 'csrf' && !retried) {
       let ok = false; try { ok = await refreshCsrf(); } catch {}
-      if (ok) return api(method, value, target, true);
+      if (ok) return api(method, value, target, true, options);
     }
-    if (!response.ok) { const e = new Error(data.error || data.message || '저장하지 못했습니다.'); e.status = response.status; e.code = data.code; throw e; }
-    return data;
+    if (!response.ok) { const e = new Error(data.error || data.message || '저장하지 못했습니다.'); e.status = response.status; e.code = data.code;
+      if ([401, 403].includes(e.status)) forgetPrivateViews(e.message); throw e; }
+    timing(method === 'GET' ? 'read.' + screen : 'save', started);
+    try { return options.raw || !data.screen ? data : mergeScreen(base, data); }
+    catch (error) { forgetPrivateViews(error.message); throw error; }
   }
 
   // 11/25 저장 재시도: 서버가 잠깐 응답하지 못한 경우(응답 없음·JSON 아님·5xx)만 같은 요청(같은 requestId)을 2번 더 보낸다.
   // 같은 requestId 는 서버가 한 번만 저장하므로, 먼저 보낸 것이 실제로 저장됐어도 두 번 저장되지 않는다.
   const transient = e => !e.status || e.status >= 500;
   async function send(value, target) {
+    value = screenReply(value);  // 재시도 도중 화면이 달라져도 같은 requestId·본문을 유지한다.
     for (let i = 0; ; i++) {
       try { return await api('POST', value, target); }
       catch (e) { if (i >= 2 || !transient(e)) throw e; await new Promise(r => setTimeout(r, i ? 4000 : 1500)); }
@@ -71,10 +216,12 @@
   // 빠르게 여러 개를 눌러도 순서대로 하나씩 저장한다. 저장에 실패하면 서버 기록으로 화면을 되돌린다.
   let selfQueue = Promise.resolve(), selfPending = 0;
   function toggleMark(step, k, on) {
+    readGate.cancel();
     const r = record(step.id), n = checkItems(step).length;
     if (!r.teacherName) r.teacherName = Array(n).fill(null);
     if (!r.teacherWhen) r.teacherWhen = Array(n).fill(null);
     const before = {teacher: r.teacher[k], at: r.teacherAt[k], name: r.teacherName[k], when: r.teacherWhen[k], status: r.status}, who = cloud.target;
+    const revision = cloud.learner.revision, rootRevision = cloud.rootRevision, branch = selectedBranch();
     r.teacher[k] = on; r.teacherAt[k] = on ? cloud.today : null; r.teacherName[k] = on ? cloud.user.name : null; r.teacherWhen[k] = on ? new Date().toISOString() : null;
     r.status = r.teacher.some(Boolean) ? 'practice' : 'ready';
     const box = $('app').querySelector(`[data-mark="${k}"]`);
@@ -88,16 +235,17 @@
     selfPending++;
     selfQueue = selfQueue.then(async () => {
       try {
-        const fresh = await send({action: 'step.mark', target: cloud.target, revision: cloud.learner.revision, rootRevision: cloud.rootRevision,
-          requestId: uid(), data: {step: step.id, index: k, on, branch: selectedBranch()}, reply: 'light'});
+        const fresh = await send({action: 'step.mark', target: who, revision, rootRevision,
+          requestId: uid(), data: {step: step.id, index: k, on, branch}, reply: 'light'});
+        if (!cloud) return;
         // 11/26 가벼운 응답: 그 교육생 기록·변경 표시만 온다 → 지금 화면 데이터에 기록만 바꿔 끼운다('all' 표시는 그대로 두어 다음 확인 때 진행 현황을 다시 받는다)
         const merged = fresh.light ? Object.assign({}, cloud, {learner: fresh.learner, rootRevision: fresh.rootRevision, learnerKey: fresh.learnerKey, stamps: Object.assign({}, cloud.stamps, fresh.stamps)}) : fresh;
-        if (fresh.target === cloud.target) { const mine = record(step.id); cloud = merged; Object.assign(record(step.id), {teacher: mine.teacher.slice(), teacherAt: mine.teacherAt.slice(), teacherName: mine.teacherName.slice(), teacherWhen: mine.teacherWhen.slice(), status: mine.status}); }
+        if (cloud && fresh.target === cloud.target) { const mine = record(step.id); cloud = merged; Object.assign(record(step.id), {teacher: mine.teacher.slice(), teacherAt: mine.teacherAt.slice(), teacherName: mine.teacherName.slice(), teacherWhen: mine.teacherWhen.slice(), status: mine.status}); }
       } catch (e) {
         toast(e.message || '체크를 저장하지 못했어요. 다시 눌러 주세요.');
         // 화면에서 먼저 바꾼 값을 되돌린 뒤 서버 기록으로 다시 맞춘다(권한이 없어져 기록을 못 읽어도 화면이 저장된 것처럼 남지 않게)
-        if (cloud.target === who) { const x = record(step.id); x.teacher[k] = before.teacher; x.teacherAt[k] = before.at; x.teacherName[k] = before.name; x.teacherWhen[k] = before.when; x.status = before.status; }
-        try { cloud = await api('GET', null, cloud.target); } catch (e2) { if (e2.status === 403) { try { cloud = await api('GET'); view = 'home'; } catch {} } }
+        if (cloud && cloud.target === who) { const x = record(step.id); x.teacher[k] = before.teacher; x.teacherAt[k] = before.at; x.teacherName[k] = before.name; x.teacherWhen[k] = before.when; x.status = before.status; }
+        if (cloud && cloud.target === who) { try { cloud = await api('GET', null, who); } catch {} }
         if (selfPending === 1) render();
       } finally { selfPending--; }
     });
@@ -105,14 +253,17 @@
 
   async function act(action, data) {
     if (busy) return false;
-    busy = true; render();
+    readGate.cancel(); busy = true; render();
     try {
       cloud = await send({action, target: cloud.target, revision: cloud.learner.revision, rootRevision: cloud.rootRevision,
         requestId: uid(), data});
+      if (!cloud) return false;
+      rememberHome(cloud);
+      if (['admin', 'opinions'].includes(cloud.screen)) extraCache = {key: extraKey(cloud.screen)};
       return true;
     } catch (e) {
       toast(e.message);
-      if (e.status === 409) { try { cloud = await api('GET', null, cloud.target); } catch {} }
+      if (e.status === 409 && cloud) { try { cloud = await api('GET', null, cloud.target); } catch {} }
       return false;
     } finally { busy = false; render(); }
   }
@@ -147,7 +298,7 @@
   })();
   // <<< content-edit-check
   // 11/10 교육 문구 직접 수정 — 화면 쪽(관리자만). 보내면 '문구 수정' 티켓(REQ-n)이 되고, 서비스 문구는 검토 → 커밋 뒤에만 바뀐다.
-  const ceOpen = (stepId, part, index) => (cloud.contentRequests || []).find(r => r.status === '진행중' && r.edit && r.target && r.target.id === stepId && r.edit.part === part && (r.edit.index ?? null) === (index ?? null));
+  const ceOpen = (stepId, part, index) => (cloud.pendingRequests || cloud.contentRequests || []).find(r => r.status === '진행중' && r.edit && r.target && r.target.id === stepId && r.edit.part === part && (r.edit.index ?? null) === (index ?? null));
   const CE_X = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
   // 체크할 항목 = 교육 내용(keyPoints). 교육 내용이 없는 항목(첫날 OJT)은 체크 목록 자체. 서버(onboarding.STEPS)와 같은 규칙.
   const checkItems = s => s.keyPoints && s.keyPoints.length ? s.keyPoints : (s.checks || []).map(text => ({text, cites: []}));  // 교육안 준비 중(추가·교체 세션): 수행 확인 없음
@@ -338,7 +489,9 @@
       // Switch back to the signed-in author's context, even when viewing another learner.
       const fresh = notice.read ? await api('GET') : await api('POST', {action: 'notification.read', target: cloud.user.id,
         revision: cloud.learner.revision, rootRevision: cloud.rootRevision, requestId: uid(), data: {ids: [id]}});
-      cloud = fresh; closeNotices(false);
+      cloud = fresh;
+      const opened = (cloud.notifications || []).find(n => n.id === id); if (opened) opened.read = true;
+      closeNotices(false);
       openFb(notice.feedback); if (notice.comment) $('app').querySelector(`[data-comment-id="${CSS.escape(notice.comment)}"]`)?.scrollIntoView({block: 'center', behavior: 'instant'});
     } catch (e) { toast(e.message || '알림을 열지 못했어요. 다시 눌러 주세요.'); }
     finally { noticeBusy = false; drawNotices(); }
@@ -377,6 +530,15 @@
   // <<< merged-lesson-links
   function render() {
     if (!cloud || !content) return;
+    const renderStarted = performance.now();
+    const scope = extraScope(), scopeKey = scope && extraKey(scope);
+    if (extraLoading && extraLoading !== scopeKey) { extraGate.cancel(); extraLoading = null; }
+    const needExtra = scope && extraCache?.key !== scopeKey;
+    if (needExtra && !routeLoading && !readError) loadExtra(scope, scopeKey);
+    const needMaterials = contentRoot?.catalog && /^(step:|req:|log:)/.test(view);
+    if (needMaterials) loadMaterials();
+    const materialProblem = needMaterials && materialsError;
+    const waiting = routeLoading || needExtra || needMaterials;
     // 통합한 교육의 기존 의견·알림 링크는 해당 역할 문항으로 이어 준다.
     const oldId = view.startsWith('step:') ? view.slice(5) : null;
     const moved = oldId && stepRedirect(contentRoot, oldId);
@@ -398,13 +560,14 @@
     // 꺽쇠: 항목 → 홈, 역할 → 지점, (바꾸는 중인) 지점 → 홈. 처음 지점 화면에서는 숨긴다.
     // 꺽쇠: 항목 → 들어온 화면(진행 현황·교육생·교육 단계), 교육생 진행 → 교육생 목록, 역할 → 지점, (바꾸는 중인) 지점 → 홈.
     // 꺽쇠가 없는 화면(홈·교육 단계)에는 왼쪽 메뉴(☰)
-    const backTo = step ? returnView : view.startsWith('fb:') ? 'opinions' : view.startsWith('log:') || view.startsWith('req:') ? 'admin' : (view === 'person' || view === 'all') && cloud.target !== cloud.user.id ? 'home' : view === 'branch' && profile() ? 'home' : null;
+    const backTo = routeLoading ? 'home' : step ? returnView : view.startsWith('fb:') ? 'opinions' : view.startsWith('log:') || view.startsWith('req:') ? 'admin' : (view === 'person' || view === 'all') && cloud.target !== cloud.user.id ? 'home' : view === 'branch' && profile() ? 'home' : null;
     $('v1Back').hidden = !backTo;
     $('v1Back').dataset.to = backTo || '';
     $('v1Back').setAttribute('aria-label', backTo === 'branch' ? '지점 선택으로' : backTo === 'home' && (view === 'person' || view === 'all') ? '교육 현황으로' : '이전 화면으로');
     $('v1Ham').hidden = Boolean(backTo) || branch || !profile();
     $('v1Title').textContent = step ? step.title : view === 'home' ? '교육 현황' : view === 'person' || view === 'all' ? (cloud.target === cloud.user.id ? '내 교육' : cloud.name + '님') : view === 'stage' ? '교육 단계' : view === 'admin' ? 'LMS관리자' : view === 'opinions' ? '의견 리스트' : view.startsWith('log:') ? '반영 기록' : view.startsWith('req:') ? '수정 요청' : view.startsWith('fb:') ? '의견' : '모모스 온보딩';
-    const sw = profile() && profile().branch && !step && ['home', 'person', 'all', 'stage'].includes(view) && cloud.target === cloud.user.id;
+    if (routeLoading) $('v1Title').textContent = routeLoading.name;
+    const sw = !routeLoading && profile() && profile().branch && !step && ['home', 'person', 'all', 'stage'].includes(view) && cloud.target === cloud.user.id;
     $('v1BranchSw').hidden = !sw;
     if (sw) { const nm = (BRANCHES.find(b => b.id === profile().branch) || {}).name || ''; $('v1BranchSwName').textContent = nm; $('v1BranchSw').setAttribute('aria-label', `지점 바꾸기 — 현재 ${nm}`); }
     document.body.classList.remove('v1-booting');  // 11/26 머리줄 제목을 정한 뒤에 보인다(그 전엔 '모모스 온보딩'이 잠깐 보였다)
@@ -417,10 +580,10 @@
       $('v1MeName').textContent = cloud.user.name + ' 님'; $('v1MeMail').textContent = cloud.user.email || '';
     }
     $('v1Me').hidden = branch && !profile();
-    $('v1Find').hidden = branch || !profile();
+    $('v1Find').hidden = branch || !profile() || Boolean(routeLoading);
     $('v1NoticeToggle').hidden = branch || !profile();
     drawNotices();
-    $('v1More').hidden = !step || planned(step);  // ⋮ = 항목 화면의 PDF 만(지점·역할 변경은 왼쪽 메뉴)
+    $('v1More').hidden = !step || planned(step) || Boolean(waiting);
     closeMenu();
     // 같은 화면을 다시 그릴 때(체크·저장 등)는 보던 위치·펼친 원본·포커스를 그대로 둔다. 다른 항목으로 갈 때만 맨 위로.
     const app = $('app'), same = view === shownView, y = window.scrollY;
@@ -431,8 +594,9 @@
     // 기준점: 방금 누른 체크박스. 그 위쪽 내용 높이가 바뀌어도(상태 문구 등) 화면에서 같은 자리에 머물게 한다.
     const anchorSel = same && (focusSel || keepFocus), anchor = anchorSel && app.querySelector(anchorSel);
     const anchorTop = anchor ? anchor.getBoundingClientRect().top : null;
-    app.innerHTML = view === 'admin' ? adminView() : view === 'opinions' ? opinionsView() : view.startsWith('log:') ? logView(view.slice(4)) : view.startsWith('req:') ? reqView(view.slice(4)) : view.startsWith('fb:') ? fbView(view.slice(3)) : view === 'branch' ? branchView() : step ? stepView(step) : view === 'stage' ? stageView() : view === 'all' ? stageView(true) : view === 'person' ? progressView() : homeView();
-    bind(step);
+    app.innerHTML = waiting || readError || materialProblem ? loadingCard(readError || materialProblem || (routeLoading ? routeLoading.name + ' · 불러오는 중…' : '불러오는 중…'), Boolean(readError || materialProblem))
+      : view === 'admin' ? adminView() : view === 'opinions' ? opinionsView() : view.startsWith('log:') ? logView(view.slice(4)) : view.startsWith('req:') ? reqView(view.slice(4)) : view.startsWith('fb:') ? fbView(view.slice(3)) : view === 'branch' ? branchView() : step ? stepView(step) : view === 'stage' ? stageView() : view === 'all' ? stageView(true) : view === 'person' ? progressView() : homeView();
+    if (!waiting && !readError && !materialProblem) bind(step);
     const lbar = app.querySelector('.v1-learner-bar');  // 고정 위치 = 상단바 바로 아래(항목 화면은 상단바가 두 줄이라 높이를 잰다)
     if (lbar) lbar.style.top = document.querySelector('.v1-top').offsetHeight + 'px';
     const mbar = app.querySelector('.v1-ce-modebar');  // 11/10 문구 수정 모드 띠: 스크롤해도 상단바(+교육생 띠) 바로 아래에 고정
@@ -466,7 +630,14 @@
       item?.scrollIntoView({block: 'center', behavior: 'instant'});
     }
     shownView = view;
+    timing('render', renderStarted);
   }
+
+  $('app').addEventListener('click', e => {
+    if (!e.target.closest('[data-read-retry]')) return;
+    readError = materialsError = null;
+    if (routeLoading) openLearner(routeLoading.target, view); else render();
+  });
 
   // 첫 화면: 빌드된 교육과정이 있는 지점만 선택할 수 있다.
   const BRANCHES = [{id: 'oncheon', name: '온천 본점', ready: true}, {id: 'yeongdo', name: '영도점'}, {id: 'marine', name: '마린시티점'}, {id: 'domoheon', name: '도모헌점'}];
@@ -485,11 +656,11 @@
   // 지점 다음: 교육생 / 관리자. 고른 값은 계정에 저장되어 다음 로그인에도 유지된다.
   async function chooseRole(role) {
     const branch = pickBranch || (profile() && profile().branch) || BRANCHES[0].id;
-    if (cloud.target !== cloud.user.id) cloud = await api('GET');
+    if (cloud.target !== cloud.user.id) { showHome('branch'); if (!cloud || cloud.target !== cloud.user.id) return; }
     if (!(await act('profile.set', {branch, role}))) return;
     pickBranch = null;
     if (!cloud.enrolled) await act('config.selfEnrol', {});  // 관리자도 기존처럼 자기 교육 기록을 시작한다.
-    if (cloud.target !== cloud.user.id) cloud = await api('GET');
+    if (cloud.target !== cloud.user.id) { showHome(); return; }
     if (chart()) {
       const name = BRANCHES.find(x => x.id === branch).name.replace(/\s/g, '');
       const org = unitsOf().find(x => x.id === branch || x.name.replace(/\s/g, '') === name || (branch === 'marine' && x.name === '마린점'));
@@ -1195,7 +1366,14 @@
     if (t.hasAttribute('data-nav-close')) return closeNav();
     if (t.hasAttribute('data-nav-toggle')) { navStagesOpen = !navStagesOpen; return drawNav(); }
     const to = t.dataset.nav; closeNav();
-    if (cloud.target !== cloud.user.id && to !== 'branch') { try { cloud = await api('GET'); } catch {} }  // 메뉴는 항상 '나' 기준
+    if (to === 'home') return showHome();
+    if (['admin', 'opinions'].includes(to)) return showHome(to);
+    if (to === 'mine') { homeScroll = null; return openLearner(cloud.user.id); }
+    if (cloud.target !== cloud.user.id && ['all', 'stage'].includes(to)) {
+      if (to === 'stage') stageSel = Number(t.dataset.navStage);
+      homeScroll = null; return openLearner(cloud.user.id, to);
+    }
+    readGate.cancel(); routeLoading = null; readError = null;
     if (to === 'all') { homeScroll = null; view = 'all'; render(); window.scrollTo({top: 0, behavior: 'instant'}); return; }
     if (to === 'stage') { stageSel = Number(t.dataset.navStage); homeScroll = null; view = 'stage'; render(); window.scrollTo({top: 0, behavior: 'instant'}); return; }
     if (to === 'mine') { homeScroll = null; view = 'person'; render(); window.scrollTo({top: 0, behavior: 'instant'}); return; }
@@ -1341,7 +1519,7 @@
     app.querySelectorAll('[data-page]').forEach(b => b.onclick = () => { const [k, x] = b.dataset.page.split(':'); adminPage[k] = Number(x); render(); b.closest('.v1-card').scrollIntoView({block: 'start', behavior: 'instant'}); });
     app.querySelectorAll('[data-admin-tab]').forEach(b => b.onclick = () => { adminTab = b.dataset.adminTab; keepFocus = `[data-admin-tab="${adminTab}"]`; render(); });
     app.querySelectorAll('[data-home-tab]').forEach(b => b.onclick = () => { homeTab = b.dataset.homeTab; keepFocus = `[data-home-tab="${homeTab}"]`; render(); });
-    app.querySelectorAll('[data-person]').forEach(b => b.onclick = async () => { try { cloud = await api('GET', null, b.dataset.person); view = 'person'; render(); window.scrollTo({top: 0, behavior: 'instant'}); } catch (e) { toast(e.message); } });
+    app.querySelectorAll('[data-person]').forEach(b => b.onclick = () => openLearner(b.dataset.person));
     // 본문 끝의 '본문 접기': 접은 뒤 요약 줄이 화면 밖이면 그 줄까지만(가장 가까운 위치로) 바로 이동
     app.querySelectorAll('[data-close-src]').forEach(b => b.onclick = () => {
       const d = b.closest('details'); d.open = false;
@@ -1491,7 +1669,9 @@
   }
 
   $('v1Back').onclick = async () => { const to = $('v1Back').dataset.to; if (!to) return;
-    if (to === 'home' && view === 'person' && cloud.target !== cloud.user.id) { try { cloud = await api('GET'); } catch {} }  // 교육생 목록으로: 내 기록으로 돌아온다
+    if (to === 'home' && (routeLoading || view === 'person' || view === 'all')) return showHome();
+    if (busy) return toast('저장이 끝난 뒤 이동해 주세요.');
+    readGate.cancel(); readError = null;
     view = to; render(); };
   $('v1Ham').onclick = openNav;
   // 11/05 프로필(오른쪽 위 동그라미)을 누르면 이름·이메일과 로그아웃
@@ -1501,6 +1681,7 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('v1MeMenu').hidden) { closeMe(); $('v1Who').focus(); } });
   $('v1Logout').onclick = async () => {
     closeMe();
+    forgetPrivateViews('로그아웃 중…');
     try { await fetch('/api/auth/logout', {method: 'POST', credentials: 'same-origin', headers: {'Content-Type': 'application/json', 'X-CSRF-Token': (window.ERPAuth && ERPAuth.csrfToken) || ''}, body: '{}'}); } catch {}
     try { sessionStorage.removeItem('v1.worksVisit'); sessionStorage.setItem('v1.loggedOut', '1'); } catch {}  // 다시 열 때 WORKS 로 자동 재로그인하지 않게
     location.replace('/v1');
@@ -1508,7 +1689,7 @@
   $('v1MoreBtn').onclick = e => { e.stopPropagation(); closeMe(); const open = $('v1Menu').hidden; if (open) onMenuOpen(); $('v1Menu').hidden = !open; $('v1MoreBtn').setAttribute('aria-expanded', String(open)); };
   $('v1ExportPdf').onclick = exportPdf;
   // 11/16 중복 수정 막기: 이 교육에 진행중 수정 요청(이 교육의 요청, 또는 이 교육이 영향받는 원본 변경 티켓)이 있으면 수정 요청 화면에 들어가지 않는다
-  const stepOpenReqs = s => (cloud.contentRequests || []).filter(r => r.status === '진행중' && ((r.target || {}).kind === 'item' && r.target.id === s.id
+  const stepOpenReqs = s => (cloud.pendingRequests || cloud.contentRequests || []).filter(r => r.status === '진행중' && ((r.target || {}).kind === 'item' && r.target.id === s.id || (r.relatedSteps || []).includes(s.id)
     || (r.drive && (r.drive.cited || []).some(c => (c.lessons || []).some(l => l.id === s.id)))));
   $('v1ReqOpen').onclick = () => {
     closeMenu(); const s = view.startsWith('step:') && steps().find(x => x.id === view.slice(5)); if (!s || rqe) return;
@@ -1523,7 +1704,7 @@
   // 둘 다 아니면 기본 로그인 화면이 뜬다.
   async function devAutoLogin() {
     try {
-      const status = await fetch('/api/auth/status', {credentials: 'same-origin', cache: 'no-store'}).then(r => r.json());
+      const status = ERPAuth.sessionStatus ? await ERPAuth.sessionStatus() : await fetch('/api/auth/status', {credentials: 'same-origin', cache: 'no-store'}).then(r => r.json());
       if (status.works) {
         // LMS 로그인은 WORKS 와 따로 남아 있으므로, 새로 들어올 때(새 탭·MOMOS uni 를 다시 열 때)마다 WORKS 에 다시 확인한다.
         // WORKS 에 로그인돼 있으면 화면 전환 없이 곧바로 돌아오고, WORKS 에서 로그아웃했다면 WORKS 로그인 화면이 뜬다.
@@ -1543,15 +1724,16 @@
           location.replace('/auth/works/login');
           return new Promise(() => {});  // 이동하는 동안 화면을 그리지 않는다
         }
-        return;
+        return status;
       }
-      if (status.user) return;
+      if (status.user) return status;
       const response = await fetch('/api/dev/accounts', {credentials: 'same-origin', cache: 'no-store'});
       if (!response.ok) return;
       const {accounts} = await response.json();
       const pick = accounts.find(a => a.email === 'learner@local.test') || accounts[0];
       if (!pick) return;
-      await fetch('/api/dev/accounts?id=' + encodeURIComponent(pick.id), {method: 'POST', credentials: 'same-origin', headers: {'Content-Type': 'application/json'}, body: '{}'});
+      const signed = await fetch('/api/dev/accounts?id=' + encodeURIComponent(pick.id), {method: 'POST', credentials: 'same-origin', headers: {'Content-Type': 'application/json'}, body: '{}'});
+      if (signed.ok) return signed.json();
     } catch {}
   }
 
@@ -1559,36 +1741,49 @@
   // 11/25: 5초마다 전체를 받던 것이 DB 연결을 다 써 버려 저장·첫 화면이 실패했다(18:49 장애) → 20초 + 가벼운 확인.
   // 화면이 보일 때만, 저장 중이 아닐 때만, 글을 입력하는 중(메모·재교육 사유)이 아닐 때만.
   let lastFull = Date.now();
-  setInterval(async () => {
-    if (!cloud || !content || busy || selfPending || document.visibilityState !== 'visible' || view === 'branch') return;
+  async function refreshVisible() {
+    if (!cloud || !content || busy || selfPending || readGate.pending || routeLoading || extraLoading || document.visibilityState !== 'visible' || view === 'branch') return;
     const a = document.activeElement;
     if (a && (a.tagName === 'TEXTAREA' || a.tagName === 'SELECT' || a.tagName === 'INPUT' && ['text', 'search', 'email'].includes(a.type))) return;
     if (pop) return;  // 완료 팝업을 보는 중
+    const actor = cloud.user.id, target = cloud.target, branch = selectedBranch(), oldView = view;
+    const job = readGate.begin('poll:' + target); if (!job) return;
     try {
       // 11/25 변경 표시 3개(root=교육 배정·알림 등 전체 설정, learner=지금 보는 교육생, all=누구든 마지막 저장).
       // root·learner 가 바뀌면 바로, 다른 사람 기록만 바뀌었으면(첫 화면 진행 현황) 1분에 한 번만 전체를 다시 받는다.
-      const peek = await fetch('/api/onboarding?peek=1' + (cloud.learnerKey != null ? '&k=' + encodeURIComponent(cloud.learnerKey) : ''), {credentials: 'same-origin', cache: 'no-store'}).then(r => r.ok ? r.json() : null).catch(() => null);
+      const peekResponse = await fetch('/api/onboarding?peek=1' + (cloud.learnerKey != null ? '&k=' + encodeURIComponent(cloud.learnerKey) : ''), {credentials: 'same-origin', cache: 'no-store', signal: job.controller.signal});
+      if ([401, 403].includes(peekResponse.status)) { forgetPrivateViews('교육을 볼 권한을 다시 확인해 주세요.'); return; }
+      const peek = peekResponse.ok ? await peekResponse.json() : null;
+      if (!readGate.current(job) || !cloud || view !== oldView) return;
       const was = cloud.stamps, now = peek && peek.stamps;
       if (now && was) {
         const mine = now.root !== was.root || now.learner !== was.learner;
-        const others = now.all !== was.all && Date.now() - lastFull >= 60000;
+        const others = now.all !== was.all && (cloud.orgPending || Date.now() - lastFull >= 60000);
         if (!mine && !others) return;
       }
       lastFull = Date.now();
-      const fresh = await api('GET', null, cloud.target);
-      if (busy || fresh.target !== cloud.target) return;
-      if (fresh.learner.revision !== cloud.learner.revision || fresh.rootRevision !== cloud.rootRevision || JSON.stringify(fresh.notifications) !== JSON.stringify(cloud.notifications) || JSON.stringify(fresh.educationSummary) !== JSON.stringify(cloud.educationSummary)) { cloud = fresh; render(); }
-      else cloud.stamps = fresh.stamps;
-    } catch {}
-  }, 20000);
+      const screen = view === 'home' || now?.root !== was?.root ? 'home' : 'learner';
+      const fresh = await api('GET', null, target, false, {screen, raw: true, signal: job.controller.signal});
+      if (!readGate.current(job) || !cloud || busy || selfPending || cloud.user.id !== actor || cloud.target !== target || selectedBranch() !== branch || view !== oldView) return;
+      cloud = mergeScreen(cloud, fresh); rememberHome(cloud); render();
+    } catch {} finally { readGate.finish(job); }
+  }
+  setInterval(refreshVisible, 20000);
 
   // --- start: sign in (automatically on a local trial), load the slice and the record, pick a sensible first target
-  devAutoLogin().then(() => ERPAuth.ensureSession()).then(async () => {
+  const bootStarted = performance.now();
+  devAutoLogin().then(status => ERPAuth.ensureSession(status)).then(async () => {
+    timing('session', bootStarted);
     // 11/26 교육 내용(같으면 304)과 내 기록을 동시에 받는다(예전: 하나 받고 나서 다음 — 왕복 한 번 더)
-    const [response, first] = await Promise.all([fetch('/v1_content.json', {credentials: 'same-origin', cache: 'no-cache'}), api('GET')]);
-    if (!response.ok) throw new Error('교육 내용을 불러오지 못했습니다.');
-    contentRoot = content = await response.json();
+    const catalogStarted = performance.now();
+    const catalog = fetch('/v1_content.json?view=catalog', {credentials: 'same-origin', cache: 'no-cache'}).then(async response => {
+      if (!response.ok) throw new Error('교육 내용을 불러오지 못했습니다.');
+      const data = await response.json(); timing('catalog', catalogStarted); return data;
+    });
+    const [firstContent, first] = await Promise.all([catalog, api('GET')]);
+    contentRoot = content = firstContent;
     cloud = first;
+    rememberHome(cloud);
     // WORKS 부서·직책을 아직 못 읽은 사람(이 버전 이전에 로그인한 채로 들어온 경우): WORKS 로그인을 한 번 자동으로 거친다(같은 탭에서 한 번만)
     if (cloud.profileMissing) {
       let tried = true; try { tried = sessionStorage.getItem('v1.relogin') === '1'; if (!tried) sessionStorage.setItem('v1.relogin', '1'); } catch {}
@@ -1599,6 +1794,7 @@
     view = saved ? 'home' : 'branch';
     render();
     openBranchPick(Boolean(saved));
+    timing('boot', bootStarted);
   }).catch(e => { bootFailed(e.message); });
   // 11/25 첫 화면이 실패하거나(서버가 잠깐 응답하지 못함) 20초 넘게 아무것도 그려지지 않으면, 흰 화면 대신 안내와 '다시 시도'를 보인다.
   // 로그인 전(로그인 화면이 아직 없을 때)이면 오류를 로그인 칸에 보여야 한다 — 교육 화면 칸은 로그인 전에는 숨겨져 있다.

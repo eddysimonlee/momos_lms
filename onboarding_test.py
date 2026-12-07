@@ -196,6 +196,115 @@ class EducationTests(unittest.TestCase):
 
     def tearDown(self):self.tmp.cleanup()
 
+    def test_scoped_home_defers_admin_payload_and_keeps_original_records_read_only(self):
+        with self.store.connect() as db:
+            root = self.service.root(db)
+            root['lmsAdmins'] = [dict(email=self.admin['email'], level='admin')]
+            root['contentRequests'] = [dict(id='pending', no='REQ-TEST', status='진행중', target=dict(kind='item', id='safety'),
+                                            edit=dict(part='kp', index=0, checks=['private detail']), asis='private source', history=[dict(status='진행중', note='private history')])]
+            root['contentRequests'].append(dict(id='drive', no='REQ-DRIVE', status='진행중', target=dict(kind='doc', id='source'),
+                                                drive=dict(cited=[dict(asis='private source', lessons=[dict(id='safety'), dict(id='safety')])]), history=[]))
+            projects.Rooms.write(db, ob.ROOT, root)
+            before = list(db.execute('SELECT id,body FROM metadata ORDER BY id'))
+        moves = copy.deepcopy(ob.KP_MOVES)
+        full = self.service.get(self.admin)
+        with mock.patch.object(self.service, 'lms_admin_view', side_effect=AssertionError('관리 자료 지연 조회')):
+            home = self.service.get(self.admin, screen='home')
+        self.assertEqual(home['learner'], full['learner'])
+        self.assertEqual(home['educationSummary'], full['educationSummary'])
+        for field in ('sourceLog', 'feedback', 'contentRequests', 'configuration', 'myFeedback'):
+            self.assertNotIn(field, home)
+        self.assertEqual(home['pendingRequests'], [dict(id='pending', no='REQ-TEST', status='진행중', target=dict(kind='item', id='safety'), edit=dict(part='kp', index=0)),
+                                                   dict(id='drive', no='REQ-DRIVE', status='진행중', target=dict(kind='doc', id='source'), relatedSteps=['safety'])])
+        with self.store.connect() as db:
+            self.assertEqual([tuple(r) for r in before], [tuple(r) for r in db.execute('SELECT id,body FROM metadata ORDER BY id')])
+        self.assertEqual(moves, ob.KP_MOVES)
+
+    def test_scoped_learner_reads_only_selected_record_and_preserves_every_record_field(self):
+        full = self.service.get(self.trainer, self.learner['id'])
+        with self.store.connect() as db:
+            key = self.service.root(db)['learners'][self.learner['id']]['key']
+        with mock.patch.object(ob, 'fitted_many', wraps=ob.fitted_many) as batches, \
+             mock.patch.object(self.service, 'notices', side_effect=AssertionError('전체 알림 재계산 금지')), \
+             mock.patch.object(self.service, 'lms_admin_view', side_effect=AssertionError('관리 자료 재계산 금지')):
+            detail = self.service.get(self.trainer, self.learner['id'], screen='learner')
+        self.assertEqual(batches.call_count, 1)
+        self.assertEqual(batches.call_args.args[1], [key])
+        for field in ('learner', 'permissions', 'assignments', 'myDates', 'targetBranch'):
+            self.assertEqual(detail[field], full[field])
+        for field in ('educationSummary', 'roster', 'sourceLog', 'feedback', 'orgChart', 'notifications'):
+            self.assertNotIn(field, detail)
+
+    def test_deferred_admin_reuses_records_and_preserves_retired_checkers_history(self):
+        ident = next(iter(ob.STEPS))
+        with self.store.connect() as db:
+            root = self.service.root(db); root['lmsAdmins'] = [dict(email=self.admin['email'], level='admin')]
+            root['feedback'] = [dict(id='f1', user=self.learner['id'], mentee=self.learner['id'], name='작성자', step=ident, text='질문', at='2026-12-01', comments=[])]
+            key = root['learners'][self.learner['id']]['key']
+            learner = projects.Rooms.read(db, key)
+            learner['records'][ident]['history'] = [dict(teacherBy=['retired-checker'], teacherName=['퇴사한 확인자'])]
+            projects.Rooms.write(db, key, learner); projects.Rooms.write(db, ob.ROOT, root)
+        with mock.patch.object(projects.Rooms, 'read', wraps=projects.Rooms.read) as reads:
+            admin = self.service.get(self.admin, screen='admin')
+        self.assertEqual(admin['feedback'][0]['mentors'], ['퇴사한 확인자'])
+        self.assertNotIn(key, [call.args[1] for call in reads.call_args_list])
+        self.assertIn('sourceLog', admin)
+        self.assertNotIn('educationSummary', admin)
+        opinions = self.service.get(self.admin, screen='opinions')
+        self.assertNotIn('sourceLog', opinions)
+        self.assertEqual(opinions['feedback'], admin['feedback'])
+
+    def test_scoped_reads_recheck_identity_and_admin_access_even_with_warm_cache(self):
+        self.service.get(self.trainer, self.learner['id'], screen='learner')
+        with self.assertRaises(PermissionError):
+            self.service.get(self.tech, self.learner['id'], screen='learner')
+        with self.assertRaises(PermissionError):
+            self.service.get(self.trainer, screen='admin')
+        with self.store.connect() as db:
+            db.execute("UPDATE access_users SET status='revoked' WHERE id=?", (self.trainer['id'],))
+        for screen in ('home', 'learner', 'opinions'):
+            with self.subTest(screen=screen), self.assertRaises(PermissionError):
+                self.service.get(self.trainer, self.learner['id'], screen=screen)
+
+    def test_scoped_reads_show_another_checkers_latest_save_without_touching_schedule_or_evaluation(self):
+        ident = next(iter(ob.STEPS))
+        before = self.service.get(self.trainer, self.learner['id'], screen='learner')
+        value = dict(action='step.mark', target=self.learner['id'], revision=before['learner']['revision'], rootRevision=before['rootRevision'],
+                     requestId=str(uuid.uuid4()), data=dict(step=ident, index=0, on=True), reply='learner')
+        saved = self.service.update(self.other, value)
+        latest = self.service.get(self.trainer, self.learner['id'], screen='learner')
+        record = latest['learner']['records'][ident]
+        self.assertTrue(record['teacher'][0]); self.assertEqual(record['teacherBy'][0], self.other['id'])
+        self.assertEqual(saved['learner'], latest['learner'])
+        self.assertEqual(self.service.update(self.other, value)['learner'], latest['learner'])
+        for field in ('planDates', 'tests', 'exam', 'examArchive'):
+            self.assertEqual(before['learner'][field], latest['learner'][field])
+        self.assertNotEqual(before['stamps']['learner'], latest['stamps']['learner'])
+        home = self.service.get(self.trainer, screen='home')
+        summary = next(r for r in home['educationSummary'] if r['id'] == self.learner['id'])
+        self.assertEqual(summary['states'][ident], 'practice')
+
+    def test_first_directory_refresh_can_run_after_the_home_response_without_changing_records(self):
+        import works_auth
+        jobs = []
+        snap = dict(kind='works-org', at=1, units=[], members=[], positions=[])
+        def background_thread(*, target, daemon):
+            return mock.Mock(start=lambda: jobs.append(target))
+        with self.store.connect() as db:
+            before = copy.deepcopy(self.service.root(db))
+        with mock.patch.object(works_auth, 'enabled', return_value=True), \
+             mock.patch.dict(works_auth._TOKENS, {self.admin['id']: {}}), \
+             mock.patch.object(works_auth, '_token_for', return_value='fixture'), \
+             mock.patch.object(works_auth, 'config', return_value=dict(allowed=['example.test'])), \
+             mock.patch.object(works_auth, 'fetch_org', return_value=snap) as fetch, \
+             mock.patch('threading.Thread', side_effect=background_thread):
+            works_auth.refresh_org(self.store, self.admin['id'], background=True)
+            fetch.assert_not_called(); self.assertEqual(len(jobs), 1)
+            jobs[0](); fetch.assert_called_once()
+        with self.store.connect() as db:
+            self.assertEqual(projects.Rooms.read(db, works_auth.ORG_KEY), snap)
+            self.assertEqual(self.service.root(db), before)
+
     def add(self,name,company='momos'):
         u=self.auth.create(dict(name=name,email=uuid.uuid4().hex+'@example.test',password='TestOnlyPassword1!',company=company))
         with self.store.connect() as db:db.execute("UPDATE access_users SET status='active' WHERE id=?",(u['id'],))

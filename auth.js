@@ -12,14 +12,16 @@
   let waiting, resolveReady, setupRequired = false, currentMode = 'login';
   const gate = document.getElementById('authGate');
   const accountDialog = document.getElementById('accountDialog');
-  const Auth = {user:null,csrfToken:null,ensureSession,logout,manageUsers,openAccount,manageInvitations,manageResetRequests,editMember,issueResetLink};
+  const Auth = {user:null,csrfToken:null,ensureSession,sessionStatus: () => request('/api/auth/status'),logout,manageUsers,openAccount,manageInvitations,manageResetRequests,editMember,issueResetLink};
   window.ERPAuth = Auth;
 
   async function request(path, body, method) {
+    const started = performance.now();
     const response = await fetch(path, {method:method || (body === undefined?'GET':'POST'),credentials:'same-origin',cache:'no-store',headers:{...(body!==undefined?{'Content-Type':'application/json'}:{}),...(Auth.csrfToken?{'X-CSRF-Token':Auth.csrfToken}:{})},...(body!==undefined?{body:JSON.stringify(body)}:{})});
     let data;
     try { data = await response.json(); } catch { throw new Error('로그인 서버의 응답을 확인할 수 없습니다. 서버를 다시 실행해 주세요.'); }
     if (!response.ok) { const error = new Error(data.error || data.message || '요청을 처리하지 못했습니다.'); error.status=response.status; throw error; }
+    try { performance.clearMeasures('lms.auth'); performance.measure('lms.auth', {start: started, end: performance.now()}); } catch {}
     return data;
   }
   function layout(content) {
@@ -93,10 +95,10 @@
     }
     if('serviceWorker' in navigator && location.protocol!=='file:') navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(()=>{});
   }
-  async function checkStatus() {
+  async function checkStatus(initialStatus) {
     try {
       if(!/^https?:$/.test(location.protocol)) {layout('<h2>로컬 서버로 열어 주세요</h2><p class="auth-intro">프로젝트 폴더의 <b>ERP_웹앱_실행.cmd</b>를 실행하면 로그인과 저장 기능을 사용할 수 있습니다.</p><p>파일을 직접 여는 방식에서는 업무 기록에 접근하지 않습니다.</p>');return;}
-      const result=await request('/api/auth/status');setCompanies(result.companies);Auth.runtime=result.runtime||'local';setupRequired=!!result.setupRequired;
+      const result=initialStatus && typeof initialStatus.setupRequired==='boolean' ? initialStatus : await request('/api/auth/status');setCompanies(result.companies);Auth.runtime=result.runtime||'local';setupRequired=!!result.setupRequired;
       if(location.hash.startsWith('#account-reset=')){await renderPasswordSetup(location.hash.slice('#account-reset='.length));return;}
       if(location.hash.startsWith('#invite=')){await renderInvitation(location.hash.slice(8));return;}
       if(setupRequired&&!result.setupAllowed){layout('<h2>첫 관리자 등록 준비</h2><p>PC 운영자가 초기 등록 키를 설정한 뒤 관리자 계정을 만들 수 있습니다. 기존 계정이 있던 PC라면 원래 저장 폴더로 서버를 실행해 주세요.</p>');return;}
@@ -106,9 +108,9 @@
       gate.querySelector('[data-auth-retry]').onclick=checkStatus;
     }
   }
-  function ensureSession() {
+  function ensureSession(initialStatus) {
     if(Auth.user)return Promise.resolve(Auth.user);
-    if(!waiting){waiting=new Promise(resolve=>resolveReady=resolve);checkStatus();}
+    if(!waiting){waiting=new Promise(resolve=>resolveReady=resolve);checkStatus(initialStatus);}
     return waiting;
   }
   function dialog(title,body,footer='') {

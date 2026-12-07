@@ -15,6 +15,7 @@ import copy
 import os
 import hashlib
 import threading
+import time
 import json
 import secrets
 import uuid
@@ -16769,22 +16770,27 @@ class Service:
             self.identity(db, user)
             return dict(stamps=self.stamps_of(db, key))
 
-    def get(self, user, target=None):
+    def get(self, user, target=None, *, screen='full', timings=None):
+        if screen not in ('full', 'home', 'learner', 'admin', 'opinions'):
+            raise ValueError('교육 조회 화면을 확인하세요.')
         # 11/25 root 를 한 번만 읽는다(예전: 초기화 확인용으로 한 번 더). 초기화가 필요한 예전 저장소일 때만 초기화 뒤 다시 읽는다
         for _ in range(2):
             with self.store.connect() as db:
                 root = self.root(db)
                 if root.get('menteeReset') == MENTEE_RESET:
-                    return self.context(db,root,self.identity(db,user),target or user['id'])
+                    return self.context(db,root,self.identity(db,user),target or user['id'], screen=screen, timings=timings)
             self.reset_mentees_once()
         with self.store.connect() as db:
-            return self.context(db,self.root(db),self.identity(db,user),target or user['id'])
+            return self.context(db,self.root(db),self.identity(db,user),target or user['id'], screen=screen, timings=timings)
 
-    def context(self, db, root, user, target):
+    def context(self, db, root, user, target, *, screen='full', timings=None):
         if not self.admitted(root,user):
             raise PermissionError('현장 온보딩 접근이 허용되지 않았습니다. 관리자에게 온보딩 접근 권한을 요청하세요.')
         if not self.may_view(root,user,target):
             raise PermissionError('모모스 구성원만 다른 사람의 교육을 볼 수 있어요.')
+        context_started = time.perf_counter()
+        if screen in ('learner', 'admin', 'opinions'):
+            return self.screen_context(db, root, user, target, screen, timings)
         users = {r['id']:dict(r) for r in db.execute("SELECT id,name,company,role FROM access_users WHERE status='active'").fetchall()}
         entry = root['learners'].get(target)
         target_branch = learner_branch(root, target)
@@ -16839,23 +16845,70 @@ class Service:
             members+=[dict(id=x['id'],name=x['name'],position=x.get('position'),org=by_name.get(x.get('org'))) for x in summaries if x['id'] not in seen]  # 주소록에 없는 LMS 계정
             mine=next((m['org'] for m in org['members'] if m['email']==str(user.get('email') or '').lower()),None) or by_name.get((profiles.get(user['id']) or {}).get('org'))
             org_chart=dict(units=org['units'],members=members,mine=mine,positions=POSITION_ORDER+[p for p in org.get('positions') or [] if p not in POSITION_ORDER])
-        reviews=self.system_reviews(root) if review_access else []
+        reviews=self.system_reviews(root) if review_access and screen == 'full' else []
         # Static teaching caveats only; processing comments, attachments and history stay restricted.
-        lesson_notes=[{k:copy.deepcopy(r[k]) for k in ('id','title','category','step','relatedSteps','needed','evidence','sourceFile','sourceVersion','checkedAt') if k in r} for r in SYSTEM_REVIEWS if root.get('systemReviews',{}).get(r['id'],{}).get('status')!='applied']
-        return dict(workspaceRoles=workspace_roles,educationSummary=summaries,systemReviews=reviews,reviewAccess=review_access,lessonReviewNotes=lesson_notes,
+        lesson_notes=[{k:copy.deepcopy(r[k]) for k in ('id','title','category','step','relatedSteps','needed','evidence','sourceFile','sourceVersion','checkedAt') if k in r} for r in SYSTEM_REVIEWS if root.get('systemReviews',{}).get(r['id'],{}).get('status')!='applied'] if screen == 'full' else []
+        if timings is not None: timings['summary'] = (time.perf_counter() - context_started) * 1000
+        result = dict(workspaceRoles=workspace_roles,educationSummary=summaries,systemReviews=reviews,reviewAccess=review_access,lessonReviewNotes=lesson_notes,
                     user=user,target=target,name=users.get(target,{}).get('name','교육생'),
                     profile=copy.deepcopy(root.get('profiles',{}).get(user['id'])), targetBranch=target_branch,
-                    myDates=dates(user['id']), orgChart=org_chart, profileMissing=bool(works_auth.enabled() and not (profiles.get(user['id']) or {}).get('saved')), lmsAdmin=self.lms_staff(root,user), **(dict(ticketSeen=(root.get('ticketSeen') or {}).get(user['id']) or {}, ticketSeenSince=TICKET_SEEN_SINCE) if self.lms_staff(root,user) else {}), lmsLevel=self.lms_level(root,user), **(self.lms_admin_view(db,root) if self.lms_staff(root,user) else {}),
+                    myDates=dates(user['id']), orgChart=org_chart, profileMissing=bool(works_auth.enabled() and not (profiles.get(user['id']) or {}).get('saved')), lmsAdmin=self.lms_staff(root,user), **(dict(ticketSeen=(root.get('ticketSeen') or {}).get(user['id']) or {}, ticketSeenSince=TICKET_SEEN_SINCE) if self.lms_staff(root,user) else {}), lmsLevel=self.lms_level(root,user), **(self.lms_admin_view(db,root,docs=docs, timings=timings) if self.lms_staff(root,user) and screen == 'full' else {}),
                     enrolled=bool(entry),scheduled=bool(learner['startDate']),today=today(),rootRevision=root['revision'],stamps=self.stamps_of(db, entry['key'] if entry else None),learnerKey=entry['key'] if entry else None,learner=learner,
                     permissions=permissions,roster=roster,tickets=tickets,
                     assets={i:copy.deepcopy(a) for i,a in root.get('assets',{}).items() if a['owner']==user['id'] or any(i in t.get('attachments',[]) or any(i in m.get('attachments',[]) for m in t['messages']) for t in tickets) or any(i in r.get('attachments',[]) for r in reviews)},
                     notifications=self.notices(db,root,user,users,docs),
-                    myFeedback=self.my_feedback(root,user),
+                    myFeedback=self.my_feedback(root,user) if screen == 'full' else [],
                     assignments=self.assignments(learner, bool(entry), target_branch),
                     names={t['person']:t['author'] for t in tickets},
                     configuration=dict(learners=root['learners'],technical=root['technical'],content=root['content'],
                                        accessOverrides=copy.deepcopy(root.get('accessOverrides',{})),
-                                       users=[dict(u,admitted=self.admitted(root,u)) for u in users.values()]) if permissions['admin'] else None)
+                                       users=[dict(u,admitted=self.admitted(root,u)) for u in users.values()]) if permissions['admin'] and screen == 'full' else None)
+        if screen != 'full':
+            for field in ('systemReviews', 'lessonReviewNotes', 'reviewAccess', 'tickets', 'assets', 'names', 'configuration', 'myFeedback'):
+                result.pop(field, None)
+            result.update(screen=screen, pendingRequests=self.pending_requests(root, user), orgPending=org is None)
+        return result
+
+    def pending_requests(self, root, user):
+        """교육 화면의 중복 요청 방지에 필요한 식별자만. 관리자 본문·처리 이력은 보내지 않는다."""
+        if not self.lms_staff(root, user): return []
+        return [dict(id=r['id'], no=r.get('no'), status='진행중', target=copy.deepcopy(r.get('target')),
+                     **(dict(relatedSteps=sorted({l['id'] for c in (r.get('drive') or {}).get('cited') or [] for l in c.get('lessons') or [] if l.get('id')})) if r.get('drive') else {}),
+                     **({'edit': {k: r['edit'][k] for k in ('part', 'index') if k in r['edit']}} if r.get('edit') else {}))
+                for r in root.get('contentRequests') or [] if req_status(r.get('status')) == '진행중']
+
+    def screen_context(self, db, root, user, target, screen, timings=None):
+        """조회만 분리한다. 권한·fit/KP_MOVES·저장 데이터는 기존 경로를 그대로 쓴다."""
+        started = time.perf_counter()
+        base = dict(screen=screen, user=user, target=target, rootRevision=root['revision'],
+                    lmsAdmin=self.lms_staff(root, user), lmsLevel=self.lms_level(root, user),
+                    profile=copy.deepcopy(root.get('profiles', {}).get(user['id'])), targetBranch=learner_branch(root, target),
+                    pendingRequests=self.pending_requests(root, user))
+        if screen in ('admin', 'opinions'):
+            if screen == 'admin' and not self.lms_staff(root, user):
+                raise PermissionError('LMS관리자만 관리 자료를 볼 수 있습니다.')
+            if self.lms_staff(root, user):
+                base.update(self.lms_admin_view(db, root, include_log=screen == 'admin', timings=timings))
+                base.update(ticketSeen=(root.get('ticketSeen') or {}).get(user['id']) or {}, ticketSeenSince=TICKET_SEEN_SINCE)
+            base['myFeedback'] = self.my_feedback(root, user)
+            return base
+        entry = root['learners'].get(target)
+        docs = fitted_many(db, [entry['key']]) if entry else {}
+        learner = view_learner(docs[entry['key']] if entry else blank(today()), entry)
+        import works_auth
+        profiles = works_auth.read_profiles(db, [user['id']])
+        hired = (profiles.get(user['id']) or {}).get('hiredDate')
+        row = db.execute("SELECT name FROM access_users WHERE id=? AND status='active'", (target,)).fetchone()
+        stamps = projects.Rooms.stamps(db, [ROOT] + ([entry['key']] if entry else []))
+        base.update(name=row['name'] if row else '교육생', permissions=self.roles(root, user, target),
+                    myDates=dict(hiredDate=hired, targetDate=target_date(hired)),
+                    profileMissing=bool(works_auth.enabled() and not (profiles.get(user['id']) or {}).get('saved')),
+                    enrolled=bool(entry), scheduled=bool(learner['startDate']), today=today(),
+                    stamps=dict(root=stamps.get(ROOT), learner=stamps.get(entry['key']) if entry else None),
+                    learnerKey=entry['key'] if entry else None, learner=learner,
+                    assignments=self.assignments(learner, bool(entry), learner_branch(root, target)))
+        if timings is not None: timings['learner'] = (time.perf_counter() - started) * 1000
+        return base
 
     def system_reviews(self,root):
         saved=root.get('systemReviews',{})
@@ -16989,6 +17042,8 @@ class Service:
         self.reset_mentees_once()
         if set(v)-{'action','target','revision','rootRevision','requestId','data','reply'}:
             raise ValueError('허용되지 않은 교육 요청입니다.')
+        if v.get('reply') not in (None, 'light', 'full', 'home', 'learner', 'admin', 'opinions'):
+            raise ValueError('교육 응답 화면을 확인하세요.')
         action = projects.text(v.get('action'),60,True)
         target = projects.text(v.get('target'),64,True)
         rid = projects.text(v.get('requestId'),36,True)
@@ -17111,7 +17166,8 @@ class Service:
                         learner=view_learner(fit(doc), entry), stamps=dict(root=got.get(ROOT), learner=got.get(entry['key'])))
         # 11/25 응답(화면 전체)은 저장을 끝내고 잠금을 푼 뒤에 만든다(예전: 잠금을 잡은 채로 만들어 저장 하나가 1~2초씩 잠금을 붙잡았다)
         with self.store.connect() as db:
-            return self.context(db,self.root(db),self.identity(db,user),target)
+            return self.context(db,self.root(db),self.identity(db,user),target,
+                                screen=v.get('reply') if v.get('reply') in ('home', 'learner', 'admin', 'opinions') else 'full')
 
     def notices(self,db,root,user,users=None,docs=None):
         """Recipient-specific feed derived from saved education records; GET is read-only."""
@@ -17199,7 +17255,7 @@ class Service:
         if d['role']=='staff' and not self.lms_staff(root,user): raise PermissionError('관리자는 LMS관리자로 지정된 구성원만 선택할 수 있습니다.')
         root.setdefault('profiles',{})[user['id']]=dict(branch=d['branch'],role=d['role'],at=stamp())  # 누가 언제 바꿨는지는 공통 audit 에 남는다
 
-    def mentors_of(self, db, root, target):
+    def mentors_of(self, db, root, target, docs=None):
         """그 사람의 교육을 체크·완료한 사람(체크 해제·완료 취소 이력 포함), 처음 체크한 순. LMS관리자 의견 표의 '체크한 사람'."""
         entry = root['learners'].get(target)
         if not entry: return []
@@ -17208,20 +17264,28 @@ class Service:
             for who, name in zip(x.get('teacherBy') or [], x.get('teacherName') or []):
                 if who: out.setdefault(who, name or '')
             if x.get('completedBy'): out.setdefault(x['completedBy'], x.get('completedByName') or '')
-        for x in fit(projects.Rooms.read(db, entry['key']))['records'].values():
+        learner = docs[entry['key']] if docs is not None and entry['key'] in docs else fit(projects.Rooms.read(db, entry['key']))
+        for x in learner['records'].values():
             take(x)
             for h in x.get('history') or []:
                 if isinstance(h, dict): take(h)
         return [n for n in out.values() if n]
 
-    def lms_admin_view(self, db, root):
+    def lms_admin_view(self, db, root, docs=None, *, include_log=True, timings=None):
+        started = time.perf_counter()
+        feedback = list(reversed((root.get('feedback') or [])[-300:]))
+        # 의견에 등장하는 교육생도 한 번에 읽는다. 이미 읽은 문서는 재조회하지 않는다.
+        docs = dict(docs or {})
+        keys = [root['learners'][ident]['key'] for ident in
+                {f.get('mentee', f.get('user')) for f in feedback} if ident in root['learners']]
+        docs.update(fitted_many(db, [key for key in keys if key not in docs]))
         seed, levels = self.lms_admins(root)
         steps = {k: v.get('title', '') for k, v in STEPS.items()}
         mentors = {}
         def row(f):
             # 멘티 = 의견을 보낸 교육 화면의 주인(예전 의견은 보낸 사람 본인), 체크한 사람 = 그 교육을 체크·완료한 사람. 예전 '교육 과정'에서 보낸 의견은 비어 있다
             mentee = f.get('mentee', f.get('user'))
-            if mentee and mentee not in mentors: mentors[mentee] = self.mentors_of(db, root, mentee)
+            if mentee and mentee not in mentors: mentors[mentee] = self.mentors_of(db, root, mentee, docs)
             return dict({k: v for k, v in f.items() if k not in FEEDBACK_HIDDEN}, answer=fb_answer(f), answeredAt=(f.get('answered') or {}).get('at', ''), comments=self._comments(f), stepTitle=steps.get(f.get('step'), ''), mentee=mentee, menteeName=f.get('menteeName', f.get('name')) if mentee else '',
                         mentors=mentors.get(mentee, []) if mentee else [])
         # 11/03 admin 목록은 '이름(이메일)': 이름은 WORKS 주소록 → LMS 계정 순으로 찾는다
@@ -17235,10 +17299,12 @@ class Service:
         for m in org.get('members') or []:
             if m.get('email') and m.get('name'): names[str(m['email']).lower()] = m['name']
         admins = sorted((dict(email=e, name=names.get(e, ''), level=l, seed=e in seed) for e, l in levels.items()), key=lambda x: (not x['name'], x['name'], x['email']))
-        return dict(lmsAdmins=admins,
-                    feedback=[row(f) for f in reversed((root.get('feedback') or [])[-300:])],
-                    sourceLog=source_log(),
+        result = dict(lmsAdmins=admins,
+                    feedback=[row(f) for f in feedback],
+                    **(dict(sourceLog=source_log()) if include_log else {}),
                     contentRequests=[dict(r, status=req_status(r.get('status')), history=[dict(h, status=req_status(h.get('status'))) for h in r.get('history') or []]) for r in reversed((root.get('contentRequests') or [])[-300:])])
+        if timings is not None: timings['admin'] = (time.perf_counter() - started) * 1000
+        return result
 
     def set_lms_admin(self, root, user, d):
         """admin 만 다른 admin 을 지정(level 'admin')·해제(level None)한다. 기본 admin 과 본인은 바꿀 수 없다(아무도 남지 않는 일이 없게)."""

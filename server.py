@@ -65,6 +65,18 @@ _REQ = threading.local()
 LOG_SQL = os.environ.get('LMS_LOG_SQL') == '1'
 
 
+@contextmanager
+def request_phase(name):
+    """고정 단계명만 측정한다. 계정·교육생·토큰·질의 문자열은 기록하지 않는다."""
+    started = time.monotonic()
+    try:
+        yield
+    finally:
+        phases = getattr(_REQ, 'phases', None)
+        if phases is not None:
+            phases[name] = phases.get(name, 0) + (time.monotonic() - started) * 1000
+
+
 class _Counted:
     """DB 연결을 감싸 execute 횟수만 센다(나머지는 그대로 넘긴다)."""
     def __init__(self, db):
@@ -215,12 +227,14 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header('X-Content-Type-Options', 'nosniff')
         self.send_header('Referrer-Policy', 'same-origin')
         self.send_header('X-Frame-Options', 'DENY')
+        self.timing_headers()
         self.end_headers()
         if not unchanged:
-            self.wfile.write(body)
+            with request_phase('transfer'): self.wfile.write(body)
 
     def send(self, code, obj, cookie=None):
-        body = json.dumps(obj, ensure_ascii=False, allow_nan=False).encode()
+        with request_phase('serialize'):
+            body = json.dumps(obj, ensure_ascii=False, allow_nan=False).encode()
         self.send_response(code)
         self.send_header('Content-Type', 'application/json; charset=utf-8')
         self.send_header('Content-Length', str(len(body)))
@@ -231,8 +245,14 @@ class Handler(BaseHTTPRequestHandler):
         if cookie is not None:
             secure = '; Secure' if getattr(self.server, 'public_url', '') else ''
             self.send_header('Set-Cookie', access.COOKIE + '=' + cookie + '; Path=/; HttpOnly; SameSite=Strict; Max-Age=' + str(access.SESSION_SECONDS if cookie else 0) + secure)
+        self.timing_headers()
         self.end_headers()
-        self.wfile.write(body)
+        with request_phase('transfer'): self.wfile.write(body)
+
+    def timing_headers(self):
+        phases = dict(getattr(_REQ, 'phases', {}))
+        phases.update(db=getattr(_REQ, 'dbtime', 0) * 1000, wait=getattr(_REQ, 'wait', 0) * 1000)
+        self.send_header('Server-Timing', ', '.join(f'{name};dur={duration:.1f}' for name, duration in phases.items()))
 
     def sync_api(self, path, query, store):
         """11/16 LLM 이 원본 변경 결과(/api/sync/report)와 드라이브 원본 docx(/api/sync/file?doc=문서id 또는 ?path=경로)를 받는다.
@@ -347,7 +367,8 @@ class Handler(BaseHTTPRequestHandler):
             filename = path[1:]
             public_get = method == 'GET' and (path == '/api/health' or filename in STATIC)
             # Public assets have no account-specific content; private APIs still check every session.
-            session = None if public_get else auth.session(self.headers.get('Cookie'))
+            with request_phase('auth'):
+                session = None if public_get else auth.session(self.headers.get('Cookie'))
             user = session['user'] if session else None
             if user:
                 import works_auth
@@ -512,7 +533,11 @@ class Handler(BaseHTTPRequestHandler):
             if path == '/v1_content.json' and method == 'GET':
                 if not user:
                     raise access.LoginRequired()
-                return self.send_bytes(*v1_content_bytes())  # 11/26 한 번 만들어 둔 것을 보내고, 같으면 304
+                mode = query.get('view', ['full'])[0]
+                if mode not in ('full', 'catalog'): raise ValueError('교육 내용 조회 범위를 확인하세요.')
+                with request_phase('content'):
+                    content = v1_content_bytes(catalog=mode == 'catalog')
+                return self.send_bytes(*content)
             if path in ('/onboarding','/onboarding.js','/onboarding/wiki') and method == 'GET':
                 if not user:
                     if path == '/onboarding':
@@ -632,8 +657,14 @@ class Handler(BaseHTTPRequestHandler):
                         k = query.get('k', [''])[0]
                         return self.send(200, education.peek(user, int(k) if re.fullmatch(r'-?\d{1,12}', k) else None))
                     import works_auth
-                    works_auth.refresh_org(store, user['id'])  # 첫 화면 조직도(10분마다, 실패해도 화면은 열린다)
-                    return self.send(200,education.get(user,query.get('target',[None])[0]))
+                    screen = query.get('view', ['full'])[0]
+                    if screen in ('full', 'home'):
+                        with request_phase('org'):
+                            works_auth.refresh_org(store, user['id'], background=screen == 'home')
+                    with request_phase('onboarding'):
+                        result = education.get(user, query.get('target', [None])[0], screen=screen,
+                                               timings=getattr(_REQ, 'phases', None))
+                    return self.send(200, result)
                 if method == 'POST':
                     value = self.body()
                     return self.send(200,education.update(user,value))
@@ -715,6 +746,7 @@ class Handler(BaseHTTPRequestHandler):
     def timed(self, method):
         """11/25: /api/ 요청마다 한 줄 — `api GET /api/onboarding 200 812ms db=93 wait=3ms` (질의 문자열·값은 남기지 않는다)."""
         _REQ.queries, _REQ.wait, _REQ.dbtime, _REQ.shapes, self._status, started = 0, 0.0, 0.0, {}, 0, time.monotonic()
+        _REQ.phases = {}
         try:
             self.route(method)
         finally:
@@ -724,6 +756,8 @@ class Handler(BaseHTTPRequestHandler):
                 total, dbms = (time.monotonic() - started) * 1000, _REQ.dbtime * 1000
                 # 11/26: dbms = DB 조회 시간, cpu = 나머지(서버 계산·응답 만들기). wait = DB 연결을 기다린 시간
                 print(f'api {method} {path}{peek} {self._status} {round(total)}ms db={_REQ.queries} dbms={round(dbms)}ms cpu={round(max(0, total - dbms - _REQ.wait * 1000))}ms wait={round(_REQ.wait * 1000)}ms', flush=True)
+                # 기존 cpu 필드는 호환용 잔여 시간이다. 실제 CPU 시간이 아니므로 단계별 수치를 함께 본다.
+                print('timing ' + method + ' ' + path + ' ' + ' '.join(f'{name}={duration:.1f}ms' for name, duration in _REQ.phases.items()), flush=True)
                 if LOG_SQL and _REQ.shapes:
                     print('sql ' + ' | '.join(f'{n}× {k}' for k, n in sorted(_REQ.shapes.items(), key=lambda x: -x[1])), flush=True)
 
@@ -817,14 +851,22 @@ _CONTENT = {}  # 11/26 (v1_content.json·v1_lessons.json 수정 시각) → (본
 _CONTENT_LOCK = threading.Lock()
 
 
-def v1_content_bytes():
+def v1_content_bytes(*, catalog=False):
     files = [APP / 'v1_content.json', APP / 'v1_lessons.json']
     key = tuple((f.stat().st_mtime_ns, f.stat().st_size) if f.exists() else None for f in files)
     with _CONTENT_LOCK:
         if key not in _CONTENT:
-            body = json.dumps(v1_content(), ensure_ascii=False, allow_nan=False).encode()
-            _CONTENT.clear(); _CONTENT[key] = (body, '"' + hashlib.sha256(body).hexdigest() + '"')
-        return _CONTENT[key]
+            content = v1_content()
+            body = json.dumps(content, ensure_ascii=False, allow_nan=False).encode()
+            # 검색·목록에는 제목·요약·문항만. 근거 본문·사진 정보는 상세 화면에서 받는다.
+            from v1_build import branch_contents
+            for _, course in branch_contents(content):
+                for field in ('documents', 'sections', 'photos'): course[field] = {}
+            content['catalog'] = True
+            short = json.dumps(content, ensure_ascii=False, allow_nan=False).encode()
+            tagged = lambda raw: (raw, '"' + hashlib.sha256(raw).hexdigest() + '"')
+            _CONTENT.clear(); _CONTENT[key] = dict(full=tagged(body), catalog=tagged(short))
+        return _CONTENT[key]['catalog' if catalog else 'full']
 
 
 PDF_LINK_SECONDS = 300
