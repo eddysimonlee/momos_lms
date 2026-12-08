@@ -3,6 +3,7 @@ import copy
 import functools
 import json
 import unittest
+from unittest import mock
 from pathlib import Path
 from unittest.mock import patch
 
@@ -29,7 +30,24 @@ def before_material_restructure(test):
     return run
 
 
+def before_firstday_standardization(test):
+    """A past migration is checked at its own schema; latest chain has separate coverage."""
+    @functools.wraps(test)
+    def run(*args, **kwargs):
+        moves, steps = copy.deepcopy(ob.KP_MOVES), copy.deepcopy(ob.STEPS)
+        for ident, new in ob._FIRSTDAY_PREP_20261208_MOVES.items():
+            if moves[ident][0] == new[0]:
+                moves.pop(ident)
+            elif len(moves[ident]) > 3:
+                moves[ident][3]['next'] = [m for m in moves[ident][3].get('next', []) if m[0] != new[0]]
+            steps[ident]['checks'] = list(new[3]['previousChecks'])
+        with patch.object(ob, 'KP_MOVES', moves), patch.object(ob, 'STEPS', steps):
+            return test(*args, **kwargs)
+    return run
+
+
 class CommonSourceTransitionTests(unittest.TestCase):
+    @before_firstday_standardization
     def test_changed_criteria_and_deletion_archive_evidence_without_touching_other_records_or_plans(self):
         for status in ('ready', 'practice', 'review', 'done'):
             learner = ob.fit(ob.blank('2026-01-01'))
@@ -710,6 +728,7 @@ class ApprovedDriveDecember4Tests(unittest.TestCase):
         once=copy.deepcopy(learner)
         self.assertEqual(ob.fit(learner), once)
 
+    @before_firstday_standardization
     @before_material_restructure
     def test_explicit_moves_preserve_evidence_plans_and_tests_and_do_not_repeat(self):
         for ident, (marker, n, order, policy) in ob._DRIVE_SOURCE_20261204_MOVES.items():
@@ -887,6 +906,21 @@ class ApprovedDriveDecember8Tests(unittest.TestCase):
     """Only approved changed criteria reset; prior evidence and unrelated state survive."""
     moves = ob._DRIVE_REQUESTS_20261208_MOVES
 
+    def setUp(self):
+        # Freeze this historical phase before the separately approved first-day rebuild.
+        # The latest first-day subclass runs against the complete production chain.
+        if self.moves is ob._DRIVE_REQUESTS_20261208_MOVES:
+            state = copy.deepcopy(dict(KP_MOVES=ob.KP_MOVES, STEPS=ob.STEPS))
+            for move in state['KP_MOVES'].values():
+                if len(move) > 3 and move[3].get('next'):
+                    move[3]['next'] = [m for m in move[3]['next']
+                        if not m[0].startswith('kp-2026-12-08-firstday-prep-')]
+            for ident, move in ob._FIRSTDAY_PREP_20261208_MOVES.items():
+                state['STEPS'][ident]['checks'] = list(move[3]['previousChecks'])
+            patcher = mock.patch.multiple(ob, **state)
+            patcher.start()
+            self.addCleanup(patcher.stop)
+
     def test_exact_reconfirmation_scope(self):
         expected = {
             'welcome-prep': [None, None, 2, 3, 4, 5, 6],
@@ -1060,3 +1094,93 @@ class CommonMachineQrTransitionTests(ApprovedDriveDecember8Tests):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class FirstDayStandardizationTests(ApprovedDriveDecember8Tests):
+    """New criteria start unchecked; unchanged checks and historic evidence survive."""
+    moves = ob._FIRSTDAY_PREP_20261208_MOVES
+
+    def test_exact_reconfirmation_scope(self):
+        expected = {'welcome-prep': [None, None, None, None, 6],
+            'marine-hygiene': [None] * 5, 'yeongdo-welcome-prep': [None] * 5,
+            'domoheon-welcome-prep': [None] * 5,
+            'marine-welcome-hygiene': [0, 1, 2, 3, None, None, None, None],
+            'marine-space': [0, 1, 2, None]}
+        self.assertEqual({k: m[2] for k, m in self.moves.items()}, expected)
+        self.assertEqual(sum(i is None for order in expected.values() for i in order), 24)
+        self.assertEqual(sum(i is not None for order in expected.values() for i in order), 8)
+        for ident, order in expected.items():
+            self.assertEqual(len(ob.STEPS[ident]['checks']), len(order))
+
+    def test_common_intro_aliases_and_qr_photo_heading_are_current(self):
+        content = json.loads((ROOT / 'v1_content.json').read_text(encoding='utf-8'))
+        lessons = json.loads((ROOT / 'v1_lessons.json').read_text(encoding='utf-8'))['lessons']
+        for branch, ident in [('oncheon','welcome-prep'), ('marine','marine-hygiene'),
+                ('yeongdo','yeongdo-welcome-prep'), ('domoheon','domoheon-welcome-prep')]:
+            local = content if branch == 'oncheon' else content['branches'][branch]
+            unit, step = next((u,s) for u in local['units'] for s in u['steps'] if s['id']==ident)
+            self.assertEqual(step['title'], '첫 출근 준비')
+            self.assertTrue(str(unit.get('id','')).startswith(('O1.1','M1.1','Y1.1','D1.1')) or
+                '입사' in unit['title'] or '첫' in unit['title'])
+            self.assertEqual(len(step['keyPoints']), 5)
+            text = ' '.join(p['text'] for p in step['keyPoints'])
+            self.assertIn('9:00', text)
+            self.assertIn('매장 1층', text)
+            self.assertIn('본명(한글·영문)', text)
+            self.assertIn('닉네임(한글·영문)', text)
+            for p in step['keyPoints']:
+                for key in p['cites']:
+                    self.assertIn(key, local['sections'])
+            self.assertEqual(len(step['photos']), 2)
+            self.assertNotIn('note', lessons[ident])
+        marine = lessons['marine-hygiene']['keyPoints'][4]['text']
+        self.assertLess(marine.index('매장 1층'), marine.index('관리자와 직원 휴게공간'))
+        self.assertLess(marine.index('개인 물품·의류'), marine.index('매장 안내가 필요할 때'))
+        self.assertLess(marine.index('매장 안내가 필요할 때'), marine.index('앞치마를 착용'))
+        self.assertIn('락커룸', lessons['yeongdo-welcome-prep']['keyPoints'][4]['text'])
+        self.assertIn('백바 옷 보관창고', lessons['domoheon-welcome-prep']['keyPoints'][4]['text'])
+        # First-day work contains no manufacture/shift setup or bean quantities.
+        self.assertNotIn('원두', marine)
+        self.assertEqual(len(lessons['marine-welcome-hygiene']['keyPoints']), 8)
+        self.assertEqual(len(lessons['marine-space']['keyPoints']), 4)
+
+    def test_previous_drive_criteria_then_standardization_chain(self):
+        for ident in ('welcome-prep','yeongdo-welcome-prep','domoheon-welcome-prep'):
+            first = ob._DRIVE_REQUESTS_20261208_MOVES[ident]
+            latest = self.moves[ident]
+            learner = ob.fit(ob.blank('2026-01-01'))
+            record = learner['records'][ident]
+            record.update(status='done', teacher=[True] * first[1], self=[False] * first[1],
+                teacherBy=['retired-checker'] * first[1], done='2026-12-01',
+                completedBy='retired-checker', checkBasis=ob.CHECK_BASIS, history=[],
+                kpMoves=[m[0] for m in ob._check_moves(ident) if m[0] not in (first[0],latest[0])])
+            ob.fit(learner)
+            self.assertEqual(record['teacher'], [i is not None for i in latest[2]])
+            self.assertEqual(len(record['history']), 2)
+            self.assertEqual(record['history'][0]['completedBy'], 'retired-checker')
+            self.assertEqual(record['history'][0]['done'], '2026-12-01')
+            self.assertEqual(record['history'][0]['sourceSnapshot'], first[3]['previousSources'])
+            self.assertEqual(record['history'][1]['sourceSnapshot'], latest[3]['previousSources'])
+            self.assertEqual(record['status'], 'practice')
+            self.assertEqual(ob.fit(copy.deepcopy(learner)), learner)
+
+
+    def test_marine_previous_hygiene_and_space_chain_does_not_restore_old_checks(self):
+        for ident, expected in [('marine-welcome-hygiene', [True, True, True, False, False, False, False, False]),
+                                ('marine-space', [True, True, False, False])]:
+            first = ob.KP_MOVES[ident] if ident == 'marine-welcome-hygiene' else ob._DRIVE_SOURCE_20261204_MOVES[ident]
+            latest = self.moves[ident]
+            learner = ob.fit(ob.blank('2026-01-01'))
+            record = learner['records'][ident]
+            record.update(status='done', teacher=[True] * first[1], self=[False] * first[1],
+                teacherBy=['former-checker'] * first[1], done='2026-11-30', completedBy='former-checker',
+                checkBasis=ob.CHECK_BASIS, history=[],
+                kpMoves=[m[0] for m in ob._check_moves(ident) if m[0] not in (first[0], latest[0])])
+            ob.fit(learner)
+            self.assertEqual(record['teacher'], expected)
+            self.assertEqual(len(record['history']), 2)
+            self.assertEqual(record['history'][0]['done'], '2026-11-30')
+            self.assertEqual(record['history'][0]['completedBy'], 'former-checker')
+            self.assertEqual(record['history'][-1]['sourceSnapshot'], latest[3]['previousSources'])
+            self.assertEqual(record['status'], 'practice')
+            self.assertEqual(ob.fit(copy.deepcopy(learner)), learner)
