@@ -35,7 +35,7 @@ def before_firstday_standardization(test):
     @functools.wraps(test)
     def run(*args, **kwargs):
         moves, steps = copy.deepcopy(ob.KP_MOVES), copy.deepcopy(ob.STEPS)
-        for ident, new in ob._FIRSTDAY_PREP_20261208_MOVES.items():
+        for ident, new in {**ob._OPEN_SYNC_20261208_MOVES, **ob._FIRSTDAY_PREP_20261208_MOVES}.items():
             if moves[ident][0] == new[0]:
                 moves.pop(ident)
             elif len(moves[ident]) > 3:
@@ -914,7 +914,9 @@ class ApprovedDriveDecember8Tests(unittest.TestCase):
             for move in state['KP_MOVES'].values():
                 if len(move) > 3 and move[3].get('next'):
                     move[3]['next'] = [m for m in move[3]['next']
-                        if not m[0].startswith('kp-2026-12-08-firstday-prep-')]
+                        if not m[0].startswith(('kp-2026-12-08-firstday-prep-', 'kp-2026-12-08-open-121-123-'))]
+            for ident, move in ob._OPEN_SYNC_20261208_MOVES.items():
+                state['STEPS'][ident]['checks'] = list(move[3]['previousChecks'])
             for ident, move in ob._FIRSTDAY_PREP_20261208_MOVES.items():
                 state['STEPS'][ident]['checks'] = list(move[3]['previousChecks'])
             patcher = mock.patch.multiple(ob, **state)
@@ -1184,3 +1186,102 @@ class FirstDayStandardizationTests(ApprovedDriveDecember8Tests):
             self.assertEqual(record['history'][-1]['sourceSnapshot'], latest[3]['previousSources'])
             self.assertEqual(record['status'], 'practice')
             self.assertEqual(ob.fit(copy.deepcopy(learner)), learner)
+
+
+class ApprovedOpenSyncTests(ApprovedDriveDecember8Tests):
+    """Approved REQ-121~123: six lessons, nine changed/split criteria, historic evidence."""
+    moves = ob._OPEN_SYNC_20261208_MOVES
+
+    def test_exact_reconfirmation_scope(self):
+        expected = {'daily-open-form': [0, 1, None, 3],
+            'marine-open-overview': [None, None, 2, 3, 4, 5, None, 7, 8],
+            'marine-op-parttime': [None], 'marine-open-rain': [None, None, 1],
+            'marine-main-ordering': [None], 'yeongdo-op-parttime': [0, 1, 2, None, 4]}
+        self.assertEqual({k: m[2] for k, m in self.moves.items()}, expected)
+        self.assertEqual(sum(i is None for order in expected.values() for i in order), 9)
+        for ident, order in expected.items():
+            self.assertEqual(len(ob.STEPS[ident]['checks']), len(order))
+        # Data-only QR name changes never reset already earned criteria.
+        for ident in ('op3-role','marine-orders-smart','marine-op1','marine-esp-shift',
+                      'yeongdo-daily-role','yeongdo-daily-handover'):
+            self.assertNotIn(ident, self.moves)
+
+    def test_common_intro_aliases_and_qr_photo_heading_are_current(self):
+        content=json.loads((ROOT/'v1_content.json').read_text(encoding='utf8'))
+        lessons=json.loads((ROOT/'v1_lessons.json').read_text(encoding='utf8'))['lessons']
+        def step(branch, ident):
+            co=content if branch=='oncheon' else content['branches'][branch]
+            return co,next(s for u in co['units'] for s in u['steps'] if s['id']==ident)
+        co,s=step('oncheon','daily-open-form')
+        body=json.dumps([co['sections'][k] for k in s['keyPoints'][2]['cites']],ensure_ascii=False)
+        self.assertIn('20%',body);self.assertIn('80%',body)
+        self.assertIn('처마등은 우천 시 또는 주변이 어두울 때만',body)
+        self.assertNotIn('샹들리에·처마등 밝기',s['keyPoints'][2]['text'])
+        co,s=step('marine','marine-open-rain')
+        self.assertEqual(len(s['keyPoints']),3)
+        self.assertEqual([p['cites'] for p in s['keyPoints']],
+            [['marine-doc-open|5.10#t1:r1-4'],['marine-doc-open|5.10#t1:r5-7'],['marine-doc-open|5.11']])
+        first,second,third=[json.dumps([co['sections'][k] for k in p['cites']],ensure_ascii=False) for p in s['keyPoints']]
+        self.assertIn('OP 파트타이머·OP2·OP7',first)
+        self.assertNotIn('비가 그치면',first)
+        self.assertIn('비가 그치면',second)
+        self.assertIn('건조',second)
+        self.assertNotIn('퇴근 전',first+second)
+        self.assertIn('오픈조 퇴근 전 확인·인계',third)
+        self.assertNotIn('우천 시 대응',third)
+        self.assertEqual([co['photos'][k]['cite'] for k in s['photos']],['marine-doc-open|5.10']*4)
+        self.assertEqual(len(s['photos']),4)
+        for key in s['photos']:
+            self.assertTrue((ROOT/co['photos'][key]['src']).is_file())
+        co,s=step('marine','marine-main-ordering')
+        text=json.dumps([co['sections'][k] for k in s['keyPoints'][0]['cites']],ensure_ascii=False)
+        for word in ('[장보기품목]','구매 사이트','관리자의 구매 승인','15:00'):
+            self.assertIn(word,text)
+        self.assertIn('메인 바리스타',s['keyPoints'][0]['text'])
+        self.assertIn('OP2 수행',s['keyPoints'][0]['text'])
+        co,s=step('yeongdo','yeongdo-op-parttime')
+        text=json.dumps([co['sections'][k] for k in s['keyPoints'][3]['cites']],ensure_ascii=False)
+        self.assertIn('다른 색상 행주와 함께',text)
+        self.assertIn('흰색 행주 및 흰색 린넨과 섞이지 않도록',text)
+        self.assertIn('영도점 재료 제조',text)
+        self.assertNotIn('오렌지 맛사탕 제조·건조·보관 기준 (OP 파트타이머 담당)',text)
+        self.assertEqual(len(lessons['yeongdo-material-candy']['keyPoints']),2)
+        for ident,n in [('welcome-prep',5),('marine-hygiene',5),('yeongdo-welcome-prep',5),
+                        ('domoheon-welcome-prep',5),('marine-welcome-hygiene',8),('marine-space',4)]:
+            self.assertEqual(len(lessons[ident]['keyPoints']),n)
+
+    def test_qr_names_and_doc_ids_change_without_resetting_other_records(self):
+        lessons=json.loads((ROOT/'v1_lessons.json').read_text(encoding='utf8'))['lessons']
+        for ident, j in [('op3-role',0),('op3-role',2),('marine-orders-smart',3),
+                         ('marine-op1',1),('yeongdo-daily-handover',0)]:
+            self.assertIn('QR오더',lessons[ident]['keyPoints'][j]['text'])
+            self.assertNotIn('스마트오더',lessons[ident]['keyPoints'][j]['text'])
+        mf=json.loads((ROOT/'source_manifest.json').read_text(encoding='utf8'))
+        docs={d['id']:d for d in mf['documents']}
+        for ident, name in [('오픈조-근무-절차','본점_오픈조_근무_절차_261208_SOP.docx'),
+                ('marine-doc-open','마린시티점_오픈조_근무_절차_261208_SOP.docx'),
+                ('yeongdo-doc-open','영도점_오픈조_근무_절차_261208_SOP.docx')]:
+            self.assertEqual(docs[ident]['file'],name)
+            self.assertTrue(docs[ident]['folderKey'])
+        learner=ob.fit(ob.blank('2026-01-01'))
+        for ident in ('marine-orders-smart','op3-role','marine-op1','marine-esp-shift','yeongdo-daily-handover'):
+            r=learner['records'][ident];n=len(ob.STEPS[ident]['checks'])
+            r.update(status='done',teacher=[True]*n,done='2026-12-08',completedBy='former-checker')
+        before=copy.deepcopy(learner);self.assertEqual(ob.fit(learner),before)
+
+    def test_rain_previous_completion_is_archived_and_departure_check_moves_once(self):
+        ident='marine-open-rain';marker,n,order,policy=self.moves[ident]
+        learner=ob.fit(ob.blank('2026-01-01'));r=learner['records'][ident]
+        r.update(status='done',teacher=[True,True],self=[False,False],done='2026-12-07',
+                 completedBy='retired-checker',teacherBy=['installer','departure-checker'],
+                 teacherAt=['2026-12-06','2026-12-07'],teacherBranch=['marine','marine'],
+                 history=[],checkBasis=ob.CHECK_BASIS,
+                 kpMoves=[m[0] for m in ob._check_moves(ident) if m[0]!=marker])
+        ob.fit(learner)
+        self.assertEqual(r['teacher'],[False,False,True])
+        self.assertEqual(r['teacherBy'],[None,None,'departure-checker'])
+        self.assertEqual(r['teacherAt'],[None,None,'2026-12-07'])
+        self.assertEqual(r['history'][-1]['completedBy'],'retired-checker')
+        self.assertEqual(r['history'][-1]['done'],'2026-12-07')
+        self.assertEqual(r['status'],'practice')
+        self.assertEqual(ob.fit(copy.deepcopy(learner)),learner)
