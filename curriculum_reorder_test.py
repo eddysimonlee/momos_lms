@@ -883,5 +883,92 @@ class MaterialManufactureUnitsTests(unittest.TestCase):
         self.assertNotIn('시럽 제조 순서', [s['title'] for s in base])
 
 
+class ApprovedDriveDecember8Tests(unittest.TestCase):
+    """Only approved changed criteria reset; prior evidence and unrelated state survive."""
+
+    def test_exact_reconfirmation_scope(self):
+        expected = {
+            'welcome-prep': [None, None, 2, 3, 4, 5, 6],
+            'yeongdo-welcome-prep': [None, None, 2, 3],
+            'domoheon-welcome-prep': [None, None, 2],
+            'welcome-orientation': [None, None, 2, 3, 4, 5, 6, 7],
+            'marine-orientation': [0, None, 2, 3],
+            'yeongdo-welcome-orientation': [0, 1, None, 3],
+            'domoheon-welcome-orientation': [0, 1, 2, None, 4],
+            'marine-md-ecount': [0, 1, None, 3, 4],
+            'marine-ecount': [None, None, None],
+        }
+        self.assertEqual({k: m[2] for k, m in ob._DRIVE_REQUESTS_20261208_MOVES.items()}, expected)
+        self.assertEqual(sum(i is None for order in expected.values() for i in order), 15)
+        for ident, order in expected.items():
+            self.assertEqual(len(ob.STEPS[ident]['checks']), len(order))
+
+    def test_partial_and_complete_records_keep_evidence_and_only_changed_checks_clear_once(self):
+        for ident, (marker, n, order, policy) in ob._DRIVE_REQUESTS_20261208_MOVES.items():
+            for status in ('ready', 'practice', 'review', 'done'):
+                with self.subTest(ident=ident, status=status):
+                    learner = ob.fit(ob.blank('2026-01-01'))
+                    record = learner['records'][ident]
+                    record.update(status=status, self=[i % 2 == 0 for i in range(n)],
+                        teacher=[status == 'done' or i % 2 == 0 for i in range(n)],
+                        checkBasis=ob.CHECK_BASIS, done='2026-12-07', request='2026-12-06',
+                        completedBy='retired-checker', completedByName='퇴사한 교육자', completedBranch='marine',
+                        memo='keep memo', feedback='keep feedback',
+                        history=[dict(event='prior-reconfirmation', done='2026-11-30')],
+                        kpMoves=[m[0] for m in ob._check_moves(ident) if m[0] != marker])
+                    for key in ARRAYS[2:]:
+                        record[key] = [f'{key}-{i}' for i in range(n)]
+                    learner['planDates'][ident] = dict(start='2026-01-01', end='2026-02-15', edited=True)
+                    learner['tests']['espresso']['attempts'] = [dict(result='pass', by='retired-checker')]
+                    before = copy.deepcopy(learner)
+                    ob.fit(learner)
+                    record = learner['records'][ident]
+                    old = before['records'][ident]
+                    for field in ARRAYS:
+                        empty = False if field in ('self', 'teacher') else None
+                        self.assertEqual(record[field], [empty if i is None else old[field][i] for i in order])
+                    archive = record['history'][-1]
+                    for field, value in old.items():
+                        if field != 'history':
+                            self.assertEqual(archive[field], value, field)
+                    self.assertEqual(record['history'][:-1], old['history'])
+                    self.assertEqual(archive['checkTexts'], policy['previousChecks'])
+                    self.assertEqual(archive['sourceSnapshot'], policy['previousSources'])
+                    self.assertEqual(record['status'], 'practice' if status in ('done', 'review') else status)
+                    if status in ('done', 'review'):
+                        self.assertIsNone(record['done'])
+                        self.assertIsNone(record['request'])
+                        self.assertNotIn('completedBy', record)
+                    self.assertEqual(learner['planDates'], before['planDates'])
+                    self.assertEqual(learner['tests'], before['tests'])
+                    self.assertEqual({k: v for k, v in learner['records'].items() if k != ident},
+                                     {k: v for k, v in before['records'].items() if k != ident})
+                    self.assertEqual(ob.fit(copy.deepcopy(learner)), learner)
+                    record.update(status='done', teacher=[True] * len(order), done='2026-12-08')
+                    self.assertEqual(ob.fit(copy.deepcopy(learner)), learner)
+
+    def test_new_learners_do_not_inherit_old_checks_or_history(self):
+        learner = ob.fit(ob.blank('2026-12-08'))
+        for ident, (marker, _, order, _) in ob._DRIVE_REQUESTS_20261208_MOVES.items():
+            self.assertEqual(learner['records'][ident]['teacher'], [False] * len(order))
+            self.assertEqual(learner['records'][ident]['history'], [])
+            self.assertIn(marker, learner['records'][ident]['kpMoves'])
+
+    def test_common_intro_aliases_and_qr_photo_heading_are_current(self):
+        mf = json.loads((ROOT / 'source_manifest.json').read_text(encoding='utf-8'))
+        docs = {d['id']: d for d in mf['documents']}
+        for ident in ('본점-신입-교육-안내', 'marine-doc-intro', 'yeongdo-doc-intro', 'domoheon-doc-intro'):
+            self.assertEqual(docs[ident]['file'], '신입_교육_안내_261208_GUI.docx')
+            self.assertEqual(docs[ident]['folder'], '매장사업부 공통/입사·근무 준비')
+            self.assertTrue(docs[ident]['approvedBranchView'])
+        lessons = json.loads((ROOT / 'v1_lessons.json').read_text(encoding='utf-8'))['lessons']
+        hall = lessons['marine-hall-round']
+        self.assertEqual(len(hall['photos']), 3)
+        self.assertNotIn('스마트오더', json.dumps(hall, ensure_ascii=False))
+        self.assertIn('QR오더', json.dumps(hall, ensure_ascii=False))
+        self.assertEqual(docs['marine-doc-linea']['folder'], 'ST-003_마린시티점/장비·기기 관리')
+        self.assertEqual(docs['marine-doc-linea']['folderKey'], docs['marine-doc-phone']['folderKey'])
+
+
 if __name__ == '__main__':
     unittest.main()

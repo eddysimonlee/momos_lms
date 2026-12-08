@@ -1205,7 +1205,9 @@ class EducationTests(unittest.TestCase):
     def test_lms_admin_marks_closes_reopens_and_manages_admins(self):
         # 11/02: LMS관리자 = admin 지정·해제와 보낸 의견 보기. 체크·완료는 모든 모모스 직원(본인 것 제외)
         ident='welcome-prep';n=len(ob.STEPS[ident]['checks'])
-        self.assertEqual(ob.STEPS[ident]['checks'][0][:8],'첫 출근은 09')
+        # REQ-108/109: 원본의 입사 절차·실행 시점 표기를 반영한 현재 교육을 사용한다.
+        self.assertTrue(ob.STEPS[ident]['checks'][0].startswith('[첫 출근·입사 절차 확인]'))
+        self.assertIn('9:00',ob.STEPS[ident]['checks'][0])
         self.assertIn('jaehyun.eddy.lee@momos.co.kr',ob.LMS_ADMIN_SEED)
         a,b=self.other,self.content
         with patch.object(ob,'LMS_ADMIN_SEED',[a['email'].lower()]):
