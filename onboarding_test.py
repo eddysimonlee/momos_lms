@@ -27,7 +27,9 @@ def historical_before_december4(test):
             for move in state[name].values():
                 if len(move) > 3 and move[3].get('next'):
                     move[3]['next'] = [m for m in move[3]['next'] if not m[0].startswith(
-                        ('kp-2026-12-04-drive-', 'kp-2026-12-08-common-machine-qr-'))]
+                        ('kp-2026-12-04-drive-', 'kp-2026-12-08-common-machine-qr-', 'kp-2026-12-08-firstday-prep-'))]
+        for ident, move in ob._FIRSTDAY_PREP_20261208_MOVES.items():
+            state['STEPS'][ident]['checks'] = list(move[3]['previousChecks'])
         for ident, move in ob._DRIVE_SOURCE_20261204_MOVES.items():
             state['STEPS'][ident]['checks'] = list(move[3]['previousChecks'])
         with mock.patch.multiple(ob, **state):
@@ -106,6 +108,7 @@ class EducationTests(unittest.TestCase):
             self.assertEqual(r['history'], [])
             self.assertIn(move[0], r['kpMoves'])
 
+    @historical_before_december4
     def test_common_hygiene_and_order_revision_preserves_evidence_without_completing_new_tasks(self):
         orders = {'welcome-hygiene': [0, 1, 2, 3, None],
                   'marine-welcome-hygiene': [0, 1, 2, None],
@@ -1206,8 +1209,8 @@ class EducationTests(unittest.TestCase):
     def test_lms_admin_marks_closes_reopens_and_manages_admins(self):
         # 11/02: LMS관리자 = admin 지정·해제와 보낸 의견 보기. 체크·완료는 모든 모모스 직원(본인 것 제외)
         ident='welcome-prep';n=len(ob.STEPS[ident]['checks'])
-        # REQ-108/109: 원본의 입사 절차·실행 시점 표기를 반영한 현재 교육을 사용한다.
-        self.assertTrue(ob.STEPS[ident]['checks'][0].startswith('[첫 출근·입사 절차 확인]'))
+        # 승인된 첫 출근 5문항 표준화 후에도 동일한 권한·체크·완료 흐름을 검증한다.
+        self.assertTrue(ob.STEPS[ident]['checks'][0].startswith('[첫 출근·집결]'))
         self.assertIn('9:00',ob.STEPS[ident]['checks'][0])
         self.assertIn('jaehyun.eddy.lee@momos.co.kr',ob.LMS_ADMIN_SEED)
         a,b=self.other,self.content
