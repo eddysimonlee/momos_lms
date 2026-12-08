@@ -6,8 +6,7 @@
 
 ## 저장소 운영
 
-- 원본: 사내 GitHub `open.oss.navercorp.com/jaehyun-eddy-lee/momos_lms`
-- 외부 협업용 사본: github.com 비공개 저장소 (`mirror` 원격, 필요할 때 연결)
+- 저장소: GitHub `momoscoffee-lms/momos_lms` (모모스커피 조직, 2026-12-08 이관). 원격 이름은 `origin` 하나만 쓰고, Render 가 이 저장소의 `alpha`·`release/v1` 을 배포합니다.
 - 변경은 브랜치와 PR로 올리고, 리뷰 후 `main`에 합칩니다.
 - 실제 직원 데이터, DB 파일, 비밀값(DB 비밀번호·API 키·토큰)은 커밋하지 않습니다. `.gitignore`가 `data/`, `*.sqlite3`, `.env*`를 막습니다.
 

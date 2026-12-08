@@ -64,7 +64,7 @@ LMS 교육 내용의 근거는 드라이브 `공용 드라이브/SOP/ST_매장�
    - docs-check 의 `links` 는 키가 가리키는 실제 폴더 안에 링크 글자의 파일 이름이 실제로 있는지까지 본다. `links.summary` 가 "링크 정상 n / 없어진 폴더 0 / …" 가 아니면 그 결과로 바로 고친다(반영 사이 VOC 예방).
    - 링크 주소: PC `https://drive.worksmobile.com/drive/web/share/folder?resourceKey=<folderKey>&resourceLocation=24101`, 모바일 `worksdrive://folder?version=1&resourceLocation=24101&driveType=SHARE_DRIVE&fileId=<folderKey>`(철자 `resourceLocation`). 파일 fileId 로 파일을 바로 여는 웹 주소는 없다.
 5. **기록**: `source_log.json` 에 받은 것 1건 = 기록 1건(받은 것·폴더·드라이브 기준 시각·범위·문서별 상태·바뀐 교육 AS-IS/TO-BE·근거에서 뺀 문서·링크 갱신)을 남기고, `source_manifest.json` 의 문서별 기준을 갱신한다. 문서 상태 이름: 바뀌어 교육 반영 / 새 문서로 교육 반영 / 바뀌었지만 교육 영향 없음 / 바뀐 것 없음 / 근거에서 뺌.
-6. **확인 후 커밋**: `python3 v1_build.py` → 테스트(`*_test.py`) → `python3 v1_preview.py` 미리보기를 보여 주고 승인 후 커밋한다. 배포는 이재현이 push 한다(`github` = Render, `origin` = 사내 OSS).
+6. **확인 후 커밋**: `python3 v1_build.py` → 테스트(`*_test.py`) → `python3 v1_preview.py` 미리보기를 보여 주고 승인 후 커밋한다. 배포는 모모스커피 담당자가 push 한다(`origin` = GitHub `momoscoffee-lms/momos_lms`, Render 가 이 저장소를 배포. 12/08 이관).
 
 > 위 배포 담당·remote 설명은 당시 합의 기록이다. 현재 커밋·push 권한과 순서는 앞의 'LMS 운영·동기화·배포 고정 규칙'을 따르고, remote의 실제 주소는 작업 저장소의 `git remote -v`로 확인한다.
 
