@@ -234,12 +234,12 @@
     {
       "id": "오픈조-근무-절차",
       "folder": "ST-002_온천본점/업무문서/근무조별 운영",
-      "file": "본점_오픈조_근무_절차_261204_SOP.docx",
-      "revised": "2026-12-04",
-      "sha1": "a7d93d85ca224be32b1dc843e23630036dab9da1",
-      "basis": "드라이브 sync 2026-12-04T06:01:14Z · 채수민 변경안 및 현장 예외 승인 2026-12-04",
+      "file": "본점_오픈조_근무_절차_261208_SOP.docx",
+      "revised": "2026-12-08",
+      "sha1": "d1da169b34c960347a18f10bc18e48a9d57d8e0c",
+      "basis": "드라이브 sync 2026-12-08 14:47 KST · REQ-121~123 · 채수민 변경표 및 6개 교육/9문항 재확인 승인",
       "folderKey": "QDIwMDEwMDAwMDA1NDg5MDN8MzQ3MjYxMzc0MTk4OTE0ODkzNnxEfDA",
-      "updated": "2026-12-04"
+      "updated": "2026-12-08"
     },
     {
       "id": "블랙이글-데일리-청소-절차",
@@ -1056,12 +1056,12 @@
     {
       "id": "marine-doc-open",
       "folder": "ST-003_마린시티점/마린 근무조별 운영",
-      "file": "마린시티점_오픈조_근무_절차_SOP_261117(수정본).docx",
-      "revised": "2026-11-17",
-      "sha1": "6910e1badba2f68786231207622a20be4a38140c",
+      "file": "마린시티점_오픈조_근무_절차_261208_SOP.docx",
+      "revised": "2026-12-08",
+      "sha1": "a7cc29ca0194fc411638c5e5f18c8a5c2be66576",
       "folderKey": "QDIwMDEwMDAwMDA1NDg5MDN8MzQ3MjYxMzgwMzc3MDg4MzMzN3xEfDA",
-      "basis": "드라이브 sync 2026-12-04T06:01:14Z · 채수민 변경안 및 현장 예외 승인 2026-12-04",
-      "updated": "2026-12-04"
+      "basis": "드라이브 sync 2026-12-08 14:47 KST · REQ-121~123 · 채수민 변경표 및 6개 교육/9문항 재확인 승인",
+      "updated": "2026-12-08"
     },
     {
       "id": "marine-doc-md",
@@ -1583,12 +1583,12 @@
     {
       "id": "yeongdo-doc-open",
       "folder": "ST-004_영도점/근무조별 운영",
-      "file": "영도점_오픈조_근무_절차_261203_SOP.docx",
-      "revised": "2026-12-03",
-      "sha1": "3e3b3ff5745dc92a244d1e1d8c190e34fe527619",
+      "file": "영도점_오픈조_근무_절차_261208_SOP.docx",
+      "revised": "2026-12-08",
+      "sha1": "39b0a58c9930f81b115527d972493e3011fd9897",
       "folderKey": "QDIwMDEwMDAwMDA1NDg5MDN8MzQ3MjYxMzgwNTkwODYwMTA5N3xEfDA",
-      "basis": "드라이브 sync 2026-12-04T06:01:14Z · 채수민 변경안 및 현장 예외 승인 2026-12-04",
-      "updated": "2026-12-04"
+      "basis": "드라이브 sync 2026-12-08 14:47 KST · REQ-121~123 · 채수민 변경표 및 6개 교육/9문항 재확인 승인",
+      "updated": "2026-12-08"
     },
     {
       "id": "yeongdo-doc-open-leave",

@@ -14,7 +14,8 @@ function historicalMovesBeforeDecember4(moves) {
   for (const move of Object.values(moves)) if (move[3]?.next)
     move[3].next = move[3].next.filter(next => !next[0].startsWith('kp-2026-12-04-drive-') &&
       !next[0].startsWith('kp-2026-12-08-common-machine-qr-') &&
-      !next[0].startsWith('kp-2026-12-08-firstday-prep-'));
+      !next[0].startsWith('kp-2026-12-08-firstday-prep-') &&
+      !next[0].startsWith('kp-2026-12-08-open-121-123-'));
   return moves;
 }
 
@@ -727,6 +728,42 @@ test('first-day standardization matches server for all six lessons and preserves
   const fixture=`import copy,json,onboarding as o
 samples=[]
 for ident,(marker,n,order,policy) in o._FIRSTDAY_PREP_20261208_MOVES.items():
+ for status in ('ready','practice','review','done'):
+  learner=o.fit(o.blank('2026-01-01'));r=learner['records'][ident]
+  r.update(status=status,teacher=[status=='done' or i%2==0 for i in range(n)],self=[False]*n,
+   done='2026-12-01',request='2026-12-01',completedBy='retired-checker',completedBranch='old-branch',
+   history=[dict(event='prior-review')],memo='keep',checkBasis=o.CHECK_BASIS,
+   kpMoves=[m[0] for m in o._check_moves(ident) if m[0]!=marker])
+  for key in ('teacherBy','teacherName','teacherWhen','teacherAt','teacherBranch','selfAt','selfBy'):
+   r[key]=[key+'-'+str(i) for i in range(n)]
+  before=copy.deepcopy(r);o.fit(learner)
+  samples.append(dict(id=ident,before=before,after=learner['records'][ident]))
+print(json.dumps(dict(moves=o.KP_MOVES,samples=samples)))`;
+  const {moves,samples}=JSON.parse(execFileSync('python3',['-B','-c',fixture],{cwd:__dirname,encoding:'utf8',maxBuffer:32*1024*1024}));
+  const ctx=vm.createContext({KP_MOVES:moves});vm.runInContext(helper+';globalThis.fit=fitMovedChecks;',ctx);
+  assert.equal(samples.length,24);
+  for(const {id,before,after} of samples){
+    const record=structuredClone(before),room={records:{[id]:record},planDates:{keep:'date'},tests:{keep:'pass'}};
+    assert.equal(ctx.fit(room),true);
+    for(const field of ['teacher','self','teacherBy','teacherName','teacherWhen','teacherAt','teacherBranch','selfAt','selfBy','kpMoves'])
+      assert.deepEqual(Array.from(record[field]),after[field],`${id}/${field}`);
+    for(const field of ['status','done','request','completedBy','completedBranch','memo'])assert.equal(record[field],after[field]);
+    const archived=record.history.at(-1),expected=after.history.at(-1);
+    assert.equal(record.history.length,after.history.length);
+    for(const field of ['teacher','teacherBy','teacherBranch','checkTexts','sourceSnapshot'])
+      assert.deepEqual(JSON.parse(JSON.stringify(archived[field])),expected[field]);
+    assert.equal(archived.done,expected.done);assert.equal(archived.completedBy,expected.completedBy);
+    assert.deepEqual(room.planDates,{keep:'date'});assert.deepEqual(room.tests,{keep:'pass'});
+    const once=JSON.stringify(room);assert.equal(ctx.fit(room),false);assert.equal(JSON.stringify(room),once);
+  }
+});
+
+test('REQ121-123 open-source migrations match server for six lessons and preserves evidence once', () => {
+  const preview=readFileSync(join(__dirname,'v1_preview.py'),'utf8');
+  const helper=preview.split('// >>> preview-kp-moves')[1].split('// <<< preview-kp-moves')[0];
+  const fixture=`import copy,json,onboarding as o
+samples=[]
+for ident,(marker,n,order,policy) in o._OPEN_SYNC_20261208_MOVES.items():
  for status in ('ready','practice','review','done'):
   learner=o.fit(o.blank('2026-01-01'));r=learner['records'][ident]
   r.update(status=status,teacher=[status=='done' or i%2==0 for i in range(n)],self=[False]*n,
