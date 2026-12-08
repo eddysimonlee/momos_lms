@@ -26,7 +26,8 @@ def historical_before_december4(test):
         for name in names:
             for move in state[name].values():
                 if len(move) > 3 and move[3].get('next'):
-                    move[3]['next'] = [m for m in move[3]['next'] if not m[0].startswith('kp-2026-12-04-drive-')]
+                    move[3]['next'] = [m for m in move[3]['next'] if not m[0].startswith(
+                        ('kp-2026-12-04-drive-', 'kp-2026-12-08-common-machine-qr-'))]
         for ident, move in ob._DRIVE_SOURCE_20261204_MOVES.items():
             state['STEPS'][ident]['checks'] = list(move[3]['previousChecks'])
         with mock.patch.multiple(ob, **state):

@@ -885,6 +885,7 @@ class MaterialManufactureUnitsTests(unittest.TestCase):
 
 class ApprovedDriveDecember8Tests(unittest.TestCase):
     """Only approved changed criteria reset; prior evidence and unrelated state survive."""
+    moves = ob._DRIVE_REQUESTS_20261208_MOVES
 
     def test_exact_reconfirmation_scope(self):
         expected = {
@@ -904,7 +905,7 @@ class ApprovedDriveDecember8Tests(unittest.TestCase):
             self.assertEqual(len(ob.STEPS[ident]['checks']), len(order))
 
     def test_partial_and_complete_records_keep_evidence_and_only_changed_checks_clear_once(self):
-        for ident, (marker, n, order, policy) in ob._DRIVE_REQUESTS_20261208_MOVES.items():
+        for ident, (marker, n, order, policy) in self.moves.items():
             for status in ('ready', 'practice', 'review', 'done'):
                 with self.subTest(ident=ident, status=status):
                     learner = ob.fit(ob.blank('2026-01-01'))
@@ -949,7 +950,7 @@ class ApprovedDriveDecember8Tests(unittest.TestCase):
 
     def test_new_learners_do_not_inherit_old_checks_or_history(self):
         learner = ob.fit(ob.blank('2026-12-08'))
-        for ident, (marker, _, order, _) in ob._DRIVE_REQUESTS_20261208_MOVES.items():
+        for ident, (marker, _, order, _) in self.moves.items():
             self.assertEqual(learner['records'][ident]['teacher'], [False] * len(order))
             self.assertEqual(learner['records'][ident]['history'], [])
             self.assertIn(marker, learner['records'][ident]['kpMoves'])
@@ -966,8 +967,95 @@ class ApprovedDriveDecember8Tests(unittest.TestCase):
         self.assertEqual(len(hall['photos']), 3)
         self.assertNotIn('스마트오더', json.dumps(hall, ensure_ascii=False))
         self.assertIn('QR오더', json.dumps(hall, ensure_ascii=False))
-        self.assertEqual(docs['marine-doc-linea']['folder'], 'ST-003_마린시티점/장비·기기 관리')
-        self.assertEqual(docs['marine-doc-linea']['folderKey'], docs['marine-doc-phone']['folderKey'])
+
+
+class CommonMachineQrTransitionTests(ApprovedDriveDecember8Tests):
+    """Reuse evidence-preservation checks for the separately approved REQ-116~120 scope."""
+    moves = ob._COMMON_MACHINE_QR_20261208_MOVES
+
+    def test_exact_reconfirmation_scope(self):
+        expected = {
+            'black-eagle-daily': [0, 1, 2, 3, None, 5, None, 7],
+            'marine-linea': [0, 1, 2, 3, None, 5, None, 7],
+            'yeongdo-moai': [0, None, None, None, 4],
+            'orders-smart': [None, None, 2, None, 4],
+            'marine-orders-smart': [None, None, 2, 3, 4],
+            'yeongdo-orders-smart': [None, None, 2],
+            'pickup-bakery': [0, 1, 2, None], 'menu-sequence': [0, 1, None, None]}
+        self.assertEqual({k: m[2] for k, m in self.moves.items()}, expected)
+        self.assertEqual(sum(i is None for order in expected.values() for i in order), 17)
+        for ident, order in expected.items():
+            self.assertEqual(len(ob.STEPS[ident]['checks']), len(order))
+
+    def test_common_intro_aliases_and_qr_photo_heading_are_current(self):
+        # REQ-114's Linea location was superseded by approved common-source consolidation.
+        mf = json.loads((ROOT / 'source_manifest.json').read_text(encoding='utf-8'))
+        docs = {d['id']: d for d in mf['documents']}
+        common = '매장사업부 공통/장비 기기 관리'
+        peer = docs['마노-자동-탬핑기-데일리-청소-절차']
+        for ident in ('블랙이글-데일리-청소-절차', 'marine-doc-linea', 'yeongdo-doc-moai'):
+            self.assertEqual(docs[ident]['folder'], common)
+            self.assertEqual(docs[ident]['folderKey'], peer['folderKey'])
+            self.assertEqual(docs[ident]['file'], '공통_에스프레소_머신_데일리_청소_절차_261208_SOP.docx')
+        self.assertEqual(docs['스마트오더-접수-전달']['file'], 'QR오더_접수_전달_261208_SOP.docx')
+
+    def test_all_common_procedures_and_only_own_machine_controls_and_images_are_connected(self):
+        content = json.loads((ROOT / 'v1_content.json').read_text(encoding='utf-8'))
+        for branch, ident, doc, own, control in [
+            ('oncheon', 'black-eagle-daily', '블랙이글-데일리-청소-절차', '4.2.2', '회전 다이얼'),
+            ('marine', 'marine-linea', 'marine-doc-linea', '4.2.1', 'T1·T3'),
+            ('yeongdo', 'yeongdo-moai', 'yeongdo-doc-moai', '4.2.3', '3초간')]:
+            local = content if branch == 'oncheon' else content['branches'][branch]
+            step = next(s for u in local['units'] for s in u['steps'] if s['id'] == ident)
+            keys = {k for p in step['keyPoints'] for k in p['cites']}
+            body = json.dumps([local['sections'][k] for k in keys], ensure_ascii=False)
+            for ref in ('4.1', '4.3', '4.4', '4.5', '4.6', '4.7', '4.8', '4.9', '5', '6'):
+                self.assertIn(doc + '|' + ref, keys)
+            self.assertIn(control, body)
+            for term in ('80%', '10분 이상', '제조사가 허용', '압력 해소', '임의로 사용을 재개하지'):
+                self.assertIn(term, body)
+            for other in {'4.2.1', '4.2.2', '4.2.3'} - {own}:
+                self.assertFalse(any(k.startswith(doc + '|' + other) for k in keys))
+            self.assertEqual(len(step['photos']), 2)
+            self.assertEqual([local['photos'][p]['cite'] for p in step['photos']], [doc+'|4', doc+'|'+own])
+            for photo in step['photos']:
+                p = local['photos'][photo]
+                self.assertTrue(p['readable'])
+                self.assertTrue(p['wide'])
+                self.assertTrue((ROOT / p['src']).is_file())
+                self.assertTrue((ROOT / p['zoom']['src']).is_file())
+        lessons = json.loads((ROOT / 'v1_lessons.json').read_text(encoding='utf-8'))['lessons']
+        for ident in ('orders-smart', 'marine-orders-smart', 'yeongdo-orders-smart'):
+            lesson = lessons[ident]
+            self.assertTrue(lesson['title'].startswith('QR오더'))
+            published = next(s for course in [content, *content['branches'].values()]
+                             for unit in course['units'] for s in unit['steps'] if s['id'] == ident)
+            self.assertEqual(published['title'], 'QR오더 접수·확인·제조 전달')
+            self.assertIn('스마트오더', lesson['purpose'])  # Old search term remains accessible.
+            self.assertIn('자동 수락', lesson['keyPoints'][0]['text'])
+            self.assertFalse(any('「거절」' in p['text'] for p in lesson['keyPoints']))
+            self.assertIn(['스마트오더-접수-전달', '5.5'], lesson['keyPoints'][4 if ident == 'orders-smart' else 2]['cites'])
+        self.assertNotIn('더블 클릭', json.dumps(lessons['yeongdo-moai'], ensure_ascii=False))
+
+    def test_previous_source_images_survive_and_historical_chain_runs_once(self):
+        log = json.loads((ROOT / 'source_log.json').read_text(encoding='utf-8'))['entries']
+        entry = next(e for e in log if e['id'] == '2026-12-08-common-machine-qr-req116-120')
+        self.assertEqual(len(entry['retainedPhotos']), 2)
+        for asset in entry['retainedPhotos']:
+            self.assertTrue((ROOT / asset['src']).is_file())
+        for ident, newest in self.moves.items():
+            n = ob._check_moves(ident)[0][1]
+            learner = ob.fit(ob.blank('2026-01-01'))
+            learner['records'][ident].update(status='done', teacher=[True]*n, self=[False]*n,
+                teacherBy=['retired-checker']*n, teacherAt=['2026-11-30']*n, done='2026-11-30',
+                completedBy='retired-checker', history=[], kpMoves=[], checkBasis=ob.CHECK_BASIS)
+            ob.fit(learner)
+            record = learner['records'][ident]
+            self.assertEqual(record['history'][0]['teacherBy'], ['retired-checker']*n)
+            self.assertEqual(record['history'][0]['done'], '2026-11-30')
+            self.assertEqual(record['history'][-1]['splitMigration'], newest[0])
+            self.assertTrue(all(not record['teacher'][i] for i, old in enumerate(newest[2]) if old is None))
+            self.assertEqual(ob.fit(copy.deepcopy(learner)), learner)
 
 
 if __name__ == '__main__':
