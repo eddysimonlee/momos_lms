@@ -29,7 +29,7 @@ def dump(path, data, raw):
 
 
 FILES = ('v1_lessons.json', 'v1_content.json', 'source_log.json')
-PUSH = {'alpha': ['git push origin alpha'], 'release/v1': ['git push github release/v1', 'git push origin release/v1']}
+PUSH = {'alpha': ['git push origin alpha'], 'release/v1': ['git push origin release/v1']}
 
 
 def run(cmd):

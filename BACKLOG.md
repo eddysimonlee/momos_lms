@@ -64,7 +64,7 @@
   - 그 뒤 채수민 님이 LMS 화면에서 이재현 관리자 해제(알파·실서비스 각각)
   - `source_parse.py` 의 '이재현에게 알리세요' 안내 문구
 - 계정·소유권(이재현 계정에서만 가능)
-  - GitHub: 저장소를 채수민 님 계정 또는 모모스 조직으로 Transfer ownership → Render 의 GitHub 연결 확인. `origin`(이재현 사내 OSS 사본)은 이관 대상 아님
+  - GitHub: (완료 12/08) 저장소를 모모스 조직 `momoscoffee-lms` 로 Transfer ownership 함. 남은 일: Render 실서비스·알파 서비스의 GitHub 연결을 새 저장소로 확인. 사내 OSS 사본은 이재현 기록용으로만 남기고 더 이상 push 하지 않음
   - Render: 실서비스·알파 서비스 2개 이관(멤버 초대 또는 Render 지원에 이전 요청 — 새로 만들면 주소가 바뀌어 WORKS 로그인 설정을 다시 해야 함), 결제 수단을 모모스로. 환경변수(`LMS_TOKEN_KEY` 등)는 그대로 넘어가는지 확인
   - Supabase: 프로젝트를 모모스 조직으로 Project Transfer, 또는 채수민 님을 Owner 로
   - WORKS Developer Console: LMS 로그인 앱(Client ID·Secret·Redirect URL) 관리 권한을 채수민 님에게
