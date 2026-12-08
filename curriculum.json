@@ -864,7 +864,7 @@
               "position": [
                 "POS"
               ],
-              "title": "스마트오더 접수·확인·제조 전달"
+              "title": "QR오더 접수·확인·제조 전달"
             },
             {
               "kind": "기존",
@@ -2386,7 +2386,7 @@
                 {
                   "id": "marine-orders-smart",
                   "kind": "추가",
-                  "title": "스마트오더 접수·확인·제조 전달",
+                  "title": "QR오더 접수·확인·제조 전달",
                   "position": [
                     "POS"
                   ]
@@ -3660,7 +3660,7 @@
                 {
                   "id": "yeongdo-orders-smart",
                   "kind": "추가",
-                  "title": "스마트오더 접수·확인·제조 전달",
+                  "title": "QR오더 접수·확인·제조 전달",
                   "position": [
                     "POS"
                   ]

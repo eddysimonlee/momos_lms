@@ -9,10 +9,11 @@ const assert = require('node:assert/strict');
 const {execFileSync} = require('node:child_process');
 const source = readFileSync(join(__dirname, 'v1.js'), 'utf8');
 
-// Historical migration unit fixtures stop before the separately tested December 4 transition.
+// Historical fixtures exclude later reconfirmation policies, which have separate parity tests.
 function historicalMovesBeforeDecember4(moves) {
   for (const move of Object.values(moves)) if (move[3]?.next)
-    move[3].next = move[3].next.filter(next => !next[0].startsWith('kp-2026-12-04-drive-'));
+    move[3].next = move[3].next.filter(next => !next[0].startsWith('kp-2026-12-04-drive-') &&
+      !next[0].startsWith('kp-2026-12-08-common-machine-qr-'));
   return moves;
 }
 
@@ -641,6 +642,42 @@ test('lesson and print views ignore stale supplementary notes while preserving s
   assert.match(detail, /data-mark="0"/);
   assert.ok(detail.includes('교육 기록 연결 안내'));
   assert.ok(!printed.includes('p-note'));
+});
+
+test('QR/common-machine reconfirmation matches server for all eight lessons and preserves evidence once', () => {
+  const preview=readFileSync(join(__dirname,'v1_preview.py'),'utf8');
+  const helper=preview.split('// >>> preview-kp-moves')[1].split('// <<< preview-kp-moves')[0];
+  const fixture=`import copy,json,onboarding as o
+samples=[]
+for ident,(marker,n,order,policy) in o._COMMON_MACHINE_QR_20261208_MOVES.items():
+ for status in ('ready','practice','review','done'):
+  learner=o.fit(o.blank('2026-01-01'));r=learner['records'][ident]
+  r.update(status=status,teacher=[status=='done' or i%2==0 for i in range(n)],self=[False]*n,
+   done='2026-12-01',request='2026-12-01',completedBy='retired-checker',completedBranch='old-branch',
+   history=[dict(event='prior-review')],memo='keep',checkBasis=o.CHECK_BASIS,
+   kpMoves=[m[0] for m in o._check_moves(ident) if m[0]!=marker])
+  for key in ('teacherBy','teacherName','teacherWhen','teacherAt','teacherBranch','selfAt','selfBy'):
+   r[key]=[key+'-'+str(i) for i in range(n)]
+  before=copy.deepcopy(r);o.fit(learner)
+  samples.append(dict(id=ident,before=before,after=learner['records'][ident]))
+print(json.dumps(dict(moves=o.KP_MOVES,samples=samples)))`;
+  const {moves,samples}=JSON.parse(execFileSync('python3',['-B','-c',fixture],{cwd:__dirname,encoding:'utf8',maxBuffer:32*1024*1024}));
+  const ctx=vm.createContext({KP_MOVES:moves});vm.runInContext(helper+';globalThis.fit=fitMovedChecks;',ctx);
+  assert.equal(samples.length,32);
+  for(const {id,before,after} of samples){
+    const record=structuredClone(before),room={records:{[id]:record},planDates:{keep:'date'},tests:{keep:'pass'}};
+    assert.equal(ctx.fit(room),true);
+    for(const field of ['teacher','self','teacherBy','teacherName','teacherWhen','teacherAt','teacherBranch','selfAt','selfBy','kpMoves'])
+      assert.deepEqual(Array.from(record[field]),after[field],`${id}/${field}`);
+    for(const field of ['status','done','request','completedBy','completedBranch','memo'])assert.equal(record[field],after[field]);
+    const archived=record.history.at(-1),expected=after.history.at(-1);
+    assert.equal(record.history.length,after.history.length);
+    for(const field of ['teacher','teacherBy','teacherBranch','checkTexts','sourceSnapshot'])
+      assert.deepEqual(JSON.parse(JSON.stringify(archived[field])),expected[field]);
+    assert.equal(archived.done,expected.done);assert.equal(archived.completedBy,expected.completedBy);
+    assert.deepEqual(room.planDates,{keep:'date'});assert.deepEqual(room.tests,{keep:'pass'});
+    const once=JSON.stringify(room);assert.equal(ctx.fit(room),false);assert.equal(JSON.stringify(room),once);
+  }
 });
 
 test('approved December 4 Drive moves preserve preview evidence and match explicit unchecked mappings', () => {

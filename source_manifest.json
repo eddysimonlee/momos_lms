@@ -16,11 +16,12 @@
     {
       "id": "스마트오더-접수-전달",
       "folder": "매장사업부 공통/고객 응대·주문 처리",
-      "file": "스마트오더_접수_전달_SOP_261126.docx",
-      "revised": "2026-11-26",
-      "sha1": "42c7176d1b42b28d7fc170db9217f9d2cc73dab2",
-      "basis": "드라이브 sync 2026-11-27(알파 동기화 2026-11-27T05:20Z) · 이재현 변경안 승인 2026-11-27",
-      "folderKey": "QDIwMDEwMDAwMDA1NDg5MDN8MzQ3MjYxMzc0MTk4OTExNjQyNXxEfDA"
+      "file": "QR오더_접수_전달_261208_SOP.docx",
+      "revised": "2026-12-08",
+      "sha1": "ed5cc4642f87da45452a7d0f1d831c17bf4cbce5",
+      "basis": "드라이브 sync 2026-12-08 12:51 KST · REQ-116~120 · 채수민 8개 교육/17문항 재확인·기기별 인용·사진 배치안 승인",
+      "folderKey": "QDIwMDEwMDAwMDA1NDg5MDN8MzQ3MjYxMzc0MTk4OTExNjQyNXxEfDA",
+      "updated": "2026-12-08"
     },
     {
       "id": "주문-변경-취소-환불-처리",
@@ -242,13 +243,69 @@
     },
     {
       "id": "블랙이글-데일리-청소-절차",
-      "folder": "ST-002_온천본점/업무문서/근무조별 운영",
-      "file": "블랙이글_데일리_청소_절차_261125_SOP.docx",
-      "revised": "2026-11-25",
-      "sha1": "a8c0a9cd4faa66dd5cecaccf0c3ec64b34938f47",
-      "basis": "드라이브 sync 2026-11-25 · 실서비스 2026-11-25T02:27:18+00:00 동기화 · REQ-33 새 문서 · 채수민 교육 추가안 승인",
-      "folderKey": "QDIwMDEwMDAwMDA1NDg5MDN8MzQ3MjYxMzc0MTk4OTE0ODkzNnxEfDA",
-      "updated": "2026-11-25"
+      "folder": "매장사업부 공통/장비 기기 관리",
+      "file": "공통_에스프레소_머신_데일리_청소_절차_261208_SOP.docx",
+      "revised": "2026-12-08",
+      "sha1": "e6b0bc0a1f621a7bd6e639928f136822d4e76e88",
+      "basis": "드라이브 sync 2026-12-08 12:51 KST · REQ-116~120 · 채수민 8개 교육/17문항 재확인·기기별 인용·사진 배치안 승인",
+      "folderKey": "QDIwMDEwMDAwMDA1NDg5MDN8MzQ3MjYxMzc4NTc3NTI3Mzk5M3xEfDA",
+      "updated": "2026-12-08",
+      "approvedBranchView": {
+        "sourceSha1": "e6b0bc0a1f621a7bd6e639928f136822d4e76e88",
+        "approvedAt": "2026-12-08",
+        "approvedBy": "채수민",
+        "branch": "oncheon",
+        "reason": "REQ-117~120 승인: 공통 절차와 해당 지점/기종 적용 행만 발췌. 원본·문서 ID 유지. 다른 기종 조작 절/그림은 해당 교육에 연결하지 않는다.",
+        "sections": [
+          {
+            "ref": "2",
+            "sourceHash": "c261b50bb431",
+            "tables": [
+              {
+                "header": [
+                  "구분",
+                  "기준"
+                ],
+                "rows": [
+                  [
+                    "대상 장비",
+                    "리네아 PB·블랙이글 VA388·모아이(MOAI) 에스프레소 머신"
+                  ],
+                  [
+                    "청소 시점",
+                    "매일 영업 종료 후"
+                  ],
+                  [
+                    "청소 범위",
+                    "설치된 모든 그룹의 그룹헤드 솔 청소, 세제·물 백플러싱, 포터필터·필터바스켓·샤워스크린 10분 이상 침지, 물받이판 탈거 세척 및 스팀완드·스팀 팁 세척"
+                  ],
+                  [
+                    "진행 방식",
+                    "세제 백플러싱과 물 백플러싱은 한 그룹씩 순차적으로 실시"
+                  ]
+                ]
+              },
+              {
+                "header": [
+                  "적용 지점",
+                  "사용 머신 및 적용 조작 절차"
+                ],
+                "rows": [
+                  [
+                    "본점",
+                    "블랙이글 VA388 (3그룹) / 4.2.2"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "ref": "4.7",
+            "sourceHash": "105226dcfaa5",
+            "paragraphs": []
+          }
+        ]
+      }
     },
     {
       "id": "잔-접시-파손-기록-절차",
@@ -1196,13 +1253,70 @@
     },
     {
       "id": "marine-doc-linea",
-      "folder": "ST-003_마린시티점/장비·기기 관리",
-      "file": "리네아PB_데일리_청소_절차_261118_SOP.docx",
-      "revised": "2026-11-18",
-      "sha1": "a4322f94a8083cbcb253551bd37a608268895c44",
-      "folderKey": "QDIwMDEwMDAwMDA1NDg5MDN8MzQ3MjYxMzgwNTUwNzMzMjg3M3xEfDA",
-      "basis": "드라이브 sync 2026-12-08 10:49 KST · REQ-114 · 채수민 AS-IS/TO-BE·9개 교육 15문항 재확인 승인",
-      "updated": "2026-12-08"
+      "folder": "매장사업부 공통/장비 기기 관리",
+      "file": "공통_에스프레소_머신_데일리_청소_절차_261208_SOP.docx",
+      "revised": "2026-12-08",
+      "sha1": "e6b0bc0a1f621a7bd6e639928f136822d4e76e88",
+      "folderKey": "QDIwMDEwMDAwMDA1NDg5MDN8MzQ3MjYxMzc4NTc3NTI3Mzk5M3xEfDA",
+      "basis": "드라이브 sync 2026-12-08 12:51 KST · REQ-116~120 · 채수민 8개 교육/17문항 재확인·기기별 인용·사진 배치안 승인",
+      "updated": "2026-12-08",
+      "aliasOf": "블랙이글-데일리-청소-절차",
+      "approvedBranchView": {
+        "sourceSha1": "e6b0bc0a1f621a7bd6e639928f136822d4e76e88",
+        "approvedAt": "2026-12-08",
+        "approvedBy": "채수민",
+        "branch": "marine",
+        "reason": "REQ-117~120 승인: 공통 절차와 해당 지점/기종 적용 행만 발췌. 원본·문서 ID 유지. 다른 기종 조작 절/그림은 해당 교육에 연결하지 않는다.",
+        "sections": [
+          {
+            "ref": "2",
+            "sourceHash": "c261b50bb431",
+            "tables": [
+              {
+                "header": [
+                  "구분",
+                  "기준"
+                ],
+                "rows": [
+                  [
+                    "대상 장비",
+                    "리네아 PB·블랙이글 VA388·모아이(MOAI) 에스프레소 머신"
+                  ],
+                  [
+                    "청소 시점",
+                    "매일 영업 종료 후"
+                  ],
+                  [
+                    "청소 범위",
+                    "설치된 모든 그룹의 그룹헤드 솔 청소, 세제·물 백플러싱, 포터필터·필터바스켓·샤워스크린 10분 이상 침지, 물받이판 탈거 세척 및 스팀완드·스팀 팁 세척"
+                  ],
+                  [
+                    "진행 방식",
+                    "세제 백플러싱과 물 백플러싱은 한 그룹씩 순차적으로 실시"
+                  ]
+                ]
+              },
+              {
+                "header": [
+                  "적용 지점",
+                  "사용 머신 및 적용 조작 절차"
+                ],
+                "rows": [
+                  [
+                    "마린시티점",
+                    "리네아 PB (3그룹) / 4.2.1"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "ref": "4.7",
+            "sourceHash": "105226dcfaa5",
+            "paragraphs": []
+          }
+        ]
+      }
     },
     {
       "id": "marine-doc-tamper",
@@ -1506,12 +1620,65 @@
     },
     {
       "id": "yeongdo-doc-moai",
-      "folder": "ST-004_영도점/근무조별 운영",
-      "file": "CL_모아이_데일리_청소_절차_261118_SOP.docx",
-      "revised": "2026-11-18",
-      "sha1": "07ced741d7bf952340a0dbc208ebc46b7a21a293",
-      "folderKey": "QDIwMDEwMDAwMDA1NDg5MDN8MzQ3MjYxMzgwNTkwODYwMTA5N3xEfDA",
-      "basis": "드라이브 원본·docs-check 확인 2026-11-26 · 이재현 영도점 근거 문서 승인 2026-11-26"
+      "folder": "매장사업부 공통/장비 기기 관리",
+      "file": "공통_에스프레소_머신_데일리_청소_절차_261208_SOP.docx",
+      "revised": "2026-12-08",
+      "sha1": "e6b0bc0a1f621a7bd6e639928f136822d4e76e88",
+      "folderKey": "QDIwMDEwMDAwMDA1NDg5MDN8MzQ3MjYxMzc4NTc3NTI3Mzk5M3xEfDA",
+      "basis": "드라이브 sync 2026-12-08 12:51 KST · REQ-116~120 · 채수민 8개 교육/17문항 재확인·기기별 인용·사진 배치안 승인",
+      "updated": "2026-12-08",
+      "aliasOf": "블랙이글-데일리-청소-절차",
+      "approvedBranchView": {
+        "sourceSha1": "e6b0bc0a1f621a7bd6e639928f136822d4e76e88",
+        "approvedAt": "2026-12-08",
+        "approvedBy": "채수민",
+        "branch": "yeongdo",
+        "reason": "REQ-117~120 승인: 공통 절차와 해당 지점/기종 적용 행만 발췌. 원본·문서 ID 유지. 다른 기종 조작 절/그림은 해당 교육에 연결하지 않는다.",
+        "sections": [
+          {
+            "ref": "2",
+            "sourceHash": "c261b50bb431",
+            "tables": [
+              {
+                "header": [
+                  "구분",
+                  "기준"
+                ],
+                "rows": [
+                  [
+                    "대상 장비",
+                    "리네아 PB·블랙이글 VA388·모아이(MOAI) 에스프레소 머신"
+                  ],
+                  [
+                    "청소 시점",
+                    "매일 영업 종료 후"
+                  ],
+                  [
+                    "청소 범위",
+                    "설치된 모든 그룹의 그룹헤드 솔 청소, 세제·물 백플러싱, 포터필터·필터바스켓·샤워스크린 10분 이상 침지, 물받이판 탈거 세척 및 스팀완드·스팀 팁 세척"
+                  ],
+                  [
+                    "진행 방식",
+                    "세제 백플러싱과 물 백플러싱은 한 그룹씩 순차적으로 실시"
+                  ]
+                ]
+              },
+              {
+                "header": [
+                  "적용 지점",
+                  "사용 머신 및 적용 조작 절차"
+                ],
+                "rows": [
+                  [
+                    "영도점",
+                    "모아이(MOAI) (설치된 모든 그룹) / 4.2.3"
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "yeongdo-doc-breakage",
