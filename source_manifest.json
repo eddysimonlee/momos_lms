@@ -2,7 +2,7 @@
   "format": "momos-lms-source-manifest",
   "note": "지금 교육 내용이 근거로 쓰는 문서(폴더·파일·개정일·파일 지문). 반영할 때마다 바뀐 문서만 갱신한다. (11/04: 기준 폴더 = ST_매장사업부, folder 는 그 아래 경로)",
   "origin": "공용 드라이브 › SOP › ST_매장사업부",
-  "updated": "2026-12-04",
+  "updated": "2026-12-08",
   "documents": [
     {
       "id": "고객-응대-기준",
@@ -316,38 +316,39 @@
     {
       "id": "본점-신규-입사자-준비-및-첫날-교육-연계",
       "folder": "매장사업부 공통/입사·근무 준비",
-      "file": "신규_입사자_준비_및_첫날_교육_연계_SOP_261126.docx",
-      "revised": "2026-11-26",
-      "sha1": "be10bd7b566111bca109d53ab86139019145be1e",
-      "basis": "드라이브 sync 2026-11-27(알파 동기화 2026-11-27T05:20Z) · 이재현 변경안 승인 2026-11-27",
-      "folderKey": "QDIwMDEwMDAwMDA1NDg5MDN8MzQ3MjYxMzc4NTc2NzYwMTkyOHxEfDA"
+      "file": "신규_입사자_준비_및_첫날_교육_연계_261208_SOP.docx",
+      "revised": "2026-12-08",
+      "sha1": "160fbc13a174febc38efbac54793fcbddedee52f",
+      "basis": "드라이브 sync 2026-12-08 10:49 KST · REQ-108 · 채수민 AS-IS/TO-BE·9개 교육 15문항 재확인 승인",
+      "folderKey": "QDIwMDEwMDAwMDA1NDg5MDN8MzQ3MjYxMzc4NTc2NzYwMTkyOHxEfDA",
+      "updated": "2026-12-08"
     },
     {
       "id": "본점-신입-교육-안내",
       "folder": "매장사업부 공통/입사·근무 준비",
-      "file": "신입_교육_안내_261203_GUI.docx",
-      "revised": "2026-12-03",
-      "sha1": "22611aabe248a0300a11ea0df74bfb5b560c2df2",
-      "basis": "드라이브 sync 2026-12-04T06:01:14Z · 채수민 변경안 및 현장 예외 승인 2026-12-04",
+      "file": "신입_교육_안내_261208_GUI.docx",
+      "revised": "2026-12-08",
+      "sha1": "6e382ab1d1087c25b8016c18219c63ff775291b4",
+      "basis": "드라이브 sync 2026-12-08 10:49 KST · REQ-109 · 채수민 AS-IS/TO-BE·9개 교육 15문항 재확인 승인",
       "folderKey": "QDIwMDEwMDAwMDA1NDg5MDN8MzQ3MjYxMzc4NTc2NzYwMTkyOHxEfDA",
-      "updated": "2026-12-04",
+      "updated": "2026-12-08",
       "approvedBranchView": {
-        "sourceSha1": "22611aabe248a0300a11ea0df74bfb5b560c2df2",
-        "approvedAt": "2026-12-04",
+        "sourceSha1": "6e382ab1d1087c25b8016c18219c63ff775291b4",
+        "approvedAt": "2026-12-08",
         "approvedBy": "채수민",
         "branch": "oncheon",
-        "reason": "공통 본문과 해당 지점의 문장·표 열만 표시. 지점별 포지션·복장·교육 장소 구분 및 8단계 유지 승인.",
+        "reason": "REQ-109 채수민 승인: 공통 새 판의 인사 절차·근무 준비 시점을 반영하며 기존 지점별 복장/포지션/레벨 발췌와 8단계 교육 목표를 유지한다.",
         "sections": [
           {
             "ref": "5.2",
-            "sourceHash": "f12fe4098963",
+            "sourceHash": "dd62fde8e163",
             "paragraphs": [
               "입사 당일 아래 순서대로 오리엔테이션을 진행합니다.",
               "※ 교육 시간과 진행 일정은 현장 상황에 따라 조정될 수 있습니다.",
               "① 입사 절차 진행",
-              "근로계약서 작성·법정 의무교육·계정 발급 등 입사 절차를 진행합니다. 세부 절차와 담당자는 「신규 입사자 준비 및 첫날 교육 연계」 SOP를 참고합니다.",
+              "인사팀과 협의된 일정에 따라 근로계약 및 인사교육을 진행하고, 근무 개시에 필요한 준비 사항과 계정 전달 여부를 확인합니다. 인사팀 방문 일정이 입사 당일과 상이한 경우에도 관련 SOP의 예외 절차에 따라 현장 교육을 진행합니다. 세부 절차와 담당자는 「신규 입사자 준비 및 첫날 교육 연계」 SOP를 참고합니다.",
               "② 근무복·명찰 수령 및 근무 준비",
-              "입사 절차 완료 후 근무복과 명찰을 지급받습니다. 본점은 앞치마를 지급받습니다.",
+              "근무 개시에 필요한 준비 사항을 확인한 후 근무복과 명찰을 지급받습니다. 본점은 앞치마를 지급받습니다.",
               "근무 준비 장소와 복장 기준은 해당 지점의 「근무 준비 및 위생·정돈 기준」 GUI를 참고합니다. 근무 준비 후 교육 담당자와 매장으로 이동합니다.",
               "③ 매장 공간 및 라운딩 동선 확인",
               "교육 담당자와 함께 매장 건물 및 매장 라운딩 동선을 확인합니다.",
@@ -700,11 +701,12 @@
     {
       "id": "그리터-포스-리테일",
       "folder": "ST-002_온천본점/업무문서/포지션별 업무",
-      "file": "그리터·포스·리테일_GUI_261020.docx",
+      "file": "본점_그리터·포스·리테일_GUI_261208_QR오더.docx",
       "revised": "2026-10-16",
-      "sha1": "4aa10ef141fd6c8ec51a2675392738494ce919ca",
-      "basis": "업무문서 스냅샷 2026-11-02 16:30",
-      "folderKey": "QDIwMDEwMDAwMDA1NDg5MDN8MzQ3MjYxMzc0MTk4OTI0Nzc1MnxEfDA"
+      "sha1": "5d05e8d834c35bfde89a07d002e0d28481b504e8",
+      "basis": "드라이브 sync 2026-12-08 10:49 KST · REQ-110 · 채수민 AS-IS/TO-BE·9개 교육 15문항 재확인 승인",
+      "folderKey": "QDIwMDEwMDAwMDA1NDg5MDN8MzQ3MjYxMzc0MTk4OTI0Nzc1MnxEfDA",
+      "updated": "2026-12-08"
     },
     {
       "id": "라운딩-정리",
@@ -737,30 +739,30 @@
     {
       "id": "marine-doc-intro",
       "folder": "매장사업부 공통/입사·근무 준비",
-      "file": "신입_교육_안내_261203_GUI.docx",
-      "revised": "2026-12-03",
-      "sha1": "22611aabe248a0300a11ea0df74bfb5b560c2df2",
+      "file": "신입_교육_안내_261208_GUI.docx",
+      "revised": "2026-12-08",
+      "sha1": "6e382ab1d1087c25b8016c18219c63ff775291b4",
       "folderKey": "QDIwMDEwMDAwMDA1NDg5MDN8MzQ3MjYxMzc4NTc2NzYwMTkyOHxEfDA",
-      "basis": "드라이브 sync 2026-12-04T06:01:14Z · 채수민 변경안 및 현장 예외 승인 2026-12-04",
-      "updated": "2026-12-04",
+      "basis": "드라이브 sync 2026-12-08 10:49 KST · REQ-109 · 채수민 AS-IS/TO-BE·9개 교육 15문항 재확인 승인",
+      "updated": "2026-12-08",
       "aliasOf": "본점-신입-교육-안내",
       "approvedBranchView": {
-        "sourceSha1": "22611aabe248a0300a11ea0df74bfb5b560c2df2",
-        "approvedAt": "2026-12-04",
+        "sourceSha1": "6e382ab1d1087c25b8016c18219c63ff775291b4",
+        "approvedAt": "2026-12-08",
         "approvedBy": "채수민",
         "branch": "marine",
-        "reason": "공통 본문과 해당 지점의 문장·표 열만 표시. 지점별 포지션·복장·교육 장소 구분 및 8단계 유지 승인.",
+        "reason": "REQ-109 채수민 승인: 공통 새 판의 인사 절차·근무 준비 시점을 반영하며 기존 지점별 복장/포지션/레벨 발췌와 8단계 교육 목표를 유지한다.",
         "sections": [
           {
             "ref": "5.2",
-            "sourceHash": "f12fe4098963",
+            "sourceHash": "dd62fde8e163",
             "paragraphs": [
               "입사 당일 아래 순서대로 오리엔테이션을 진행합니다.",
               "※ 교육 시간과 진행 일정은 현장 상황에 따라 조정될 수 있습니다.",
               "① 입사 절차 진행",
-              "근로계약서 작성·법정 의무교육·계정 발급 등 입사 절차를 진행합니다. 세부 절차와 담당자는 「신규 입사자 준비 및 첫날 교육 연계」 SOP를 참고합니다.",
+              "인사팀과 협의된 일정에 따라 근로계약 및 인사교육을 진행하고, 근무 개시에 필요한 준비 사항과 계정 전달 여부를 확인합니다. 인사팀 방문 일정이 입사 당일과 상이한 경우에도 관련 SOP의 예외 절차에 따라 현장 교육을 진행합니다. 세부 절차와 담당자는 「신규 입사자 준비 및 첫날 교육 연계」 SOP를 참고합니다.",
               "② 근무복·명찰 수령 및 근무 준비",
-              "입사 절차 완료 후 근무복과 명찰을 지급받습니다. 마린시티점은 앞치마를 지급받습니다.",
+              "근무 개시에 필요한 준비 사항을 확인한 후 근무복과 명찰을 지급받습니다. 마린시티점은 앞치마를 지급받습니다.",
               "근무 준비 장소와 복장 기준은 해당 지점의 「근무 준비 및 위생·정돈 기준」 GUI를 참고합니다. 근무 준비 후 교육 담당자와 매장으로 이동합니다.",
               "③ 매장 공간 및 라운딩 동선 확인",
               "교육 담당자와 함께 매장 건물 및 매장 라운딩 동선을 확인합니다.",
@@ -1007,11 +1009,12 @@
     {
       "id": "marine-doc-md",
       "folder": "ST-003_마린시티점/마린 근무조별 운영",
-      "file": "마린시티점 MD 근무 절차(수정본).docx",
-      "revised": "2026-11-27",
-      "sha1": "89512850350e77f3882a636a6c776a574eedd999",
+      "file": "마린시티점_MD_근무_및_영업_중_교대_절차_261208_SOP.docx",
+      "revised": "2026-12-08",
+      "sha1": "0bdb5c296bd9ab5d525915687ef61fa18a15deb3",
       "folderKey": "QDIwMDEwMDAwMDA1NDg5MDN8MzQ3MjYxMzgwMzc3MDg4MzMzN3xEfDA",
-      "basis": "드라이브 sync 2026-11-27(알파 동기화 2026-11-27T06:56Z) · 이재현 반영 요청 2026-11-27"
+      "basis": "드라이브 sync 2026-12-08 10:49 KST · REQ-111 · 채수민 AS-IS/TO-BE·9개 교육 15문항 재확인 승인",
+      "updated": "2026-12-08"
     },
     {
       "id": "marine-doc-close",
@@ -1044,11 +1047,12 @@
     {
       "id": "marine-doc-hall",
       "folder": "ST-003_마린시티점/포지션별 업무",
-      "file": "마린시티점_홀케어_포지션_업무_기준_GUI_261117_필수점검완료.docx",
+      "file": "마린시티점_홀케어_포지션_업무_기준_GUI_261208_QR오더.docx",
       "revised": "2026-11-17",
-      "sha1": "42dd150b91c82a8786873ad3127eb6e268b620d9",
+      "sha1": "ddcca907419ed7b5d2145a1cd26f53469d18620e",
       "folderKey": "QDIwMDEwMDAwMDA1NDg5MDN8MzQ3MjYxMzgwMzc1NzExNzQ0OXxEfDA",
-      "basis": "드라이브 원본·docs-check 확인 2026-11-25 · 채수민 마린시티점 교육 구성 승인 2026-11-26"
+      "basis": "드라이브 sync 2026-12-08 10:49 KST · REQ-112 · 채수민 AS-IS/TO-BE·9개 교육 15문항 재확인 승인",
+      "updated": "2026-12-08"
     },
     {
       "id": "marine-doc-furniture",
@@ -1183,20 +1187,22 @@
     {
       "id": "marine-doc-ecount",
       "folder": "ST-003_마린시티점/마린 재고·전산 관리",
-      "file": "마린시티점_이카운트_전산_처리_SOP_261107.docx",
-      "revised": "2026.11.07",
-      "sha1": "1b5d2c42ff8fddd99f8bd7cc82d5b75f0e0d194e",
+      "file": "마린시티점_이카운트_전산_처리_261208_SOP.docx",
+      "revised": "2026-12-08",
+      "sha1": "be8fc3c6911282c20920bd85292a702fe2bb170e",
       "folderKey": "QDIwMDEwMDAwMDA1NDg5MDN8MzQ3MjYxMzgwMzc4NTMzNTMwNXxEfDA",
-      "basis": "드라이브 원본·docs-check 확인 2026-11-25 · 채수민 마린시티점 교육 구성 승인 2026-11-26"
+      "basis": "드라이브 sync 2026-12-08 10:49 KST · REQ-113 · 채수민 AS-IS/TO-BE·9개 교육 15문항 재확인 승인",
+      "updated": "2026-12-08"
     },
     {
       "id": "marine-doc-linea",
-      "folder": "ST-003_마린시티점/마린 근무조별 운영",
+      "folder": "ST-003_마린시티점/장비·기기 관리",
       "file": "리네아PB_데일리_청소_절차_261118_SOP.docx",
       "revised": "2026-11-18",
       "sha1": "a4322f94a8083cbcb253551bd37a608268895c44",
-      "folderKey": "QDIwMDEwMDAwMDA1NDg5MDN8MzQ3MjYxMzgwMzc3MDg4MzMzN3xEfDA",
-      "basis": "드라이브 원본·docs-check 확인 2026-11-25 · 채수민 마린시티점 교육 구성 승인 2026-11-26"
+      "folderKey": "QDIwMDEwMDAwMDA1NDg5MDN8MzQ3MjYxMzgwNTUwNzMzMjg3M3xEfDA",
+      "basis": "드라이브 sync 2026-12-08 10:49 KST · REQ-114 · 채수민 AS-IS/TO-BE·9개 교육 15문항 재확인 승인",
+      "updated": "2026-12-08"
     },
     {
       "id": "marine-doc-tamper",
@@ -1219,30 +1225,30 @@
     {
       "id": "yeongdo-doc-intro",
       "folder": "매장사업부 공통/입사·근무 준비",
-      "file": "신입_교육_안내_261203_GUI.docx",
-      "revised": "2026-12-03",
-      "sha1": "22611aabe248a0300a11ea0df74bfb5b560c2df2",
+      "file": "신입_교육_안내_261208_GUI.docx",
+      "revised": "2026-12-08",
+      "sha1": "6e382ab1d1087c25b8016c18219c63ff775291b4",
       "folderKey": "QDIwMDEwMDAwMDA1NDg5MDN8MzQ3MjYxMzc4NTc2NzYwMTkyOHxEfDA",
-      "basis": "드라이브 sync 2026-12-04T06:01:14Z · 채수민 변경안 및 현장 예외 승인 2026-12-04",
-      "updated": "2026-12-04",
+      "basis": "드라이브 sync 2026-12-08 10:49 KST · REQ-109 · 채수민 AS-IS/TO-BE·9개 교육 15문항 재확인 승인",
+      "updated": "2026-12-08",
       "aliasOf": "본점-신입-교육-안내",
       "approvedBranchView": {
-        "sourceSha1": "22611aabe248a0300a11ea0df74bfb5b560c2df2",
-        "approvedAt": "2026-12-04",
+        "sourceSha1": "6e382ab1d1087c25b8016c18219c63ff775291b4",
+        "approvedAt": "2026-12-08",
         "approvedBy": "채수민",
         "branch": "yeongdo",
-        "reason": "공통 본문과 해당 지점의 문장·표 열만 표시. 지점별 포지션·복장·교육 장소 구분 및 8단계 유지 승인.",
+        "reason": "REQ-109 채수민 승인: 공통 새 판의 인사 절차·근무 준비 시점을 반영하며 기존 지점별 복장/포지션/레벨 발췌와 8단계 교육 목표를 유지한다.",
         "sections": [
           {
             "ref": "5.2",
-            "sourceHash": "f12fe4098963",
+            "sourceHash": "dd62fde8e163",
             "paragraphs": [
               "입사 당일 아래 순서대로 오리엔테이션을 진행합니다.",
               "※ 교육 시간과 진행 일정은 현장 상황에 따라 조정될 수 있습니다.",
               "① 입사 절차 진행",
-              "근로계약서 작성·법정 의무교육·계정 발급 등 입사 절차를 진행합니다. 세부 절차와 담당자는 「신규 입사자 준비 및 첫날 교육 연계」 SOP를 참고합니다.",
+              "인사팀과 협의된 일정에 따라 근로계약 및 인사교육을 진행하고, 근무 개시에 필요한 준비 사항과 계정 전달 여부를 확인합니다. 인사팀 방문 일정이 입사 당일과 상이한 경우에도 관련 SOP의 예외 절차에 따라 현장 교육을 진행합니다. 세부 절차와 담당자는 「신규 입사자 준비 및 첫날 교육 연계」 SOP를 참고합니다.",
               "② 근무복·명찰 수령 및 근무 준비",
-              "입사 절차 완료 후 근무복과 명찰을 지급받습니다. 영도점은 워크 자켓을 지급받으며 착용은 선택 사항입니다.",
+              "근무 개시에 필요한 준비 사항을 확인한 후 근무복과 명찰을 지급받습니다. 영도점은 워크 자켓을 지급받으며 착용은 선택 사항입니다.",
               "근무 준비 장소와 복장 기준은 해당 지점의 「근무 준비 및 위생·정돈 기준」 GUI를 참고합니다. 근무 준비 후 교육 담당자와 매장으로 이동합니다.",
               "③ 매장 공간 및 라운딩 동선 확인",
               "교육 담당자와 함께 매장 건물 및 매장 라운딩 동선을 확인합니다.",
@@ -1520,12 +1526,12 @@
     {
       "id": "yeongdo-doc-greeter",
       "folder": "ST-004_영도점/포지션별 업무",
-      "file": "영도점_그리터·포스·리테일_GUI_261201.docx",
+      "file": "영도점_그리터·포스·리테일_GUI_261208_QR오더.docx",
       "revised": "2026-11-17",
-      "sha1": "e6eda090110cea1a67a71aa8b5e5efd3cc452c4e",
+      "sha1": "640d17240c0ee85c8b2ceecd9345e38eeac513d5",
       "folderKey": "QDIwMDEwMDAwMDA1NDg5MDN8MzQ3MjYxMzgwNTg3MzYzMDcyOHxEfDA",
-      "basis": "드라이브 sync 2026-12-04T06:01:14Z · 채수민 변경안 및 현장 예외 승인 2026-12-04",
-      "updated": "2026-12-04"
+      "basis": "드라이브 sync 2026-12-08 10:49 KST · REQ-115 · 채수민 AS-IS/TO-BE·9개 교육 15문항 재확인 승인",
+      "updated": "2026-12-08"
     },
     {
       "id": "yeongdo-doc-bar",
@@ -1653,30 +1659,30 @@
     {
       "id": "domoheon-doc-intro",
       "folder": "매장사업부 공통/입사·근무 준비",
-      "file": "신입_교육_안내_261203_GUI.docx",
-      "revised": "2026-12-03",
-      "sha1": "22611aabe248a0300a11ea0df74bfb5b560c2df2",
+      "file": "신입_교육_안내_261208_GUI.docx",
+      "revised": "2026-12-08",
+      "sha1": "6e382ab1d1087c25b8016c18219c63ff775291b4",
       "folderKey": "QDIwMDEwMDAwMDA1NDg5MDN8MzQ3MjYxMzc4NTc2NzYwMTkyOHxEfDA",
-      "basis": "드라이브 sync 2026-12-04T06:01:14Z · 채수민 변경안 및 현장 예외 승인 2026-12-04",
-      "updated": "2026-12-04",
+      "basis": "드라이브 sync 2026-12-08 10:49 KST · REQ-109 · 채수민 AS-IS/TO-BE·9개 교육 15문항 재확인 승인",
+      "updated": "2026-12-08",
       "aliasOf": "본점-신입-교육-안내",
       "approvedBranchView": {
-        "sourceSha1": "22611aabe248a0300a11ea0df74bfb5b560c2df2",
-        "approvedAt": "2026-12-04",
+        "sourceSha1": "6e382ab1d1087c25b8016c18219c63ff775291b4",
+        "approvedAt": "2026-12-08",
         "approvedBy": "채수민",
         "branch": "domoheon",
-        "reason": "공통 본문과 해당 지점의 문장·표 열만 표시. 지점별 포지션·복장·교육 장소 구분 및 8단계 유지 승인.",
+        "reason": "REQ-109 채수민 승인: 공통 새 판의 인사 절차·근무 준비 시점을 반영하며 기존 지점별 복장/포지션/레벨 발췌와 8단계 교육 목표를 유지한다.",
         "sections": [
           {
             "ref": "5.2",
-            "sourceHash": "f12fe4098963",
+            "sourceHash": "dd62fde8e163",
             "paragraphs": [
               "입사 당일 아래 순서대로 오리엔테이션을 진행합니다.",
               "※ 교육 시간과 진행 일정은 현장 상황에 따라 조정될 수 있습니다.",
               "① 입사 절차 진행",
-              "근로계약서 작성·법정 의무교육·계정 발급 등 입사 절차를 진행합니다. 세부 절차와 담당자는 「신규 입사자 준비 및 첫날 교육 연계」 SOP를 참고합니다.",
+              "인사팀과 협의된 일정에 따라 근로계약 및 인사교육을 진행하고, 근무 개시에 필요한 준비 사항과 계정 전달 여부를 확인합니다. 인사팀 방문 일정이 입사 당일과 상이한 경우에도 관련 SOP의 예외 절차에 따라 현장 교육을 진행합니다. 세부 절차와 담당자는 「신규 입사자 준비 및 첫날 교육 연계」 SOP를 참고합니다.",
               "② 근무복·명찰 수령 및 근무 준비",
-              "입사 절차 완료 후 근무복과 명찰을 지급받습니다. 도모헌점은 앞치마를 지급받습니다.",
+              "근무 개시에 필요한 준비 사항을 확인한 후 근무복과 명찰을 지급받습니다. 도모헌점은 앞치마를 지급받습니다.",
               "근무 준비 장소와 복장 기준은 해당 지점의 「근무 준비 및 위생·정돈 기준」 GUI를 참고합니다. 근무 준비 후 교육 담당자와 매장으로 이동합니다.",
               "③ 매장 공간 및 라운딩 동선 확인",
               "교육 담당자와 함께 매장 건물 및 매장 라운딩 동선을 확인합니다.",
