@@ -565,7 +565,7 @@ class EducationTests(unittest.TestCase):
             c2,h2,_=req('GET','/v1.js',cookie=False);self.assertEqual(req('GET','/v1.js',cookie=False,extra={'If-None-Match':h2['ETag']})[0],304)
             self.assertEqual(req('GET','/assets/PretendardVariable.woff2',cookie=False)[1]['Cache-Control'],'public, max-age=2592000')
             slice_=json.loads(b);self.assertEqual(len(slice_['units']),33)  # 서비스 4항목 이동 후 빈 4.5 단원 제거
-            steps=[s for u in slice_['units'] for s in u['steps']];self.assertEqual(len(steps),106)  # 공통 신규 교육 3종 추가
+            steps=[s for u in slice_['units'] for s in u['steps']];self.assertEqual(len(steps),105)  # 내 고객 만들기 보류 교육 제외
             # 홈 필터(근무조·포지션): 분류표의 값만 쓰고, 공통 교육은 비어 있다
             fl=slice_['filters'];self.assertEqual(fl['shift'],['OP','MD','CL']);self.assertEqual(len(fl['position']),10)
             for s in steps:
@@ -1369,7 +1369,7 @@ class EducationTests(unittest.TestCase):
 
     def test_calendar_end_of_month_and_course_preservation(self):
         self.assertEqual(ob.month('2026-08-31',6),'2027-02-28')
-        self.assertEqual(len(ob.branch_steps('oncheon')),136)  # 공통 신규 3종 및 기존 과거 기록 범위 모두 유지.
+        self.assertEqual(len(ob.branch_steps('oncheon')),135)  # 내 고객 만들기만 현재 배정에서 제외; 과거 기록 보존.
         before=self.erp_snapshot();self.service.get(self.learner)
         self.assertEqual(self.erp_snapshot(),before)
 

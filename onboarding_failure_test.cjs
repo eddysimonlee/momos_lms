@@ -116,12 +116,13 @@ test('an open detail never lands in a matching canonical section hidden behind i
  vm.runInContext(section('function revealEducationTarget(target){','function selectEducationSequence(id){')+section('openGuide=id=>','openPhoto=id=>')+'openGuide("U03");',context);
  assert.deepEqual(h.calls,[['open','guide','U03']]);
 });
-test('all 82 education items retain original explanations/checks and expose valid anchors with one unit list',()=>{
+test('all 81 active education items retain original explanations/checks and expose valid anchors with one unit list',()=>{
  const data=referenceHarness().data,units=data.courseData.units,steps=units.flatMap(u=>u.steps),records=Object.fromEntries(steps.map(s=>[s.id,{status:'ready',self:s.checks.map(()=>false),teacher:s.checks.map(()=>false),selfAt:[],teacherAt:[],attempt:1,start:null,done:null,history:[],memo:'',lessonVersion:data.courseData.version}]));
  const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
  const context=vm.createContext({source:data,curriculumData:data.courseData,course:units,cloud:{enrolled:true,name:'격리 교육생',target:'learner',permissions:{own:true},roster:[{id:'learner',trainer:'격리 교육자'}],lessonReviewNotes:[]},state:{events:[]},record:id=>records[id],unitOf:id=>units.find(u=>u.steps.some(s=>s.id===id)),allSteps:()=>steps,findStep:id=>steps.find(s=>s.id===id),educationAssignments:()=>({available:steps.map(s=>s.id)}),stats:()=>({done:0,total:steps.length}),person:()=>({practiceLogs:[]}),esc,pct:(n,d)=>Math.round(n/d*100),pill:r=>'<span>'+r.status+'</span>',dateLabel:x=>x||'—',planOf:()=>({start:'2026-10-01',end:'2026-10-14'}),planLabel:x=>x,trainingStart:()=> '2026-10-01',nowDay:()=> '2026-10-06',elapsed:()=>null,coaching:()=>'',photo:()=>'',wiki:id=>'/onboarding/wiki#'+id,refButtons:id=>'<button data-guide="'+id+'">기준</button>',practiceLogPanel:()=>'',delayPanel:()=>''});
  vm.runInContext(section('function guideMarkup(body){','let inquiryList=')+section('function lessonGuideMarkup(s,body,expanded=true){','function page(')+section('function unitProgress(u){','function lesson(){')+section('function nextPractice(id){','function positionPreparation(')+section('function completionPanel(s){','function detailPreferenceKey(){')+'globalThis.renderLesson=lessonContent;globalThis.renderEducationHistory=lessonHistoryContent;',context);
- assert.equal(steps.length,82);
+ assert.equal(steps.length,81);
+ assert.ok(steps.every(s=>s.id!=='customer-story'));
  for(const s of steps){const html=context.renderLesson(s.id);
   for(const copy of s.copy)assert.ok(html.includes(esc(copy)),s.id+' explanation retained');
   for(const check of s.checks)assert.ok(html.includes(esc(check)),s.id+' original check retained');
