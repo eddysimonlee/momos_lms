@@ -9,6 +9,8 @@ import tempfile
 import threading
 import unittest
 import uuid
+from collections import OrderedDict, Counter
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from unittest.mock import patch
 import onboarding as ob
@@ -1443,6 +1445,213 @@ class EducationTests(unittest.TestCase):
         self.assertEqual(r['history'][-2]['status'],'applied')
         self.assertIn(review,[n['id'] for n in self.service.get(self.learner)['lessonReviewNotes']])
         self.assertEqual(self.erp_snapshot(),review_before)
+
+
+    def test_home_projection_matches_full_records_for_four_branch_legacy_history(self):
+        people = [self.learner]
+        for branch in ('marine', 'yeongdo', 'domoheon'):
+            person = self.add(branch); self.enrol(person); people.append(person)
+        sentinel = 'PRIVATE-HISTORY-AND-ANSWERS-' * 4000
+        with self.store.connect() as db:
+            root = self.service.root(db)
+            for branch, person, ident in zip(('oncheon', 'marine', 'yeongdo', 'domoheon'), people,
+                    ('welcome-prep', 'marine-welcome-hygiene', 'yeongdo-welcome-hygiene', 'domoheon-welcome-hygiene')):
+                root.setdefault('profiles', {})[person['id']] = dict(branch=branch, role='learner')
+                key = root['learners'][person['id']]['key']
+                doc = ob.fit(projects.Rooms.read(db, key))
+                r = doc['records'][ident]
+                move = ob._check_moves(ident)[-1]
+                r.update(status='done', teacher=[True] * move[1], teacherBy=[self.trainer['id']] * move[1],
+                         teacherName=['기존 확인자'] * move[1], teacherBranch=[branch] * move[1],
+                         completedBy=self.trainer['id'], completedBranch=branch, done=ob.today(), feedback='보존된 재확인',
+                         history=[dict(archived='2026-01-01', proof=sentinel)], unknownEvidence=sentinel)
+                r['kpMoves'] = [m for m in r.get('kpMoves', []) if m != move[0]]
+                doc['planHistory'] = [dict(proof=sentinel)]
+                doc['events'] = [dict(text='교육 배정·담당·입사일 확인', at='2026-01-01T00:00:00', date='2026-01-01'),
+                                 dict(text='교육 배정·담당·입사일 확인', at='2026-02-01T00:00:00', date='2026-02-01', proof=sentinel),
+                                 dict(text='다른 이벤트', proof=sentinel)]
+                doc['tests']['espresso'].update(planHistory=[dict(proof=sentinel)],
+                    attempts=[dict(result='retry', date='2026-02-01', attempt=1, proof=sentinel)])
+                doc['exam'] = dict(status='submitted', attempt=2, submitted='2026-02-01', questions=[dict(answer=sentinel)],
+                    results={'essay': dict(status='pending', reviewerId=self.trainer['id'], at='2026-02-01', date='2026-02-01', answer=sentinel)})
+                projects.Rooms.write(db, key, doc)
+            projects.Rooms.write(db, ob.ROOT, root)
+            before = [tuple(r) for r in db.execute('SELECT id,body FROM metadata ORDER BY id')]
+
+        def full_rows(db, keys):
+            for key in list(keys):
+                yield key, projects.Rooms.read(db, key)
+        with mock.patch.object(projects.Rooms, 'iter_home_rows', side_effect=full_rows):
+            reference = self.service.get(self.trainer, screen='home')
+        original = projects.Rooms.iter_home_rows
+        projected_payloads = []
+        def projected_rows(db, keys):
+            for key, doc in original(db, keys):
+                projected_payloads.append(json.dumps(doc, ensure_ascii=False))
+                yield key, doc
+        with mock.patch.object(ob, '_FITTED', OrderedDict()), \
+             mock.patch.object(projects.Rooms, 'iter_home_rows', side_effect=projected_rows), \
+             mock.patch.object(ob, 'fitted_many', side_effect=AssertionError('홈 전체 기록 캐시 적재 금지')):
+            home = self.service.get(self.trainer, screen='home')
+            self.assertEqual(ob._FITTED, {})
+        self.assertEqual(home, reference)
+        self.assertEqual(len(projected_payloads), 4)
+        for payload in projected_payloads:
+            self.assertNotIn('PRIVATE-HISTORY-AND-ANSWERS-', payload)
+            self.assertNotIn('planHistory', payload)
+            self.assertNotIn('questions', payload)
+        with self.store.connect() as db:
+            self.assertEqual(before, [tuple(r) for r in db.execute('SELECT id,body FROM metadata ORDER BY id')])
+
+    def test_home_reads_only_target_in_full_and_keeps_all_history_fields(self):
+        self.enrol(self.other)
+        with self.store.connect() as db:
+            root = self.service.root(db)
+            target_key = root['learners'][self.learner['id']]['key']
+            doc = projects.Rooms.read(db, target_key)
+            doc['planHistory'] = [dict(proof='unchanged')]
+            doc['events'].append(dict(proof='unchanged'))
+            doc['records']['welcome-prep']['history'] = [dict(proof='unchanged')]
+            projects.Rooms.write(db, target_key, doc)
+            before = [tuple(r) for r in db.execute('SELECT id,body FROM metadata ORDER BY id')]
+        with mock.patch.object(ob, '_FITTED', OrderedDict()), mock.patch.object(ob, 'fitted_many', wraps=ob.fitted_many) as batches:
+            got = self.service.get(self.trainer, self.learner['id'], screen='home')
+            self.assertEqual([call.args[1] for call in batches.call_args_list], [[target_key]])
+            self.assertEqual(list(ob._FITTED), [target_key])
+        self.assertEqual(got['learner']['planHistory'], doc['planHistory'])
+        self.assertEqual(got['learner']['events'], doc['events'])
+        self.assertEqual(got['learner']['records']['welcome-prep']['history'], doc['records']['welcome-prep']['history'])
+        with self.store.connect() as db:
+            self.assertEqual(before, [tuple(r) for r in db.execute('SELECT id,body FROM metadata ORDER BY id')])
+
+    def test_home_storage_streams_small_batches_and_closes_cursor_without_closing_connection(self):
+        with self.store.connect() as db:
+            keys = list(range(900001, 900021))
+            for key in keys:
+                projects.Rooms.write(db, key, dict(join='2026-01-01', records={}, planDates={}, tests={}, exam=None, events=[], planHistory=['private']))
+            cursors = []
+            class Cursor:
+                def __init__(self, raw): self.raw, self.closed = raw, False
+                def __iter__(self): return iter(self.raw)
+                def close(self): self.closed = True; self.raw.close()
+            class DB:
+                def execute(self, sql, params):
+                    self_outer.assertLessEqual(len(params), 16)
+                    cursor = Cursor(db.execute(sql, params)); cursors.append(cursor); return cursor
+            self_outer = self
+            rows = projects.Rooms.iter_home_rows(DB(), keys)
+            self.assertIn(next(rows)[0], keys)
+            rows.close()
+            self.assertTrue(cursors[0].closed)
+            self.assertEqual(len(list(projects.Rooms.iter_home_rows(DB(), keys))), 20)
+            self.assertTrue(all(c.closed for c in cursors))
+            self.assertEqual(db.execute('SELECT 1').fetchone()[0], 1)
+
+
+class FittedCacheTests(unittest.TestCase):
+    def setUp(self):
+        self.cache = mock.patch.multiple(ob, _FITTED=OrderedDict(), _FITTED_INFLIGHT={}, _FITTED_MAX_ITEMS=2, _FITTED_TTL=10)
+        self.cache.start(); self.addCleanup(self.cache.stop)
+        self.record = ob.fit(ob.blank('2026-01-01'))
+        self.record['planHistory'] = [dict(proof='saved schedule')]
+        self.record['events'] = [dict(proof='saved event')]
+        self.record['records']['welcome-prep']['history'] = [dict(proof='saved completion')]
+
+    def load(self, db, keys):
+        return {k: copy.deepcopy(self.record) for k in keys}
+
+    def test_lru_eviction_ttl_and_batches_larger_than_cache_preserve_records(self):
+        clock = [1]
+        with mock.patch.object(ob.time, 'monotonic', side_effect=lambda: clock[0]), \
+             mock.patch.object(projects.Rooms, 'stamps', side_effect=lambda db, keys: {k:'v1' for k in keys}), \
+             mock.patch.object(projects.Rooms, 'read_many', side_effect=self.load) as read:
+            first = ob.fitted_many(None, [1, 2])
+            ob.fitted_many(None, [1]); ob.fitted_many(None, [3])
+            self.assertEqual(list(ob._FITTED), [1, 3]); self.assertEqual(read.call_count, 2)
+            clock[0] = 12
+            latest = ob.fitted_many(None, [1])
+            self.assertEqual(read.call_count, 3); self.assertIsNot(latest[1], first[1])
+            batch = ob.fitted_many(None, [1, 2, 3, 4])
+            self.assertEqual(set(batch), {1, 2, 3, 4}); self.assertLessEqual(len(ob._FITTED), 2)
+            for doc in batch.values(): self.assertEqual(doc, self.record)
+
+    def test_same_record_concurrent_misses_share_one_load_and_fit(self):
+        barrier, entered, release = threading.Barrier(4), threading.Event(), threading.Event()
+        def stamps(db, keys): barrier.wait(5); return {k:'v1' for k in keys}
+        def load(db, keys): entered.set(); self.assertTrue(release.wait(5)); return self.load(db, keys)
+        with mock.patch.object(projects.Rooms, 'stamps', side_effect=stamps), \
+             mock.patch.object(projects.Rooms, 'read_many', side_effect=load) as read, \
+             mock.patch.object(ob, 'fit', wraps=ob.fit) as fit:
+            with ThreadPoolExecutor(max_workers=4) as pool:
+                jobs = [pool.submit(ob.fitted_many, None, [1]) for _ in range(4)]
+                try: self.assertTrue(entered.wait(5))
+                finally: release.set()
+                values = [job.result(5)[1] for job in jobs]
+            self.assertEqual(read.call_count, 1); self.assertEqual(fit.call_count, 1)
+            self.assertTrue(all(v is values[0] for v in values)); self.assertEqual(values[0], self.record)
+            self.assertFalse(ob._FITTED_INFLIGHT)
+
+    def test_failed_shared_load_releases_waiters_and_can_retry(self):
+        barrier, release = threading.Barrier(3), threading.Event()
+        def stamps(db, keys): barrier.wait(5); return {k:'v1' for k in keys}
+        def fail(db, keys): release.wait(5); raise OSError('temporary DB failure')
+        with mock.patch.object(projects.Rooms, 'stamps', side_effect=stamps), \
+             mock.patch.object(projects.Rooms, 'read_many', side_effect=fail) as read:
+            with ThreadPoolExecutor(max_workers=3) as pool:
+                jobs = [pool.submit(ob.fitted_many, None, [1]) for _ in range(3)]
+                release.set()
+                for job in jobs:
+                    with self.assertRaises(OSError): job.result(5)
+            self.assertFalse(ob._FITTED_INFLIGHT); self.assertFalse(ob._FITTED)
+        with mock.patch.object(projects.Rooms, 'stamps', return_value={1:'v1'}), mock.patch.object(projects.Rooms, 'read_many', side_effect=self.load):
+            self.assertEqual(ob.fitted_many(None, [1])[1], self.record)
+
+    def test_overlapping_batches_do_not_deadlock_or_lose_evicted_flight_results(self):
+        barrier, first = threading.Barrier(2), threading.Event()
+        counts = Counter()
+        def load(db, keys):
+            keys = list(keys); counts.update(keys)
+            if 1 in keys: first.set()
+            barrier.wait(5)
+            return self.load(db, keys)
+        with mock.patch.object(ob, '_FITTED_MAX_ITEMS', 1), \
+             mock.patch.object(projects.Rooms, 'stamps', side_effect=lambda db, keys: {k:'v1' for k in keys}), \
+             mock.patch.object(projects.Rooms, 'read_many', side_effect=load):
+            with ThreadPoolExecutor(max_workers=2) as pool:
+                a = pool.submit(ob.fitted_many, None, [1, 2]); self.assertTrue(first.wait(5))
+                b = pool.submit(ob.fitted_many, None, [2, 3])
+                self.assertEqual(set(a.result(5)), {1, 2}); self.assertEqual(set(b.result(5)), {2, 3})
+            self.assertEqual(counts, {1:1, 2:1, 3:1}); self.assertLessEqual(len(ob._FITTED), 1)
+
+    def test_changed_stamp_during_flight_reloads_without_serving_old_record(self):
+        version, entered, new_waiter, release = ['old'], threading.Event(), threading.Event(), threading.Event()
+        def stamps(db, keys):
+            if version[0] == 'new': new_waiter.set()
+            return {k:version[0] for k in keys}
+        def load(db, keys):
+            value = version[0]
+            if value == 'old': entered.set(); self.assertTrue(release.wait(5))
+            docs = self.load(db, keys)
+            for doc in docs.values(): doc['generation'] = value
+            return docs
+        with mock.patch.object(projects.Rooms, 'stamps', side_effect=stamps), mock.patch.object(projects.Rooms, 'read_many', side_effect=load) as read:
+            with ThreadPoolExecutor(max_workers=2) as pool:
+                a = pool.submit(ob.fitted_many, None, [1]); self.assertTrue(entered.wait(5))
+                version[0] = 'new'; b = pool.submit(ob.fitted_many, None, [1])
+                try: self.assertTrue(new_waiter.wait(5))
+                finally: release.set()
+                self.assertEqual(a.result(5)[1]['generation'], 'old')
+                self.assertEqual(b.result(5)[1]['generation'], 'new')
+            self.assertEqual(read.call_count, 2); self.assertEqual(ob._FITTED[1][0], 'new')
+
+    def test_missing_stamps_and_disabled_cache_do_not_retain_records(self):
+        with mock.patch.object(projects.Rooms, 'stamps', return_value={1:None}), mock.patch.object(projects.Rooms, 'read_many', side_effect=self.load) as read:
+            ob.fitted_many(None, [1]); ob.fitted_many(None, [1])
+            self.assertEqual(read.call_count, 2); self.assertFalse(ob._FITTED)
+        with mock.patch.object(ob, '_FITTED_MAX_ITEMS', 0), mock.patch.object(projects.Rooms, 'stamps', return_value={1:'v1'}), mock.patch.object(projects.Rooms, 'read_many', side_effect=self.load):
+            self.assertEqual(ob.fitted_many(None, [1])[1], self.record); self.assertFalse(ob._FITTED)
+        with patch.dict(os.environ, {'CACHE_TEST':'invalid'}): self.assertEqual(ob._cache_limit('CACHE_TEST',32,256),32)
+        with patch.dict(os.environ, {'CACHE_TEST':'9999'}): self.assertEqual(ob._cache_limit('CACHE_TEST',32,256),256)
 
 
 class NewDailyCleaningTests(unittest.TestCase):

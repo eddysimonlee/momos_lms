@@ -19,6 +19,8 @@ import time
 import json
 import secrets
 import uuid
+from collections import OrderedDict
+from contextlib import closing
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 import lms_store as projects
@@ -27137,23 +27139,88 @@ def fit(learner):
     return learner
 
 
-# 11/25 200명 대응: 화면용 교육 기록 캐시 {문서 번호: (변경 표시, fit 한 기록)}. 변경 표시가 같으면 다시 읽지 않는다.
+# 화면용 교육 기록: 프로세스별 LRU 32건·적재 후 120초 기본값. 환경변수로 조정하며 0이면 상주 캐시를 끈다.
 # 화면(context·notices)에서 읽기만 할 때만 쓴다 — 저장(update)은 언제나 DB 에서 새로 읽어 고친다. 돌려준 기록을 고치지 않는다.
-_FITTED = {}
+def _cache_limit(name, default, maximum):
+    try:
+        return min(maximum, max(0, int(os.environ.get(name, default))))
+    except (TypeError, ValueError):
+        return default
+
+
+_FITTED_MAX_ITEMS = _cache_limit('LMS_FITTED_CACHE_MAX_ITEMS', 32, 256)
+_FITTED_TTL = _cache_limit('LMS_FITTED_CACHE_TTL_SECONDS', 120, 86400)
+_FITTED = OrderedDict()  # key -> (DB stamp, monotonic expiry, read-only fitted record)
 _FITTED_LOCK = threading.Lock()
+_FITTED_INFLIGHT = {}
+
+
+class _FittedFlight:
+    def __init__(self, stamp):
+        self.stamp = stamp
+        self.ready = threading.Event()
+        self.value = None
+        self.error = None
 
 
 def fitted_many(db, keys):
     keys = list(dict.fromkeys(keys))
     if not keys: return {}
-    stamps = projects.Rooms.stamps(db, keys)
-    with _FITTED_LOCK:
-        need = [k for k in keys if stamps.get(k) is None or k not in _FITTED or _FITTED[k][0] != stamps[k]]
-    bodies = projects.Rooms.read_many(db, need) if need else {}
-    with _FITTED_LOCK:
-        for k in need:
-            _FITTED[k] = (stamps.get(k), fit(bodies.get(k)))
-        return {k: _FITTED[k][1] for k in keys}
+    result, remaining = {}, keys
+    while remaining:
+        stamps = projects.Rooms.stamps(db, remaining)
+        owned, waiting = {}, {}
+        with _FITTED_LOCK:
+            now = time.monotonic()
+            for k in list(_FITTED):
+                if not _FITTED_TTL or _FITTED[k][1] <= now:
+                    del _FITTED[k]
+            while len(_FITTED) > _FITTED_MAX_ITEMS:
+                _FITTED.popitem(last=False)
+            for k in remaining:
+                cached = _FITTED.get(k)
+                if stamps.get(k) is not None and cached and cached[0] == stamps[k]:
+                    _FITTED.move_to_end(k)
+                    result[k] = cached[2]
+                elif k in _FITTED_INFLIGHT:
+                    waiting[k] = _FITTED_INFLIGHT[k]
+                else:
+                    owned[k] = _FITTED_INFLIGHT[k] = _FittedFlight(stamps.get(k))
+        # Publish our own work before waiting for overlapping batches; no DB I/O under the cache lock.
+        if owned:
+            try:
+                bodies = projects.Rooms.read_many(db, owned)
+                loaded = {k: fit(bodies.get(k)) for k in owned}
+                with _FITTED_LOCK:
+                    for k, flight in owned.items():
+                        flight.value = result[k] = loaded[k]
+                        if flight.stamp is not None and loaded[k] is not None and _FITTED_MAX_ITEMS and _FITTED_TTL:
+                            _FITTED[k] = (flight.stamp, time.monotonic() + _FITTED_TTL, loaded[k])
+                            _FITTED.move_to_end(k)
+                        else:
+                            _FITTED.pop(k, None)
+                    while len(_FITTED) > _FITTED_MAX_ITEMS:
+                        _FITTED.popitem(last=False)
+            except BaseException as error:
+                for flight in owned.values():
+                    flight.error = error
+                raise
+            finally:
+                with _FITTED_LOCK:
+                    for k, flight in owned.items():
+                        _FITTED_INFLIGHT.pop(k, None)
+                        flight.ready.set()
+        remaining = []
+        for k, flight in waiting.items():
+            flight.ready.wait()
+            if flight.error is not None:
+                raise flight.error
+            if flight.stamp == stamps.get(k):
+                result[k] = flight.value
+            else:
+                # A writer advanced this record while an older flight was loading it.
+                remaining.append(k)
+    return {k: result[k] for k in keys}
 
 
 def view_learner(doc, entry):
@@ -27349,9 +27416,9 @@ class Service:
         users = {r['id']:dict(r) for r in db.execute("SELECT id,name,company,role FROM access_users WHERE status='active'").fetchall()}
         entry = root['learners'].get(target)
         target_branch = learner_branch(root, target)
-        # 11/25 200명 대응: 볼 수 있는 교육생의 기록·프로필을 한 번에 읽는다(예전: 한 명씩 3~4번 → 교육생 50명에 172번)
+        # 상세 응답의 대상 한 명만 전체 기록을 읽고, 홈 요약은 아래 DB 투영을 순회한다.
         visible = [i for i,x in root['learners'].items() if i in users and self.may_view(root,user,i)]
-        docs = fitted_many(db, [root['learners'][i]['key'] for i in set(visible) | ({target} if entry else set())])
+        docs = fitted_many(db, [entry['key']]) if entry else {}
         import works_auth
         profiles = works_auth.read_profiles(db, visible + [user['id']])
         learner = docs[entry['key']] if entry else blank(today())
@@ -27370,22 +27437,42 @@ class Service:
         review_access=any(workspace_roles[k] for k in ('admin','trainer','assessor','technical','content'))
         def dates(uid):  # 시작일 = WORKS 입사일(없으면 None → 화면에 N/A), 목표일 = 6개월 뒤
             h = (profiles.get(uid) or {}).get('hiredDate'); return dict(hiredDate=h, targetDate=target_date(h))
-        summaries=[]
-        # 11/02 첫 화면: 부서별 구성원 표(교육을 시작한 모든 사람, admin 포함). 부서·직책은 로그인할 때 WORKS 에서 읽어 둔 값
+        summary_rows, notification_items, by_key = {}, [], {}
         for r in roster:
-            item=root['learners'].get(r['id'])
-            if not item: continue
-            l=docs[item['key']];records=l['records']  # 읽기만(캐시된 기록 — 고치지 않는다)
-            scope = branch_steps(learner_branch(root, r['id']))
-            done=sum(records[i]['status']=='done' for i in scope);waiting=[i for i in scope if records[i]['status']=='review']
-            started=item.get('startDate',item['join'])
-            # v1 진행 현황: 시작 전이 아닌 항목의 상태만(화면이 86개 교육 기준으로 센다), 내가 체크·완료한 적이 있는지(나의 교육생)
-            # 11/26 상태는 모든 지점 교육을 보낸다(화면이 보고 있는 지점 교육 기준으로 센다). branches = 교육 중인 지점
-            states={i:r_['status'] for i,r_ in records.items() if i in STEPS and r_['status']!='ready'}
-            prof=profiles.get(r['id']) or {}
-            summaries.append(dict(**r,**dates(r['id']),org=prof.get('org'),position=prof.get('position'),trainedByMe=r['id']!=user['id'] and user['id'] in checker_ids(l),trainedIn=trained_in(root,r['id'],l,user['id']) if r['id']!=user['id'] else [],total=len(scope),done=done,waiting=waiting,states=states,canConfirm=self.roles(root,user,r['id'])['trainer'],canAssess=self.roles(root,user,r['id'])['assessor'],
-                                  overdue=sum(records[i]['status']!='done' and l['planDates'][i]['end']<today() for i in scope) if started and started<=today() else 0,
-                                  tests={i:dict(date=l['planDates']['test-'+i]['start'],passed=any(a['result']=='pass' for a in l['tests'][i]['attempts'])) for i in TESTS}))
+            item = root['learners'].get(r['id'])
+            if item:
+                by_key.setdefault(item['key'], []).append(r)
+
+        def summary_inputs():
+            for key in by_key:
+                if key in docs:
+                    yield key, docs[key]
+            missing = {k for k in by_key if k not in docs}
+            with closing(projects.Rooms.iter_home_rows(db, missing)) as rows:
+                for key, projected in rows:
+                    missing.discard(key)
+                    yield key, projected
+            if missing:
+                raise ValueError('교육생의 저장된 기록을 찾지 못했습니다. 운영자에게 확인해 주세요.')
+
+        # The target keeps its complete record; everyone else is projected and fitted one at a time.
+        for key, projected in summary_inputs():
+            l = docs[key] if key in docs else fit(projected)
+            for r in by_key[key]:
+                item = root['learners'][r['id']]
+                records = l['records']
+                scope = branch_steps(learner_branch(root, r['id']))
+                done=sum(records[i]['status']=='done' for i in scope);waiting=[i for i in scope if records[i]['status']=='review']
+                started=item.get('startDate',item['join'])
+                # v1 진행 현황: 시작 전이 아닌 항목의 상태만(화면이 86개 교육 기준으로 센다), 내가 체크·완료한 적이 있는지(나의 교육생)
+                # 11/26 상태는 모든 지점 교육을 보낸다(화면이 보고 있는 지점 교육 기준으로 센다). branches = 교육 중인 지점
+                states={i:r_['status'] for i,r_ in records.items() if i in STEPS and r_['status']!='ready'}
+                prof=profiles.get(r['id']) or {}
+                summary_rows[r['id']] = dict(**r,**dates(r['id']),org=prof.get('org'),position=prof.get('position'),trainedByMe=r['id']!=user['id'] and user['id'] in checker_ids(l),trainedIn=trained_in(root,r['id'],l,user['id']) if r['id']!=user['id'] else [],total=len(scope),done=done,waiting=waiting,states=states,canConfirm=self.roles(root,user,r['id'])['trainer'],canAssess=self.roles(root,user,r['id'])['assessor'],
+                                      overdue=sum(records[i]['status']!='done' and l['planDates'][i]['end']<today() for i in scope) if started and started<=today() else 0,
+                                      tests={i:dict(date=l['planDates']['test-'+i]['start'],passed=any(a['result']=='pass' for a in l['tests'][i]['attempts'])) for i in TESTS})
+                notification_items.extend(self._learner_notices(root, user, r['id'], item, l, r['name']))
+        summaries = [summary_rows[r['id']] for r in roster if r['id'] in summary_rows]
         # 11/02 조직도(주소록): WORKS 부서·구성원 저장본에 LMS 교육 기록을 잇는다. 교육을 시작하지 않은 사람은 id 없음(화면에 '미접속')
         org_chart=None; org=works_auth.read_org(db)
         if org and user.get('company')=='momos':
@@ -27411,7 +27498,7 @@ class Service:
                     enrolled=bool(entry),scheduled=bool(learner['startDate']),today=today(),rootRevision=root['revision'],stamps=self.stamps_of(db, entry['key'] if entry else None),learnerKey=entry['key'] if entry else None,learner=learner,
                     permissions=permissions,roster=roster,tickets=tickets,
                     assets={i:copy.deepcopy(a) for i,a in root.get('assets',{}).items() if a['owner']==user['id'] or any(i in t.get('attachments',[]) or any(i in m.get('attachments',[]) for m in t['messages']) for t in tickets) or any(i in r.get('attachments',[]) for r in reviews)},
-                    notifications=self.notices(db,root,user,users,docs),
+                    notifications=self.notices(db,root,user,users,docs,learner_items=notification_items),
                     myFeedback=self.my_feedback(root,user) if screen == 'full' else [],
                     assignments=self.assignments(learner, bool(entry), target_branch),
                     names={t['person']:t['author'] for t in tickets},
@@ -27724,58 +27811,69 @@ class Service:
             return self.context(db,self.root(db),self.identity(db,user),target,
                                 screen=v.get('reply') if v.get('reply') in ('home', 'learner', 'admin', 'opinions') else 'full')
 
-    def notices(self,db,root,user,users=None,docs=None):
+    def _learner_notices(self, root, user, target, entry, l, name):
+        own = target == user['id']
+        trainer = entry['trainer'] == user['id'] and not own
+        assessor = entry['assessor'] == user['id'] and not own
+        if not (own or trainer or assessor):
+            return []
+        items = []
+        reads = set(root.get('noticeReads', {}).get(user['id'], []))
+        def add(key, title, detail, day_value, **location):
+            ident = hashlib.sha256(key.encode()).hexdigest()[:32]
+            items.append(dict(id=ident, title=title, detail=detail, date=day_value, read=ident in reads, **location))
+        assigned=next((e for e in reversed(l['events']) if e.get('text')=='교육 배정·담당·입사일 확인'),None)
+        if assigned:
+            add('assign:'+target+':'+assigned['at'],name+' · 교육 배정',
+                '교육 시작 기준일과 담당자를 확인하세요.',assigned['date'],target=target,view='home')
+        for ident,r in l['records'].items():
+            if ident not in STEPS:continue  # 11/27 교육과정에서 빠진 교육의 기록은 알림에서 뺀다(기록은 그대로 둔다)
+            title=STEPS[ident]['title'];attempt=str(r['attempt'])
+            if trainer and r['status']=='review':
+                add('review:'+target+':'+ident+':'+attempt,name+' · '+title+' 확인 요청',
+                    '항목별 실습 확인이 필요합니다.',r['request'],target=target,step=ident)
+            if own and r['feedback']:
+                add('feedback:'+target+':'+ident+':'+attempt,title+' · 재실습 피드백',
+                    r['feedback'],r['history'][-1].get('archived') if r['history'] else r['start'],target=target,step=ident)
+            if own and r['status']=='done':
+                add('complete:'+target+':'+ident+':'+attempt,title+' · 멘토 확인 완료',
+                    '확인 결과와 다음 실습을 살펴보세요.',r['done'],target=target,step=ident)
+        if (own or assessor) and entry.get('startDate',entry['join']):
+            for ident,t in TESTS.items():
+                attempts=l['tests'][ident]['attempts'];p=l['planDates']['test-'+ident]
+                days=(date.fromisoformat(p['start'])-date.fromisoformat(today())).days
+                if not any(a['result']=='pass' for a in attempts) and days<=7:
+                    add('due:'+target+':'+ident+':'+p['start'],name+' · '+t['title']+(' 예정일 경과' if days<0 else ' 예정'),
+                        '교육 담당자와 준비·응시 일정을 확인하세요.',p['start'],target=target,view='certification')
+                if own:
+                    for a in attempts:
+                        add('test:'+target+':'+ident+':'+str(a['attempt']),t['title']+' · 평가 결과',
+                            {'pass':'통과 기록','retry':'보완·재시험','deferred':'평가 보류'}[a['result']],a['date'],target=target,view='certification')
+        exam=l.get('exam')
+        if trainer and exam and exam['status']=='submitted' and any(v['status']=='pending' for v in exam['results'].values()):
+            add('quiz:'+target+':'+str(exam['attempt']),name+' · 서술 답안 검토 요청',
+                '제조 순서와 이유를 확인하세요.',exam['submitted'],target=target,view='trainer')
+        if own and exam and exam['status']=='submitted':
+            for ident,result in exam['results'].items():
+                if result.get('reviewerId'):
+                    add('grade:'+target+':'+ident+':'+result['at'],'학습 퀴즈 · 멘토 검토 결과',
+                        '판정과 피드백을 확인하세요.',result['date'],target=target,view='exam')
+        return items
+
+    def notices(self,db,root,user,users=None,docs=None,*,learner_items=None):
         """Recipient-specific feed derived from saved education records; GET is read-only."""
         if users is None:
             users={r['id']:dict(r) for r in db.execute("SELECT id,name FROM access_users WHERE status='active'").fetchall()}
-        items=[]
+        items = list(learner_items or [])
         reads=set(root.get('noticeReads',{}).get(user['id'],[]))
         def add(key,title,detail,day_value,**location):
             ident=hashlib.sha256(key.encode()).hexdigest()[:32]
             items.append(dict(id=ident,title=title,detail=detail,date=day_value,read=ident in reads,**location))
-        for target,entry in root['learners'].items():
+        for target,entry in (root['learners'].items() if learner_items is None else ()):
             if target not in users:continue
-            own=target==user['id'];trainer=entry['trainer']==user['id'] and not own
-            assessor=entry['assessor']==user['id'] and not own
-            if not (own or trainer or assessor):continue
-            l=docs[entry['key']] if docs is not None and entry['key'] in docs else fit(projects.Rooms.read(db,entry['key']))  # 읽기만
-            name=users[target]['name']
-            assigned=next((e for e in reversed(l['events']) if e.get('text')=='교육 배정·담당·입사일 확인'),None)
-            if assigned:
-                add('assign:'+target+':'+assigned['at'],name+' · 교육 배정',
-                    '교육 시작 기준일과 담당자를 확인하세요.',assigned['date'],target=target,view='home')
-            for ident,r in l['records'].items():
-                if ident not in STEPS:continue  # 11/27 교육과정에서 빠진 교육의 기록은 알림에서 뺀다(기록은 그대로 둔다)
-                title=STEPS[ident]['title'];attempt=str(r['attempt'])
-                if trainer and r['status']=='review':
-                    add('review:'+target+':'+ident+':'+attempt,name+' · '+title+' 확인 요청',
-                        '항목별 실습 확인이 필요합니다.',r['request'],target=target,step=ident)
-                if own and r['feedback']:
-                    add('feedback:'+target+':'+ident+':'+attempt,title+' · 재실습 피드백',
-                        r['feedback'],r['history'][-1].get('archived') if r['history'] else r['start'],target=target,step=ident)
-                if own and r['status']=='done':
-                    add('complete:'+target+':'+ident+':'+attempt,title+' · 멘토 확인 완료',
-                        '확인 결과와 다음 실습을 살펴보세요.',r['done'],target=target,step=ident)
-            if (own or assessor) and entry.get('startDate',entry['join']):
-                for ident,t in TESTS.items():
-                    attempts=l['tests'][ident]['attempts'];p=l['planDates']['test-'+ident]
-                    days=(date.fromisoformat(p['start'])-date.fromisoformat(today())).days
-                    if not any(a['result']=='pass' for a in attempts) and days<=7:
-                        add('due:'+target+':'+ident+':'+p['start'],name+' · '+t['title']+(' 예정일 경과' if days<0 else ' 예정'),
-                            '교육 담당자와 준비·응시 일정을 확인하세요.',p['start'],target=target,view='certification')
-                    if own:
-                        for a in attempts:
-                            add('test:'+target+':'+ident+':'+str(a['attempt']),t['title']+' · 평가 결과',
-                                {'pass':'통과 기록','retry':'보완·재시험','deferred':'평가 보류'}[a['result']],a['date'],target=target,view='certification')
-            exam=l.get('exam')
-            if trainer and exam and exam['status']=='submitted' and any(v['status']=='pending' for v in exam['results'].values()):
-                add('quiz:'+target+':'+str(exam['attempt']),name+' · 서술 답안 검토 요청',
-                    '제조 순서와 이유를 확인하세요.',exam['submitted'],target=target,view='trainer')
-            if own and exam and exam['status']=='submitted':
-                for ident,result in exam['results'].items():
-                    if result.get('reviewerId'):
-                        add('grade:'+target+':'+ident+':'+result['at'],'학습 퀴즈 · 멘토 검토 결과',
-                            '판정과 피드백을 확인하세요.',result['date'],target=target,view='exam')
+            if target != user['id'] and user['id'] not in (entry['trainer'], entry['assessor']):continue
+            l=docs[entry['key']] if docs is not None and entry['key'] in docs else fit(projects.Rooms.read(db,entry['key']))
+            items.extend(self._learner_notices(root,user,target,entry,l,users[target]['name']))
         for f in root.get('feedback') or []:
             if f.get('user') != user['id']: continue
             title=STEPS.get(f.get('step'),{}).get('title','교육 항목')

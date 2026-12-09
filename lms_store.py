@@ -54,6 +54,66 @@ def text(value, maximum=200, required=False):
     return value.strip()
 
 
+def _home_projection(postgres):
+    """Fixed, read-only JSON projection; no stored history or schema is changed."""
+    def get(value, key):
+        return f"({value} -> '{key}')" if postgres else f"json_extract({value}, '$.{key}')"
+
+    def embed(value):
+        return value if postgres else f'json({value})'
+
+    def obj(**values):
+        args = ', '.join(f"'{k}', {v}" for k, v in values.items())
+        return ('jsonb_build_object' if postgres else 'json_object') + '(' + args + ')'
+
+    def fields(value, names):
+        names = ', '.join("'" + k + "'" for k in names)
+        if postgres:
+            return f"(SELECT COALESCE(jsonb_object_agg(f.key,f.value),'{{}}'::jsonb) FROM jsonb_each({value}) f WHERE f.key IN ({names}))"
+        typed = "CASE f.type WHEN 'object' THEN json(f.value) WHEN 'array' THEN json(f.value) WHEN 'true' THEN json('true') WHEN 'false' THEN json('false') ELSE f.value END"
+        return f"(SELECT json_group_object(f.key,{typed}) FROM json_each({value}) f WHERE f.key IN ({names}))"
+
+    def mapping(value, alias, item):
+        if postgres:
+            return f"(SELECT COALESCE(jsonb_object_agg({alias}.key,{item}),'{{}}'::jsonb) FROM jsonb_each(COALESCE({value},'{{}}'::jsonb)) {alias})"
+        return f"(SELECT json_group_object({alias}.key,json({item})) FROM json_each({value}) {alias})"
+
+    def array(value, alias, item):
+        if postgres:
+            return f"(SELECT COALESCE(jsonb_agg({item}),'[]'::jsonb) FROM jsonb_array_elements(COALESCE({value},'[]'::jsonb)) {alias}(value))"
+        return f"(SELECT json_group_array(json({item})) FROM json_each({value}) {alias})"
+
+    doc = 'm.body::jsonb' if postgres else 'm.body'
+    record = fields('r.value', ('status', 'teacher', 'teacherBy', 'teacherBranch', 'completedBy',
+                               'completedBranch', 'done', 'request', 'attempt', 'feedback', 'start',
+                               'checkBasis', 'kpMoves'))
+    if postgres:
+        history = "CASE WHEN jsonb_array_length(COALESCE(r.value -> 'history','[]'::jsonb))>0 THEN jsonb_build_array(jsonb_build_object('archived',r.value -> 'history' -> -1 -> 'archived')) ELSE '[]'::jsonb END"
+        record = f"({record} || jsonb_build_object('history',{history}))"
+    else:
+        history = "CASE WHEN json_array_length(r.value,'$.history')>0 THEN json_array(json_object('archived',json_extract(r.value,'$.history[#-1].archived'))) ELSE json('[]') END"
+        record = f"json_set({record},'$.history',json({history}))"
+    tests = mapping(get(doc, 'tests'), 't', obj(attempts=embed(array(
+        get('t.value', 'attempts'), 'a', fields('a.value', ('result', 'date', 'attempt'))))))
+    exam_value = get(doc, 'exam')
+    results = mapping(get(exam_value, 'results'), 'q', fields('q.value', ('status', 'reviewerId', 'at', 'date')))
+    exam = obj(status=get(exam_value, 'status'), attempt=get(exam_value, 'attempt'),
+               submitted=get(exam_value, 'submitted'), results=embed(results))
+    null_exam = f"{exam_value} IS NULL OR jsonb_typeof({exam_value})='null'" if postgres else f"{exam_value} IS NULL"
+    exam = f'CASE WHEN {null_exam} THEN NULL ELSE {exam} END'
+    event = fields('a.value', ('text', 'at', 'date'))
+    if postgres:
+        events = f"(SELECT jsonb_build_array({event}) FROM jsonb_array_elements(COALESCE({get(doc, 'events')},'[]'::jsonb)) WITH ORDINALITY a(value,n) WHERE a.value->>'text'='교육 배정·담당·입사일 확인' ORDER BY a.n DESC LIMIT 1)"
+        events = f"COALESCE({events},'[]'::jsonb)"
+    else:
+        events = f"(SELECT json_array(json({event})) FROM json_each({get(doc, 'events')}) a WHERE json_extract(a.value,'$.text')='교육 배정·담당·입사일 확인' ORDER BY a.key DESC LIMIT 1)"
+        events = f"COALESCE({events},'[]')"
+    projection = obj(join=get(doc, 'join'), planDates=get(doc, 'planDates'),
+                     records=embed(mapping(get(doc, 'records'), 'r', record)),
+                     tests=embed(tests), exam=embed(exam), events=embed(events))
+    return f'({projection})::text' if postgres else projection
+
+
 class Rooms:
     """Read and write one JSON document per metadata row."""
 
@@ -81,6 +141,24 @@ class Rooms:
             for row in db.execute('SELECT id,body FROM metadata WHERE id IN (%s)' % ','.join('?' * len(part)), tuple(part)).fetchall():
                 out[int(row[0])] = json.loads(row[1])
         return out
+
+    @staticmethod
+    def iter_home_rows(db, keys):
+        """Yield one projected learner at a time; historical payloads never leave the DB.
+
+        Current check/migration fields preserve the existing fit() rules. Only the last
+        archive date and assignment event are needed by the unchanged notification feed.
+        """
+        keys = list(dict.fromkeys(int(k) for k in keys))
+        projection = _home_projection(getattr(db, 'raw', None) is not None)
+        for i in range(0, len(keys), 16):
+            part = keys[i:i + 16]
+            cursor = db.execute(f"SELECT m.id,{projection} FROM metadata m WHERE m.id IN ({','.join('?' for _ in part)})", tuple(part))
+            try:
+                for row in cursor:
+                    yield int(row[0]), json.loads(row[1])
+            finally:
+                cursor.close()
 
     @staticmethod
     def stamps(db, keys):
