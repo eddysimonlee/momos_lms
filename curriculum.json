@@ -133,14 +133,6 @@
                 54
               ],
               "title": "불편·맛·누락·안전 상황별 응대"
-            },
-            {
-              "kind": "기존",
-              "id": "customer-story",
-              "from": [
-                55
-              ],
-              "title": "내 고객 만들기 첫 사례·피드백"
             }
           ],
           "plan": [
@@ -1771,11 +1763,6 @@
                   "id": "customer-complaint",
                   "kind": "추가",
                   "title": "불편·맛·누락·안전 상황별 응대"
-                },
-                {
-                  "id": "marine-customer-story",
-                  "kind": "추가",
-                  "title": "내 고객 만들기 첫 사례·피드백"
                 }
               ],
               "plan": [
@@ -3002,6 +2989,12 @@
           "unit": "M3.2",
           "retiredAt": "2026-12-03",
           "reason": "운영 종료 품목이 포함된 기존 혼합 교육 보관. 현행 품목은 재료별 새 교육으로 구성하며 이수 자동 승계 없음"
+        },
+        {
+          "id": "marine-customer-story",
+          "unit": "M1.3",
+          "retiredAt": "2026-12-09",
+          "reason": "채수민 승인: 전 매장 진행 보류로 현재 교육·체크리스트·진도율·이수 대상에서 제외. 기존 교육 ID·문항·근거·직원 기록·일정은 보존."
         }
       ],
       "source": "채수민 승인 2026-12-01 · 신입 입문·근무조·기능·평가·메인 책임의 8단계 재편 (기존 교육 ID 유지)",
@@ -3104,11 +3097,6 @@
                   "id": "customer-complaint",
                   "kind": "추가",
                   "title": "불편·맛·누락·안전 상황별 응대"
-                },
-                {
-                  "id": "yeongdo-customer-story",
-                  "kind": "추가",
-                  "title": "내 고객 만들기 첫 사례·피드백"
                 }
               ],
               "plan": [
@@ -4326,6 +4314,12 @@
           "unit": "Y3.2",
           "reason": "채수민 확인: 영도점 냉침티 운영 종료",
           "retiredAt": "2026-12-02"
+        },
+        {
+          "id": "yeongdo-customer-story",
+          "unit": "Y1.3",
+          "retiredAt": "2026-12-09",
+          "reason": "채수민 승인: 전 매장 진행 보류로 현재 교육·체크리스트·진도율·이수 대상에서 제외. 기존 교육 ID·문항·근거·직원 기록·일정은 보존."
         }
       ]
     },
@@ -4417,11 +4411,6 @@
                   "id": "customer-complaint",
                   "kind": "추가",
                   "title": "불편·맛·누락·안전 상황별 응대"
-                },
-                {
-                  "id": "domoheon-customer-story",
-                  "kind": "추가",
-                  "title": "내 고객 만들기 첫 사례·피드백"
                 }
               ],
               "plan": [
@@ -5540,7 +5529,15 @@
         "mainMonth": 6,
         "preserveSavedPlans": true,
         "mainPrerequisite": "espresso-test-pass"
-      }
+      },
+      "retiredSessions": [
+        {
+          "id": "domoheon-customer-story",
+          "unit": "D1.3",
+          "retiredAt": "2026-12-09",
+          "reason": "채수민 승인: 전 매장 진행 보류로 현재 교육·체크리스트·진도율·이수 대상에서 제외. 기존 교육 ID·문항·근거·직원 기록·일정은 보존."
+        }
+      ]
     }
   },
   "onboardingTargets": {
@@ -5552,5 +5549,13 @@
     "mainMonth": 6,
     "preserveSavedPlans": true,
     "mainPrerequisite": "espresso-test-pass"
-  }
+  },
+  "retiredSessions": [
+    {
+      "id": "customer-story",
+      "unit": "O1.3",
+      "retiredAt": "2026-12-09",
+      "reason": "채수민 승인: 전 매장 진행 보류로 현재 교육·체크리스트·진도율·이수 대상에서 제외. 기존 교육 ID·문항·근거·직원 기록·일정은 보존."
+    }
+  ]
 }

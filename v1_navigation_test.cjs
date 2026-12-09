@@ -793,3 +793,26 @@ print(json.dumps(dict(moves=o.KP_MOVES,samples=samples)))`;
     const once=JSON.stringify(room);assert.equal(ctx.fit(room),false);assert.equal(JSON.stringify(room),once);
   }
 });
+
+test('held customer-story history never contributes to current progress in any branch', () => {
+  const root = JSON.parse(readFileSync(join(__dirname, 'v1_content.json'), 'utf8'));
+  const expected = {oncheon: 105, marine: 102, yeongdo: 104, domoheon: 94};
+  const held = ['customer-story', 'marine-customer-story', 'yeongdo-customer-story', 'domoheon-customer-story'];
+  const helpers = source.slice(source.indexOf('  const liveSteps ='), source.indexOf('  const ratioBar ='));
+  assert.ok(helpers.includes('function countsOf'));
+  for (const [branch, total] of Object.entries(expected)) {
+    const course = branch === 'oncheon' ? root : root.branches[branch];
+    const steps = course.units.flatMap(u => u.steps);
+    const records = Object.fromEntries(steps.map(s => [s.id, {status: 'ready'}]));
+    for (const id of held) records[id] = {status: 'done'};
+    const ctx = vm.createContext({steps: () => steps, planned: s => s.lessonStatus === 'planned', records});
+    vm.runInContext(helpers + '\nglobalThis.currentCounts = () => countsOf(s => records[s.id].status);', ctx);
+    assert.equal(new Set(steps.map(s => s.id)).size, total);
+    assert.ok(steps.every(s => !held.includes(s.id)));
+    assert.deepEqual(JSON.parse(JSON.stringify(ctx.currentCounts())), {none: total, prog: 0, done: 0});
+    records[steps[0].id].status = 'done';
+    assert.deepEqual(JSON.parse(JSON.stringify(ctx.currentCounts())), {none: total - 1, prog: 0, done: 1});
+    for (const s of steps) records[s.id].status = 'done';
+    assert.deepEqual(JSON.parse(JSON.stringify(ctx.currentCounts())), {none: 0, prog: 0, done: total});
+  }
+});

@@ -2,6 +2,7 @@
 import copy
 import functools
 import json
+import re
 import unittest
 from unittest import mock
 from pathlib import Path
@@ -182,16 +183,16 @@ class EightStageTests(unittest.TestCase):
 
     def test_early_service_topics_are_in_first_stage_once_in_every_branch(self):
         targets = {
-            'oncheon': ['welcome-hygiene', 'floor-round', 'customer-complaint', 'customer-story'],
-            'marine': ['marine-welcome-hygiene', 'marine-round-check', 'customer-complaint', 'marine-customer-story'],
-            'yeongdo': ['yeongdo-welcome-hygiene', 'yeongdo-floor-round', 'customer-complaint', 'yeongdo-customer-story'],
-            'domoheon': ['domoheon-welcome-hygiene', 'domoheon-floor-round', 'customer-complaint', 'domoheon-customer-story'],
+            'oncheon': ['welcome-hygiene', 'floor-round', 'customer-complaint'],
+            'marine': ['marine-welcome-hygiene', 'marine-round-check', 'customer-complaint'],
+            'yeongdo': ['yeongdo-welcome-hygiene', 'yeongdo-floor-round', 'customer-complaint'],
+            'domoheon': ['domoheon-welcome-hygiene', 'domoheon-floor-round', 'customer-complaint'],
         }
         for branch, ids in targets.items():
             course = self.content if branch == 'oncheon' else self.content['branches'][branch]
             destination = next(u for u in course['units'] if u['stage']['order'] == 1 and u['no'].endswith('1.3'))
             self.assertEqual(destination['title'], '서비스 기본·안전')
-            self.assertEqual([s['id'] for s in destination['steps']][-4:], ids)
+            self.assertEqual([s['id'] for s in destination['steps']][-3:], ids)
             self.assertTrue(all(u['steps'] for u in course['units']))
             for ident in ids:
                 places = [u for u in course['units'] for s in u['steps'] if s['id'] == ident]
@@ -453,7 +454,7 @@ class EightStageTests(unittest.TestCase):
 
     def test_new_common_documents_have_one_shared_lesson_per_branch_in_approved_stages(self):
         expected = {'workly-attendance': 1, 'brewing-practice-log': 6, 'espresso-practice-log': 7}
-        counts = {'oncheon': 106, 'marine': 103, 'yeongdo': 105, 'domoheon': 95}
+        counts = {'oncheon': 105, 'marine': 102, 'yeongdo': 104, 'domoheon': 94}
         for branch, course in [('oncheon', self.content), *self.content['branches'].items()]:
             steps = [s for u in course['units'] for s in u['steps']]
             self.assertEqual(len(steps), counts[branch])
@@ -766,7 +767,7 @@ class ApprovedDriveDecember4Tests(unittest.TestCase):
     def test_approved_counts_branch_exceptions_and_source_projections(self):
         import v1_build as vb
         root = json.loads((ROOT/'v1_content.json').read_text(encoding='utf8'))
-        self.assertEqual([len([s for u in c['units'] for s in u['steps']]) for _,c in vb.branch_contents(root)], [106,103,105,95])
+        self.assertEqual([len([s for u in c['units'] for s in u['steps']]) for _,c in vb.branch_contents(root)], [105,102,104,94])
         self.assertEqual(len(ob.STEPS['esp-shift']['checks']), 7)
         self.assertEqual(len(ob.STEPS['yeongdo-open-rain']['checks']), 4)
         marine = root['branches']['marine']
@@ -1285,3 +1286,67 @@ class ApprovedOpenSyncTests(ApprovedDriveDecember8Tests):
         self.assertEqual(r['history'][-1]['done'],'2026-12-07')
         self.assertEqual(r['status'],'practice')
         self.assertEqual(ob.fit(copy.deepcopy(learner)),learner)
+
+
+class CustomerStoryHoldTests(unittest.TestCase):
+    """A held course stops affecting current assignments without deleting evidence."""
+    expected = {
+        'oncheon': ('customer-story', 105, 455),
+        'marine': ('marine-customer-story', 102, 380),
+        'yeongdo': ('yeongdo-customer-story', 104, 392),
+        'domoheon': ('domoheon-customer-story', 94, 316),
+    }
+
+    def test_all_four_courses_exclude_story_and_keep_history_ids(self):
+        root = json.loads((ROOT / 'v1_content.json').read_text(encoding='utf-8'))
+        held = {x[0] for x in self.expected.values()}
+        for branch, (ident, count, questions) in self.expected.items():
+            course = root if branch == 'oncheon' else root['branches'][branch]
+            steps = [s for u in course['units'] for s in u['steps']]
+            self.assertEqual(len(steps), count)
+            self.assertEqual(sum(len(s.get('keyPoints') or s['checks']) for s in steps), questions)
+            self.assertTrue(held.isdisjoint(s['id'] for s in steps))
+            self.assertTrue(held.isdisjoint(ob.branch_steps(branch)))
+            self.assertIn(ident, course['retiredSteps'])
+            self.assertTrue(ob.STEPS[ident]['archived'])
+            self.assertEqual(course['retiredSteps'][ident]['checks'], ob.STEPS[ident]['checks'])
+            self.assertNotIn(ident, course.get('redirects', {}))
+        self.assertTrue(held.isdisjoint(s['id'] for u in ob.COURSE['units'] for s in u['steps']))
+        legacy_html = (ROOT / 'onboarding.html').read_text(encoding='utf-8')
+        legacy = json.loads(re.search(r'<script id="source-data" type="application/json">(.*?)</script>',
+                                      legacy_html, re.S).group(1))
+        self.assertTrue(held.isdisjoint(s['id'] for u in legacy['courseData']['units'] for s in u['steps']))
+        self.assertTrue(held.isdisjoint(t.get('step') for t in legacy['learningTargets']))
+
+    def test_hold_preserves_records_dates_and_evaluations_on_repeated_reads(self):
+        for status in ('ready', 'practice', 'review', 'done'):
+            learner = ob.fit(ob.blank('2026-01-01'))
+            for branch, (ident, _, _) in self.expected.items():
+                r = learner['records'][ident]
+                n = len(r['teacher'])
+                r.update(status=status, teacher=[status == 'done' or i % 2 == 0 for i in range(n)],
+                         self=[False] * n, teacherBy=['former-checker'] * n,
+                         teacherAt=['2026-12-01'] * n, teacherName=['퇴사한 확인자'] * n,
+                         teacherBranch=[branch] * n, completedBy='former-checker',
+                         completedBranch=branch, done='2026-12-01' if status == 'done' else None,
+                         request='2026-11-30', attempt=3, memo='보존', feedback='재확인',
+                         history=[dict(event='prior-attempt', done='2026-11-01')])
+                learner['planDates'][ident] = dict(start='2026-01-01', end='2026-03-01', edited=True)
+            learner['tests']['espresso']['attempts'] = [dict(result='pass', date='2026-06-01')]
+            before = copy.deepcopy(learner)
+            self.assertEqual(ob.fit(learner), before)
+            self.assertEqual(ob.fit(json.loads(json.dumps(learner))), before)
+
+    def test_held_completion_never_changes_current_assignment_totals(self):
+        service = ob.Service.__new__(ob.Service)
+        learner = ob.fit(ob.blank('2026-01-01'))
+        held = {x[0] for x in self.expected.values()}
+        for branch in self.expected:
+            for ident in held:
+                learner['records'][ident]['status'] = 'ready'
+            before = service.assignments(learner, True, branch)
+            for ident in held:
+                learner['records'][ident]['status'] = 'done'
+            self.assertEqual(service.assignments(learner, True, branch), before)
+            self.assertTrue(held.isdisjoint(before['available'] + before['waiting'] +
+                                           before['upcoming'] + before['completed']))

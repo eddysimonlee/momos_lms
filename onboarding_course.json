@@ -1657,8 +1657,8 @@
     },
     {
       "id": "customer",
-      "title": "고객 응대·호스피탈리티 사례",
-      "summary": "불편 확인·인계·내 고객 만들기",
+      "title": "고객 응대",
+      "summary": "불편 확인·인계",
       "ref": "U28",
       "steps": [
         {
@@ -1685,33 +1685,6 @@
           ],
           "educationVersion": "0.5",
           "sequence": 1,
-          "recommendedAfter": [],
-          "sequenceStatus": "원본 목록 순서 · 병행 가능"
-        },
-        {
-          "id": "customer-story",
-          "title": "내 고객 만들기 첫 사례·피드백",
-          "copy": [
-            "응대 일시, 상황, 필요한 도움, 나의 대처, 고객 반응, 배운 점·다음 적용을 정리합니다. 고객 실명·연락처 등 식별정보는 쓰지 않습니다.",
-            "원고의 제출·PDF 보존 방식과 현재 매장 제출 창구를 교육자와 확인합니다. 이 시안은 외부로 발송하지 않습니다."
-          ],
-          "checks": [
-            "식별정보 없이 사례를 정리했다",
-            "내 행동과 고객 반응·배운 점을 구분했다",
-            "교육자와 다음 적용·현재 제출 창구를 확인했다"
-          ],
-          "photos": [],
-          "note": "",
-          "ref": "U49",
-          "defaultDays": [
-            21,
-            60
-          ],
-          "refs": [
-            "U49"
-          ],
-          "educationVersion": "0.5",
-          "sequence": 2,
           "recommendedAfter": [],
           "sequenceStatus": "원본 목록 순서 · 병행 가능"
         }
