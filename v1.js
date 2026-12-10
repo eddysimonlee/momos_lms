@@ -56,6 +56,49 @@
   const readGate = createReadGate(), extraGate = createReadGate();
   let homeCloud = null, routeLoading = null, extraCache = null, extraLoading = null, readError = null;
   let materialsPromise = null, materialsError = null;
+  let branchSaving = false, pendingNavigation = null, navigationTimer = null;
+  let saveNoticeTimer = null, saveSlow = false, saveFailed = false;
+  const saving = () => busy || selfPending > 0 || branchSaving;
+  function drawSaveStatus() {
+    const el = $('v1SaveStatus');
+    if (!el) return;
+    el.hidden = !cloud || !saving();
+    if (el.hidden) return;
+    const text = (saveSlow ? '저장이 평소보다 오래 걸리고 있습니다. ' : '저장 중입니다. ') +
+      (pendingNavigation ? '완료되면 선택한 화면으로 이동합니다.' : '이동을 누르면 저장 완료 후 자동으로 이동합니다.');
+    if (el.textContent !== text) el.textContent = text;
+  }
+  function beginSaving() {
+    if (saveNoticeTimer === null) {
+      saveFailed = saveSlow = false;
+      saveNoticeTimer = setTimeout(() => { if (saving()) { saveSlow = true; drawSaveStatus(); } }, 8000);
+    }
+    drawSaveStatus();
+  }
+  function deferNavigation(run) {
+    if (!saving()) {
+      pendingNavigation = null; clearTimeout(navigationTimer); navigationTimer = null;
+      return false;
+    }
+    pendingNavigation = {actor: cloud?.user.id, run};
+    drawSaveStatus();
+    return true;
+  }
+  function finishSaving() {
+    if (saving() && cloud) { drawSaveStatus(); return; }
+    clearTimeout(saveNoticeTimer); saveNoticeTimer = null; saveSlow = false;
+    drawSaveStatus();
+    if (saveFailed || !cloud) { pendingNavigation = null; return; }
+    clearTimeout(navigationTimer);
+    // act() 호출자의 후속 화면 정리(지점 설정·완료 안내 등)가 끝난 다음에 이동한다.
+    navigationTimer = setTimeout(() => {
+      navigationTimer = null;
+      if (saving()) return;
+      const next = pendingNavigation; pendingNavigation = null;
+      if (next && cloud?.user.id === next.actor) Promise.resolve().then(next.run).catch(e => toast(e.message));
+    }, 0);
+  }
+  function navigate(run) { if (!deferNavigation(run)) return run(); }
   const timing = (phase, started) => {
     const duration = performance.now() - started;
     try { performance.clearMeasures('lms.' + phase); performance.measure('lms.' + phase, {start: started, end: performance.now()}); } catch {}
@@ -66,6 +109,10 @@
   const extraKey = scope => [scope, cloud.user.id, selectedBranch(), cloud.rootRevision].join('|');
   function forgetPrivateViews(message) {
     readGate.cancel(); extraGate.cancel(); homeCloud = extraCache = routeLoading = extraLoading = null;
+    pendingNavigation = null; saveFailed = true;
+    clearTimeout(saveNoticeTimer); saveNoticeTimer = null;
+    clearTimeout(navigationTimer); navigationTimer = null;
+    if ($('v1SaveStatus')) $('v1SaveStatus').hidden = true;
     setLoading(false);
     feedbackDrafts.clear(); cloud = null;
     $('v1Title').textContent = '접근 권한 확인';
@@ -95,7 +142,7 @@
     $('appShell').setAttribute('aria-busy', String(active));
   }
   async function openLearner(target, next = 'person') {
-    if (busy) return toast('저장이 끝난 뒤 이동해 주세요.');
+    if (deferNavigation(() => openLearner(target, next))) return;
     const job = readGate.begin('learner:' + target + ':' + next); if (!job) return;
     extraGate.cancel(); extraLoading = extraCache = null; readError = null;
     const actor = cloud.user.id, branch = selectedBranch();
@@ -113,7 +160,7 @@
     } finally { readGate.finish(job); }
   }
   function showHome(next = 'home') {
-    if (busy) return toast('저장이 끝난 뒤 이동해 주세요.');
+    if (deferNavigation(() => showHome(next))) return;
     readGate.cancel(); extraGate.cancel(); routeLoading = extraLoading = extraCache = null; readError = null;
     if (!homeCloud || homeCloud.user.id !== cloud.user.id || homeCloud.profile?.branch !== profile()?.branch)
       return openLearner(cloud.user.id, next);
@@ -239,7 +286,7 @@
     if (pill) { pill.className = 'v1-pill ' + r.status; pill.textContent = STATUS[r.status]; }
     const close = $('app').querySelector('[data-close]');
     if (close) close.disabled = !checkItems(step).every((_, i) => r.teacher[i]);
-    selfPending++;
+    selfPending++; beginSaving();
     selfQueue = selfQueue.then(async () => {
       try {
         const fresh = await send({action: 'step.mark', target: who, revision, rootRevision,
@@ -249,18 +296,19 @@
         const merged = fresh.light ? Object.assign({}, cloud, {learner: fresh.learner, rootRevision: fresh.rootRevision, learnerKey: fresh.learnerKey, stamps: Object.assign({}, cloud.stamps, fresh.stamps)}) : fresh;
         if (cloud && fresh.target === cloud.target) { const mine = record(step.id); cloud = merged; Object.assign(record(step.id), {teacher: mine.teacher.slice(), teacherAt: mine.teacherAt.slice(), teacherName: mine.teacherName.slice(), teacherWhen: mine.teacherWhen.slice(), status: mine.status}); }
       } catch (e) {
+        saveFailed = true; pendingNavigation = null;
         toast(e.message || '체크를 저장하지 못했어요. 다시 눌러 주세요.');
         // 화면에서 먼저 바꾼 값을 되돌린 뒤 서버 기록으로 다시 맞춘다(권한이 없어져 기록을 못 읽어도 화면이 저장된 것처럼 남지 않게)
         if (cloud && cloud.target === who) { const x = record(step.id); x.teacher[k] = before.teacher; x.teacherAt[k] = before.at; x.teacherName[k] = before.name; x.teacherWhen[k] = before.when; x.status = before.status; }
         if (cloud && cloud.target === who) { try { cloud = await api('GET', null, who); } catch {} }
         if (selfPending === 1) render();
-      } finally { selfPending--; }
+      } finally { selfPending--; finishSaving(); }
     });
   }
 
   async function act(action, data) {
     if (busy) return false;
-    readGate.cancel(); busy = true; render();
+    readGate.cancel(); busy = true; beginSaving(); render();
     try {
       cloud = await send({action, target: cloud.target, revision: cloud.learner.revision, rootRevision: cloud.rootRevision,
         requestId: uid(), data});
@@ -269,10 +317,11 @@
       if (['admin', 'opinions'].includes(cloud.screen)) extraCache = {key: extraKey(cloud.screen)};
       return true;
     } catch (e) {
+      saveFailed = true; pendingNavigation = null;
       toast(e.message);
       if (e.status === 409 && cloud) { try { cloud = await api('GET', null, cloud.target); } catch {} }
       return false;
-    } finally { busy = false; render(); }
+    } finally { busy = false; render(); finishSaving(); }
   }
 
   // --- helpers over the course slice and the learner record
@@ -661,20 +710,25 @@
   }
 
   // 지점 다음: 교육생 / 관리자. 고른 값은 계정에 저장되어 다음 로그인에도 유지된다.
-  async function chooseRole(role) {
-    const branch = pickBranch || (profile() && profile().branch) || BRANCHES[0].id;
+  async function chooseRole(role, branch = pickBranch || (profile() && profile().branch) || BRANCHES[0].id) {
+    if (deferNavigation(() => chooseRole(role, branch))) return;
     if (cloud.target !== cloud.user.id) { showHome('branch'); if (!cloud || cloud.target !== cloud.user.id) return; }
-    if (!(await act('profile.set', {branch, role}))) return;
-    pickBranch = null;
-    if (!cloud.enrolled) await act('config.selfEnrol', {});  // 관리자도 기존처럼 자기 교육 기록을 시작한다.
-    if (cloud.target !== cloud.user.id) { showHome(); return; }
-    if (chart()) {
-      const name = BRANCHES.find(x => x.id === branch).name.replace(/\s/g, '');
-      const org = unitsOf().find(x => x.id === branch || x.name.replace(/\s/g, '') === name || (branch === 'marine' && x.name === '마린점'));
-      orgSel = org ? org.id : chart().mine;
-    }
-    view = 'home'; stageSel = null; homeScroll = null; lastStep = null; filt = null; render();
-    toast(`${BRANCHES.find(x => x.id === branch).name}(으)로 들어왔어요.`);
+    const unchanged = profile()?.branch === branch && profile()?.role === role;
+    branchSaving = !unchanged || !cloud.enrolled;
+    if (branchSaving) beginSaving();
+    try {
+      if (!unchanged && !(await act('profile.set', {branch, role}))) return;
+      pickBranch = null;
+      if (!cloud.enrolled && !(await act('config.selfEnrol', {}))) return;  // 최초 배정은 같은 지점·역할이어도 유지한다.
+      if (cloud.target !== cloud.user.id) { showHome(); return; }
+      if (chart()) {
+        const name = BRANCHES.find(x => x.id === branch).name.replace(/\s/g, '');
+        const org = unitsOf().find(x => x.id === branch || x.name.replace(/\s/g, '') === name || (branch === 'marine' && x.name === '마린점'));
+        orgSel = org ? org.id : chart().mine;
+      }
+      view = 'home'; stageSel = null; homeScroll = null; lastStep = null; filt = null; render();
+      toast(`${BRANCHES.find(x => x.id === branch).name}(으)로 들어왔어요.`);
+    } finally { branchSaving = false; finishSaving(); }
   }
 
   // WORKS 프로필 사진(/v1/avatar/<id>, 로그인할 때 받아 둔 것). 없으면 이름 첫 글자
@@ -1367,27 +1421,30 @@
   }
   function openNav() { if (view === 'stage') navStagesOpen = true; drawNav(); $('v1Nav').hidden = false; document.body.style.overflow = 'hidden'; $('v1Nav').querySelector('.v1-nav-item').focus(); }
   function closeNav() { $('v1Nav').hidden = true; document.body.style.overflow = ''; }
-  $('v1Nav').addEventListener('click', async e => {
-    const t = e.target.closest('[data-nav],[data-nav-toggle],[data-nav-close]');
-    if (!t) return;
-    if (t.hasAttribute('data-nav-close')) return closeNav();
-    if (t.hasAttribute('data-nav-toggle')) { navStagesOpen = !navStagesOpen; return drawNav(); }
-    const to = t.dataset.nav; closeNav();
+  function navigateMenu(to, stage) {
+    if (deferNavigation(() => navigateMenu(to, stage))) return;
     if (to === 'home') return showHome();
     if (['admin', 'opinions'].includes(to)) return showHome(to);
     if (to === 'mine') { homeScroll = null; return openLearner(cloud.user.id); }
     if (cloud.target !== cloud.user.id && ['all', 'stage'].includes(to)) {
-      if (to === 'stage') stageSel = Number(t.dataset.navStage);
+      if (to === 'stage') stageSel = Number(stage);
       homeScroll = null; return openLearner(cloud.user.id, to);
     }
     readGate.cancel(); routeLoading = null; readError = null;
     if (to === 'all') { homeScroll = null; view = 'all'; render(); window.scrollTo({top: 0, behavior: 'instant'}); return; }
-    if (to === 'stage') { stageSel = Number(t.dataset.navStage); homeScroll = null; view = 'stage'; render(); window.scrollTo({top: 0, behavior: 'instant'}); return; }
+    if (to === 'stage') { stageSel = Number(stage); homeScroll = null; view = 'stage'; render(); window.scrollTo({top: 0, behavior: 'instant'}); return; }
     if (to === 'mine') { homeScroll = null; view = 'person'; render(); window.scrollTo({top: 0, behavior: 'instant'}); return; }
     if (to === 'home') { view = 'home'; render(); window.scrollTo({top: 0, behavior: 'instant'}); return; }
     if (to === 'admin') { view = 'admin'; render(); window.scrollTo({top: 0, behavior: 'instant'}); return; }
     if (to === 'opinions') { view = 'opinions'; render(); window.scrollTo({top: 0, behavior: 'instant'}); return; }
     if (to === 'branch') { pickBranch = null; openBranchPick(Boolean(profile() && profile().branch)); return; }
+  }
+  $('v1Nav').addEventListener('click', e => {
+    const t = e.target.closest('[data-nav],[data-nav-toggle],[data-nav-close]');
+    if (!t) return;
+    if (t.hasAttribute('data-nav-close')) return closeNav();
+    if (t.hasAttribute('data-nav-toggle')) { navStagesOpen = !navStagesOpen; return drawNav(); }
+    closeNav(); navigateMenu(t.dataset.nav, t.dataset.navStage);
   });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('v1Nav').hidden) { closeNav(); $('v1Ham').focus(); } });
 
@@ -1514,7 +1571,7 @@
     const app = $('app');
     // 지점을 고르면 바로 홈(역할은 고르지 않는다: 관리자 = 지정된 LMS관리자)
     app.querySelectorAll('[data-branch]').forEach(b => b.onclick = () => { pickBranch = b.dataset.branch; chooseRole(isStaff() ? 'staff' : 'learner').catch(e => toast(e.message)); });
-    app.querySelectorAll('[data-step]').forEach(b => b.onclick = () => { if (!view.startsWith('step:')) returnView = view; view = 'step:' + b.dataset.step; if (returnView !== 'stage') stageSel = unitOf(b.dataset.step)?.stage.order; render(); });
+    app.querySelectorAll('[data-step]').forEach(b => b.onclick = () => navigate(() => { if (!view.startsWith('step:')) returnView = view; view = 'step:' + b.dataset.step; if (returnView !== 'stage') stageSel = unitOf(b.dataset.step)?.stage.order; render(); }));
     const addBtn = app.querySelector('[data-admin-add]');
     // 구성원 검색(WORKS 주소록): 이름·이메일·조직으로 찾아 누르면 이메일 칸에 채운다. 이미 관리자인 사람은 뺀다
     const adminQ = app.querySelector('[data-admin-email]'), adminRes = app.querySelector('#v1AdminResults');
@@ -1540,8 +1597,8 @@
     if (adminRes) adminRes.onclick = e => { const b = e.target.closest('[data-admin-pick]'); if (!b) return; adminQ.value = adminQ.dataset.picked = b.dataset.adminPick; adminRes.innerHTML = ''; if (addBtn) addBtn.focus(); };
     if (addBtn) addBtn.onclick = async () => { const email = app.querySelector('[data-admin-email]').value.trim(); if (!email) return; if (await act('lms.admin', {email, level: 'admin'})) toast('admin으로 지정했습니다.'); };
     app.querySelectorAll('[data-admin-del]').forEach(b => b.onclick = async () => { if (await act('lms.admin', {email: b.dataset.adminDel, level: null})) toast('admin에서 해제했습니다.'); });
-    app.querySelectorAll('[data-mview]').forEach(b => b.onclick = () => { if (view === b.dataset.mview) return; homeScroll = null; view = b.dataset.mview; render(); window.scrollTo({top: 0, behavior: 'instant'}); });
-    app.querySelectorAll('[data-stage]').forEach(b => b.onclick = () => { stageSel = Number(b.dataset.stage); render(); window.scrollTo(0, 0); });
+    app.querySelectorAll('[data-mview]').forEach(b => b.onclick = () => navigate(() => { if (view === b.dataset.mview) return; homeScroll = null; view = b.dataset.mview; render(); window.scrollTo({top: 0, behavior: 'instant'}); }));
+    app.querySelectorAll('[data-stage]').forEach(b => b.onclick = () => navigate(() => { stageSel = Number(b.dataset.stage); render(); window.scrollTo(0, 0); }));
     const fo = app.querySelector('[data-filter-open]'), fc = app.querySelector('[data-filter-clear]');
     if (fo) fo.onclick = openSheet;
     if (fc) fc.onclick = () => setFilter(null);
@@ -1604,6 +1661,7 @@
     popEl().querySelector('[data-pop-close]').focus();
   }
   function openBranchPick(closable) {
+    if (deferNavigation(() => openBranchPick(closable))) return;
     pop = null; branchPick = {closable};
     const panel = popEl().querySelector('.v1-pop-panel');
     panel.classList.add('v1-pop-branch'); panel.innerHTML = branchCards();
@@ -1718,11 +1776,12 @@
     window.print();
   }
 
-  $('v1Back').onclick = async () => { const to = $('v1Back').dataset.to; if (!to) return;
+  function navigateBack(to) { if (!to) return;
+    if (deferNavigation(() => navigateBack(to))) return;
     if (to === 'home' && (routeLoading || view === 'person' || view === 'all')) return showHome();
-    if (busy) return toast('저장이 끝난 뒤 이동해 주세요.');
     readGate.cancel(); readError = null;
-    view = to; render(); };
+    view = to; render(); }
+  $('v1Back').onclick = () => navigateBack($('v1Back').dataset.to);
   $('v1Ham').onclick = openNav;
   // 11/05 프로필(오른쪽 위 동그라미)을 누르면 이름·이메일과 로그아웃
   const closeMe = () => { $('v1MeMenu').hidden = true; $('v1Who').setAttribute('aria-expanded', 'false'); };
