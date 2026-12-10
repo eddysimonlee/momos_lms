@@ -501,6 +501,7 @@ details[open]>summary .v1-chev{transform:rotate(180deg)}
 /* toast */
 .v1-toast{position:fixed;left:50%;bottom:calc(var(--spacing-24) + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--component-toast-surface);color:var(--component-toast-text-color);padding:var(--spacing-12) var(--component-toast-padding);border-radius:var(--component-toast-border-radius);font:var(--component-toast-text-typography);max-width:90vw;z-index:9;opacity:0;transition:opacity .2s;pointer-events:none}
 .v1-toast.show{opacity:1}
+.v1-save-status{position:fixed;left:50%;bottom:calc(var(--spacing-24) + env(safe-area-inset-bottom));transform:translateX(-50%);max-width:calc(100% - var(--spacing-32));width:max-content;margin:0;z-index:var(--component-layout-z-index-gnb);pointer-events:none}
 .v1-link{appearance:none;border:0;background:none;padding:0;color:var(--component-text-button-type-link-color-default-text);font:var(--component-text-button-type-link-typography);text-decoration:underline;cursor:pointer}
 /* 지점 선택(첫 화면) */
 .v1-branch h2{margin:var(--spacing-8) 0 var(--spacing-4);font:var(--title-sm-bold);color:var(--text-default)}
@@ -683,6 +684,7 @@ details[open]>summary .v1-chev{transform:rotate(180deg)}
 <body class="auth-pending v1-booting">
 <section id="authGate" class="auth-gate" aria-label="로그인"></section>
 <span id="v1Loading" class="v1-sr" role="status" aria-live="polite" hidden>불러오는 중</span>
+<div id="v1SaveStatus" class="v1-note v1-save-status" role="status" aria-live="polite" hidden></div>
 <div id="appShell" inert aria-hidden="true">
   <header class="v1-top">
     <button id="v1Ham" class="v1-icon-btn v1-ham" hidden aria-label="메뉴 열기" aria-controls="v1Nav"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 5.5h13M3.5 10h13M3.5 14.5h13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button><!-- wds-allow: mono/20/menu.svg 반입 전 임시 인라인 -->

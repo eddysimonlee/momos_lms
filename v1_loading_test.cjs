@@ -74,6 +74,132 @@ function loadingScreen() {
   return env;
 }
 
+function savingHarness() {
+  const env = harness(), timers = new Map(); let clock = 0, serial = 0;
+  env.ctx.setTimeout = (fn, ms = 0) => { const id = ++serial; timers.set(id, {fn, at: clock + ms}); return id; };
+  env.ctx.clearTimeout = id => timers.delete(id);
+  vm.runInContext(between(source, '  async function act(', '  // --- helpers') +
+    `let pickBranch=null,stageSel=null,homeScroll=null,lastStep=null,filt=null;
+    const BRANCHES=[{id:'yeongdo',name:'영도점'},{id:'marine',name:'마린시티점'}],chart=()=>false;` +
+    between(source, '  async function chooseRole(', '  // WORKS 프로필 사진') +
+    between(source, '  function navigateMenu(', "  $('v1Nav').addEventListener") +
+    between(source, '  function navigateBack(', "  $('v1Back').onclick") +
+    'h.act=act;h.choose=chooseRole;h.menu=navigateMenu;h.back=navigateBack;', env.ctx);
+  env.h.setCloud({...state(), enrolled: true, profile: {branch: 'yeongdo', role: 'staff'}});
+  env.advance = async ms => {
+    clock += ms;
+    for (;;) {
+      const due = [...timers].find(([, t]) => t.at <= clock); if (!due) break;
+      timers.delete(due[0]); due[1].fn(); await tick();
+    }
+  };
+  return env;
+}
+const savedHome = (extra = {}) => ({...state(), screen: 'home', enrolled: true, profile: {branch: 'yeongdo', role: 'staff'}, ...extra});
+
+test('same branch and role skip profile writes, while first enrolment and real changes still save', async () => {
+  for (const kind of ['unchanged', 'enrol', 'branch', 'role']) {
+    const {h, requests, advance} = savingHarness();
+    if (kind === 'enrol') h.setCloud(savedHome({enrolled: false}));
+    const branch = kind === 'branch' ? 'marine' : 'yeongdo', role = kind === 'role' ? 'learner' : 'staff';
+    const choosing = h.choose(role, branch); await tick();
+    if (kind === 'unchanged') assert.equal(requests.length, 0);
+    else {
+      assert.equal(requests.length, 1);
+      const payload = JSON.parse(requests[0].options.body);
+      assert.equal(payload.action, kind === 'enrol' ? 'config.selfEnrol' : 'profile.set');
+      if (kind !== 'enrol') assert.deepEqual(payload.data, {branch, role});
+      requests[0].resolve(savedHome({profile: {branch, role}}));
+    }
+    await choosing; await advance(0); assert.equal(h.view(), 'home');
+  }
+});
+
+test('save keeps the latest navigation, preserves the POST, and automatically sends only that read', async () => {
+  const {h, requests, nodes, advance} = savingHarness();
+  const saving = h.act('profile.set', {branch: 'yeongdo', role: 'staff'}); await tick();
+  const originalBody = requests[0].options.body;
+  await h.open('A'); await h.open('B');
+  assert.equal(requests.length, 1); assert.equal(requests[0].options.signal, undefined);
+  assert.equal(nodes.get('v1SaveStatus').hidden, false);
+  assert.match(nodes.get('v1SaveStatus').textContent, /완료되면 선택한 화면/);
+  requests[0].resolve(savedHome()); await saving;
+  assert.equal(requests.length, 1); assert.equal(requests[0].options.body, originalBody);
+  await advance(0); assert.equal(requests.length, 2); assert.match(requests[1].url, /target=B/);
+  requests[1].resolve(detail('B')); await tick(); assert.equal(h.cloud().target, 'B');
+  assert.equal(nodes.get('v1SaveStatus').hidden, true);
+});
+
+test('queued navigation waits for both profile saving and first enrolment and cannot be overwritten by the branch home reset', async () => {
+  const {h, requests, advance} = savingHarness(); h.setCloud(savedHome({enrolled: false}));
+  const choosing = h.choose('staff', 'marine'); await tick(); await h.open('A');
+  requests[0].resolve(savedHome({enrolled: false, profile: {branch: 'marine', role: 'staff'}})); await tick();
+  assert.equal(JSON.parse(requests[1].options.body).action, 'config.selfEnrol');
+  await advance(0); assert.equal(requests.length, 2);
+  requests[1].resolve(savedHome({profile: {branch: 'marine', role: 'staff'}})); await choosing;
+  await advance(0); assert.equal(requests.length, 3); assert.match(requests[2].url, /target=A/);
+  requests[2].resolve({...detail('A'), profile: {branch: 'marine', role: 'staff'}}); await tick();
+  assert.equal(h.cloud().target, 'A'); assert.equal(h.cloud().profile.branch, 'marine');
+});
+
+test('save failure and permission loss discard queued navigation and remove the saving notice', async () => {
+  for (const status of [400, 403]) {
+    const {h, requests, nodes, advance} = savingHarness();
+    const saving = h.act('profile.set', {branch: 'yeongdo', role: 'staff'}); await tick(); h.menu('mine');
+    requests[0].resolve({error: '저장 실패', code: status === 403 ? 'permission' : undefined}, status);
+    assert.equal(await saving, false); await advance(9000);
+    assert.equal(requests.length, 1); assert.equal(nodes.get('v1SaveStatus').hidden, true);
+    if (status === 403) assert.equal(h.cloud(), null);
+  }
+});
+
+test('long saves show a persistent delay notice without retrying or cancelling the request', async () => {
+  const {h, requests, nodes, advance} = savingHarness();
+  const saving = h.act('profile.set', {branch: 'yeongdo', role: 'staff'}); await tick();
+  assert.match(nodes.get('v1SaveStatus').textContent, /^저장 중/);
+  await advance(8000); assert.match(nodes.get('v1SaveStatus').textContent, /평소보다 오래/);
+  assert.equal(requests.length, 1); assert.equal(requests[0].options.signal, undefined);
+  requests[0].resolve(savedHome()); await saving; await advance(0);
+  assert.equal(nodes.get('v1SaveStatus').hidden, true);
+});
+
+test('menu, back and caller continuations cannot lose the final requested destination', async () => {
+  const {h, requests, advance} = savingHarness();
+  const saving = h.act('profile.set', {branch: 'yeongdo', role: 'staff'});
+  saving.then(() => h.setView('caller-cleanup')); await tick();
+  h.back('home'); h.menu('opinions');
+  requests[0].resolve(savedHome()); await saving; await advance(0);
+  assert.equal(h.view(), 'opinions');
+});
+
+test('a new immediate click supersedes the queued timer and queued navigation never crosses an account switch', async () => {
+  for (const kind of ['click', 'account']) {
+    const {h, requests, advance} = savingHarness();
+    const saving = h.act('profile.set', {branch: 'yeongdo', role: 'staff'}); await tick(); await h.open('A');
+    requests[0].resolve(savedHome()); await saving;
+    if (kind === 'account') h.setCloud(savedHome({user: {id: 'another-user'}}));
+    else { h.open('B'); await tick(); }
+    await advance(0);
+    if (kind === 'account') assert.equal(requests.length, 1);
+    else { assert.equal(requests.length, 2); assert.match(requests[1].url, /target=B/); requests[1].resolve(detail('B')); await tick(); }
+  }
+});
+
+test('previous and next lesson buttons use the real save gate without changing any education records', async () => {
+  const {h, requests, ctx, advance} = savingHarness();
+  h.setView('step:old');
+  const buttons = ['first', 'last'].map(step => ({dataset: {step}}));
+  ctx.app = {querySelectorAll: () => buttons}; ctx.unitOf = () => ({stage: {order: 2}});
+  vm.runInContext("let returnView='all';" + source.split('\n').find(line => line.includes("app.querySelectorAll('[data-step]').forEach")), ctx);
+  const before = JSON.stringify(h.cloud().learner);
+  const saving = h.act('feedback.send', {step: 'lesson', text: '의견'}); await tick();
+  buttons.forEach(button => button.onclick());
+  assert.equal(h.view(), 'step:old'); assert.equal(requests.length, 1);
+  requests[0].resolve(savedHome()); await saving; await advance(0);
+  assert.equal(h.view(), 'step:last'); assert.equal(requests.length, 1);
+  assert.equal(JSON.stringify(h.cloud().learner), before);
+});
+
 test('learner loading uses the shared full-screen spinner and restores the screen on success', async () => {
   const {h, requests, nodes, ctx} = loadingScreen();
   const opening = h.open('A'); await tick();
@@ -164,14 +290,14 @@ test('new learner fetch waits for pending saves while the loading view responds 
 test('back during a queued checkbox save keeps the original learner, branch and request body', async () => {
   const {h, requests} = harness(); h.setCloud({...state(), ...detail('A')});
   h.mark({id: 'lesson', keyPoints: [{}, {}]}, 0, true); h.home(); await tick();
-  assert.equal(h.cloud().target, 'self');
+  assert.equal(h.cloud().target, 'A');  // 저장이 끝날 때까지 기존 대상을 유지하고, 완료 후 예약 이동한다.
   const post = requests.find(r => r.options.method === 'POST'); assert.ok(post);
   const payload = JSON.parse(post.options.body);
   assert.equal(payload.target, 'A'); assert.equal(payload.data.branch, 'yeongdo'); assert.equal(payload.reply, 'light');
   assert.equal(requests.filter(r => r.options.method === 'GET').length, 0);
   const saved = room('A', 2); saved.records.lesson.teacher[0] = true;
   post.resolve({light: true, target: 'A', learner: saved, rootRevision: 1, stamps: {learner: 'A2'}});
-  await h.queueDone(); await tick();
+  await h.queueDone(); await new Promise(resolve => setTimeout(resolve, 5)); await tick();
   assert.equal(h.cloud().target, 'self'); assert.equal(h.cloud().learner.records.lesson.teacher[0], false);
   requests.find(r => r.options.method === 'GET').resolve(state()); await tick();
 });

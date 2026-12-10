@@ -598,6 +598,7 @@ test('previous/next clicks keep route context and do not write check or completi
     view: 'step:third', stageSel: 1, cloud: {learner: {records}},
     app: {querySelectorAll: selector => {assert.equal(selector, '[data-step]'); return buttons;}},
     render: () => {renders++;}, apiRequest: () => {throw new Error('Navigation must not save records');},
+    navigate: run => run(), // 이 검사는 저장이 없는 이전/다음 이동을 검증한다. 저장 대기는 v1_loading_test에서 실제 함수로 검증한다.
   });
   vm.runInContext(line("app.querySelectorAll('[data-step]').forEach"), context);
   buttons.forEach(button => {
