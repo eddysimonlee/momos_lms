@@ -76,6 +76,24 @@ class ApprovedDecemberSyncTest(unittest.TestCase):
         self.assertIn('발주 담당자를 태그', self.body(self.marine, restock))
         self.assertNotIn('OP3 오전 식사 전', self.body(self.marine, restock))
 
+    def test_op1_includes_all_seven_original_guides_with_readable_zoom_assets(self):
+        step = self.steps['marine-op1']
+        expected_ids = ['a8263b5e7578', 'aa3fb7780260', '8c2f8c01af73',
+                        'fcfae583993a', '9a0c658eb4e0', '994d439343bc', '3b0437286952']
+        self.assertEqual(len(step['photos']), 7)
+        self.assertEqual([key.split('-')[0] for key in step['photos']], expected_ids)
+        photos = [self.marine['photos'][key] for key in step['photos']]
+        self.assertEqual([p['cite'] for p in photos],
+                         ['marine-doc-open|5.2.1'] * 3 + ['marine-doc-open|5.2.2'] * 4)
+        self.assertEqual(len(step['checks']), 3)
+        for photo in photos:
+            self.assertTrue(photo['readable'])
+            self.assertTrue((APP / photo['src']).is_file())
+            self.assertTrue((APP / photo['zoom']['src']).is_file())
+            self.assertGreater(photo['zoom']['width'], 960)
+            for variant in photo['variants']:
+                self.assertTrue((APP / variant['src']).is_file())
+
     def test_pos_keeps_distinct_order_situations_and_uses_the_actual_new_photo(self):
         section = self.marine['sections']['marine-doc-pos|6.1.2']
         rows = dict(section['tables'][0]['rows'])

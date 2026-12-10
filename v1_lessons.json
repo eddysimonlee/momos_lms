@@ -16505,7 +16505,78 @@
           ]
         }
       ],
-      "photos": [],
+      "photos": [
+        {
+          "cite": [
+            "marine-doc-open",
+            "5.2.1"
+          ],
+          "n": 1,
+          "caption": "브루잉 바 저울 세팅",
+          "wide": false,
+          "readable": true
+        },
+        {
+          "cite": [
+            "marine-doc-open",
+            "5.2.1"
+          ],
+          "n": 2,
+          "caption": "오늘의 커피 오라이온·전화기 비치",
+          "wide": false,
+          "readable": true
+        },
+        {
+          "cite": [
+            "marine-doc-open",
+            "5.2.1"
+          ],
+          "n": 3,
+          "caption": "충전선 및 멀티탭 보관",
+          "wide": false,
+          "readable": true
+        },
+        {
+          "cite": [
+            "marine-doc-open",
+            "5.2.2"
+          ],
+          "n": 1,
+          "caption": "그라인더·탬핑기·저울·청소솔 준비",
+          "wide": false,
+          "readable": true
+        },
+        {
+          "cite": [
+            "marine-doc-open",
+            "5.2.2"
+          ],
+          "n": 2,
+          "caption": "디퍼웰(바스푼 통) 급수",
+          "wide": false,
+          "readable": true
+        },
+        {
+          "cite": [
+            "marine-doc-open",
+            "5.2.2"
+          ],
+          "n": 3,
+          "caption": "포터필터 클리너 준비",
+          "wide": false,
+          "readable": true
+        },
+        {
+          "cite": [
+            "marine-doc-open",
+            "5.2.2"
+          ],
+          "n": 4,
+          "caption": "커피 세팅·TDS 측정·DCS 기록",
+          "wide": false,
+          "readable": true
+        }
+      ],
       "curriculum": "2026-10-22",
       "status": "draft"
     },
