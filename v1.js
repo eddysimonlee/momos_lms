@@ -66,6 +66,7 @@
   const extraKey = scope => [scope, cloud.user.id, selectedBranch(), cloud.rootRevision].join('|');
   function forgetPrivateViews(message) {
     readGate.cancel(); extraGate.cancel(); homeCloud = extraCache = routeLoading = extraLoading = null;
+    setLoading(false);
     feedbackDrafts.clear(); cloud = null;
     $('v1Title').textContent = '접근 권한 확인';
     for (const id of ['v1Who', 'v1MeName', 'v1MeMail']) $(id).textContent = '';
@@ -86,6 +87,12 @@
   function loadingCard(label, retry = false) {
     return `<section class="v1-card" role="status" aria-live="polite" aria-busy="${!retry}"><p class="v1-muted">${esc(label)}</p>` +
       (retry ? '<button type="button" class="v1-btn" data-read-retry>다시 시도</button>' : '') + '</section>';
+  }
+  function setLoading(active) {
+    // 초기 접속과 화면 이동은 같은 원형 표시를 쓴다. 오류·권한 변경 시에는 즉시 안내 화면을 복원한다.
+    document.body.classList.toggle('v1-booting', active);
+    $('v1Loading').hidden = !active;
+    $('appShell').setAttribute('aria-busy', String(active));
   }
   async function openLearner(target, next = 'person') {
     if (busy) return toast('저장이 끝난 뒤 이동해 주세요.');
@@ -570,7 +577,7 @@
     const sw = !routeLoading && profile() && profile().branch && !step && ['home', 'person', 'all', 'stage'].includes(view) && cloud.target === cloud.user.id;
     $('v1BranchSw').hidden = !sw;
     if (sw) { const nm = (BRANCHES.find(b => b.id === profile().branch) || {}).name || ''; $('v1BranchSwName').textContent = nm; $('v1BranchSw').setAttribute('aria-label', `지점 바꾸기 — 현재 ${nm}`); }
-    document.body.classList.remove('v1-booting');  // 11/26 머리줄 제목을 정한 뒤에 보인다(그 전엔 '모모스 온보딩'이 잠깐 보였다)
+    setLoading(Boolean(waiting && !readError && !materialProblem));
     const stg = step && unitOf(step.id).stage;  // 항목 화면: 제목 위에 '1. 입사·현장 적응'
     $('v1Stage').hidden = !stg;
     $('v1Stage').textContent = stg ? `${stg.order}. ${stg.title}` : '';
@@ -594,7 +601,7 @@
     // 기준점: 방금 누른 체크박스. 그 위쪽 내용 높이가 바뀌어도(상태 문구 등) 화면에서 같은 자리에 머물게 한다.
     const anchorSel = same && (focusSel || keepFocus), anchor = anchorSel && app.querySelector(anchorSel);
     const anchorTop = anchor ? anchor.getBoundingClientRect().top : null;
-    app.innerHTML = waiting || readError || materialProblem ? loadingCard(readError || materialProblem || (routeLoading ? routeLoading.name + ' · 불러오는 중…' : '불러오는 중…'), Boolean(readError || materialProblem))
+    app.innerHTML = readError || materialProblem ? loadingCard(readError || materialProblem, true) : waiting ? ''
       : view === 'admin' ? adminView() : view === 'opinions' ? opinionsView() : view.startsWith('log:') ? logView(view.slice(4)) : view.startsWith('req:') ? reqView(view.slice(4)) : view.startsWith('fb:') ? fbView(view.slice(3)) : view === 'branch' ? branchView() : step ? stepView(step) : view === 'stage' ? stageView() : view === 'all' ? stageView(true) : view === 'person' ? progressView() : homeView();
     if (!waiting && !readError && !materialProblem) bind(step);
     const lbar = app.querySelector('.v1-learner-bar');  // 고정 위치 = 상단바 바로 아래(항목 화면은 상단바가 두 줄이라 높이를 잰다)
@@ -1842,7 +1849,7 @@
   // 11/25 첫 화면이 실패하거나(서버가 잠깐 응답하지 못함) 20초 넘게 아무것도 그려지지 않으면, 흰 화면 대신 안내와 '다시 시도'를 보인다.
   // 로그인 전(로그인 화면이 아직 없을 때)이면 오류를 로그인 칸에 보여야 한다 — 교육 화면 칸은 로그인 전에는 숨겨져 있다.
   function bootFailed(message) {
-    document.body.classList.remove('v1-booting');
+    setLoading(false);
     const html = `<div class="v1-card"><h2>불러오지 못했어요</h2><p class="v1-muted">${esc(message || '서버가 잠시 응답하지 않아요.')}</p><button class="v1-btn" onclick="location.reload()">다시 시도</button> <a class="v1-btn" href="/auth/works/login">NAVER WORKS로 다시 로그인</a></div>`;
     const gate = document.getElementById('authGate');
     if (document.body.classList.contains('auth-pending') && gate) { gate.hidden = false; gate.innerHTML = html; }

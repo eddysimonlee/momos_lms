@@ -25,9 +25,9 @@ button:disabled{cursor:default}
 a{color:var(--text-primary)}
 img{max-width:100%}
 .auth-pending #appShell{display:none}
-/* 11/26 첫 화면을 그리기 전에는 머리줄('모모스 온보딩')을 보이지 않고 가운데 작은 로딩 표시만 */
+/* 초기 접속·화면 이동 중에는 머리줄·카드 대신 같은 중앙 원형 로딩 표시만 */
 .v1-booting #appShell{visibility:hidden}
-.v1-booting:not(.auth-pending)::after{content:'';position:fixed;top:50%;left:50%;width:var(--spacing-24);height:var(--spacing-24);margin:calc(var(--spacing-12) * -1) 0 0 calc(var(--spacing-12) * -1);border:var(--v1-hairline) solid var(--border-default);border-top-color:var(--text-muted);border-radius:var(--radius-full);animation:v1-boot-spin .8s linear infinite} /* wds-allow: 로딩 회전 시간 토큰 없음 */
+.v1-booting:not(.auth-pending)::after{content:'';position:fixed;top:50%;left:50%;width:var(--component-loading-icon-size);height:var(--component-loading-icon-size);margin:calc(var(--component-loading-icon-size) / -2) 0 0 calc(var(--component-loading-icon-size) / -2);border:var(--v1-hairline) solid var(--border-default);border-top-color:var(--text-muted);border-radius:var(--radius-full);animation:v1-boot-spin .8s linear infinite} /* wds-allow: 로딩 회전 시간 토큰 없음 */
 @keyframes v1-boot-spin{to{transform:rotate(360deg)}}
 #appShell{min-height:100svh;background:var(--surface-default);color:var(--text-default);font:var(--body-lg);font-family:var(--font-family),-apple-system,BlinkMacSystemFont,sans-serif}
 #appShell *{box-sizing:border-box;font-family:inherit}
@@ -682,6 +682,7 @@ details[open]>summary .v1-chev{transform:rotate(180deg)}
 </head>
 <body class="auth-pending v1-booting">
 <section id="authGate" class="auth-gate" aria-label="로그인"></section>
+<span id="v1Loading" class="v1-sr" role="status" aria-live="polite" hidden>불러오는 중</span>
 <div id="appShell" inert aria-hidden="true">
   <header class="v1-top">
     <button id="v1Ham" class="v1-icon-btn v1-ham" hidden aria-label="메뉴 열기" aria-controls="v1Nav"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 5.5h13M3.5 10h13M3.5 14.5h13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button><!-- wds-allow: mono/20/menu.svg 반입 전 임시 인라인 -->

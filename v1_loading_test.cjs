@@ -26,9 +26,11 @@ function detail(id, revision = 2) {
     stamps: {root: 'root1', learner: id + revision}};
 }
 function harness() {
-  const requests = [], renders = [], nodes = new Map();
+  const requests = [], renders = [], nodes = new Map(), classes = new Set();
   const node = id => {
-    if (!nodes.has(id)) nodes.set(id, {innerHTML: '', textContent: '', hidden: false, querySelector: () => null});
+    if (!nodes.has(id)) nodes.set(id, {innerHTML: '', textContent: '', hidden: false, dataset: {}, attributes: {},
+      setAttribute(key, value) { this.attributes[key] = value; }, querySelector: () => null,
+      querySelectorAll: () => [], contains: () => false});
     return nodes.get(id);
   };
   const fetch = (url, options = {}) => new Promise(resolve => {
@@ -37,7 +39,9 @@ function harness() {
   });
   const ctx = vm.createContext({requests, renders, nodes, fetch, AbortController, DOMException, URLSearchParams, performance, console,
     setTimeout, clearTimeout, location: {search: ''}, window: {scrollTo() {}},
-    document: {visibilityState: 'visible', activeElement: null, body: {style: {}}},
+    document: {visibilityState: 'visible', activeElement: null, getElementById: node, body: {style: {}, classList: {
+      toggle(key, active) { if (active) classes.add(key); else classes.delete(key); },
+      contains: key => classes.has(key)}}},
     $: node, toast() {}, esc: value => String(value), ERPAuth: {csrfToken: 'test'}, refreshCsrf: async () => false,
     seed: state(), structuredClone, Map});
   vm.runInContext(`let cloud=seed, view='home', content={}, contentRoot={}, busy=false, selfPending=0, selfQueue=Promise.resolve(), pop=false;
@@ -57,6 +61,71 @@ function harness() {
       setCloud:x=>cloud=x,setView:x=>view=x,queue:p=>selfQueue=p,queueDone:()=>selfQueue,loading:()=>routeLoading};`, ctx);
   return {h: ctx.h, requests, renders, nodes, ctx};
 }
+
+// Exercise the actual render path through its DOM update, before layout/focus bookkeeping.
+function loadingScreen() {
+  const env = harness();
+  vm.runInContext(`let shownView=null,keepFocus=null,lastStep=null,homeScroll=null,rqe=null,filt=null,returnView='home';
+    const BRANCHES=[{id:'yeongdo',name:'영도점'}];
+    const steps=()=>[],stepIndex=()=>-1,stepRedirect=()=>null,drawNotices=()=>{},closeMenu=()=>{},avatarInner=()=>'';
+    const progressView=()=>'<article>loaded learner</article>',homeView=()=>'<article>loaded home</article>',
+      adminView=()=>'<article>loaded admin</article>',opinionsView=()=>'<article>loaded opinions</article>';`, env.ctx);
+  vm.runInContext(between(source, '  function render() {', '    if (!waiting && !readError && !materialProblem) bind(step);') + '\n}', env.ctx);
+  return env;
+}
+
+test('learner loading uses the shared full-screen spinner and restores the screen on success', async () => {
+  const {h, requests, nodes, ctx} = loadingScreen();
+  const opening = h.open('A'); await tick();
+  assert.equal(ctx.document.body.classList.contains('v1-booting'), true);
+  assert.equal(nodes.get('v1Loading').hidden, false);
+  assert.equal(nodes.get('appShell').attributes['aria-busy'], 'true');
+  assert.equal(nodes.get('app').innerHTML, '');
+  requests[0].resolve(detail('A')); await opening;
+  assert.equal(ctx.document.body.classList.contains('v1-booting'), false);
+  assert.equal(nodes.get('v1Loading').hidden, true);
+  assert.equal(nodes.get('appShell').attributes['aria-busy'], 'false');
+  assert.match(nodes.get('app').innerHTML, /loaded learner/);
+  const page = readFileSync(join(__dirname, 'v1.html'), 'utf8');
+  assert.match(page, /\.v1-booting #appShell\{visibility:hidden\}/);
+  assert.ok(page.indexOf('id="v1Loading"') < page.indexOf('<div id="appShell"'));
+});
+
+test('admin and opinion reads use the same spinner without visible loading cards', async () => {
+  for (const scope of ['admin', 'opinions']) {
+    const {h, requests, nodes, ctx} = loadingScreen();
+    h.setView(scope); vm.runInContext('render()', ctx); await tick();
+    assert.equal(ctx.document.body.classList.contains('v1-booting'), true);
+    assert.equal(nodes.get('app').innerHTML, '');
+    requests[0].resolve({...state(), screen: scope}); await tick();
+    assert.equal(ctx.document.body.classList.contains('v1-booting'), false);
+    assert.match(nodes.get('app').innerHTML, /loaded (admin|opinions)/);
+  }
+});
+
+test('read failures and permission revocation stop the spinner and expose recovery instead of a blank screen', async () => {
+  for (const status of [503, 403]) {
+    const {h, requests, nodes, ctx} = loadingScreen();
+    const opening = h.open('A'); await tick();
+    requests[0].resolve({error: '일시적인 조회 실패', code: status === 403 ? 'permission' : undefined}, status);
+    await opening;
+    assert.equal(ctx.document.body.classList.contains('v1-booting'), false);
+    assert.equal(nodes.get('v1Loading').hidden, true);
+    assert.equal(nodes.get('appShell').attributes['aria-busy'], 'false');
+    assert.match(nodes.get('app').innerHTML, /일시적인 조회 실패/);
+    assert.match(nodes.get('app').innerHTML, status === 403 ? /다시 확인/ : /data-read-retry/);
+  }
+});
+
+test('a boot failure clears a pending spinner and keeps retry and WORKS login recovery', () => {
+  const {nodes, ctx} = loadingScreen();
+  vm.runInContext(between(source, '  function bootFailed(', '  setTimeout(() => { const gate =') +
+    `setLoading(true);bootFailed('서버 응답 지연');`, ctx);
+  assert.equal(ctx.document.body.classList.contains('v1-booting'), false);
+  assert.equal(nodes.get('v1Loading').hidden, true);
+  assert.match(nodes.get('app').innerHTML, /다시 시도/);
+  assert.match(nodes.get('app').innerHTML, /NAVER WORKS로 다시 로그인/);
+});
 
 test('rapid learner selections show loading immediately, deduplicate, and ignore late older responses', async () => {
   const {h, requests, renders} = harness();
