@@ -107,6 +107,41 @@ class ApprovedDecemberSyncTest(unittest.TestCase):
         self.assertTrue((APP / photo['src']).is_file())
         self.assertTrue((APP / photo['zoom']['src']).is_file())
 
+    def test_bakery_related_lessons_use_the_current_pos_request_rule_and_same_photo(self):
+        current_photo = self.marine['photos'][self.steps['marine-pos']['photos'][0]]
+        for ident, point_index, photo_index in [('marine-bread', 3, -1),
+                                                ('marine-bakery-showcase', 0, 0)]:
+            step = self.steps[ident]
+            point = step['keyPoints'][point_index]
+            self.assertIn('포스의 전달사항 키', point['text'])
+            self.assertIn('marine-doc-pos|6.1.2#r2,8', point['cites'])
+            self.assertNotIn('「담당자」 포스키', self.body(self.marine, point))
+            photo = self.marine['photos'][step['photos'][photo_index]]
+            self.assertEqual(photo['src'], current_photo['src'])
+            self.assertEqual(photo['zoom'], current_photo['zoom'])
+            self.assertTrue(photo['readable'])
+            self.assertFalse(any(key.startswith('115b07b38171-') for key in step['photos']))
+        body = self.body(self.marine, self.steps['marine-bread']['keyPoints'][3])
+        for text in ['바 재고 3개 미만', '재고 없음', '안티포그', '사워도우 플레이트용 치즈']:
+            self.assertIn(text, body)
+
+    def test_bakery_request_change_preserves_other_points_and_storage_photos(self):
+        lessons = json.loads((APP / 'v1_lessons.json').read_text(encoding='utf-8'))['lessons']
+        # The snapshots cover only the unrelated criteria and photographs, not the new request method.
+        for ident, expected in [
+                ('marine-bread', 'd2b256885863e6cf057c00c615d42dddcc041d3630aa7c6b253c51cc3dfc93f7'),
+                ('marine-bakery-showcase', '6482a7dd9743b824afd96bde63c663fe84aee85f4d130afc5a8525fb137b7544')]:
+            lesson = lessons[ident]
+            kept = ([lesson['keyPoints'][:3], lesson['checks'][:3], lesson['photos'][:-1]]
+                    if ident == 'marine-bread' else
+                    [lesson['keyPoints'][1:], lesson['checks'][1:], lesson['photos'][1:]])
+            digest = hashlib.sha256(json.dumps(kept, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+            self.assertEqual(digest, expected, ident)
+        self.assertEqual(len(self.steps['marine-bread']['checks']), 4)
+        self.assertEqual(len(self.steps['marine-bakery-showcase']['checks']), 2)
+        self.assertEqual(len(self.steps['marine-bread']['photos']), 12)
+        self.assertEqual(len(self.steps['marine-bakery-showcase']['photos']), 6)
+
     def test_retail_preserves_receipt_handoff_and_updated_storage_rules(self):
         body = self.body(self.marine, self.steps['marine-retail']['keyPoints'][0])
         for text in ['선입선출', '고정 비치 수량은 정하지', '포세이돈 지하 1층', '못난이 창고', '콜드브루', 'MD 전산 담당자', '품절 상태']:
