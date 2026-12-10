@@ -11,6 +11,555 @@
   ],
   "entries": [
     {
+      "id": "2026-12-10-release-sync-req124-127-op1-photos",
+      "at": "2026-12-10T15:28:22+09:00",
+      "title": "알파 최신 동기화 REQ-124~127 및 마린 OP1 원본 사진 운영 반영",
+      "approvedBy": "채수민",
+      "tickets": [],
+      "basis": {
+        "kind": "운영 반영",
+        "origin": "채수민: 알파에 반영한 최신 동기화 내용과 마린 OP1 이미지 보완까지 리얼(release/v1)에도 반영하고 커밋·푸시해줘.",
+        "range": "alpha 65de82512db13cbbd86cce83464eab6597fe3d76 및 1ffa3252aad5156e5b509847db3d1b52dad7f477만 적용",
+        "copy": "운영 기준 317ef42c64d18883f6d85662749d01be91c1a50b에서 두 커밋만 cherry-pick --no-commit으로 적용. 기존 release 반영 기록은 보존. DB 복사·환경 설정 변경 없음."
+      },
+      "docs": [],
+      "removed": [],
+      "lessons": [],
+      "rules": [
+        "공통 복장·마린 오픈조/가구/포스·리테일 최신 원본, OP1 출근3장/커피·바 세팅4장 사진 보완을 알파 검수 내용 그대로 반영. 상세 AS-IS/TO-BE와 REQ 연결은 보존된 2026-12-10-drive-sync-req124-127 및 2026-12-10-alpha-marine-op1-source-photos 항목 참조.",
+        "알파에 새 변경·커밋·push 없음. release/v1에서만 운영 반영 커밋 및 push. 원본·DB·서비스 설정·로그인 권한·서버/화면 코드 변경 없음."
+      ],
+      "checks": [
+        "충돌 없이 두 커밋 적용. 알파와 파일 내용 차이는 기존 운영 반영 이력을 포함하는 source_log.json뿐임을 확인.",
+        "본점105/마린102/영도104/도모헌94의 교육 ID·순서·체크 수·종료 교육·리디렉션·저장 일정 구조와 고정 executionTiming 정책 유지. 기존 release source_log entries 전체 보존.",
+        "운영 브랜치 검증 완료: v1_build.py 통과. 모든 Python *_test.py 265개 단일 전체 실행 통과(126.536초), 모든 JavaScript *_test.cjs 123개 통과. 테스트 제외·검사/고정 호환 지문 변경 없음.",
+        "release/v1의 v1_preview.py 생성 후 Codex 우측 IAB 실제 LMS 확인: 마린96번 OP1 원본 사진7장 및 첫 안내도 확대본1122×1402 정상 로드, 마린17번 OP2의 최신5.3.1 상세 점검 본문 정상 표시. 실제 운영 DB·로그인 정보 사용 없이 체험 데이터로 검수.",
+        "원격 푸시 전 차이 검사에서 alpha와 교육안·문서 매핑·색인 지문·빌드 데이터·사진·테스트가 동일하며, source_log.json의 기존 운영 이력96건과 이번 운영 반영 설명만 추가로 보존됨을 확인. alpha 기준1ffa3252aad5156e5b509847db3d1b52dad7f477 유지."
+      ],
+      "skipped": []
+    },
+    {
+      "id": "2026-12-10-alpha-marine-op1-source-photos",
+      "at": "2026-12-10T15:12:23+09:00",
+      "title": "마린 OP1 출근·오픈 업무 누락 원본 사진 7장 연결",
+      "approvedBy": "채수민",
+      "tickets": [],
+      "basis": {
+        "kind": "알파 작업",
+        "origin": "채수민: 마린시티 op1출근 업무에 이미지가 누락되었어 확인 후 삽입해줘. 승인된 REQ-125 동기화 보완.",
+        "range": "마린시티점 96번 marine-op1의 photos 및 관련 빌드 자산",
+        "copy": "드라이브에서 받은 마린시티점_오픈조_근무_절차_261210_SOP.docx SHA1 5769a931198aa488274600b586de40c55e186f08과 색인 대조. 사진 0→7; 문항/체크3→3."
+      },
+      "docs": [
+        {
+          "id": "marine-doc-open",
+          "folder": "ST-003_마린시티점/마린 근무조별 운영",
+          "file": "마린시티점_오픈조_근무_절차_261210_SOP.docx",
+          "status": "바뀌어 교육 반영",
+          "note": "기존 승인 원본의 5.2.1 사진1~3 및 5.2.2 사진1~4. 원본 파일·문서 ID·매핑 절·SHA1은 변경하지 않음."
+        }
+      ],
+      "removed": [],
+      "lessons": [
+        {
+          "no": 96,
+          "id": "marine-op1",
+          "branch": "marine",
+          "title": "OP1 출근·오픈 업무",
+          "changes": [
+            {
+              "item": "원본 사진",
+              "asis": "사진 목록 비어 있음(0장)",
+              "tobe": "출근 직후3장+커피·바 세팅4장, 총7장 원본 순서 연결",
+              "cite": "marine-doc-open 5.2.1 사진1~3 / 5.2.2 사진1~4",
+              "note": "원본에 있는 저울·장비 비치·충전선 보관·그라인더·디퍼웰·클리너·커피 세팅 안내만 추가. 기존 사진 컴포넌트와 확대 보기 재사용."
+            }
+          ]
+        }
+      ],
+      "rules": [
+        "새 UI·서버 코드·저장 형식 변경 없음. 원본 사진만 연결하고 안내도는 readable:true로 표시하여 기존 확대 보기로 원본 해상도를 확인하도록 함.",
+        "원본의 사진 제목과 실제 이미지7장을 직접 확인. 다른 교육/지점에 복제하지 않고 마린 OP1에만 추가. 실행 시점 고정 호환 지문·검사 변경 없음.",
+        "회귀 검사1개 추가: 원본 사진7개의 식별자·순서·출근/세팅 절 범위·기존 체크3개·readable 표시·확대 및 모든 반응형 자산 파일 존재 검증. 기존 검사의 기대값은 바꾸지 않음."
+      ],
+      "checks": [
+        "교육 ID·순서·단계·문구·본문 범위·문항/체크3칸·완료·확인자/시각·평가·저장 일정 및 history/events/planHistory 변경 없음. 실제 DB 수정 없음.",
+        "빌드 통과 및 JavaScript 전체123개 통과. Python 전체265개를 두 차례 실행했고 각각264개 성공·Windows 로컬 소켓 중단10053 오류1건 발생(첫 실행: auth_http_test.AccountRouteTests.test_cross_origin_mutation_is_refused, 재실행: manual_wiki_test.WikiTests.test_browser_publish_requests_refused). 이 두 테스트와 사진/이력 회귀10개를 원래 기대값 그대로 개별 재실행한12개 모두 통과. 서버·보안 테스트 코드 수정·테스트 제외 없음. 전체265개가 단일 실행에서 모두 녹색으로 끝난 결과는 아님.",
+        "Codex 우측 IAB 실제 미리보기의 마린96번 OP1 출근·오픈 업무에서 사진7장 모두 complete/naturalWidth 정상 로드 확인. 첫 사진1122×1402 및 마지막 사진1254×1254 확대 이미지 정상 확인. 기존 체크3칸·문구·본문 범위 유지.",
+        "변경 전후 JSON 대조: v1_lessons marine-op1.photos 및 마린 v1_content의 해당 교육 photos/신규사진7개 외 내용 동일. 본점·영도·도모헌 내용과 이전 반영 기록 전체 동일. 원본·manifest·source_sections·curriculum·서버/화면 코드·고정 호환 지문 변경 없음."
+      ],
+      "skipped": []
+    },
+    {
+      "id": "2026-12-10-drive-sync-req124-127",
+      "at": "2026-12-10T14:52:53+09:00",
+      "title": "REQ-124~127 공통 복장·마린 오픈조·가구·포스·리테일 원본 변경 반영",
+      "approvedBy": "채수민",
+      "tickets": [
+        "REQ-124",
+        "REQ-125",
+        "REQ-126",
+        "REQ-127"
+      ],
+      "basis": {
+        "kind": "드라이브 sync",
+        "origin": "content_edits_202612101430.json 및 LMS_SYNC_KEY로 받은 서버 동기화 결과·드라이브 원본 4편",
+        "range": "매장사업부 공통/입사·근무 준비 및 ST-003_마린시티점 오픈조·가구·포스 리테일",
+        "copy": "2026-12-10 AS-IS/TO-BE·체크 칸 수·이력 영향 제안 후 채수민: 네 이대로 진행해줘. alpha만 commit/push 승인, release/v1 제외.",
+        "driveAt": "2026-12-10T05:30:26+00:00",
+        "exportedAt": "2026-12-10T05:30:53.759Z"
+      },
+      "docs": [
+        {
+          "id": "marine-doc-pos",
+          "folder": "ST-003_마린시티점/포지션별 업무",
+          "file": "마린시티점_포스_리테일_업무_기준_GUI_261210.docx",
+          "prev": "마린시티점_포스_리테일_업무_기준_GUI_261115_6차_최종점검.docx",
+          "status": "바뀌어 교육 반영",
+          "note": "REQ-127 · 원본 SHA1 e3ef0c8b25c322209c54111acfaa38f58c55affd · 기존 문서 ID/폴더 연결 보존 · 원문 상태 검토 중 · 원문 개정일 2026-11-07 (파일명 판 날짜와 별도, 원본 메타정보 수정 없음)"
+        },
+        {
+          "id": "marine-doc-furniture",
+          "folder": "ST-003_마린시티점/마린 청소·시설·집기 관리",
+          "file": "마린시티점_매장_가구_관리_기준_GUI_261210.docx",
+          "prev": "마린시티점_매장_가구_관리_기준_GUI_261109.docx",
+          "status": "바뀌어 교육 반영",
+          "note": "REQ-126 · 원본 SHA1 f519bc173bfffdddbde06deda10038361d4598e4 · 기존 문서 ID/폴더 연결 보존 · 원문 상태 미기재 · 원문 개정일 미기재 (파일명 판 날짜와 별도, 원본 메타정보 수정 없음)"
+        },
+        {
+          "id": "marine-doc-open",
+          "folder": "ST-003_마린시티점/마린 근무조별 운영",
+          "file": "마린시티점_오픈조_근무_절차_261210_SOP.docx",
+          "prev": "마린시티점_오픈조_근무_절차_261208_SOP.docx",
+          "status": "바뀌어 교육 반영",
+          "note": "REQ-125 · 원본 SHA1 5769a931198aa488274600b586de40c55e186f08 · 기존 문서 ID/폴더 연결 보존 · 원문 상태 검토 중 · 원문 개정일 2026-11-17 (파일명 판 날짜와 별도, 원본 메타정보 수정 없음)"
+        },
+        {
+          "id": "본점-근무-준비-및-위생-정돈-기준",
+          "folder": "매장사업부 공통/입사·근무 준비",
+          "file": "근무_준비_및_위생_정돈_기준_GUI_261208.docx",
+          "prev": "근무_준비_및_위생_정돈_기준_GUI_261130.docx",
+          "status": "바뀌어 교육 반영",
+          "note": "REQ-124 · 원본 SHA1 44e6d31d45f0a4d042501defc5862734823e79be · 기존 문서 ID/폴더 연결 보존 · 원문 상태 검토 중 · 원문 개정일 2026-11-30 (파일명 판 날짜와 별도, 원본 메타정보 수정 없음)"
+        }
+      ],
+      "removed": [],
+      "lessons": [
+        {
+          "no": 1,
+          "id": "welcome-prep",
+          "branch": "oncheon",
+          "title": "첫 출근 준비",
+          "changes": [
+            {
+              "item": "교육 내용·체크 3의 복장 본문",
+              "asis": "겨울 셔츠+니트 또는 목폴라",
+              "tobe": "겨울 셔츠 단독 / 무채색 니트 단독 / 셔츠+무채색 니트 중 선택",
+              "cite": "3.2.2 r3",
+              "note": "기존 문항 문구·개수·체크·완료 기록 유지"
+            }
+          ]
+        },
+        {
+          "no": 1,
+          "id": "marine-hygiene",
+          "branch": "marine",
+          "title": "첫 출근 준비",
+          "changes": [
+            {
+              "item": "교육 내용·체크 3의 복장 본문",
+              "asis": "겨울 셔츠+니트 또는 목폴라",
+              "tobe": "겨울 셔츠 단독 / 무채색 니트 단독 / 셔츠+무채색 니트 중 선택",
+              "cite": "3.2.2 r3",
+              "note": "기존 문항 문구·개수·체크·완료 기록 유지"
+            }
+          ]
+        },
+        {
+          "no": 15,
+          "id": "marine-open-overview",
+          "branch": "marine",
+          "title": "오픈 담당 역할과 공통 준비",
+          "changes": [
+            {
+              "item": "교육 내용·체크 2",
+              "asis": "[역할 개요] OP2의 매장 점검·비품 보충·퇴근 준비·수요일 장보기 수행, 메인 바리스타의 발주 판단과 관리자의 구매 승인 역할을 구분한다.",
+              "tobe": "[역할 개요] OP2의 매장 점검·비품 보충·퇴근 준비·수요일 장보기 수행, 메인 바리스타의 발주 판단과 관리자의 구매 승인 역할을 구분한다.",
+              "cite": "[[\"marine-doc-open\", \"5.3.3\"], [\"marine-doc-order\", \"8\"], [\"marine-doc-open\", \"5.1\", \"r2\"], [\"marine-doc-open\", \"5.3.2\"]]",
+              "note": "근거 [[\"marine-doc-open\", \"5.4.3\"], [\"marine-doc-order\", \"8\"], [\"marine-doc-open\", \"5.1\", \"r2\"], [\"marine-doc-open\", \"5.4.2\"]] → [[\"marine-doc-open\", \"5.3.3\"], [\"marine-doc-order\", \"8\"], [\"marine-doc-open\", \"5.1\", \"r2\"], [\"marine-doc-open\", \"5.3.2\"]]; 같은 칸의 이력 유지"
+            },
+            {
+              "item": "교육 내용·체크 3",
+              "asis": "[역할 개요] OP3는 브루잉 포지션을 담당하고 시향돔을 진열한다.",
+              "tobe": "[역할 개요] OP3는 브루잉 포지션을 담당하고 시향돔을 진열한다.",
+              "cite": "[[\"marine-doc-open\", \"5.1\", \"r3\"], [\"marine-doc-open\", \"5.4\"]]",
+              "note": "근거 [[\"marine-doc-open\", \"5.1\", \"r3\"], [\"marine-doc-open\", \"5.5\"]] → [[\"marine-doc-open\", \"5.1\", \"r3\"], [\"marine-doc-open\", \"5.4\"]]; 같은 칸의 이력 유지"
+            },
+            {
+              "item": "교육 내용·체크 4",
+              "asis": "[역할 개요] OP4는 픽업 포지션을 담당하고 퇴근 전 유제품 재고를 공유한다.",
+              "tobe": "[역할 개요] OP4는 픽업 포지션을 담당하고 퇴근 전 유제품 재고를 공유한다.",
+              "cite": "[[\"marine-doc-open\", \"5.1\", \"r4\"], [\"marine-doc-open\", \"5.5\"]]",
+              "note": "근거 [[\"marine-doc-open\", \"5.1\", \"r4\"], [\"marine-doc-open\", \"5.6\"]] → [[\"marine-doc-open\", \"5.1\", \"r4\"], [\"marine-doc-open\", \"5.5\"]]; 같은 칸의 이력 유지"
+            },
+            {
+              "item": "교육 내용·체크 5",
+              "asis": "[출근 직후·OP5] 야외 라운딩을 마친 뒤 메이킹 포지션을 담당하고 이상·미완료 사항을 OP1에게 보고한다.",
+              "tobe": "[출근 직후·OP5] 야외 라운딩을 마친 뒤 메이킹 포지션을 담당하고 이상·미완료 사항을 OP1에게 보고한다.",
+              "cite": "[[\"marine-doc-open\", \"5.1\", \"r5\"], [\"marine-doc-open\", \"5.6\"]]",
+              "note": "근거 [[\"marine-doc-open\", \"5.1\", \"r5\"], [\"marine-doc-open\", \"5.7\"]] → [[\"marine-doc-open\", \"5.1\", \"r5\"], [\"marine-doc-open\", \"5.6\"]]; 같은 칸의 이력 유지"
+            },
+            {
+              "item": "교육 내용·체크 6",
+              "asis": "[역할 개요] OP6는 빵 포지션을 담당하고 이상·미완료 사항을 OP1에게 보고한다. OP7은 홀케어와 리테일 업무를 담당한다.",
+              "tobe": "[역할 개요] OP6는 빵 포지션을 담당하고 이상·미완료 사항을 OP1에게 보고한다. OP7은 홀케어와 리테일 업무를 담당한다.",
+              "cite": "[[\"marine-doc-open\", \"5.1\", \"r6\"], [\"marine-doc-open\", \"5.7\"], [\"marine-doc-open\", \"5.1\", \"r7\"]]",
+              "note": "근거 [[\"marine-doc-open\", \"5.1\", \"r6\"], [\"marine-doc-open\", \"5.8\"], [\"marine-doc-open\", \"5.1\", \"r7\"]] → [[\"marine-doc-open\", \"5.1\", \"r6\"], [\"marine-doc-open\", \"5.7\"], [\"marine-doc-open\", \"5.1\", \"r7\"]]; 같은 칸의 이력 유지"
+            },
+            {
+              "item": "교육 내용·체크 8",
+              "asis": "[역할 개요] 출근 시 당일 업무 정보를 확인하고 담당별 준비 절차를 따른다.",
+              "tobe": "[역할 개요] 당일 배정된 OP1~OP7과 파트타이머의 담당·근무시간을 확인하고 담당별 준비 절차를 따른다.",
+              "cite": "[[\"marine-doc-open\", \"2\", \"p2\"]]",
+              "note": "근거 [[\"marine-doc-open\", \"5.2\"]] → [[\"marine-doc-open\", \"2\", \"p2\"]]; 같은 칸의 이력 유지"
+            }
+          ]
+        },
+        {
+          "no": 17,
+          "id": "marine-op2",
+          "branch": "marine",
+          "title": "OP2 출근·오픈 준비·식사 복귀 후 보충",
+          "changes": [
+            {
+              "item": "교육 내용·체크 1",
+              "asis": "[출근 직후·영업 전] 네이버웍스 오픈 업무 체크리스트에 따라 매장 오픈 세팅과 완료 항목을 확인한다.",
+              "tobe": "[06:00·출근 직후·영업 전·OP2] 네이버웍스 오픈 업무 체크리스트에 따라 매장 오픈 세팅과 완료 항목을 확인하고 이상·미완료 사항을 OP1에게 보고한다.",
+              "cite": "[[\"marine-doc-open\", \"5.3.1\"]]",
+              "note": "근거 [[\"marine-doc-open\", \"5.4.1\"]] → [[\"marine-doc-open\", \"5.3.1\"]]; 같은 칸의 이력 유지"
+            },
+            {
+              "item": "교육 내용·체크 2",
+              "asis": "[식사 복귀 후~15:00 퇴근 전] 오픈 식사 복귀 후 필요한 비품을 확인하고 퇴근 전까지 보충을 완료한다.",
+              "tobe": "[식사 복귀 후~15:00 퇴근 전] 오픈 식사 복귀 후 필요한 비품을 확인하고 퇴근 전까지 보충을 완료한다.",
+              "cite": "[[\"marine-doc-open\", \"5.3.2\"]]",
+              "note": "근거 [[\"marine-doc-open\", \"5.4.2\"]] → [[\"marine-doc-open\", \"5.3.2\"]]; 같은 칸의 이력 유지"
+            }
+          ]
+        },
+        {
+          "no": 19,
+          "id": "marine-op3-role",
+          "branch": "marine",
+          "title": "OP3~OP7 포지션 투입·OP4 퇴근 전 재고 공유",
+          "changes": [
+            {
+              "item": "교육 내용·체크 1",
+              "asis": "[출근·영업 전·OP3] OP3는 브루잉 포지션을 맡고 시향돔을 진열한다.",
+              "tobe": "[출근·영업 전·OP3] OP3는 브루잉 포지션을 맡고 시향돔을 진열한다.",
+              "cite": "[[\"marine-doc-open\", \"5.4\"]]",
+              "note": "근거 [[\"marine-doc-open\", \"5.5\"]] → [[\"marine-doc-open\", \"5.4\"]]; 같은 칸의 이력 유지"
+            },
+            {
+              "item": "교육 내용·체크 2",
+              "asis": "[출근 시·OP4] 픽업 포지션을 맡아 해당 포지션 기준대로 일한다.",
+              "tobe": "[출근 시·OP4] 픽업 포지션을 맡아 해당 포지션 기준대로 일한다.",
+              "cite": "[[\"marine-doc-open\", \"5.5\", \"r1\"]]",
+              "note": "근거 [[\"marine-doc-open\", \"5.6\", \"r1\"]] → [[\"marine-doc-open\", \"5.5\", \"r1\"]]; 같은 칸의 이력 유지"
+            },
+            {
+              "item": "교육 내용·체크 3",
+              "asis": "[퇴근 전·OP4] 매일우유·락토프리·저지방 우유·생크림 재고를 사진으로 찍어 「[바리스타팀] 마린시티점」 방에 공유한다.",
+              "tobe": "[퇴근 전·OP4] 매일우유·락토프리·저지방 우유·생크림 재고를 사진으로 찍어 「[바리스타팀] 마린시티점」 방에 공유한다.",
+              "cite": "[[\"marine-doc-open\", \"5.5\", \"r2\"]]",
+              "note": "근거 [[\"marine-doc-open\", \"5.6\", \"r2\"]] → [[\"marine-doc-open\", \"5.5\", \"r2\"]]; 같은 칸의 이력 유지"
+            },
+            {
+              "item": "교육 내용·체크 4",
+              "asis": "[출근·포지션 투입·OP5/OP6/OP7] OP5는 야외 라운딩 후 메이킹, OP6은 빵 포지션, OP7은 홀케어와 리테일을 맡는다. 상세 업무는 포지션별 문서를 따른다.",
+              "tobe": "[출근·포지션 투입·OP5/OP6/OP7] OP5는 야외 라운딩 후 메이킹, OP6은 빵 포지션, OP7은 홀케어와 리테일을 맡는다. 상세 업무는 포지션별 문서를 따른다.",
+              "cite": "[[\"marine-doc-open\", \"5.6\"], [\"marine-doc-open\", \"5.7\"], [\"marine-doc-open\", \"5.1\", \"r7\"]]",
+              "note": "근거 [[\"marine-doc-open\", \"5.7\"], [\"marine-doc-open\", \"5.8\"], [\"marine-doc-open\", \"5.1\", \"r7\"]] → [[\"marine-doc-open\", \"5.6\"], [\"marine-doc-open\", \"5.7\"], [\"marine-doc-open\", \"5.1\", \"r7\"]]; 같은 칸의 이력 유지"
+            }
+          ]
+        },
+        {
+          "no": 37,
+          "id": "marine-op2-restock",
+          "branch": "marine",
+          "title": "OP2 원두·재료·리테일 상품 보충",
+          "changes": [
+            {
+              "item": "교육 내용·체크 1",
+              "asis": "[식사 복귀 후~15:00 퇴근 전·보충 기준] 원두와 음료 베이스 재료의 보충 기준을 확인한다.",
+              "tobe": "[식사 복귀 후~15:00 퇴근 전·OP2 보충 기준] 원두와 음료 베이스 재료의 보충 기준을 확인한다.",
+              "cite": "[[\"marine-doc-restock\", \"3.2\"], [\"marine-doc-open\", \"5.3.2\", \"p1\"]]",
+              "note": "근거 [[\"marine-doc-restock\", \"3.2\"], [\"marine-doc-open\", \"5.4.2\"]] → [[\"marine-doc-restock\", \"3.2\"], [\"marine-doc-open\", \"5.3.2\", \"p1\"]]; 같은 칸의 이력 유지"
+            },
+            {
+              "item": "교육 내용·체크 2",
+              "asis": "[보충 시·리테일/포장 자재] 리테일 상품과 포장 자재를 기준표에 맞춰 보충한다.",
+              "tobe": "[보충 시·OP2 리테일/포장 자재] 리테일 상품과 포장 자재를 기준표에 맞춰 보충한다.",
+              "cite": "[[\"marine-doc-restock\", \"3.3\"], [\"marine-doc-restock\", \"3.4\"]]",
+              "note": "근거 [[\"marine-doc-restock\", \"3.3\"], [\"marine-doc-restock\", \"3.4\"]] → [[\"marine-doc-restock\", \"3.3\"], [\"marine-doc-restock\", \"3.4\"]]; 같은 칸의 이력 유지"
+            },
+            {
+              "item": "교육 내용·체크 3",
+              "asis": "[부족 발견 시·요청/공유] 재고가 부족하면 원본의 요청·공유 절차를 따른다.",
+              "tobe": "[부족 발견 시·OP2 요청/공유] 재고가 부족하면 원본의 요청·공유 절차를 따른다.",
+              "cite": "[[\"marine-doc-restock\", \"3.5\", \"p1-2\"]]",
+              "note": "근거 [[\"marine-doc-restock\", \"3.5\"]] → [[\"marine-doc-restock\", \"3.5\", \"p1-2\"]]; 같은 칸의 이력 유지"
+            }
+          ]
+        },
+        {
+          "no": 48,
+          "id": "marine-furniture",
+          "branch": "marine",
+          "title": "라운지·바·야외 가구 관리",
+          "changes": [
+            {
+              "item": "교육 내용·체크 2",
+              "asis": "바·백바와 정원·야외 가구를 기준에 맞게 관리한다.",
+              "tobe": "바와 정원·야외 가구를 기준에 맞게 관리한다.",
+              "cite": "[[\"marine-doc-furniture\", \"4.4\"], [\"marine-doc-furniture\", \"4.5\"]]",
+              "note": "근거 [[\"marine-doc-furniture\", \"4.4\"], [\"marine-doc-furniture\", \"4.5\"], [\"marine-doc-furniture\", \"4.6\"]] → [[\"marine-doc-furniture\", \"4.4\"], [\"marine-doc-furniture\", \"4.5\"]]; 같은 칸의 이력 유지"
+            },
+            {
+              "item": "교육 내용·체크 3",
+              "asis": "가구 배치와 정렬 기준을 대조하고 정돈한다.",
+              "tobe": "가구 배치와 정렬 기준을 대조하고 정돈한다.",
+              "cite": "[[\"marine-doc-furniture\", \"4.6\"]]",
+              "note": "근거 [[\"marine-doc-furniture\", \"4.7\"]] → [[\"marine-doc-furniture\", \"4.6\"]]; 같은 칸의 이력 유지"
+            },
+            {
+              "item": "교육 내용·체크 4",
+              "asis": "가구 이상을 발견하면 원본의 대응 기준에 따라 전달한다.",
+              "tobe": "[이상 발견 시] 가구 이상을 발견하면 사용을 즉시 중지하고 메인 바리스타에게 보고한 뒤 원본의 후속 조치 기준을 따른다.",
+              "cite": "[[\"marine-doc-furniture\", \"5\"]]",
+              "note": "근거 [[\"marine-doc-furniture\", \"5\"]] → [[\"marine-doc-furniture\", \"5\"]]; 같은 칸의 이력 유지"
+            },
+            {
+              "item": "원본 사진·절 연결",
+              "asis": "[{\"cite\": [\"marine-doc-furniture\", \"4.1\"], \"n\": 1, \"caption\": \"라운지 1\", \"wide\": false, \"captionCols\": []}, {\"cite\": [\"marine-doc-furniture\", \"4.1\"], \"n\": 2, \"caption\": \"라운지 1\", \"wide\": false, \"captionCols\": []}, {\"cite\": [\"marine-doc-furniture\", \"4.1\"], \"n\": 3, \"caption\": \"라운지 1\", \"wide\": false, \"captionCols\": []}, {\"cite\": [\"marine-doc-furniture\", \"4.1\"], \"n\": 4, \"caption\": \"라운지 1\", \"wide\": false, \"captionCols\": []}, {\"cite\": [\"marine-doc-furniture\", \"4.1\"], \"n\": 5, \"caption\": \"라운지 1\", \"wide\": false, \"captionCols\": []}, {\"cite\": [\"marine-doc-furniture\", \"4.1\"], \"n\": 6, \"caption\": \"라운지 1\", \"wide\": false, \"captionCols\": []}, {\"cite\": [\"marine-doc-furniture\", \"4.2\"], \"n\": 1, \"caption\": \"라운지 2\", \"wide\": false, \"captionCols\": []}, {\"cite\": [\"marine-doc-furniture\", \"4.2\"], \"n\": 2, \"caption\": \"라운지 2\", \"wide\": false, \"captionCols\": []}, {\"cite\": [\"marine-doc-furniture\", \"4.3\"], \"n\": 1, \"caption\": \"라운지 3\", \"wide\": false, \"captionCols\": []}, {\"cite\": [\"marine-doc-furniture\", \"4.3\"], \"n\": 2, \"caption\": \"라운지 3\", \"wide\": false, \"captionCols\": []}, {\"cite\": [\"marine-doc-furniture\", \"4.3\"], \"n\": 3, \"caption\": \"라운지 3\", \"wide\": false, \"captionCols\": []}, {\"cite\": [\"marine-doc-furniture\", \"4.3\"], \"n\": 4, \"caption\": \"라운지 3\", \"wide\": false, \"captionCols\": []}, {\"cite\": [\"marine-doc-furniture\", \"4.3\"], \"n\": 5, \"caption\": \"라운지 3\", \"wide\": false, \"captionCols\": []}, {\"cite\": [\"marine-doc-furniture\", \"4.3\"], \"n\": 6, \"caption\": \"라운지 3\", \"wide\": false, \"captionCols\": []}, {\"cite\": [\"marine-doc-furniture\", \"4.3\"], \"n\": 7, \"caption\": \"라운지 3\", \"wide\": false, \"captionCols\": []}, {\"cite\": [\"marine-doc-furniture\", \"4.4\"], \"n\": 1, \"caption\": \"바\", \"wide\": false, \"captionCols\": []}, {\"cite\": [\"marine-doc-furniture\", \"4.6\"], \"n\": 1, \"caption\": \"정원·야외\", \"wide\": false, \"captionCols\": []}, {\"cite\": [\"marine-doc-furniture\", \"4.6\"], \"n\": 2, \"caption\": \"정원·야외\", \"wide\": false, \"captionCols\": []}, {\"cite\": [\"marine-doc-furniture\", \"4.7\"], \"n\": 1, \"caption\": \"가구 배치 및 정렬 기준\", \"wide\": false, \"captionCols\": []}, {\"cite\": [\"marine-doc-furniture\", \"4.7\"], \"n\": 2, \"caption\": \"가구 배치 및 정렬 기준\", \"wide\": false, \"captionCols\": []}, {\"cite\": [\"marine-doc-furniture\", \"4.7\"], \"n\": 3, \"caption\": \"가구 배치 및 정렬 기준\", \"wide\": false, \"captionCols\": []}, {\"cite\": [\"marine-doc-furniture\", \"4.7\"], \"n\": 4, \"caption\": \"가구 배치 및 정렬 기준\", \"wide\": false, \"captionCols\": []}, {\"cite\": [\"marine-doc-furniture\", \"4.7\"], \"n\": 5, \"caption\": \"가구 배치 및 정렬 기준\", \"wide\": false, \"captionCols\": []}, {\"cite\": [\"marine-doc-furniture\", \"4.7\"], \"n\": 6, \"caption\": \"가구 배치 및 정렬 기준\", \"wide\": false, \"captionCols\": []}, {\"cite\": [\"marine-doc-furniture\", \"4.7\"], \"n\": 7, \"caption\": \"가구 배치 및 정렬 기준\", \"wide\": false, \"captionCols\": []}, {\"cite\": [\"marine-doc-furniture\", \"4.7\"], \"n\": 8, \"caption\": \"가구 배치 및 정렬 기준\", \"wide\": false, \"captionCols\": []}, {\"cite\": [\"marine-doc-furniture\", \"4.7\"], \"n\": 9, \"caption\": \"가구 배치 및 정렬 기준\", \"wide\": false, \"captionCols\": []}, {\"cite\": [\"marine-doc-furniture\", \"4.7\"], \"n\": 10, \"caption\": \"가구 배치 및 정렬 기준\", \"wide\": false, \"captionCols\": []}, {\"cite\": [\"marine-doc-furniture\", \"4.7\"], \"n\": 11, \"caption\": \"가구 배치 및 정렬 기준\", \"wide\": false, \"captionCols\": []}, {\"cite\": [\"marine-doc-furniture\", \"4.7\"], \"n\": 12, \"caption\": \"가구 배치 및 정렬 기준\", \"wide\": false, \"captionCols\": []}]",
+              "tobe": "[{\"cite\": [\"marine-doc-furniture\", \"4.1\"], \"n\": 1, \"caption\": \"라운지 1\", \"wide\": false, \"captionCols\": []}, {\"cite\": [\"marine-doc-furniture\", \"4.1\"], \"n\": 2, \"caption\": \"라운지 1\", \"wide\": false, \"captionCols\": []}, {\"cite\": [\"marine-doc-furniture\", \"4.1\"], \"n\": 3, \"caption\": \"라운지 1\", \"wide\": false, \"captionCols\": []}, {\"cite\": [\"marine-doc-furniture\", \"4.1\"], \"n\": 4, \"caption\": \"라운지 1\", \"wide\": false, \"captionCols\": []}, {\"cite\": [\"marine-doc-furniture\", \"4.1\"], \"n\": 5, \"caption\": \"라운지 1\", \"wide\": false, \"captionCols\": []}, {\"cite\": [\"marine-doc-furniture\", \"4.1\"], \"n\": 6, \"caption\": \"라운지 1\", \"wide\": false, \"captionCols\": []}, {\"cite\": [\"marine-doc-furniture\", \"4.2\"], \"n\": 1, \"caption\": \"라운지 2\", \"wide\": false, \"captionCols\": []}, {\"cite\": [\"marine-doc-furniture\", \"4.2\"], \"n\": 2, \"caption\": \"라운지 2\", \"wide\": false, \"captionCols\": []}, {\"cite\": [\"marine-doc-furniture\", \"4.3\"], \"n\": 1, \"caption\": \"라운지 3\", \"wide\": false, \"captionCols\": []}, {\"cite\": [\"marine-doc-furniture\", \"4.3\"], \"n\": 2, \"caption\": \"라운지 3\", \"wide\": false, \"captionCols\": []}, {\"cite\": [\"marine-doc-furniture\", \"4.3\"], \"n\": 3, \"caption\": \"라운지 3\", \"wide\": false, \"captionCols\": []}, {\"cite\": [\"marine-doc-furniture\", \"4.4\"], \"n\": 1, \"caption\": \"바\", \"wide\": false, \"captionCols\": []}, {\"cite\": [\"marine-doc-furniture\", \"4.5\"], \"n\": 1, \"caption\": \"정원·야외\", \"wide\": false, \"captionCols\": []}, {\"cite\": [\"marine-doc-furniture\", \"4.5\"], \"n\": 2, \"caption\": \"정원·야외\", \"wide\": false, \"captionCols\": []}, {\"cite\": [\"marine-doc-furniture\", \"4.6\"], \"n\": 1, \"caption\": \"가구 배치 및 정렬 기준\", \"wide\": false, \"captionCols\": []}, {\"cite\": [\"marine-doc-furniture\", \"4.6\"], \"n\": 2, \"caption\": \"가구 배치 및 정렬 기준\", \"wide\": false, \"captionCols\": []}, {\"cite\": [\"marine-doc-furniture\", \"4.6\"], \"n\": 3, \"caption\": \"가구 배치 및 정렬 기준\", \"wide\": false, \"captionCols\": []}, {\"cite\": [\"marine-doc-furniture\", \"4.6\"], \"n\": 4, \"caption\": \"가구 배치 및 정렬 기준\", \"wide\": false, \"captionCols\": []}, {\"cite\": [\"marine-doc-furniture\", \"4.6\"], \"n\": 5, \"caption\": \"가구 배치 및 정렬 기준\", \"wide\": false, \"captionCols\": []}, {\"cite\": [\"marine-doc-furniture\", \"4.6\"], \"n\": 6, \"caption\": \"가구 배치 및 정렬 기준\", \"wide\": false, \"captionCols\": []}, {\"cite\": [\"marine-doc-furniture\", \"4.6\"], \"n\": 7, \"caption\": \"가구 배치 및 정렬 기준\", \"wide\": false, \"captionCols\": []}, {\"cite\": [\"marine-doc-furniture\", \"4.6\"], \"n\": 8, \"caption\": \"가구 배치 및 정렬 기준\", \"wide\": false, \"captionCols\": []}, {\"cite\": [\"marine-doc-furniture\", \"4.6\"], \"n\": 9, \"caption\": \"가구 배치 및 정렬 기준\", \"wide\": false, \"captionCols\": []}, {\"cite\": [\"marine-doc-furniture\", \"4.6\"], \"n\": 10, \"caption\": \"가구 배치 및 정렬 기준\", \"wide\": false, \"captionCols\": []}, {\"cite\": [\"marine-doc-furniture\", \"4.6\"], \"n\": 11, \"caption\": \"가구 배치 및 정렬 기준\", \"wide\": false, \"captionCols\": []}, {\"cite\": [\"marine-doc-furniture\", \"4.6\"], \"n\": 12, \"caption\": \"가구 배치 및 정렬 기준\", \"wide\": false, \"captionCols\": []}]",
+              "cite": "",
+              "note": "사진 원본 식별자·설명·절을 함께 대조"
+            }
+          ]
+        },
+        {
+          "no": 53,
+          "id": "marine-open-rain",
+          "branch": "marine",
+          "title": "우천 대응과 오픈조 퇴근 전 인계",
+          "changes": [
+            {
+              "item": "교육 내용·체크 1",
+              "asis": "[우천 시 설치·지정 담당자] OP1이 파트타이머·OP2·OP7 중 즉시 가능한 근무자를 지정하면, 지정된 근무자는 폴딩도어 좌측 외부의 우천용품을 지정 위치에 설치하고 통행 안전을 확인해 OP1에게 완료를 보고한다.",
+              "tobe": "[우천 시 설치·지정 담당자] OP1이 파트타이머·OP2·OP7 중 즉시 가능한 근무자를 지정하면, 지정된 근무자는 폴딩도어 좌측 외부의 우천용품을 지정 위치에 설치하고 통행 안전을 확인해 OP1에게 완료를 보고한다.",
+              "cite": "[[\"marine-doc-open\", \"5.9\", \"t1:r1-4\"]]",
+              "note": "근거 [[\"marine-doc-open\", \"5.10\", \"t1:r1-4\"]] → [[\"marine-doc-open\", \"5.9\", \"t1:r1-4\"]]; 같은 칸의 이력 유지"
+            },
+            {
+              "item": "교육 내용·체크 2",
+              "asis": "[비가 그친 후 회수] 메인 바리스타가 지정한 담당자는 우천용품을 회수해 기존 보관 장소에 정리하고, 젖은 발매트는 우산털이에 걸쳐 건조한다.",
+              "tobe": "[비가 그친 후 회수] 메인 바리스타가 지정한 담당자는 우천용품을 회수해 기존 보관 장소에 정리하고, 젖은 발매트는 우산털이에 걸쳐 건조한다.",
+              "cite": "[[\"marine-doc-open\", \"5.9\", \"t1:r5-7\"]]",
+              "note": "근거 [[\"marine-doc-open\", \"5.10\", \"t1:r5-7\"]] → [[\"marine-doc-open\", \"5.9\", \"t1:r5-7\"]]; 같은 칸의 이력 유지"
+            },
+            {
+              "item": "교육 내용·체크 3",
+              "asis": "[퇴근 전 확인·인계] 퇴근 전 남은 업무와 확인 사항을 점검하고 인계한다.",
+              "tobe": "[퇴근 전 확인·인계] 퇴근 전 남은 업무와 확인 사항을 점검하고 인계한다.",
+              "cite": "[[\"marine-doc-open\", \"5.10\"]]",
+              "note": "근거 [[\"marine-doc-open\", \"5.11\"]] → [[\"marine-doc-open\", \"5.10\"]]; 같은 칸의 이력 유지"
+            },
+            {
+              "item": "원본 사진·절 연결",
+              "asis": "[{\"cite\": [\"marine-doc-open\", \"5.10\"], \"n\": 1, \"caption\": \"5.10 우천 시 대응 업무 (1/4)\", \"wide\": false, \"captionCols\": []}, {\"cite\": [\"marine-doc-open\", \"5.10\"], \"n\": 2, \"caption\": \"5.10 우천 시 대응 업무 (2/4)\", \"wide\": false, \"captionCols\": []}, {\"cite\": [\"marine-doc-open\", \"5.10\"], \"n\": 3, \"caption\": \"5.10 우천 시 대응 업무 (3/4)\", \"wide\": false, \"captionCols\": []}, {\"cite\": [\"marine-doc-open\", \"5.10\"], \"n\": 4, \"caption\": \"5.10 우천 시 대응 업무 (4/4)\", \"wide\": false, \"captionCols\": []}]",
+              "tobe": "[{\"cite\": [\"marine-doc-open\", \"5.9\"], \"n\": 1, \"caption\": \"5.9 우천 시 대응 업무 (1/4)\", \"wide\": false, \"captionCols\": []}, {\"cite\": [\"marine-doc-open\", \"5.9\"], \"n\": 2, \"caption\": \"5.9 우천 시 대응 업무 (2/4)\", \"wide\": false, \"captionCols\": []}, {\"cite\": [\"marine-doc-open\", \"5.9\"], \"n\": 3, \"caption\": \"5.9 우천 시 대응 업무 (3/4)\", \"wide\": false, \"captionCols\": []}, {\"cite\": [\"marine-doc-open\", \"5.9\"], \"n\": 4, \"caption\": \"5.9 우천 시 대응 업무 (4/4)\", \"wide\": false, \"captionCols\": []}]",
+              "cite": "",
+              "note": "사진 원본 식별자·설명·절을 함께 대조"
+            }
+          ]
+        },
+        {
+          "no": 64,
+          "id": "marine-pos",
+          "branch": "marine",
+          "title": "포스 주문·결제·베이커리 업무 전달",
+          "changes": [
+            {
+              "item": "교육 내용·체크 1",
+              "asis": "공통 운영 기준을 확인하고 주문 내용을 제조팀에 전달한다.",
+              "tobe": "공통 운영 기준을 확인하고 주문 내용을 제조팀에 전달한다.",
+              "cite": "[[\"marine-doc-pos\", \"5\"], [\"marine-doc-pos\", \"6.1.1\"], [\"marine-doc-pos\", \"사진. 포스의 전달사항 키\"]]",
+              "note": "근거 [[\"marine-doc-pos\", \"5\"], [\"marine-doc-pos\", \"6.1.1\"], [\"marine-doc-pos\", \"사진. 페이히어 포스의 전달사항 키 예시\"]] → [[\"marine-doc-pos\", \"5\"], [\"marine-doc-pos\", \"6.1.1\"], [\"marine-doc-pos\", \"사진. 포스의 전달사항 키\"]]; 같은 칸의 이력 유지"
+            },
+            {
+              "item": "원본 사진·절 연결",
+              "asis": "[{\"cite\": [\"marine-doc-pos\", \"사진. 페이히어 포스의 전달사항 키 예시\"], \"n\": 1, \"caption\": \"사진. 페이히어 포스의 전달사항 키 예시\", \"wide\": false}]",
+              "tobe": "[{\"cite\": [\"marine-doc-pos\", \"사진. 포스의 전달사항 키\"], \"n\": 1, \"caption\": \"사진. 포스의 전달사항 키\", \"wide\": false}]",
+              "cite": "",
+              "note": "사진 원본 식별자·설명·절을 함께 대조"
+            }
+          ]
+        },
+        {
+          "no": 66,
+          "id": "marine-orders-smart",
+          "branch": "marine",
+          "title": "QR오더 접수·확인·제조 전달",
+          "changes": [
+            {
+              "item": "교육 내용·체크 4",
+              "asis": "[영업 전·OP1] OP1은 오픈 때 QR오더 메뉴를 점검한다.",
+              "tobe": "[영업 전·OP1] OP1은 오픈 때 QR오더 메뉴를 점검한다.",
+              "cite": "[[\"marine-doc-open\", \"5.2.2\", \"t1:r8\"]]",
+              "note": "근거 [[\"marine-doc-open\", \"5.3.2\"]] → [[\"marine-doc-open\", \"5.2.2\", \"t1:r8\"]]; 같은 칸의 이력 유지"
+            }
+          ]
+        },
+        {
+          "no": 73,
+          "id": "marine-retail",
+          "branch": "marine",
+          "title": "리테일 진열·재고 보충·인계",
+          "changes": [
+            {
+              "item": "교육 내용·체크 1",
+              "asis": "상품 진열과 재고 보충 및 인계 기준을 확인한다.",
+              "tobe": "[입고·진열·보충 시] 상품을 선입선출로 진열·보충하고 보관·품절 공유 기준을 확인하며, 입고 수량을 대조한 명세서를 MD 전산 담당자에게 인계한다.",
+              "cite": "[[\"marine-doc-pos\", \"6.2.1\"]]",
+              "note": "근거 [[\"marine-doc-pos\", \"6.2\"], [\"marine-doc-pos\", \"리테일 담당자는 입고된 발주 상품의 품목과 수량을 명세서와 대조한 뒤 진열 상품과 보관 상품을 구분하여 정리합니다. 확인한 명세서는 MD 전산 담당자에게 전달합니다. 수량이 일치하지 않으면 확인 후 전달합니다.\"]] → [[\"marine-doc-pos\", \"6.2.1\"]]; 같은 칸의 이력 유지"
+            }
+          ]
+        },
+        {
+          "no": 96,
+          "id": "marine-op1",
+          "branch": "marine",
+          "title": "OP1 출근·오픈 업무",
+          "changes": [
+            {
+              "item": "교육 내용·체크 1",
+              "asis": "[출근 직후·OP1] 출근 직후 브루잉존의 필요한 물품을 준비해 세팅한다.",
+              "tobe": "[출근 직후·OP1] 출근 직후 브루잉존의 필요한 물품을 준비해 세팅한다.",
+              "cite": "[[\"marine-doc-open\", \"5.2.1\"]]",
+              "note": "근거 [[\"marine-doc-open\", \"5.3.1\"]] → [[\"marine-doc-open\", \"5.2.1\"]]; 같은 칸의 이력 유지"
+            },
+            {
+              "item": "교육 내용·체크 2",
+              "asis": "[영업 전·OP1 세팅/기록] 에스프레소·오늘의 커피를 세팅하고 DCS 기록과 QR오더 메뉴 점검을 수행한다.",
+              "tobe": "[영업 전·OP1 세팅/기록] 에스프레소·오늘의 커피를 세팅하고 DCS 기록과 QR오더 메뉴 점검을 수행한다.",
+              "cite": "[[\"marine-doc-open\", \"5.2.2\"]]",
+              "note": "근거 [[\"marine-doc-open\", \"5.3.2\"]] → [[\"marine-doc-open\", \"5.2.2\"]]; 같은 칸의 이력 유지"
+            },
+            {
+              "item": "교육 내용·체크 3",
+              "asis": "[06:50·영업 시작 전·OP1 최종 확인] 영업 시작 전 매장 상태와 오픈 체크리스트에 따라 준비 완료 여부를 최종 점검하고 이상·미완료 사항의 조치를 확인한다.",
+              "tobe": "[06:50·영업 시작 전·OP1 최종 확인] 영업 시작 전 매장 상태와 오픈 체크리스트에 따라 준비 완료 여부를 최종 점검하고 이상·미완료 사항의 조치를 확인한다.",
+              "cite": "[[\"marine-doc-open\", \"5.2.3\"]]",
+              "note": "근거 [[\"marine-doc-open\", \"5.3.3\"]] → [[\"marine-doc-open\", \"5.2.3\"]]; 같은 칸의 이력 유지"
+            }
+          ]
+        },
+        {
+          "no": 97,
+          "id": "marine-esp-shift",
+          "branch": "marine",
+          "title": "오픈 세팅·Daily Chart / 인계·칼리브레이션 / 마감",
+          "changes": [
+            {
+              "item": "교육 내용·체크 1",
+              "asis": "[출근 직후·OP1] 출근 직후 배수와 준비 업무를 병행하고, 준비를 마친 뒤 수질 측정을 시작한다.",
+              "tobe": "[출근 직후·OP1] 출근 직후 배수와 준비 업무를 병행하고, 준비를 마친 뒤 수질 측정을 시작한다.",
+              "cite": "[[\"OP1-출근-및-수질-에스프레소-세팅\", \"3.1\"], [\"marine-doc-open\", \"5.2.1\"]]",
+              "note": "근거 [[\"OP1-출근-및-수질-에스프레소-세팅\", \"3.1\"], [\"marine-doc-open\", \"5.3.1\"]] → [[\"OP1-출근-및-수질-에스프레소-세팅\", \"3.1\"], [\"marine-doc-open\", \"5.2.1\"]]; 같은 칸의 이력 유지"
+            },
+            {
+              "item": "교육 내용·체크 2",
+              "asis": "[영업 전·OP1 수질 측정] 원수·정수의 TDS와 KH·GH를 측정·계산해 기록하고, 실패하면 다시 측정한다.",
+              "tobe": "[영업 전·OP1 수질 측정] 원수·정수의 TDS와 KH·GH를 측정·계산해 기록하고, 실패하면 다시 측정한다.",
+              "cite": "[[\"OP1-출근-및-수질-에스프레소-세팅\", \"3.2\"], [\"OP1-출근-및-수질-에스프레소-세팅\", \"3.3\"], [\"marine-doc-open\", \"5.2.2\", \"t1:r4\"]]",
+              "note": "근거 [[\"OP1-출근-및-수질-에스프레소-세팅\", \"3.2\"], [\"OP1-출근-및-수질-에스프레소-세팅\", \"3.3\"], [\"marine-doc-open\", \"5.3.2\"]] → [[\"OP1-출근-및-수질-에스프레소-세팅\", \"3.2\"], [\"OP1-출근-및-수질-에스프레소-세팅\", \"3.3\"], [\"marine-doc-open\", \"5.2.2\", \"t1:r4\"]]; 같은 칸의 이력 유지"
+            },
+            {
+              "item": "교육 내용·체크 3",
+              "asis": "[영업 전·OP1 세팅/기록] 수질 기록과 직전 날짜 세팅 데이터를 참고해 당일 에스프레소를 세팅한다.",
+              "tobe": "[영업 전·OP1 세팅/기록] 수질 기록과 직전 날짜 세팅 데이터를 참고해 당일 에스프레소를 세팅한다.",
+              "cite": "[[\"OP1-출근-및-수질-에스프레소-세팅\", \"3.4\"], [\"marine-doc-open\", \"5.2.2\", \"t1:r3,5-7\"]]",
+              "note": "근거 [[\"OP1-출근-및-수질-에스프레소-세팅\", \"3.4\"], [\"marine-doc-open\", \"5.3.2\"]] → [[\"OP1-출근-및-수질-에스프레소-세팅\", \"3.4\"], [\"marine-doc-open\", \"5.2.2\", \"t1:r3,5-7\"]]; 같은 칸의 이력 유지"
+            }
+          ]
+        },
+        {
+          "no": 102,
+          "id": "marine-main-ordering",
+          "branch": "marine",
+          "title": "메인 발주 판단·수요일 장보기 발주",
+          "changes": [
+            {
+              "item": "교육 내용·체크 1",
+              "asis": "[발주 판단·수요일 장보기] 메인 바리스타는 부족 수량과 기준표를 대조해 발주 품목·수량을 판단하고, 수요일 장보기의 OP2 수행·관리자 구매 승인·지정 구매처·15:00 퇴근 전 완료 기준을 확인한다.",
+              "tobe": "[발주 판단·수요일 장보기] 메인 바리스타는 부족 수량과 기준표를 대조해 발주 품목·수량을 판단하고, 수요일 장보기의 OP2 수행·관리자 구매 승인·지정 구매처·15:00 퇴근 전 완료 기준을 확인한다.",
+              "cite": "[[\"marine-doc-order\", \"5.1\"], [\"marine-doc-order\", \"5.2\"], [\"marine-doc-order\", \"5.3\"], [\"marine-doc-order\", \"7.*\"], [\"marine-doc-order\", \"8\"], [\"marine-doc-open\", \"5.3.3\"]]",
+              "note": "근거 [[\"marine-doc-order\", \"5.1\"], [\"marine-doc-order\", \"5.2\"], [\"marine-doc-order\", \"5.3\"], [\"marine-doc-order\", \"7.*\"], [\"marine-doc-order\", \"8\"], [\"marine-doc-open\", \"5.4.3\"]] → [[\"marine-doc-order\", \"5.1\"], [\"marine-doc-order\", \"5.2\"], [\"marine-doc-order\", \"5.3\"], [\"marine-doc-order\", \"7.*\"], [\"marine-doc-order\", \"8\"], [\"marine-doc-open\", \"5.3.3\"]]; 같은 칸의 이력 유지"
+            }
+          ]
+        },
+        {
+          "no": 1,
+          "id": "domoheon-welcome-prep",
+          "branch": "domoheon",
+          "title": "첫 출근 준비",
+          "changes": [
+            {
+              "item": "교육 내용·체크 3의 복장 본문",
+              "asis": "겨울 셔츠+니트 또는 목폴라",
+              "tobe": "겨울 셔츠 단독 / 무채색 니트 단독 / 셔츠+무채색 니트 중 선택",
+              "cite": "3.2.2 r3",
+              "note": "기존 문항 문구·개수·체크·완료 기록 유지"
+            }
+          ]
+        }
+      ],
+      "rules": [
+        "원본은 LMS 동기화 API를 통해 드라이브에서 받은 4편만 사용하고 서버 보고서·첨부 요청의 SHA1 일치를 확인. 기존 Drive 원본 141편을 SHA1 대조한 뒤 변경 4편으로 전체 색인 재생성. 첨부 JSON·.drive_sync·source_index·source_images·미리보기는 커밋 제외.",
+        "공통 복장 261208 원본은 본점·마린·영도·도모헌의 기존 문서 ID/aliasOf와 folderKey를 유지하며 4개 연결을 함께 갱신. 겨울 상의 선택 기준은 본문 3.2.2의 본점·마린·도모헌에만 적용. 영도 3.2.3·근무복·준비 동선은 유지.",
+        "오픈조: OP1 5.3.*→5.2.*, OP2 5.4.*→5.3.*, OP3~OP7 5.5~5.9→5.4~5.8, 우천 5.10→5.9, 퇴근 인계 5.11→5.10을 역할·제목·원문 내용으로 대조. 삭제된 공통 준비 5.2는 OP1 절로 잘못 연결하지 않고 2절의 당일 배정·적용 대상·근무시간 개요로 교체.",
+        "OP1 배수·저울·장비·수질/커피/DCS/QR오더 및 OP2 실내·야외·바/전산 점검은 기존 동일 출근/영업 전 수행 문항의 상세 본문으로 반영. 식사 복귀 후~15:00 보충은 기존 한 업무의 시작·기한이므로 linked 승인 사유를 기록. 독립 문항 분리·체크 복제·자동 완료 없음.",
+        "가구: 백바 대상이 삭제된 최신 원본에 맞춰 해당 문항은 바·정원/야외로 정리. 야외 4.6→4.5, 정렬 4.7→4.6. 라운지별 원본 사진 식별자·순서를 확인하여 중복 사진과 실제 교체 사진을 구분. EcoSmart Fire Ghost·테라스 원본 사진 반영. 가죽 관리법·정문 테라스 2→1세트 및 원본의 연료 취급 본문 유지.",
+        "포스: 재고 확인 요청은 포스 전달사항 키 사용으로 갱신하되, 원문에 별도로 남아 있는 진열 상품 없음/추가 준비 가능 상황의 베이커리실 확인 절차를 임의 일괄 변경하지 않는다. 사진 제목/실제 사진·QR오더 명칭을 갱신. 리테일의 기존 명세서 인계 문단은 6.2.1로 옮겨 연결하고 선입선출·협의 진열·포세이돈 지하1층 초과분·못난이 창고/콜드브루 보관·품절 공유 본문 반영.",
+        "실행 시점 검사 유지: executionTiming.approvedLegacyLessons 및 고정 지문 변경 없음. 같은 체크 칸의 정확한 역할/시점을 표시하고 QR오더는 5.2.2 t1:r8, 수질은 r4, 세팅은 r3,5-7, 보충은 5.3.2 p1로 좁혀 관련 없는 실행을 섞지 않음. 기존 OP2 요청 문항의 본문에서는 OP3 식사 전 참고 안내를 제외하고 3.5 p1-2만 연결.",
+        "이미 종료된 marine-op3/4/5/6을 포함한 retiredSessions·이전 교육 문구·리디렉션·이력용 정의 및 archive는 그대로 보존. 이전 POS/테라스 사진 원본 식별자와 JPEG는 retainedPhotos로 남기며 현재 화면에는 최신 사진만 표시.",
+        "기존 테스트 변경 사유: curriculum_reorder_test.py의 현재 원본 파일명(마린 오픈 261208→261210)과 우천/인계 절·사진 연결(5.10/5.11→5.9/5.10) 기대값 3곳만 최신 승인 원본에 맞춰 갱신. 기존 이력·체크·완료 보존 기대값과 고정 호환 지문은 변경하지 않음. 신규 sync_content_test.py 9개는 지점 범위·실제 역할/절·상황별 포스 처리·사진 식별자·보관/인계·이력 보존을 검증."
+      ],
+      "checks": [
+        "본점105/마린102/영도104/도모헌94 현행 교육 수·교육 ID·순서·단계·체크 칸 수 유지. KP_MOVES·체크 승계/초기화 정책·이수 조건·저장 형식 변경 없음.",
+        "기존 self/teacher 체크·완료·재확인·확인자/시각·완료일·평가·history/events/planHistory·개인 일정 보존. 원본 본문 변경은 기존 이수자에게 재확인 권장, 자동 미완료/재교육 전환 없음. 실제 DB 조회·수정·복사 없음.",
+        "검증 완료: v1_build.py 통과(본점105교육·59문서·652절·179사진). 전체 Python *_test.py 264개(신규9개 포함, 134.149초) 및 JavaScript *_test.cjs 123개 전부 통과. 초기 전체 검사에서 최신 원본의 파일명/절 번호 기대값 2건을 확인하고 위 rules대로 갱신; 후속 실행의 Windows 로컬 소켓 중단 10053 1건은 인증12개 및 전체264개 재실행으로 통과 확인. 테스트 제외·검사 우회 없음.",
+        "v1_preview.py 생성 후 Codex 우측 IAB 실제 LMS 미리보기 검수: 마린102교육, 포스 새 요청사항 입력 안내 사진과 상황별 재고 확인/추가 준비 가능의 서로 다른 처리 본문, OP2 5.3.1 상세 점검·KT 와이파이, 가구 바/야외4.4/4.5 본문·사진, 본점/마린/도모헌 겨울 셔츠·무채색 니트 선택, 영도3.2.3 고유 기준 및 다른 지점 겨울 선택 문구 비노출 확인. PC 전체화면 사용 없음. 체험 데이터만 사용.",
+        "변경 범위 검수: 마린 현행 교육 정의12개+본점/마린/도모헌 복장 본문3개, 총15개 교육. 지점별 교육105/102/104/94 및 모든 체크/교육 내용 칸 수 불변. 승인 원본 관련7개 문서ID 이외 본문·문서 변경 없음(OP2 보충의 기존 원본은 본문 범위만 좁힘). curriculum.json·archive·retiredSteps·redirects·고정 executionTiming 정책과 이전 source_log entries 전부 동일. 원본141개 SHA1 및 기존 folder/folderKey 보존 확인.",
+        "배포 환경 확인: 기존 문서의 알파 주소 https://momos-lms-alpha.onrender.com/api/health 는 HTTP503 / x-render-routing suspend-by-user, 서비스 소유자 중지 응답. 원격 alpha push와 Render 실제 배포 완료는 구분하며 서비스 설정·비용·환경변수는 변경하지 않음."
+      ],
+      "skipped": [
+        "서버 보고서의 기존 별칭·종료 문서 없음 19건은 삭제 대상으로 사용하지 않음. 이번 승인 4건과 공통 복장 별칭 연결 3건만 반영.",
+        "release/v1·Render/WORKS/DB 환경변수·Dockerfile·배포 설정 변경 없음."
+      ],
+      "retainedPhotos": [
+        {
+          "src": "v1_photos/af02068a2931.jpg",
+          "note": "REQ-127 이전 페이히어 포스 전달사항 키 사진·과거 근거 보존"
+        },
+        {
+          "src": "v1_photos/4f16345e2994.jpg",
+          "note": "REQ-126 이전 정문 테라스 사진·과거 근거 보존"
+        }
+      ]
+    },
+    {
       "id": "2026-12-10-alpha-save-aware-navigation",
       "at": "2026-12-10T10:40:09+09:00",
       "title": "같은 지점 재저장 생략·저장 완료 후 예약 이동·지연 안내",
