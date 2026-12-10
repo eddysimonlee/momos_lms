@@ -1221,7 +1221,7 @@ class ApprovedOpenSyncTests(ApprovedDriveDecember8Tests):
         co,s=step('marine','marine-open-rain')
         self.assertEqual(len(s['keyPoints']),3)
         self.assertEqual([p['cites'] for p in s['keyPoints']],
-            [['marine-doc-open|5.10#t1:r1-4'],['marine-doc-open|5.10#t1:r5-7'],['marine-doc-open|5.11']])
+            [['marine-doc-open|5.9#t1:r1-4'],['marine-doc-open|5.9#t1:r5-7'],['marine-doc-open|5.10']])
         first,second,third=[json.dumps([co['sections'][k] for k in p['cites']],ensure_ascii=False) for p in s['keyPoints']]
         self.assertIn('OP 파트타이머·OP2·OP7',first)
         self.assertNotIn('비가 그치면',first)
@@ -1230,7 +1230,7 @@ class ApprovedOpenSyncTests(ApprovedDriveDecember8Tests):
         self.assertNotIn('퇴근 전',first+second)
         self.assertIn('오픈조 퇴근 전 확인·인계',third)
         self.assertNotIn('우천 시 대응',third)
-        self.assertEqual([co['photos'][k]['cite'] for k in s['photos']],['marine-doc-open|5.10']*4)
+        self.assertEqual([co['photos'][k]['cite'] for k in s['photos']],['marine-doc-open|5.9']*4)
         self.assertEqual(len(s['photos']),4)
         for key in s['photos']:
             self.assertTrue((ROOT/co['photos'][key]['src']).is_file())
@@ -1260,7 +1260,7 @@ class ApprovedOpenSyncTests(ApprovedDriveDecember8Tests):
         mf=json.loads((ROOT/'source_manifest.json').read_text(encoding='utf8'))
         docs={d['id']:d for d in mf['documents']}
         for ident, name in [('오픈조-근무-절차','본점_오픈조_근무_절차_261208_SOP.docx'),
-                ('marine-doc-open','마린시티점_오픈조_근무_절차_261208_SOP.docx'),
+                ('marine-doc-open','마린시티점_오픈조_근무_절차_261210_SOP.docx'),
                 ('yeongdo-doc-open','영도점_오픈조_근무_절차_261208_SOP.docx')]:
             self.assertEqual(docs[ident]['file'],name)
             self.assertTrue(docs[ident]['folderKey'])
