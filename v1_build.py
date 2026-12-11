@@ -376,9 +376,29 @@ def write_source_sections(index, manifest):
     (APP / 'source_sections.json').write_text(head + ',\n'.join(lines) + '\n }\n}\n', encoding='utf-8')
 
 
+def validate_shared_hygiene(data):
+    """공통 문항의 지점별 복사본이 다시 갈라지면 빌드를 중단한다.
+
+    교육안의 일반 형식은 유지하여 기존 동기화·조회 도구와 호환한다.
+    공통 기준은 sharedHygiene, 지점 차이는 branches의 복장·장소만 관리한다.
+    """
+    shared = data.get('sharedHygiene')
+    if not shared:
+        return
+    for branch, profile in shared['branches'].items():
+        for kind, ident in (('cup', profile['cupId']), ('work', profile['workId'])):
+            points = shared[kind] + (shared['exceptions'][profile['clothing']] if kind == 'work' else [])
+            encoded = json.dumps(points, ensure_ascii=False).replace('@hygiene', profile['document'])
+            expected = json.loads(encoded.replace('{place}', profile['place']).replace('{placeRow}', profile['placeRow']))
+            lesson = data['lessons'][ident]
+            if lesson['keyPoints'] != expected or lesson['checks'] != expected:
+                raise ValueError(f'{branch} {ident}: 공통 위생 정의와 교육안이 다릅니다. sharedHygiene 기준으로 함께 갱신하세요.')
+
+
 def main(curriculum_override=None, *, write=True):
     course = json.loads((APP / 'onboarding_course.json').read_text(encoding='utf-8'))
     lesson_data = json.loads((APP / 'v1_lessons.json').read_text(encoding='utf-8'))
+    validate_shared_hygiene(lesson_data)
     lessons = lesson_data['lessons']
     index_path = Path(os.environ.get('LMS_SOURCE_INDEX', APP / 'source_index.json'))
     if not index_path.exists():
@@ -386,6 +406,10 @@ def main(curriculum_override=None, *, write=True):
     index = json.loads(index_path.read_text(encoding='utf-8'))
     docs = {d['id']: d for d in index['documents']}  # 문서 키 = source_parse.py 의 id (파일명에서 날짜·유형을 뺀 이름)
     manifest = {x['id']: x for x in json.loads((APP / 'source_manifest.json').read_text(encoding='utf-8'))['documents']}
+    shared = lesson_data.get('sharedHygiene')
+    if shared and (docs[shared['document']]['file_sha1'] != shared['sourceSha1']
+                   or manifest[shared['document']]['sha1'] != shared['sourceSha1']):
+        raise ValueError('공통 위생 원본 판이 달라졌습니다. 문항·지점 예외·이력 영향을 재검토하세요.')
     docs = approved_branch_views(confirmed_source_display(docs, manifest), manifest)
 
     photos, used_sections, used_docs = {}, {}, set()
