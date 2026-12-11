@@ -28281,6 +28281,164 @@ def fit(learner):
     return learner
 
 
+# >>> common-credit
+COMMON_CREDITS = json.loads(_LESSONS.read_text(encoding='utf-8')).get('commonCredits', {}) if _LESSONS.exists() else {}
+
+
+def _credit_at(record, field, index):
+    values = record.get(field) or []
+    return values[index] if index < len(values) else None
+
+
+def _credit_members():
+    """승인 당시의 현재 문구·교육 범위가 같은 연결만 사용한다. 과거 이관·다른 기종은 추측하지 않는다."""
+    for group in COMMON_CREDITS.get('groups', []):
+        members = [m for m in group['members'] if m['lesson'] in STEPS
+                   and m['lesson'] in branch_steps(m['branch'])
+                   and _credit_at(STEPS[m['lesson']], 'checks', m['index']) == m['text']]
+        if len(members) >= 2:
+            yield group['id'], members
+
+
+def _credit_legacy_off(learner):
+    # 홈에서는 DB가 마지막 체크 이벤트만 투영한다. 상세에서도 기록은 읽기만 한다.
+    latest = {}
+    for event in learner.get('creditEvents', learner.get('events', [])):
+        channel = {'step.mark': 'teacher', 'step.teacher': 'teacher', 'step.self': 'self'}.get(event.get('action'))
+        detail = event.get('detail') or {}
+        ident, index = event.get('id'), detail.get('index')
+        if channel and ident in STEPS and type(index) is int and 0 <= index < len(STEPS[ident]['checks']):
+            if str(event.get('text') or '').endswith(STEPS[ident]['checks'][index]):
+                latest[(ident, index, channel)] = detail.get('on')
+    return {slot for slot, on in latest.items() if on is False}
+
+
+def _credit_blocked(record, key, channel, slot, legacy):
+    history = record.get('history') or []
+    retry = bool(history and history[-1].get('archived') and record.get('status') != 'done')
+    return key in (record.get('sharedBlocks') or {}).get(channel, []) or slot in legacy or retry
+
+
+def common_records(learner):
+    """현재의 확인만 참조하는 읽기 전용 뷰. 원 배열·일정·history에 쓰지 않는다.
+
+    승계된 체크를 다시 공급원으로 쓰지 않아 순환·복제로 해제된 체크가 되살아나지 않는다.
+    """
+    records = learner.get('records') or {}
+    if learner.get('sharedCreditVersion') == COMMON_CREDITS.get('version'):
+        return records
+    out, legacy, completions = dict(records), _credit_legacy_off(learner), {}
+    def writable(ident):
+        if out[ident] is records[ident]:
+            out[ident] = dict(records[ident])
+        return out[ident]
+    def finished(record, ident):
+        return (record.get('status') == 'done' and not record.get('sharedCompletion') and not record.get('sharedDone')
+                and bool(record.get('done')) and len(record.get('teacher') or []) == len(STEPS[ident]['checks'])
+                and all(record['teacher']))
+    for key, members in _credit_members():
+        for channel, meta_name in (('teacher', 'sharedCredit'), ('self', 'sharedSelfCredit')):
+            donors = [m for m in members if m['lesson'] in records
+                      and records[m['lesson']].get('checkBasis') == CHECK_BASIS
+                      and _credit_at(records[m['lesson']], channel, m['index']) is True
+                      and not (records[m['lesson']].get(meta_name) or {}).get(str(m['index']))]
+            donors.sort(key=lambda m: (not finished(records[m['lesson']], m['lesson']), m['lesson']))
+            for member in members:
+                ident, index = member['lesson'], member['index']
+                base = records.get(ident)
+                if not base or base.get('checkBasis') != CHECK_BASIS or _credit_at(base, channel, index):
+                    continue
+                if _credit_blocked(base, key, channel, (ident, index, channel), legacy):
+                    continue
+                choices = [m for m in donors if m['lesson'] != ident and m['branch'] != member['branch']]
+                if not choices:
+                    continue
+                source = choices[0]; prior = records[source['lesson']]; r = writable(ident)
+                n = len(STEPS[ident]['checks'])
+                for field in (channel, channel + 'At', channel + 'By') + (('teacherName', 'teacherWhen', 'teacherBranch') if channel == 'teacher' else ()):
+                    empty = False if field == channel else None
+                    values = list(r.get(field) or [])
+                    values = (values + [empty] * n)[:n]
+                    values[index] = copy.deepcopy(_credit_at(prior, field, source['index']))
+                    r[field] = values
+                evidence = dict(criterion=key, lesson=source['lesson'], index=source['index'],
+                                branch=source['branch'], branchName=source['branchName'], version=COMMON_CREDITS['version'])
+                r[meta_name] = {**(r.get(meta_name) or {}), str(index): evidence}
+                if channel == 'teacher':
+                    completions.setdefault(ident, {})[index] = {m['lesson'] for m in choices if finished(records[m['lesson']], m['lesson'])}
+    for ident, base in records.items():
+        if ident not in STEPS:
+            continue
+        r = out[ident]
+        changed = r is not base
+        if not changed and not base.get('sharedCompletion'):
+            continue
+        n = len(STEPS.get(ident, {}).get('checks') or [])
+        complete = bool(n and len(r.get('teacher') or []) == n and all(r['teacher']))
+        if base.get('sharedCompletion') and base.get('status') == 'done' and not complete:
+            r = writable(ident)
+            r['sharedPastCompletion'] = {k: copy.deepcopy(base.get(k)) for k in ('done', 'completedBy', 'completedByName', 'completedBranch', 'sharedCompletion')}
+            r.update(status='practice', done=None)
+            for field in ('completedBy', 'completedByName', 'completedBranch', 'trainedBy'):
+                r.pop(field, None)
+        if base.get('status') == 'ready' and (any(r.get('teacher') or []) or any(r.get('self') or [])):
+            writable(ident)['status'] = 'practice'
+        history = base.get('history') or []
+        held = ((base.get('sharedBlocks') or {}).get('completion') or base.get('status') == 'review'
+                or bool(history and (history[-1].get('reopened') or history[-1].get('archived'))))
+        candidates = completions.get(ident) or {}
+        if base.get('status') in ('ready', 'practice') and complete and not held and len(candidates) == n:
+            sources = set.intersection(*(candidates[i] for i in range(n)))
+            if sources:
+                source_id = sorted(sources)[0]; source = records[source_id]; r = writable(ident)
+                r.update(status='done', done=source['done'], sharedDone=dict(lesson=source_id, version=COMMON_CREDITS['version']))
+                for field in ('completedBy', 'completedByName', 'completedBranch', 'trainedBy'):
+                    if field in source: r[field] = copy.deepcopy(source[field])
+                    else: r.pop(field, None)
+        pending = {i: label for i, label in COMMON_CREDITS.get('exceptions', {}).get(ident, {}).items()
+                   if not _credit_at(out[ident], 'teacher', int(i))}
+        if pending and (out[ident].get('sharedCredit') or out[ident].get('sharedSelfCredit')):
+            writable(ident)['sharedPending'] = pending
+    return records if all(out[k] is records[k] for k in records) else out
+
+
+def common_learner(learner):
+    records = common_records(learner)
+    return learner if records is learner.get('records') else dict(learner, records=records, sharedCreditVersion=COMMON_CREDITS['version'])
+
+
+def _credit_control(learner, ident, action, index=None, on=None):
+    slots = {m['index']: key for key, members in _credit_members() for m in members if m['lesson'] == ident}
+    if not slots:
+        return
+    r = learner['records'][ident]
+    control = copy.deepcopy(r.get('sharedBlocks') or {})
+    if action in ('step.mark', 'step.teacher', 'step.self') and index in slots:
+        channel = 'self' if action == 'step.self' else 'teacher'
+        blocked = set(control.get(channel) or [])
+        if on: blocked.discard(slots[index])
+        else: blocked.add(slots[index])
+        control[channel] = sorted(blocked)
+    elif action == 'step.retry':
+        control.update(teacher=sorted(slots.values()), self=sorted(slots.values()), completion=True)
+    elif action == 'step.reopen':
+        control['completion'] = True
+    elif action in ('step.close', 'step.complete'):
+        control.pop('completion', None)
+    if control:
+        r['sharedBlocks'] = control
+
+
+def _credit_snapshot(raw, effective):
+    previous = copy.deepcopy(effective)
+    previous.pop('history', None)
+    if effective.get('sharedCredit') or effective.get('sharedDone') or effective.get('sharedPastCompletion'):
+        original = copy.deepcopy(raw); original.pop('history', None)
+        previous['originalRecord'] = original
+    return previous
+# <<< common-credit
+
+
 # 화면용 교육 기록: 프로세스별 LRU 32건·적재 후 120초 기본값. 환경변수로 조정하며 0이면 상주 캐시를 끈다.
 # 화면(context·notices)에서 읽기만 할 때만 쓴다 — 저장(update)은 언제나 DB 에서 새로 읽어 고친다. 돌려준 기록을 고치지 않는다.
 def _cache_limit(name, default, maximum):
@@ -28368,6 +28526,7 @@ def fitted_many(db, keys):
 def view_learner(doc, entry):
     """화면에 보내는 교육생 기록: 복사본 + 시작일, 배정된(아직 안 푼) 문제의 정답은 뺀다. 캐시된 기록을 고치지 않는다."""
     learner = copy.deepcopy(doc)
+    learner = common_learner(learner)
     learner.pop('requests', None)  # 같은 요청 막기 기록(서버만 쓴다)
     learner['startDate'] = entry.get('startDate', entry['join']) if entry else None
     for exam in [learner['exam'], *learner['examArchive']]:
@@ -28599,7 +28758,7 @@ class Service:
 
         # The target keeps its complete record; everyone else is projected and fitted one at a time.
         for key, projected in summary_inputs():
-            l = docs[key] if key in docs else fit(projected)
+            l = common_learner(docs[key] if key in docs else fit(projected))
             for r in by_key[key]:
                 item = root['learners'][r['id']]
                 records = l['records']
@@ -28803,6 +28962,7 @@ class Service:
 
     def assignments(self, learner, enrolled, branch='oncheon'):
         # Existing curriculum records are the assignments; a read never starts or completes practice.
+        learner = common_learner(learner)
         base=learner.get('startDate')
         scope = branch_steps(branch)
         available=[];waiting=[];upcoming=[];completed=[]
@@ -29411,14 +29571,23 @@ class Service:
         if not baseline:
             raise ValueError('교육 시작일을 먼저 지정하세요. 과정은 미리 볼 수 있습니다.')
         ident=d.get('step');s=STEPS.get(ident);r=l['records'].get(ident)
+        effective = common_records(l).get(ident) if ident else None
+        status = effective.get('status') if effective else None
+        if r and r.get('status') == 'done' and effective.get('sharedPastCompletion'):
+            # 원래 완료와 당시 승계 근거를 보관한 뒤에만 새 작업을 저장한다.
+            old = copy.deepcopy(r); old.pop('history', None); old['sharedInvalidatedAt'] = stamp()
+            r['history'] = [*(r.get('history') or []), old]
+            r.update(status=status, done=None)
+            for key in ('completedBy', 'completedByName', 'completedBranch', 'trainedBy', 'sharedCompletion'):
+                r.pop(key, None)
         if action.startswith('step.') or action=='practice.add':
             if not s:raise ValueError('배정된 교육 단계를 선택하세요.')
         if action=='step.start':
-            if r['status'] not in ('ready','practice'):raise ValueError('확인 요청·완료 단계는 재실습으로 시작하세요.')
+            if status not in ('ready','practice'):raise ValueError('확인 요청·완료 단계는 재실습으로 시작하세요.')
             r['status']='practice';r['start']=r['start'] or today()
         elif action in ('step.self','step.teacher'):
             k='teacher' if action=='step.teacher' else 'self'
-            if (k=='teacher' and r['status']!='review') or (k=='self' and r['status'] not in ('ready','practice')):
+            if (k=='teacher' and status!='review') or (k=='self' and status not in ('ready','practice')):
                 raise ValueError('현재 단계 상태에서 이 체크를 변경할 수 없습니다.')
             i=d['index']
             if type(i) is not int or not 0<=i<len(s['checks']) or type(d['on']) is not bool:raise ValueError('체크 항목을 확인하세요.')
@@ -29427,7 +29596,7 @@ class Service:
             if k=='self':r['status']='practice';r['start']=r['start'] or today()
         elif action=='step.mark':
             # v1(10/30): 관리자가 교육생 기록에 들어가 교육 내용을 하나씩 체크한다. 누가·언제 체크했는지 남고, 다른 관리자가 이어서 체크할 수 있다
-            if r['status'] not in ('ready','practice'):raise ValueError('완료한 교육은 체크를 바꿀 수 없어요. 완료를 취소한 뒤 바꿔 주세요.')
+            if status not in ('ready','practice'):raise ValueError('완료한 교육은 체크를 바꿀 수 없어요. 완료를 취소한 뒤 바꿔 주세요.')
             i=d['index']
             if type(i) is not int or not 0<=i<len(s['checks']) or type(d['on']) is not bool:raise ValueError('체크 항목을 확인하세요.')
             n=len(s['checks'])
@@ -29437,30 +29606,30 @@ class Service:
             r.setdefault('teacherBranch',[None]*n)[i]=branch if d['on'] else None  # 11/26 어느 지점 LMS 에서 체크했는지(나의 교육생)
             r['status']='practice' if any(r['teacher']) else 'ready';r['start']=r['start'] or today()
         elif action=='step.close':
-            if r['status'] not in ('ready','practice') or not all(r['teacher']):raise ValueError('교육 내용을 모두 체크한 뒤 완료할 수 있어요.')
+            if status not in ('ready','practice') or not all(effective['teacher']):raise ValueError('교육 내용을 모두 체크한 뒤 완료할 수 있어요.')
             r['status']='done';r['done']=today();r['completedBy']=user['id'];r['completedByName']=user['name'];r['completedBranch']=branch
         elif action=='step.reopen':
-            if r['status']!='done':raise ValueError('완료한 항목만 완료를 취소할 수 있어요.')
-            history=copy.deepcopy(r['history']);old=copy.deepcopy(r);old.pop('history');old['reopened']=today();old['reopenedBy']=user['id'];history.append(old)
+            if status!='done':raise ValueError('완료한 항목만 완료를 취소할 수 있어요.')
+            history=copy.deepcopy(r['history']);old=_credit_snapshot(r,effective);old['reopened']=today();old['reopenedBy']=user['id'];history.append(old)
             r['history']=history;r['status']='practice';r['done']=None
             for k in ('trainedBy','completedBy','completedByName','completedBranch'):r.pop(k,None)
         elif action=='step.request':
-            if r['status']!='practice' or not all(r['self']):raise ValueError('직원 실습 체크를 모두 완료하세요.')
+            if status!='practice' or not all(effective['self']):raise ValueError('직원 실습 체크를 모두 완료하세요.')
             r['status']='review';r['request']=today()
         elif action=='step.complete':
             # v1: 관리자는 항목별로 체크하지 않고, 교육생이 확인 요청한 항목을 보고 한 번에 확인 완료한다
-            if r['status']!='review':raise ValueError('교육생이 확인 요청한 항목만 확인 완료할 수 있습니다.')
+            if status!='review':raise ValueError('교육생이 확인 요청한 항목만 확인 완료할 수 있습니다.')
             n=len(s['checks']);by=r.setdefault('teacherBy',[None]*n)
             for i in range(n):
-                if not r['teacher'][i]:r['teacher'][i]=True;r['teacherAt'][i]=today();by[i]=user['id']
+                if not effective['teacher'][i]:r['teacher'][i]=True;r['teacherAt'][i]=today();by[i]=user['id']
             r['status']='done';r['done']=today();r['completedBy']=user['id']
         elif action=='step.memo':
-            if r['status'] not in ('ready','practice'):raise ValueError('확인 요청·완료 후 메모는 보존합니다.')
+            if status not in ('ready','practice'):raise ValueError('확인 요청·완료 후 메모는 보존합니다.')
             r['memo']=projects.text(d['memo'],4000)
         elif action=='step.retry':
-            if r['status'] not in ('review','done'):raise ValueError('확인 요청 또는 완료된 항목만 재교육으로 돌릴 수 있습니다.')
+            if status not in ('review','done'):raise ValueError('확인 요청 또는 완료된 항목만 재교육으로 돌릴 수 있습니다.')
             reason=projects.text(d['reason'],2000,True)
-            history=copy.deepcopy(r['history']);old=copy.deepcopy(r);old.pop('history');old['archived']=today();old['archivedBy']=user['id'];history.append(old)
+            history=copy.deepcopy(r['history']);old=_credit_snapshot(r,effective);old['archived']=today();old['archivedBy']=user['id'];history.append(old)
             new=blank(l['join'])['records'][ident];new.update(history=history,attempt=r['attempt']+1,feedback=reason)
             l['records'][ident]=new
         elif action=='schedule.reason':
@@ -29572,6 +29741,18 @@ class Service:
                 raise ValueError('제출된 제조 순서 답안과 판단을 확인하세요.')
             t.setdefault('gradeHistory',[]).append(copy.deepcopy(t['results'][ident]))
             t['results'][ident]=dict(status=d['result'],feedback=projects.text(d['feedback'],4000,True),date=today(),at=stamp(),reviewer=user['name'],reviewerId=user['id'])
+
+        if ident and action.startswith('step.'):
+            _credit_control(l, ident, action, d.get('index'), d.get('on'))
+            if action in ('step.close', 'step.complete'):
+                current = l['records'][ident]
+                if effective.get('sharedCredit'):
+                    current['sharedCompletion'] = dict(version=COMMON_CREDITS['version'],
+                        sources=copy.deepcopy(effective['sharedCredit']),
+                        checks={field: copy.deepcopy(effective.get(field)) for field in
+                                ('teacher', 'teacherAt', 'teacherBy', 'teacherName', 'teacherWhen', 'teacherBranch')})
+                else:
+                    current.pop('sharedCompletion', None)
 
     def ticket(self,root,user,p,action,d):
         if action=='ticket.create':

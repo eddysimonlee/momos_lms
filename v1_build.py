@@ -395,6 +395,30 @@ def validate_shared_hygiene(data):
                 raise ValueError(f'{branch} {ident}: 공통 위생 정의와 교육안이 다릅니다. sharedHygiene 기준으로 함께 갱신하세요.')
 
 
+def validate_common_credits(data, docs, manifest):
+    policy = data.get('commonCredits')
+    if not policy:
+        return
+    if not policy.get('version') or not policy.get('approvedBy'):
+        raise ValueError('공통 이수 연결의 승인·버전이 없습니다.')
+    slots, keys = set(), set()
+    for group in policy['groups']:
+        if group['id'] in keys or len(group['members']) < 2:
+            raise ValueError('공통 이수 기준이 중복되거나 대응 지점이 없습니다.')
+        keys.add(group['id'])
+        branches = set()
+        for member in group['members']:
+            slot = (member['lesson'], member['index'])
+            if slot in slots or member['branch'] in branches:
+                raise ValueError('공통 이수의 체크 위치·지점이 중복됩니다.')
+            slots.add(slot); branches.add(member['branch'])
+            point = data['lessons'][member['lesson']]['keyPoints'][member['index']]
+            if (point['text'] != member['text']
+                    or execution_fingerprint(dict(keyPoints=[point]), docs) != member['fingerprint']
+                    or not all(manifest[c[0]]['folder'].startswith('매장사업부 공통') for c in point['cites'])):
+                raise ValueError(f'{member["lesson"]} 교육 내용 {member["index"] + 1}: 공통 승계 기준·근거가 바뀌었습니다. 대응 관계를 재검토하세요.')
+
+
 def main(curriculum_override=None, *, write=True):
     course = json.loads((APP / 'onboarding_course.json').read_text(encoding='utf-8'))
     lesson_data = json.loads((APP / 'v1_lessons.json').read_text(encoding='utf-8'))
@@ -622,6 +646,8 @@ def main(curriculum_override=None, *, write=True):
                 if not re.fullmatch(r'v1_photos/[0-9a-f]{12,40}\.jpg', src):
                     raise ValueError(f'이력 보존 사진 경로가 올바르지 않습니다: {src}')
                 photo_files.add(Path(src).name)
+    # 공통 이수 연결 검사는 교육별 실행 시점 검사 뒤, 결과를 쓰기 전에 한 번 한다.
+    validate_common_credits(lesson_data, docs, manifest)
     out_dir = APP / 'v1_photos'
     write_photo_assets(photo_files, images_dir, out_dir)
     (APP / 'v1_content.json').write_text(json.dumps(out, ensure_ascii=False), encoding='utf-8')

@@ -45048,5 +45048,1245 @@
         "placeRow": "r3"
       }
     }
+  },
+  "commonCredits": {
+    "version": "common-credit-2026-12-11-v1",
+    "approvedBy": "채수민",
+    "groups": [
+      {
+        "id": "cup-1",
+        "members": [
+          {
+            "lesson": "welcome-hygiene",
+            "index": 0,
+            "branch": "oncheon",
+            "branchName": "온천본점",
+            "text": "잔과 컵을 다룰 때 입이 닿는 립 부분을 잡지 않는다.",
+            "fingerprint": "f8e7d74962efce3a6f0855c07e09e8ece2b148ec"
+          },
+          {
+            "lesson": "marine-welcome-hygiene",
+            "index": 0,
+            "branch": "marine",
+            "branchName": "마린시티점",
+            "text": "잔과 컵을 다룰 때 입이 닿는 립 부분을 잡지 않는다.",
+            "fingerprint": "0617fb7c95861f69f60a99f2d82b656d32083d87"
+          },
+          {
+            "lesson": "yeongdo-welcome-hygiene",
+            "index": 0,
+            "branch": "yeongdo",
+            "branchName": "영도점",
+            "text": "잔과 컵을 다룰 때 입이 닿는 립 부분을 잡지 않는다.",
+            "fingerprint": "4cf339ad680e4b4ae78f5970606e9b8d09bc9a9f"
+          },
+          {
+            "lesson": "domoheon-welcome-hygiene",
+            "index": 0,
+            "branch": "domoheon",
+            "branchName": "도모헌점",
+            "text": "잔과 컵을 다룰 때 입이 닿는 립 부분을 잡지 않는다.",
+            "fingerprint": "fcfc1fe432e930112606fc202d8a5535ef746720"
+          }
+        ]
+      },
+      {
+        "id": "cup-2",
+        "members": [
+          {
+            "lesson": "welcome-hygiene",
+            "index": 1,
+            "branch": "oncheon",
+            "branchName": "온천본점",
+            "text": "잔과 컵을 사용할 때마다 립 부분의 청결, 금 간 곳, 비린내 여부를 확인한다.",
+            "fingerprint": "a73e2a05b2ad1e10e9e6765ae339b77ee5dc70cf"
+          },
+          {
+            "lesson": "marine-welcome-hygiene",
+            "index": 1,
+            "branch": "marine",
+            "branchName": "마린시티점",
+            "text": "잔과 컵을 사용할 때마다 립 부분의 청결, 금 간 곳, 비린내 여부를 확인한다.",
+            "fingerprint": "ae8552dff5c7d366d9ffb44a35badb19a9c86af2"
+          },
+          {
+            "lesson": "yeongdo-welcome-hygiene",
+            "index": 1,
+            "branch": "yeongdo",
+            "branchName": "영도점",
+            "text": "잔과 컵을 사용할 때마다 립 부분의 청결, 금 간 곳, 비린내 여부를 확인한다.",
+            "fingerprint": "43227c999e69489d9deb2154b2b5defa1c18a64e"
+          },
+          {
+            "lesson": "domoheon-welcome-hygiene",
+            "index": 1,
+            "branch": "domoheon",
+            "branchName": "도모헌점",
+            "text": "잔과 컵을 사용할 때마다 립 부분의 청결, 금 간 곳, 비린내 여부를 확인한다.",
+            "fingerprint": "d6438e02258710ae5720abbccfadfe288cbcfb3a"
+          }
+        ]
+      },
+      {
+        "id": "cup-3",
+        "members": [
+          {
+            "lesson": "welcome-hygiene",
+            "index": 2,
+            "branch": "oncheon",
+            "branchName": "온천본점",
+            "text": "테이크아웃 컵과 리드의 오염 여부를 확인하고, 컵 로고 중앙선과 리드 음용구를 일직선으로 맞춘 뒤 덜 닫힌 부분 없이 장착한다.",
+            "fingerprint": "10a86b80a2b38d4ee56191ed75ce2dbd3b369593"
+          },
+          {
+            "lesson": "marine-welcome-hygiene",
+            "index": 2,
+            "branch": "marine",
+            "branchName": "마린시티점",
+            "text": "테이크아웃 컵과 리드의 오염 여부를 확인하고, 컵 로고 중앙선과 리드 음용구를 일직선으로 맞춘 뒤 덜 닫힌 부분 없이 장착한다.",
+            "fingerprint": "c15b2fc50b98b907d1acfe1702d9f88e00ce5b62"
+          },
+          {
+            "lesson": "yeongdo-welcome-hygiene",
+            "index": 2,
+            "branch": "yeongdo",
+            "branchName": "영도점",
+            "text": "테이크아웃 컵과 리드의 오염 여부를 확인하고, 컵 로고 중앙선과 리드 음용구를 일직선으로 맞춘 뒤 덜 닫힌 부분 없이 장착한다.",
+            "fingerprint": "9e2759870666137a243da12e89b061fd91e2934a"
+          },
+          {
+            "lesson": "domoheon-welcome-hygiene",
+            "index": 2,
+            "branch": "domoheon",
+            "branchName": "도모헌점",
+            "text": "테이크아웃 컵과 리드의 오염 여부를 확인하고, 컵 로고 중앙선과 리드 음용구를 일직선으로 맞춘 뒤 덜 닫힌 부분 없이 장착한다.",
+            "fingerprint": "3d83c9f2401ddc6612d0967768611aac46ff1a0f"
+          }
+        ]
+      },
+      {
+        "id": "work-common-1",
+        "members": [
+          {
+            "lesson": "welcome-work-hygiene",
+            "index": 0,
+            "branch": "oncheon",
+            "branchName": "온천본점",
+            "text": "머리카락과 앞머리를 원문 기준에 맞게 정돈·고정하고 매장 내에서 머리카락을 만지지 않는다. 향수는 사용하지 않으며 향이 강한 바디로션·핸드크림 등은 지양한다.",
+            "fingerprint": "94f53595de0bf453e4dd38d7911c1d29301fcc7d"
+          },
+          {
+            "lesson": "marine-work-hygiene",
+            "index": 0,
+            "branch": "marine",
+            "branchName": "마린시티점",
+            "text": "머리카락과 앞머리를 원문 기준에 맞게 정돈·고정하고 매장 내에서 머리카락을 만지지 않는다. 향수는 사용하지 않으며 향이 강한 바디로션·핸드크림 등은 지양한다.",
+            "fingerprint": "aca222b806b8551bc09b0530cde7a3c2a94531da"
+          },
+          {
+            "lesson": "yeongdo-work-hygiene",
+            "index": 0,
+            "branch": "yeongdo",
+            "branchName": "영도점",
+            "text": "머리카락과 앞머리를 원문 기준에 맞게 정돈·고정하고 매장 내에서 머리카락을 만지지 않는다. 향수는 사용하지 않으며 향이 강한 바디로션·핸드크림 등은 지양한다.",
+            "fingerprint": "07b1e7f34ab55fb34e41a207c3dc0e1105b0705e"
+          },
+          {
+            "lesson": "domoheon-work-hygiene",
+            "index": 0,
+            "branch": "domoheon",
+            "branchName": "도모헌점",
+            "text": "머리카락과 앞머리를 원문 기준에 맞게 정돈·고정하고 매장 내에서 머리카락을 만지지 않는다. 향수는 사용하지 않으며 향이 강한 바디로션·핸드크림 등은 지양한다.",
+            "fingerprint": "60265265df4db2fc057e8d949f0f4f4114b2611b"
+          }
+        ]
+      },
+      {
+        "id": "work-common-2",
+        "members": [
+          {
+            "lesson": "welcome-work-hygiene",
+            "index": 1,
+            "branch": "oncheon",
+            "branchName": "온천본점",
+            "text": "[출근 직후·포지션 변경 시] 손을 씻는다.",
+            "fingerprint": "9c914b1f7313dfe0ac2890a2993d39d8adca7582"
+          },
+          {
+            "lesson": "marine-work-hygiene",
+            "index": 1,
+            "branch": "marine",
+            "branchName": "마린시티점",
+            "text": "[출근 직후·포지션 변경 시] 손을 씻는다.",
+            "fingerprint": "36fd6879e76dd131ff6778ee3c2edc1b2f97b867"
+          },
+          {
+            "lesson": "yeongdo-work-hygiene",
+            "index": 1,
+            "branch": "yeongdo",
+            "branchName": "영도점",
+            "text": "[출근 직후·포지션 변경 시] 손을 씻는다.",
+            "fingerprint": "88bd389b16009e830da2809bac81f6eca659edd0"
+          },
+          {
+            "lesson": "domoheon-work-hygiene",
+            "index": 1,
+            "branch": "domoheon",
+            "branchName": "도모헌점",
+            "text": "[출근 직후·포지션 변경 시] 손을 씻는다.",
+            "fingerprint": "a411a9cd837083c9110208a26d71e0ec1a4baa5e"
+          }
+        ]
+      },
+      {
+        "id": "work-common-3",
+        "members": [
+          {
+            "lesson": "welcome-work-hygiene",
+            "index": 2,
+            "branch": "oncheon",
+            "branchName": "온천본점",
+            "text": "[쓰레기통 접촉 후] 즉시 손을 씻는다.",
+            "fingerprint": "0791cfdbbdf161976ff0d38de0c6e260dd45c833"
+          },
+          {
+            "lesson": "marine-work-hygiene",
+            "index": 2,
+            "branch": "marine",
+            "branchName": "마린시티점",
+            "text": "[쓰레기통 접촉 후] 즉시 손을 씻는다.",
+            "fingerprint": "51beda01d8ca3b24e69526649e588b70a3c47735"
+          },
+          {
+            "lesson": "yeongdo-work-hygiene",
+            "index": 2,
+            "branch": "yeongdo",
+            "branchName": "영도점",
+            "text": "[쓰레기통 접촉 후] 즉시 손을 씻는다.",
+            "fingerprint": "4b6b28f878b8fd337c3c34a23830fa35dbeb3b46"
+          },
+          {
+            "lesson": "domoheon-work-hygiene",
+            "index": 2,
+            "branch": "domoheon",
+            "branchName": "도모헌점",
+            "text": "[쓰레기통 접촉 후] 즉시 손을 씻는다.",
+            "fingerprint": "18a074fb592d1926d0accdce5946b4bf5b42e001"
+          }
+        ]
+      },
+      {
+        "id": "work-common-4",
+        "members": [
+          {
+            "lesson": "welcome-work-hygiene",
+            "index": 3,
+            "branch": "oncheon",
+            "branchName": "온천본점",
+            "text": "[화장실 이용·청소·쓰레기 배출 후] 업무에 복귀하기 전에 손을 씻는다.",
+            "fingerprint": "9ace0763c0e5e2c730b8cd3aea7f1a2251c48254"
+          },
+          {
+            "lesson": "marine-work-hygiene",
+            "index": 3,
+            "branch": "marine",
+            "branchName": "마린시티점",
+            "text": "[화장실 이용·청소·쓰레기 배출 후] 업무에 복귀하기 전에 손을 씻는다.",
+            "fingerprint": "5b9958b60c4ea73a432b605d8f40fc0e6d8c37c4"
+          },
+          {
+            "lesson": "yeongdo-work-hygiene",
+            "index": 3,
+            "branch": "yeongdo",
+            "branchName": "영도점",
+            "text": "[화장실 이용·청소·쓰레기 배출 후] 업무에 복귀하기 전에 손을 씻는다.",
+            "fingerprint": "ca0fbe8f61f8fdb737ddf91da0b28a4384bf627d"
+          },
+          {
+            "lesson": "domoheon-work-hygiene",
+            "index": 3,
+            "branch": "domoheon",
+            "branchName": "도모헌점",
+            "text": "[화장실 이용·청소·쓰레기 배출 후] 업무에 복귀하기 전에 손을 씻는다.",
+            "fingerprint": "58b506d64a45813909ea40382af9b24f466bfc46"
+          }
+        ]
+      },
+      {
+        "id": "work-common-5",
+        "members": [
+          {
+            "lesson": "welcome-work-hygiene",
+            "index": 4,
+            "branch": "oncheon",
+            "branchName": "온천본점",
+            "text": "도마에는 식품 외의 물건을 올리지 않는다.",
+            "fingerprint": "3da2421018cc0da90d7df5a9c94e0718aab11c68"
+          },
+          {
+            "lesson": "marine-work-hygiene",
+            "index": 4,
+            "branch": "marine",
+            "branchName": "마린시티점",
+            "text": "도마에는 식품 외의 물건을 올리지 않는다.",
+            "fingerprint": "0a0a86ec6d3b10d49e27937c00c58c3924a2216a"
+          },
+          {
+            "lesson": "yeongdo-work-hygiene",
+            "index": 4,
+            "branch": "yeongdo",
+            "branchName": "영도점",
+            "text": "도마에는 식품 외의 물건을 올리지 않는다.",
+            "fingerprint": "cb34d7bead5c79e1ed25d1361c6db6b6881e4505"
+          },
+          {
+            "lesson": "domoheon-work-hygiene",
+            "index": 4,
+            "branch": "domoheon",
+            "branchName": "도모헌점",
+            "text": "도마에는 식품 외의 물건을 올리지 않는다.",
+            "fingerprint": "76c1947adab4d9b0dd5bb21a11bc93737cc5a15a"
+          }
+        ]
+      },
+      {
+        "id": "work-common-6",
+        "members": [
+          {
+            "lesson": "welcome-work-hygiene",
+            "index": 5,
+            "branch": "oncheon",
+            "branchName": "온천본점",
+            "text": "남은 베이커리를 포장할 때 위생장갑을 재사용하지 않는다.",
+            "fingerprint": "7b5c18d878628882e05be63873d2b7b34854a35e"
+          },
+          {
+            "lesson": "marine-work-hygiene",
+            "index": 5,
+            "branch": "marine",
+            "branchName": "마린시티점",
+            "text": "남은 베이커리를 포장할 때 위생장갑을 재사용하지 않는다.",
+            "fingerprint": "c5d3a02ac328ad83ecd1572bac3625c0f227f675"
+          },
+          {
+            "lesson": "yeongdo-work-hygiene",
+            "index": 5,
+            "branch": "yeongdo",
+            "branchName": "영도점",
+            "text": "남은 베이커리를 포장할 때 위생장갑을 재사용하지 않는다.",
+            "fingerprint": "d177a66444cdf6e370662f7630f7c1e2ef7dfc67"
+          },
+          {
+            "lesson": "domoheon-work-hygiene",
+            "index": 5,
+            "branch": "domoheon",
+            "branchName": "도모헌점",
+            "text": "남은 베이커리를 포장할 때 위생장갑을 재사용하지 않는다.",
+            "fingerprint": "d09d87407d08fe3c26c6c5c84b4028299a4ac33e"
+          }
+        ]
+      },
+      {
+        "id": "work-common-7",
+        "members": [
+          {
+            "lesson": "welcome-work-hygiene",
+            "index": 6,
+            "branch": "oncheon",
+            "branchName": "온천본점",
+            "text": "음식물쓰레기통에 바닐라빈과 케이크 핀 등 일반 쓰레기가 들어가지 않도록 분리한다.",
+            "fingerprint": "4fc5a97822fd1dcf6935994f254d31e3fcd812c2"
+          },
+          {
+            "lesson": "marine-work-hygiene",
+            "index": 6,
+            "branch": "marine",
+            "branchName": "마린시티점",
+            "text": "음식물쓰레기통에 바닐라빈과 케이크 핀 등 일반 쓰레기가 들어가지 않도록 분리한다.",
+            "fingerprint": "e074fb9bcbb58020d3868afe90f4ce58da2354c3"
+          },
+          {
+            "lesson": "yeongdo-work-hygiene",
+            "index": 6,
+            "branch": "yeongdo",
+            "branchName": "영도점",
+            "text": "음식물쓰레기통에 바닐라빈과 케이크 핀 등 일반 쓰레기가 들어가지 않도록 분리한다.",
+            "fingerprint": "5c3e73b9b6368b4fd7112c59790a111db030491f"
+          },
+          {
+            "lesson": "domoheon-work-hygiene",
+            "index": 6,
+            "branch": "domoheon",
+            "branchName": "도모헌점",
+            "text": "음식물쓰레기통에 바닐라빈과 케이크 핀 등 일반 쓰레기가 들어가지 않도록 분리한다.",
+            "fingerprint": "f4a577477dd880bcf80b1d7f01904c167d5afc22"
+          }
+        ]
+      },
+      {
+        "id": "work-common-8",
+        "members": [
+          {
+            "lesson": "welcome-work-hygiene",
+            "index": 7,
+            "branch": "oncheon",
+            "branchName": "온천본점",
+            "text": "손톱을 짧고 청결하게 유지하고 매니큐어·인조손톱을 사용하지 않는다. 장신구는 원문의 허용·제한 기준을 따른다.",
+            "fingerprint": "886a387cfae8b5fc5fde097ced2deb548304a41e"
+          },
+          {
+            "lesson": "marine-work-hygiene",
+            "index": 7,
+            "branch": "marine",
+            "branchName": "마린시티점",
+            "text": "손톱을 짧고 청결하게 유지하고 매니큐어·인조손톱을 사용하지 않는다. 장신구는 원문의 허용·제한 기준을 따른다.",
+            "fingerprint": "2b9f8f294d30a735948291547f12ef474a009497"
+          },
+          {
+            "lesson": "yeongdo-work-hygiene",
+            "index": 7,
+            "branch": "yeongdo",
+            "branchName": "영도점",
+            "text": "손톱을 짧고 청결하게 유지하고 매니큐어·인조손톱을 사용하지 않는다. 장신구는 원문의 허용·제한 기준을 따른다.",
+            "fingerprint": "c8bf301a492716e55005a57e7bb4c8f422622dcd"
+          },
+          {
+            "lesson": "domoheon-work-hygiene",
+            "index": 7,
+            "branch": "domoheon",
+            "branchName": "도모헌점",
+            "text": "손톱을 짧고 청결하게 유지하고 매니큐어·인조손톱을 사용하지 않는다. 장신구는 원문의 허용·제한 기준을 따른다.",
+            "fingerprint": "8d89d07a3e6f8807bc4528a4f5274993b5173a86"
+          }
+        ]
+      },
+      {
+        "id": "work-common-9",
+        "members": [
+          {
+            "lesson": "welcome-work-hygiene",
+            "index": 8,
+            "branch": "oncheon",
+            "branchName": "온천본점",
+            "text": "[공간 사용 후] 사무실·식당·화장실 등 사용한 공간을 정돈하고 자리를 떠난다.",
+            "fingerprint": "5cb76ac9d4f0beb309370108b38c4e008d963299"
+          },
+          {
+            "lesson": "marine-work-hygiene",
+            "index": 8,
+            "branch": "marine",
+            "branchName": "마린시티점",
+            "text": "[공간 사용 후] 사무실·식당·화장실 등 사용한 공간을 정돈하고 자리를 떠난다.",
+            "fingerprint": "589a22b87a6ae53b9c06fdc92cb496d951a311cf"
+          },
+          {
+            "lesson": "yeongdo-work-hygiene",
+            "index": 8,
+            "branch": "yeongdo",
+            "branchName": "영도점",
+            "text": "[공간 사용 후] 사무실·식당·화장실 등 사용한 공간을 정돈하고 자리를 떠난다.",
+            "fingerprint": "150857f89fa04e5cf1122f49ab74b4001965941f"
+          },
+          {
+            "lesson": "domoheon-work-hygiene",
+            "index": 8,
+            "branch": "domoheon",
+            "branchName": "도모헌점",
+            "text": "[공간 사용 후] 사무실·식당·화장실 등 사용한 공간을 정돈하고 자리를 떠난다.",
+            "fingerprint": "0d91530000ddbca702f7e0a098f48e929f4b9a85"
+          }
+        ]
+      },
+      {
+        "id": "work-apron-10",
+        "members": [
+          {
+            "lesson": "welcome-work-hygiene",
+            "index": 9,
+            "branch": "oncheon",
+            "branchName": "온천본점",
+            "text": "[근무 전] 앞치마의 청결을 확인하고 오염된 경우 세탁된 앞치마로 교체한다.",
+            "fingerprint": "87c03ca88152199507c87f951b48d5902ac72db6"
+          },
+          {
+            "lesson": "marine-work-hygiene",
+            "index": 9,
+            "branch": "marine",
+            "branchName": "마린시티점",
+            "text": "[근무 전] 앞치마의 청결을 확인하고 오염된 경우 세탁된 앞치마로 교체한다.",
+            "fingerprint": "854089b848e690a5f1b1dc1351fbe24bddeaeb08"
+          },
+          {
+            "lesson": "domoheon-work-hygiene",
+            "index": 9,
+            "branch": "domoheon",
+            "branchName": "도모헌점",
+            "text": "[근무 전] 앞치마의 청결을 확인하고 오염된 경우 세탁된 앞치마로 교체한다.",
+            "fingerprint": "b5d8daa13ab6ee083dc886cfad6af1ac66cbd33f"
+          }
+        ]
+      },
+      {
+        "id": "work-apron-12",
+        "members": [
+          {
+            "lesson": "welcome-work-hygiene",
+            "index": 11,
+            "branch": "oncheon",
+            "branchName": "온천본점",
+            "text": "바 내부에서는 앞치마를 착용하거나 벗지 않는다.",
+            "fingerprint": "182a474fd3a0a15c7beaffe5b32447543363d399"
+          },
+          {
+            "lesson": "marine-work-hygiene",
+            "index": 11,
+            "branch": "marine",
+            "branchName": "마린시티점",
+            "text": "바 내부에서는 앞치마를 착용하거나 벗지 않는다.",
+            "fingerprint": "880b221e2c0871d4d6be035e21b5229258f2a4b5"
+          },
+          {
+            "lesson": "domoheon-work-hygiene",
+            "index": 11,
+            "branch": "domoheon",
+            "branchName": "도모헌점",
+            "text": "바 내부에서는 앞치마를 착용하거나 벗지 않는다.",
+            "fingerprint": "9f5ac97b0005046d77436dc56836b8c3d91a8119"
+          }
+        ]
+      },
+      {
+        "id": "work-apron-13",
+        "members": [
+          {
+            "lesson": "welcome-work-hygiene",
+            "index": 12,
+            "branch": "oncheon",
+            "branchName": "온천본점",
+            "text": "동일 앞치마는 최대 3일 사용하고 본인이 세탁한다. 3일 착용 후 또는 오염 시 세탁된 앞치마로 교체한다.",
+            "fingerprint": "bbacd922ddb5947f5a1ed6a7c0d24936024d8ce3"
+          },
+          {
+            "lesson": "marine-work-hygiene",
+            "index": 12,
+            "branch": "marine",
+            "branchName": "마린시티점",
+            "text": "동일 앞치마는 최대 3일 사용하고 본인이 세탁한다. 3일 착용 후 또는 오염 시 세탁된 앞치마로 교체한다.",
+            "fingerprint": "6a031d8209c362e14c404c6bbcc0bdb663be7ae9"
+          },
+          {
+            "lesson": "domoheon-work-hygiene",
+            "index": 12,
+            "branch": "domoheon",
+            "branchName": "도모헌점",
+            "text": "동일 앞치마는 최대 3일 사용하고 본인이 세탁한다. 3일 착용 후 또는 오염 시 세탁된 앞치마로 교체한다.",
+            "fingerprint": "d29f55280c81694eba0d8e754940435efaa5af7d"
+          }
+        ]
+      },
+      {
+        "id": "prep-common-1",
+        "members": [
+          {
+            "lesson": "welcome-prep",
+            "index": 0,
+            "branch": "oncheon",
+            "branchName": "온천본점",
+            "text": "[첫 출근·집결] 첫 출근은 9:00까지 배정된 지점의 매장 1층으로 와서 교육 담당자와 만난다.",
+            "fingerprint": "3637cfc71493e0e6566cba968258580623843bfc"
+          },
+          {
+            "lesson": "marine-hygiene",
+            "index": 0,
+            "branch": "marine",
+            "branchName": "마린시티점",
+            "text": "[첫 출근·집결] 첫 출근은 9:00까지 배정된 지점의 매장 1층으로 와서 교육 담당자와 만난다.",
+            "fingerprint": "3637cfc71493e0e6566cba968258580623843bfc"
+          },
+          {
+            "lesson": "yeongdo-welcome-prep",
+            "index": 0,
+            "branch": "yeongdo",
+            "branchName": "영도점",
+            "text": "[첫 출근·집결] 첫 출근은 9:00까지 배정된 지점의 매장 1층으로 와서 교육 담당자와 만난다.",
+            "fingerprint": "3637cfc71493e0e6566cba968258580623843bfc"
+          },
+          {
+            "lesson": "domoheon-welcome-prep",
+            "index": 0,
+            "branch": "domoheon",
+            "branchName": "도모헌점",
+            "text": "[첫 출근·집결] 첫 출근은 9:00까지 배정된 지점의 매장 1층으로 와서 교육 담당자와 만난다.",
+            "fingerprint": "3637cfc71493e0e6566cba968258580623843bfc"
+          }
+        ]
+      },
+      {
+        "id": "prep-common-2",
+        "members": [
+          {
+            "lesson": "welcome-prep",
+            "index": 1,
+            "branch": "oncheon",
+            "branchName": "온천본점",
+            "text": "[입사 준비·인사 절차] 제출 서류를 준비하고, 교육 담당자와 근로계약 체결·교부 및 인사교육의 기본·예외 절차를 확인한다.",
+            "fingerprint": "f9f140ab7736681da66d99a2521021cdf570e2ec"
+          },
+          {
+            "lesson": "marine-hygiene",
+            "index": 1,
+            "branch": "marine",
+            "branchName": "마린시티점",
+            "text": "[입사 준비·인사 절차] 제출 서류를 준비하고, 교육 담당자와 근로계약 체결·교부 및 인사교육의 기본·예외 절차를 확인한다.",
+            "fingerprint": "f9f140ab7736681da66d99a2521021cdf570e2ec"
+          },
+          {
+            "lesson": "yeongdo-welcome-prep",
+            "index": 1,
+            "branch": "yeongdo",
+            "branchName": "영도점",
+            "text": "[입사 준비·인사 절차] 제출 서류를 준비하고, 교육 담당자와 근로계약 체결·교부 및 인사교육의 기본·예외 절차를 확인한다.",
+            "fingerprint": "f9f140ab7736681da66d99a2521021cdf570e2ec"
+          },
+          {
+            "lesson": "domoheon-welcome-prep",
+            "index": 1,
+            "branch": "domoheon",
+            "branchName": "도모헌점",
+            "text": "[입사 준비·인사 절차] 제출 서류를 준비하고, 교육 담당자와 근로계약 체결·교부 및 인사교육의 기본·예외 절차를 확인한다.",
+            "fingerprint": "f9f140ab7736681da66d99a2521021cdf570e2ec"
+          }
+        ]
+      },
+      {
+        "id": "prep-apron-3",
+        "members": [
+          {
+            "lesson": "welcome-prep",
+            "index": 2,
+            "branch": "oncheon",
+            "branchName": "온천본점",
+            "text": "[입사 준비·복장] 첫날부터 공통 복장·신발 기준과 해당 지점의 상의 착용 기준에 맞춰 준비한다.",
+            "fingerprint": "e4e7c9b48d8fbbd97ca328acc75325ec1900a39e"
+          },
+          {
+            "lesson": "marine-hygiene",
+            "index": 2,
+            "branch": "marine",
+            "branchName": "마린시티점",
+            "text": "[입사 준비·복장] 첫날부터 공통 복장·신발 기준과 해당 지점의 상의 착용 기준에 맞춰 준비한다.",
+            "fingerprint": "be0ecb523b009c066a059127d2ff16c1b5fef537"
+          },
+          {
+            "lesson": "domoheon-welcome-prep",
+            "index": 2,
+            "branch": "domoheon",
+            "branchName": "도모헌점",
+            "text": "[입사 준비·복장] 첫날부터 공통 복장·신발 기준과 해당 지점의 상의 착용 기준에 맞춰 준비한다.",
+            "fingerprint": "1b5d8008e1926b46a10d3d64ddfce5bfeb9395e3"
+          }
+        ]
+      },
+      {
+        "id": "prep-apron-4",
+        "members": [
+          {
+            "lesson": "welcome-prep",
+            "index": 3,
+            "branch": "oncheon",
+            "branchName": "온천본점",
+            "text": "[입사 준비·근무복·명찰] 카키 또는 네이비 앞치마와 명찰을 지급받고, 명찰은 앞치마 왼쪽 가슴에 단다. 명찰은 처음에는 본명(한글·영문)을 표기하고 닉네임이 확정되면 닉네임(한글·영문)으로 바꾼다.",
+            "fingerprint": "e34728934d937da0853ae385a7a3df88437a086f"
+          },
+          {
+            "lesson": "marine-hygiene",
+            "index": 3,
+            "branch": "marine",
+            "branchName": "마린시티점",
+            "text": "[입사 준비·근무복·명찰] 카키 또는 네이비 앞치마와 명찰을 지급받고, 명찰은 앞치마 왼쪽 가슴에 단다. 명찰은 처음에는 본명(한글·영문)을 표기하고 닉네임이 확정되면 닉네임(한글·영문)으로 바꾼다.",
+            "fingerprint": "875fe4a28c5c8845aca2364f8252cf074d57b7e3"
+          },
+          {
+            "lesson": "domoheon-welcome-prep",
+            "index": 3,
+            "branch": "domoheon",
+            "branchName": "도모헌점",
+            "text": "[입사 준비·근무복·명찰] 카키 또는 네이비 앞치마와 명찰을 지급받고, 명찰은 앞치마 왼쪽 가슴에 단다. 명찰은 처음에는 본명(한글·영문)을 표기하고 닉네임이 확정되면 닉네임(한글·영문)으로 바꾼다.",
+            "fingerprint": "f6f6500ccccde11dab7a7c0c299e9010560cfa07"
+          }
+        ]
+      },
+      {
+        "id": "orientation-workly",
+        "members": [
+          {
+            "lesson": "welcome-orientation",
+            "index": 7,
+            "branch": "oncheon",
+            "branchName": "온천본점",
+            "text": "[근무 일정 확인] 배정된 출근 시간과 근무조를 Workly에서 확인한다.",
+            "fingerprint": "9b2348e1cd48cbb133b6680810c12ad2cd879b63"
+          },
+          {
+            "lesson": "yeongdo-welcome-orientation",
+            "index": 1,
+            "branch": "yeongdo",
+            "branchName": "영도점",
+            "text": "[근무 일정 확인] 배정된 출근 시간과 근무조는 Workly에서 확인한다.",
+            "fingerprint": "6d2405f89a0e8288d2f425557fb1c152293b8c3e"
+          },
+          {
+            "lesson": "domoheon-welcome-orientation",
+            "index": 1,
+            "branch": "domoheon",
+            "branchName": "도모헌점",
+            "text": "[근무 일정 확인] 배정된 출근 시간과 근무조는 Workly에서 확인한다.",
+            "fingerprint": "e89c2ce503d61a65e20f3aa194d287d1a656d7ed"
+          }
+        ]
+      },
+      {
+        "id": "orientation-role",
+        "members": [
+          {
+            "lesson": "yeongdo-welcome-orientation",
+            "index": 0,
+            "branch": "yeongdo",
+            "branchName": "영도점",
+            "text": "[입사 당일] 교육 담당자와 오리엔테이션 역할 및 지점별 OJT 확인 방법을 확인한다.",
+            "fingerprint": "c3938ae4a99441b03c99100ee4789b88b8704c02"
+          },
+          {
+            "lesson": "domoheon-welcome-orientation",
+            "index": 0,
+            "branch": "domoheon",
+            "branchName": "도모헌점",
+            "text": "[입사 당일] 교육 담당자와 오리엔테이션 역할 및 지점별 OJT 확인 방법을 확인한다.",
+            "fingerprint": "4da0297cebeb8d4e7e3257fd2fe0d2c1841c9313"
+          }
+        ]
+      },
+      {
+        "id": "tasting-order",
+        "members": [
+          {
+            "lesson": "welcome-tasting",
+            "index": 0,
+            "branch": "oncheon",
+            "branchName": "온천본점",
+            "text": "교육 담당자와 함께 시그니처 → 논커피 → 커피 순서로 시음하며, 향미카드로 커피 설명을 함께 한다.",
+            "fingerprint": "867b6032e043d3689116f8cd2027b696bf020039"
+          },
+          {
+            "lesson": "marine-welcome-tasting",
+            "index": 0,
+            "branch": "marine",
+            "branchName": "마린시티점",
+            "text": "[입사 당일 시음] 교육 담당자와 시그니처·논커피·커피 순서로 시음하고 향미카드로 설명을 확인한다.",
+            "fingerprint": "908d72dfb4a198d23122894fdb6a5c79f0189639"
+          },
+          {
+            "lesson": "yeongdo-welcome-tasting",
+            "index": 0,
+            "branch": "yeongdo",
+            "branchName": "영도점",
+            "text": "[입사 당일 시음] 교육 담당자와 시그니처·논커피·커피 순서로 시음하고 향미카드로 설명을 확인한다.",
+            "fingerprint": "48271d7369060714c55b15f600c179802968b3f4"
+          },
+          {
+            "lesson": "domoheon-welcome-tasting",
+            "index": 0,
+            "branch": "domoheon",
+            "branchName": "도모헌점",
+            "text": "[입사 당일 시음] 교육 담당자와 시그니처·논커피·커피 순서로 시음하고 향미카드로 설명을 확인한다.",
+            "fingerprint": "2aec8b958bd33ba65a84de4fcfd9e7cb6be93f24"
+          }
+        ]
+      },
+      {
+        "id": "safety-initial",
+        "members": [
+          {
+            "lesson": "yeongdo-safety-report",
+            "index": 0,
+            "branch": "yeongdo",
+            "branchName": "영도점",
+            "text": "이상 기물의 위치·증상·위험을 안전한 거리에서 확인하고, 사용을 멈춰 접근을 막으며, 시각·위치·기물명·증상·사진을 확보한다.",
+            "fingerprint": "c681506890f322222c2b50859ee1295b87420294"
+          },
+          {
+            "lesson": "domoheon-safety-report",
+            "index": 0,
+            "branch": "domoheon",
+            "branchName": "도모헌점",
+            "text": "이상 기물의 위치·증상·위험을 안전한 거리에서 확인하고, 사용을 멈춰 접근을 막으며, 시각·위치·기물명·증상·사진을 확보한다.",
+            "fingerprint": "476de28efd1660aac26a55d84155ee4e4d5a6f40"
+          }
+        ]
+      },
+      {
+        "id": "qa-common-1",
+        "members": [
+          {
+            "lesson": "yeongdo-qa-report",
+            "index": 0,
+            "branch": "yeongdo",
+            "branchName": "영도점",
+            "text": "[이상 보고·대응] 해결되지 않으면 QA담당자에게 구두 보고 후 NAVER WORKS 개인 메시지로 서면 보고한다.",
+            "fingerprint": "10f5130879bf00312880932c123d6bad89363cbf"
+          },
+          {
+            "lesson": "domoheon-qa-report",
+            "index": 0,
+            "branch": "domoheon",
+            "branchName": "도모헌점",
+            "text": "[이상 보고·대응] 해결되지 않으면 QA담당자에게 구두 보고 후 NAVER WORKS 개인 메시지로 서면 보고한다.",
+            "fingerprint": "918d9e9063c19f6ed44a38f6c66849903b9365f5"
+          }
+        ]
+      },
+      {
+        "id": "qa-common-2",
+        "members": [
+          {
+            "lesson": "yeongdo-qa-report",
+            "index": 1,
+            "branch": "yeongdo",
+            "branchName": "영도점",
+            "text": "[이상 보고·대응] 유형별 초기 대응을 따르고, 운영에 직접 지장이 있는 긴급 상황은 QA팀장에게 바로 연락한다.",
+            "fingerprint": "b9ec798e1605c2a3b2de77bc0693f9a7a21ccb54"
+          },
+          {
+            "lesson": "domoheon-qa-report",
+            "index": 1,
+            "branch": "domoheon",
+            "branchName": "도모헌점",
+            "text": "[이상 보고·대응] 유형별 초기 대응을 따르고, 운영에 직접 지장이 있는 긴급 상황은 QA팀장에게 바로 연락한다.",
+            "fingerprint": "0cac43f658df11a44ccd9ecd4a641cf49592f491"
+          }
+        ]
+      },
+      {
+        "id": "qr-accept",
+        "members": [
+          {
+            "lesson": "orders-smart",
+            "index": 0,
+            "branch": "oncheon",
+            "branchName": "온천본점",
+            "text": "[결제 시 자동 접수] QR오더는 고객 결제 시 자동 수락되며, 접수된 품목·수량과 카카오톡 알림을 확인한다.",
+            "fingerprint": "e02877b432c4ba738b361c5ebefd8c069e8f0f10"
+          },
+          {
+            "lesson": "marine-orders-smart",
+            "index": 0,
+            "branch": "marine",
+            "branchName": "마린시티점",
+            "text": "[결제 시 자동 접수] QR오더는 고객 결제 시 자동 수락되며, 접수된 품목·수량과 카카오톡 알림을 확인한다.",
+            "fingerprint": "e02877b432c4ba738b361c5ebefd8c069e8f0f10"
+          },
+          {
+            "lesson": "yeongdo-orders-smart",
+            "index": 0,
+            "branch": "yeongdo",
+            "branchName": "영도점",
+            "text": "[결제 시 자동 접수] QR오더는 고객 결제 시 자동 수락되며, 접수된 품목·수량과 카카오톡 알림을 확인한다.",
+            "fingerprint": "e02877b432c4ba738b361c5ebefd8c069e8f0f10"
+          }
+        ]
+      },
+      {
+        "id": "qr-stock",
+        "members": [
+          {
+            "lesson": "orders-smart",
+            "index": 3,
+            "branch": "oncheon",
+            "branchName": "온천본점",
+            "text": "[주문 전 재고 관리·접수 후 품절 대응] 실제·시스템 재고와 주문 가능 상태를 확인하고, 접수 후 품절이면 메인 바리스타에게 보고해 지정된 처리 방법과 담당자에 따라 조치한다.",
+            "fingerprint": "ead3fe1afa2509f180a5027986d793b15a41d5bb"
+          },
+          {
+            "lesson": "marine-orders-smart",
+            "index": 1,
+            "branch": "marine",
+            "branchName": "마린시티점",
+            "text": "[주문 전 재고 관리·접수 후 품절 대응] 실제·시스템 재고와 주문 가능 상태를 확인하고, 접수 후 품절이면 메인 바리스타에게 보고해 지정된 처리 방법과 담당자에 따라 조치한다.",
+            "fingerprint": "ead3fe1afa2509f180a5027986d793b15a41d5bb"
+          },
+          {
+            "lesson": "yeongdo-orders-smart",
+            "index": 1,
+            "branch": "yeongdo",
+            "branchName": "영도점",
+            "text": "[주문 전 재고 관리·접수 후 품절 대응] 실제·시스템 재고와 주문 가능 상태를 확인하고, 접수 후 품절이면 메인 바리스타에게 보고해 지정된 처리 방법과 담당자에 따라 조치한다.",
+            "fingerprint": "ead3fe1afa2509f180a5027986d793b15a41d5bb"
+          }
+        ]
+      },
+      {
+        "id": "qr-change",
+        "members": [
+          {
+            "lesson": "orders-smart",
+            "index": 4,
+            "branch": "oncheon",
+            "branchName": "온천본점",
+            "text": "[접수 후 취소·변경 인계] 추가 금액이 발생하는 메뉴 변경은 지정된 방법으로 취소·환불 후 신규 결제하고, 처리 직원이 주문번호·변경 내용을 제조·픽업 담당자에게 직접 구두 전달한다.",
+            "fingerprint": "202f88cf4e38b3d281ee27d7b83525a337f8417b"
+          },
+          {
+            "lesson": "marine-orders-smart",
+            "index": 2,
+            "branch": "marine",
+            "branchName": "마린시티점",
+            "text": "[접수 후 취소·변경 인계] 추가 금액이 발생하는 메뉴 변경은 지정된 방법으로 취소·환불 후 신규 결제하고, 처리 직원이 주문번호·변경 내용을 제조·픽업 담당자에게 직접 구두 전달한다.",
+            "fingerprint": "202f88cf4e38b3d281ee27d7b83525a337f8417b"
+          },
+          {
+            "lesson": "yeongdo-orders-smart",
+            "index": 2,
+            "branch": "yeongdo",
+            "branchName": "영도점",
+            "text": "[접수 후 취소·변경 인계] 추가 금액이 발생하는 메뉴 변경은 지정된 방법으로 취소·환불 후 신규 결제하고, 처리 직원이 주문번호·변경 내용을 제조·픽업 담당자에게 직접 구두 전달한다.",
+            "fingerprint": "202f88cf4e38b3d281ee27d7b83525a337f8417b"
+          }
+        ]
+      },
+      {
+        "id": "steaming-practice",
+        "members": [
+          {
+            "lesson": "steaming",
+            "index": 0,
+            "branch": "oncheon",
+            "branchName": "온천본점",
+            "text": "라떼 기준으로 플랫화이트·카푸치노 등의 차이를 이해하며, 라떼아트 연습과 함께 스티밍을 익힌다.",
+            "fingerprint": "8ae229532dc4932797336c1c41d388419e963f7c"
+          },
+          {
+            "lesson": "marine-steaming",
+            "index": 0,
+            "branch": "marine",
+            "branchName": "마린시티점",
+            "text": "라떼 기준으로 플랫화이트·카푸치노 등의 차이를 이해하며, 라떼아트 연습과 함께 스티밍을 익힌다.",
+            "fingerprint": "8ae229532dc4932797336c1c41d388419e963f7c"
+          },
+          {
+            "lesson": "yeongdo-steaming",
+            "index": 0,
+            "branch": "yeongdo",
+            "branchName": "영도점",
+            "text": "라떼 기준으로 플랫화이트·카푸치노 등의 차이를 이해하며, 라떼아트 연습과 함께 스티밍을 익힌다.",
+            "fingerprint": "8ae229532dc4932797336c1c41d388419e963f7c"
+          },
+          {
+            "lesson": "domoheon-steaming",
+            "index": 0,
+            "branch": "domoheon",
+            "branchName": "도모헌점",
+            "text": "라떼 기준으로 플랫화이트·카푸치노 등의 차이를 이해하며, 라떼아트 연습과 함께 스티밍을 익힌다.",
+            "fingerprint": "8ae229532dc4932797336c1c41d388419e963f7c"
+          }
+        ]
+      },
+      {
+        "id": "steaming-theory",
+        "members": [
+          {
+            "lesson": "steaming",
+            "index": 4,
+            "branch": "oncheon",
+            "branchName": "온천본점",
+            "text": "스티밍 이론: 우유의 단백질·지방·유당이 질감을 만든다. 우유는 5℃ 이하로 냉장 보관하고, 스티밍 완료 온도는 55~65℃. 스팀 압력·완드 막힘·원료 상태·스팀 우유 재사용은 스티밍을 방해한다.",
+            "fingerprint": "19e6b074cf6e1402d660c8dad7cc20a200c81b7a"
+          },
+          {
+            "lesson": "marine-steaming",
+            "index": 1,
+            "branch": "marine",
+            "branchName": "마린시티점",
+            "text": "스티밍 이론: 우유의 단백질·지방·유당이 질감을 만든다. 우유는 5℃ 이하로 냉장 보관하고, 스티밍 완료 온도는 55~65℃. 스팀 압력·완드 막힘·원료 상태·스팀 우유 재사용은 스티밍을 방해한다.",
+            "fingerprint": "19e6b074cf6e1402d660c8dad7cc20a200c81b7a"
+          },
+          {
+            "lesson": "yeongdo-steaming",
+            "index": 1,
+            "branch": "yeongdo",
+            "branchName": "영도점",
+            "text": "스티밍 이론: 우유의 단백질·지방·유당이 질감을 만든다. 우유는 5℃ 이하로 냉장 보관하고, 스티밍 완료 온도는 55~65℃. 스팀 압력·완드 막힘·원료 상태·스팀 우유 재사용은 스티밍을 방해한다.",
+            "fingerprint": "19e6b074cf6e1402d660c8dad7cc20a200c81b7a"
+          },
+          {
+            "lesson": "domoheon-steaming",
+            "index": 1,
+            "branch": "domoheon",
+            "branchName": "도모헌점",
+            "text": "스티밍 이론: 우유의 단백질·지방·유당이 질감을 만든다. 우유는 5℃ 이하로 냉장 보관하고, 스티밍 완료 온도는 55~65℃. 스팀 압력·완드 막힘·원료 상태·스팀 우유 재사용은 스티밍을 방해한다.",
+            "fingerprint": "19e6b074cf6e1402d660c8dad7cc20a200c81b7a"
+          }
+        ]
+      },
+      {
+        "id": "bean-theory",
+        "members": [
+          {
+            "lesson": "bean-flavor",
+            "index": 0,
+            "branch": "oncheon",
+            "branchName": "온천본점",
+            "text": "브루잉 이론 학습 항목: 모모스 원두의 산지·수확·입고 시기·로스터기, 가공방식(내추럴·워시드·허니·현대 방식), V형·플랫베드 드리퍼 차이, 분쇄 입도(마이크로미터), 모모스 추천 레시피의 종류·변수 범위와 선택 이유.",
+            "fingerprint": "b6e70e60d1270161bef42773a2f554ff468c2c0d"
+          },
+          {
+            "lesson": "marine-bean-flavor",
+            "index": 0,
+            "branch": "marine",
+            "branchName": "마린시티점",
+            "text": "브루잉 이론 학습 항목: 모모스 원두의 산지·수확·입고 시기·로스터기, 가공방식(내추럴·워시드·허니·현대 방식), V형·플랫베드 드리퍼 차이, 분쇄 입도(마이크로미터), 모모스 추천 레시피의 종류·변수 범위와 선택 이유.",
+            "fingerprint": "b6e70e60d1270161bef42773a2f554ff468c2c0d"
+          },
+          {
+            "lesson": "yeongdo-bean-flavor",
+            "index": 0,
+            "branch": "yeongdo",
+            "branchName": "영도점",
+            "text": "브루잉 이론 학습 항목: 모모스 원두의 산지·수확·입고 시기·로스터기, 가공방식(내추럴·워시드·허니·현대 방식), V형·플랫베드 드리퍼 차이, 분쇄 입도(마이크로미터), 모모스 추천 레시피의 종류·변수 범위와 선택 이유.",
+            "fingerprint": "b6e70e60d1270161bef42773a2f554ff468c2c0d"
+          },
+          {
+            "lesson": "domoheon-bean-flavor",
+            "index": 0,
+            "branch": "domoheon",
+            "branchName": "도모헌점",
+            "text": "브루잉 이론 학습 항목: 모모스 원두의 산지·수확·입고 시기·로스터기, 가공방식(내추럴·워시드·허니·현대 방식), V형·플랫베드 드리퍼 차이, 분쇄 입도(마이크로미터), 모모스 추천 레시피의 종류·변수 범위와 선택 이유.",
+            "fingerprint": "b6e70e60d1270161bef42773a2f554ff468c2c0d"
+          }
+        ]
+      },
+      {
+        "id": "bean-guide",
+        "members": [
+          {
+            "lesson": "bean-flavor",
+            "index": 3,
+            "branch": "oncheon",
+            "branchName": "온천본점",
+            "text": "공부 자료는 「브루잉 실험 설계 매뉴얼」과 관련 가이드다. 업무문서 폴더에는 없어 교육자에게 위치를 확인한다.",
+            "fingerprint": "6392ee5bddee7ba0f56c210dd97b99cb720f78ba"
+          },
+          {
+            "lesson": "marine-bean-flavor",
+            "index": 1,
+            "branch": "marine",
+            "branchName": "마린시티점",
+            "text": "공부 자료는 「브루잉 실험 설계 매뉴얼」과 관련 가이드다. 업무문서 폴더에는 없어 교육자에게 위치를 확인한다.",
+            "fingerprint": "6392ee5bddee7ba0f56c210dd97b99cb720f78ba"
+          },
+          {
+            "lesson": "yeongdo-bean-flavor",
+            "index": 1,
+            "branch": "yeongdo",
+            "branchName": "영도점",
+            "text": "공부 자료는 「브루잉 실험 설계 매뉴얼」과 관련 가이드다. 업무문서 폴더에는 없어 교육자에게 위치를 확인한다.",
+            "fingerprint": "6392ee5bddee7ba0f56c210dd97b99cb720f78ba"
+          },
+          {
+            "lesson": "domoheon-bean-flavor",
+            "index": 1,
+            "branch": "domoheon",
+            "branchName": "도모헌점",
+            "text": "공부 자료는 「브루잉 실험 설계 매뉴얼」과 관련 가이드다. 업무문서 폴더에는 없어 교육자에게 위치를 확인한다.",
+            "fingerprint": "6392ee5bddee7ba0f56c210dd97b99cb720f78ba"
+          }
+        ]
+      },
+      {
+        "id": "brewing-evaluation",
+        "members": [
+          {
+            "lesson": "brewing-theory",
+            "index": 0,
+            "branch": "oncheon",
+            "branchName": "온천본점",
+            "text": "브루잉 테스트는 원두·추천 레시피·추출 변수·실험·칼리브레이션을 보고, 반복 추출에서 일관된 품질을 내는지 확인한다.",
+            "fingerprint": "fe3f649962b640249d27043ef3a51f836da82382"
+          },
+          {
+            "lesson": "yeongdo-brewing-theory",
+            "index": 0,
+            "branch": "yeongdo",
+            "branchName": "영도점",
+            "text": "브루잉 테스트는 원두·추천 레시피·추출 변수·실험·칼리브레이션을 보고, 반복 추출에서 일관된 품질을 내는지 확인한다.",
+            "fingerprint": "fe3f649962b640249d27043ef3a51f836da82382"
+          },
+          {
+            "lesson": "domoheon-brewing-theory",
+            "index": 0,
+            "branch": "domoheon",
+            "branchName": "도모헌점",
+            "text": "브루잉 테스트는 원두·추천 레시피·추출 변수·실험·칼리브레이션을 보고, 반복 추출에서 일관된 품질을 내는지 확인한다.",
+            "fingerprint": "fe3f649962b640249d27043ef3a51f836da82382"
+          }
+        ]
+      },
+      {
+        "id": "calibration-quality",
+        "members": [
+          {
+            "lesson": "esp-calibration",
+            "index": 2,
+            "branch": "oncheon",
+            "branchName": "온천본점",
+            "text": "[에스프레소 평가·일관성 기준] 고객에게 일정한 품질을 내기 위해 일관성 유지가 필수다. 칼리브레이션 능력은 에스프레소 테스트의 평가 항목이다.",
+            "fingerprint": "3b2b058e4c3fb1765f0bc23bda52c40b15e05e3c"
+          },
+          {
+            "lesson": "marine-esp-calibration",
+            "index": 1,
+            "branch": "marine",
+            "branchName": "마린시티점",
+            "text": "[에스프레소 평가·일관성 기준] 고객에게 일정한 품질을 내기 위해 일관성 유지가 필수다. 칼리브레이션 능력은 에스프레소 테스트의 평가 항목이다.",
+            "fingerprint": "3b2b058e4c3fb1765f0bc23bda52c40b15e05e3c"
+          },
+          {
+            "lesson": "yeongdo-esp-calibration",
+            "index": 1,
+            "branch": "yeongdo",
+            "branchName": "영도점",
+            "text": "[에스프레소 평가·일관성 기준] 고객에게 일정한 품질을 내기 위해 일관성 유지가 필수다. 칼리브레이션 능력은 에스프레소 테스트의 평가 항목이다.",
+            "fingerprint": "3b2b058e4c3fb1765f0bc23bda52c40b15e05e3c"
+          }
+        ]
+      },
+      {
+        "id": "calibration-measure",
+        "members": [
+          {
+            "lesson": "esp-calibration",
+            "index": 3,
+            "branch": "oncheon",
+            "branchName": "온천본점",
+            "text": "[추출 품질 측정 시] 굴절계 측정값은 매장의 추출 품질 관리 기준에 따라 활용한다.",
+            "fingerprint": "5003ab63286b24f1229a4cb25156c4cd01411087"
+          },
+          {
+            "lesson": "marine-esp-calibration",
+            "index": 2,
+            "branch": "marine",
+            "branchName": "마린시티점",
+            "text": "[추출 품질 측정 시] 굴절계 측정값은 매장의 추출 품질 관리 기준에 따라 활용한다.",
+            "fingerprint": "5003ab63286b24f1229a4cb25156c4cd01411087"
+          },
+          {
+            "lesson": "yeongdo-esp-calibration",
+            "index": 2,
+            "branch": "yeongdo",
+            "branchName": "영도점",
+            "text": "[추출 품질 측정 시] 굴절계 측정값은 매장의 추출 품질 관리 기준에 따라 활용한다.",
+            "fingerprint": "5003ab63286b24f1229a4cb25156c4cd01411087"
+          }
+        ]
+      },
+      {
+        "id": "tamper-common-1",
+        "members": [
+          {
+            "lesson": "tamper-daily",
+            "index": 0,
+            "branch": "oncheon",
+            "branchName": "온천본점",
+            "text": "영업 종료 후 전원을 끄고 전원 플러그를 뽑는다. 준비물은 청소 솔과 깨끗한 행주.",
+            "fingerprint": "ec2b6797fc68cff3dc974c2610fa6c5785dc00cf"
+          },
+          {
+            "lesson": "marine-tamper",
+            "index": 0,
+            "branch": "marine",
+            "branchName": "마린시티점",
+            "text": "청소 준비와 전원 차단을 확인한다.",
+            "fingerprint": "18f292ce273864c811e44e71c9f09831913dcf63"
+          },
+          {
+            "lesson": "yeongdo-puqpress",
+            "index": 0,
+            "branch": "yeongdo",
+            "branchName": "영도점",
+            "text": "[영업 종료 후] 청소 도구를 준비하고 마노 탬핑기의 전원을 차단한다.",
+            "fingerprint": "65277c6af2e5818a335b6313e348cf006fdcd8de"
+          }
+        ]
+      },
+      {
+        "id": "tamper-common-2",
+        "members": [
+          {
+            "lesson": "tamper-daily",
+            "index": 1,
+            "branch": "oncheon",
+            "branchName": "온천본점",
+            "text": "솔로 탬퍼 표면·포터필터 삽입 공간의 커피 가루 제거 → 행주로 탬퍼 표면·내부 닦기 → 기기를 조심히 들어 아래·바닥의 가루 제거 → 받침판 분리·세척 → 물기를 완전히 없애고 재장착 → 외부를 닦고 가루가 남지 않았는지 확인.",
+            "fingerprint": "cc567d6611808688fca664bd899b270fbacf1a1b"
+          },
+          {
+            "lesson": "marine-tamper",
+            "index": 1,
+            "branch": "marine",
+            "branchName": "마린시티점",
+            "text": "탬퍼와 내부·받침판을 정해진 절차로 청소하고 재장착한다.",
+            "fingerprint": "8b7a023655a9e9ba492754408d17cf203af13d20"
+          },
+          {
+            "lesson": "yeongdo-puqpress",
+            "index": 1,
+            "branch": "yeongdo",
+            "branchName": "영도점",
+            "text": "[전원 차단 후] 탬퍼 주변과 기기 내부·하단을 청소하고 받침판을 세척·건조해 재장착한다.",
+            "fingerprint": "da8ee948480a622c8017be599c9b96f78be57c7a"
+          }
+        ]
+      }
+    ],
+    "exceptions": {
+      "welcome-work-hygiene": {
+        "10": "온천본점 앞치마 준비 장소 재확인"
+      },
+      "marine-work-hygiene": {
+        "10": "마린시티점 앞치마 준비 장소 재확인"
+      },
+      "yeongdo-work-hygiene": {
+        "9": "영도점 자켓 기준 재확인",
+        "10": "영도점 자켓 기준 재확인"
+      },
+      "domoheon-work-hygiene": {
+        "10": "도모헌점 앞치마 준비 장소 재확인"
+      },
+      "welcome-prep": {
+        "4": "온천본점 출근 준비 장소 재확인",
+        "2": "온천본점 복장 기준 재확인",
+        "3": "온천본점 근무복·명찰 기준 재확인"
+      },
+      "marine-hygiene": {
+        "4": "마린시티점 출근 준비 장소 재확인",
+        "2": "마린시티점 복장 기준 재확인",
+        "3": "마린시티점 근무복·명찰 기준 재확인"
+      },
+      "yeongdo-welcome-prep": {
+        "4": "영도점 출근 준비 장소 재확인",
+        "2": "영도점 복장 기준 재확인",
+        "3": "영도점 근무복·명찰 기준 재확인"
+      },
+      "domoheon-welcome-prep": {
+        "4": "도모헌점 출근 준비 장소 재확인",
+        "2": "도모헌점 복장 기준 재확인",
+        "3": "도모헌점 근무복·명찰 기준 재확인"
+      }
+    },
+    "rules": [
+      "원 교육 ID·체크칸·일정·평가 유지. 같은 직원의 현재 유효 체크만 연결한다.",
+      "현재 체크 주체와 기준이 맞는 기록만 사용. history의 과거 완료·분리 전 7번을 신규 8번에 복제하지 않는다.",
+      "장소·서로 다른 복장, 묶음 범위·기종·역할 차이가 있는 기준은 승계 보류.",
+      "기존 확인·명시적인 체크 해제·재교육을 덮어쓰지 않는다. 조회는 원 기록을 변경하지 않는다."
+    ]
   }
 }
