@@ -31,7 +31,12 @@ class ApprovedDecemberSyncTest(unittest.TestCase):
             'domoheon': 'f1de671c445233e42f74686a39d22c04553be7f2a716231dc445f1b495a7455e',
         }
         for branch, local in self.locals.items():
-            shape = [(u['id'], [(s['id'], len(s['checks'])) for s in u['steps']]) for u in local['units']]
+            # 승인된 12/11 위생 분리만 역투영한다. 기존 고정 지문과 나머지 모든 ID·순서·칸 수는 유지한다.
+            profiles = json.loads((APP / 'v1_lessons.json').read_text(encoding='utf-8'))['sharedHygiene']['branches']
+            p = profiles[branch]
+            old = onboarding._HYGIENE_SPLIT_20261211_MOVES[p['cupId']]
+            shape = [(u['id'], [(s['id'], old[1] if s['id'] == p['cupId'] else len(s['checks']))
+                                for s in u['steps'] if s['id'] != p['workId']]) for u in local['units']]
             digest = hashlib.sha256(json.dumps(shape, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
             self.assertEqual(digest, expected[branch], branch)
 

@@ -113,6 +113,11 @@
               "title": "잔을 다루기 전 위생 확인"
             },
             {
+              "id": "welcome-work-hygiene",
+              "kind": "추가",
+              "title": "매장 근무 위생 관리"
+            },
+            {
               "kind": "기존",
               "id": "floor-round",
               "from": [
@@ -1751,6 +1756,11 @@
                   "title": "잔을 다루기 전 위생 확인"
                 },
                 {
+                  "id": "marine-work-hygiene",
+                  "kind": "추가",
+                  "title": "매장 근무 위생 관리"
+                },
+                {
                   "id": "marine-round-check",
                   "kind": "추가",
                   "title": "라운딩·서비스테이블·화장실 점검",
@@ -3083,6 +3093,11 @@
                   "title": "잔을 다루기 전 위생 확인"
                 },
                 {
+                  "id": "yeongdo-work-hygiene",
+                  "kind": "추가",
+                  "title": "매장 근무 위생 관리"
+                },
+                {
                   "id": "yeongdo-floor-round",
                   "kind": "추가",
                   "title": "고객 관점의 라운딩·서비스테이블·화장실",
@@ -4395,6 +4410,11 @@
                   "id": "domoheon-welcome-hygiene",
                   "kind": "추가",
                   "title": "잔을 다루기 전 위생 확인"
+                },
+                {
+                  "id": "domoheon-work-hygiene",
+                  "kind": "추가",
+                  "title": "매장 근무 위생 관리"
                 },
                 {
                   "id": "domoheon-floor-round",

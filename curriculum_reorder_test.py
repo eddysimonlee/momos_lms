@@ -36,7 +36,7 @@ def before_firstday_standardization(test):
     @functools.wraps(test)
     def run(*args, **kwargs):
         moves, steps = copy.deepcopy(ob.KP_MOVES), copy.deepcopy(ob.STEPS)
-        for ident, new in {**ob._OPEN_SYNC_20261208_MOVES, **ob._FIRSTDAY_PREP_20261208_MOVES}.items():
+        for ident, new in {**ob._HYGIENE_SPLIT_20261211_MOVES, **ob._OPEN_SYNC_20261208_MOVES, **ob._FIRSTDAY_PREP_20261208_MOVES}.items():
             if moves[ident][0] == new[0]:
                 moves.pop(ident)
             elif len(moves[ident]) > 3:
@@ -192,7 +192,7 @@ class EightStageTests(unittest.TestCase):
             course = self.content if branch == 'oncheon' else self.content['branches'][branch]
             destination = next(u for u in course['units'] if u['stage']['order'] == 1 and u['no'].endswith('1.3'))
             self.assertEqual(destination['title'], '서비스 기본·안전')
-            self.assertEqual([s['id'] for s in destination['steps']][-3:], ids)
+            self.assertEqual([s['id'] for s in destination['steps'] if not s['id'].endswith('work-hygiene')][-3:], ids)
             self.assertTrue(all(u['steps'] for u in course['units']))
             for ident in ids:
                 places = [u for u in course['units'] for s in u['steps'] if s['id'] == ident]
@@ -454,7 +454,7 @@ class EightStageTests(unittest.TestCase):
 
     def test_new_common_documents_have_one_shared_lesson_per_branch_in_approved_stages(self):
         expected = {'workly-attendance': 1, 'brewing-practice-log': 6, 'espresso-practice-log': 7}
-        counts = {'oncheon': 105, 'marine': 102, 'yeongdo': 104, 'domoheon': 94}
+        counts = {'oncheon': 106, 'marine': 103, 'yeongdo': 105, 'domoheon': 95}
         for branch, course in [('oncheon', self.content), *self.content['branches'].items()]:
             steps = [s for u in course['units'] for s in u['steps']]
             self.assertEqual(len(steps), counts[branch])
@@ -767,7 +767,7 @@ class ApprovedDriveDecember4Tests(unittest.TestCase):
     def test_approved_counts_branch_exceptions_and_source_projections(self):
         import v1_build as vb
         root = json.loads((ROOT/'v1_content.json').read_text(encoding='utf8'))
-        self.assertEqual([len([s for u in c['units'] for s in u['steps']]) for _,c in vb.branch_contents(root)], [105,102,104,94])
+        self.assertEqual([len([s for u in c['units'] for s in u['steps']]) for _,c in vb.branch_contents(root)], [106,103,105,95])
         self.assertEqual(len(ob.STEPS['esp-shift']['checks']), 7)
         self.assertEqual(len(ob.STEPS['yeongdo-open-rain']['checks']), 4)
         marine = root['branches']['marine']
@@ -908,6 +908,18 @@ class ApprovedDriveDecember8Tests(unittest.TestCase):
     moves = ob._DRIVE_REQUESTS_20261208_MOVES
 
     def setUp(self):
+        # 12/08 이관은 승인 당시의 7번 구성으로 검사한다. 12/11 전체 체인은 hygiene_split_test에서 검증한다.
+        state = copy.deepcopy(dict(KP_MOVES=ob.KP_MOVES, STEPS=ob.STEPS))
+        for ident, move in ob._HYGIENE_SPLIT_20261211_MOVES.items():
+            first = state['KP_MOVES'][ident]
+            if first[0] == move[0]:
+                state['KP_MOVES'].pop(ident)
+            else:
+                first[3]['next'] = [m for m in first[3].get('next', []) if m[0] != move[0]]
+            state['STEPS'][ident]['checks'] = list(move[3]['previousChecks'])
+        patcher = mock.patch.multiple(ob, **state)
+        patcher.start()
+        self.addCleanup(patcher.stop)
         # Freeze this historical phase before the separately approved first-day rebuild.
         # The latest first-day subclass runs against the complete production chain.
         if self.moves is ob._DRIVE_REQUESTS_20261208_MOVES:
@@ -1144,7 +1156,7 @@ class FirstDayStandardizationTests(ApprovedDriveDecember8Tests):
         self.assertIn('백바 옷 보관창고', lessons['domoheon-welcome-prep']['keyPoints'][4]['text'])
         # First-day work contains no manufacture/shift setup or bean quantities.
         self.assertNotIn('원두', marine)
-        self.assertEqual(len(lessons['marine-welcome-hygiene']['keyPoints']), 8)
+        self.assertEqual(len(lessons['marine-welcome-hygiene']['keyPoints']), 3)  # 12/11 잔 위생 3개로 분리 승인
         self.assertEqual(len(lessons['marine-space']['keyPoints']), 4)
 
     def test_previous_drive_criteria_then_standardization_chain(self):
@@ -1248,7 +1260,7 @@ class ApprovedOpenSyncTests(ApprovedDriveDecember8Tests):
         self.assertNotIn('오렌지 맛사탕 제조·건조·보관 기준 (OP 파트타이머 담당)',text)
         self.assertEqual(len(lessons['yeongdo-material-candy']['keyPoints']),2)
         for ident,n in [('welcome-prep',5),('marine-hygiene',5),('yeongdo-welcome-prep',5),
-                        ('domoheon-welcome-prep',5),('marine-welcome-hygiene',8),('marine-space',4)]:
+                        ('domoheon-welcome-prep',5),('marine-welcome-hygiene',3),('marine-space',4)]:
             self.assertEqual(len(lessons[ident]['keyPoints']),n)
 
     def test_qr_names_and_doc_ids_change_without_resetting_other_records(self):
@@ -1291,10 +1303,10 @@ class ApprovedOpenSyncTests(ApprovedDriveDecember8Tests):
 class CustomerStoryHoldTests(unittest.TestCase):
     """A held course stops affecting current assignments without deleting evidence."""
     expected = {
-        'oncheon': ('customer-story', 105, 455),
-        'marine': ('marine-customer-story', 102, 380),
-        'yeongdo': ('yeongdo-customer-story', 104, 392),
-        'domoheon': ('domoheon-customer-story', 94, 316),
+        'oncheon': ('customer-story', 106, 466),
+        'marine': ('marine-customer-story', 103, 388),
+        'yeongdo': ('yeongdo-customer-story', 105, 401),
+        'domoheon': ('domoheon-customer-story', 95, 327),
     }
 
     def test_all_four_courses_exclude_story_and_keep_history_ids(self):

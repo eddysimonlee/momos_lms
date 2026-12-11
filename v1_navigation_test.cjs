@@ -727,6 +727,12 @@ test('first-day standardization matches server for all six lessons and preserves
   const preview=readFileSync(join(__dirname,'v1_preview.py'),'utf8');
   const helper=preview.split('// >>> preview-kp-moves')[1].split('// <<< preview-kp-moves')[0];
   const fixture=`import copy,json,onboarding as o
+# Freeze the historical 12/08 migration; the 12/11 chain has a separate parity test.
+for ident,latest in o._HYGIENE_SPLIT_20261211_MOVES.items():
+ first=o.KP_MOVES[ident]
+ if first[0]==latest[0]:o.KP_MOVES.pop(ident)
+ else:first[3]['next']=[m for m in first[3].get('next',[]) if m[0]!=latest[0]]
+ o.STEPS[ident]['checks']=list(latest[3]['previousChecks'])
 samples=[]
 for ident,(marker,n,order,policy) in o._FIRSTDAY_PREP_20261208_MOVES.items():
  for status in ('ready','practice','review','done'):
@@ -797,7 +803,7 @@ print(json.dumps(dict(moves=o.KP_MOVES,samples=samples)))`;
 
 test('held customer-story history never contributes to current progress in any branch', () => {
   const root = JSON.parse(readFileSync(join(__dirname, 'v1_content.json'), 'utf8'));
-  const expected = {oncheon: 105, marine: 102, yeongdo: 104, domoheon: 94};
+  const expected = {oncheon: 106, marine: 103, yeongdo: 105, domoheon: 95};
   const held = ['customer-story', 'marine-customer-story', 'yeongdo-customer-story', 'domoheon-customer-story'];
   const helpers = source.slice(source.indexOf('  const liveSteps ='), source.indexOf('  const ratioBar ='));
   assert.ok(helpers.includes('function countsOf'));

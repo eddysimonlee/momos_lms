@@ -133,7 +133,7 @@ MOCK = r'''
           for (const key of ['self', 'teacher', 'selfAt', 'teacherAt', 'selfBy', 'teacherBy', 'teacherName', 'teacherWhen', ...(split?.checkMetadata || [])]) {
             if (!Array.isArray(r[key]) || (r[key].length !== oldCount && !split?.archiveAnyLength)) continue;
             const empty = key === 'teacher' ? !split && r.status === 'done' : key === 'self' ? false : null;
-            r[key] = order.map(i => i === null ? empty : r[key][i]);
+            r[key] = order.map(i => i === null || i >= r[key].length ? empty : r[key][i]);
           }
           if (split) {
             r.checkBasis = split.checkBasis;

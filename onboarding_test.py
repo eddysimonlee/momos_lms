@@ -29,7 +29,9 @@ def historical_before_december4(test):
             for move in state[name].values():
                 if len(move) > 3 and move[3].get('next'):
                     move[3]['next'] = [m for m in move[3]['next'] if not m[0].startswith(
-                        ('kp-2026-12-04-drive-', 'kp-2026-12-08-common-machine-qr-', 'kp-2026-12-08-firstday-prep-', 'kp-2026-12-08-open-121-123-'))]
+                        ('kp-2026-12-04-drive-', 'kp-2026-12-08-common-machine-qr-', 'kp-2026-12-08-firstday-prep-', 'kp-2026-12-08-open-121-123-', 'kp-2026-12-11-common-hygiene-'))]
+        for ident, move in ob._HYGIENE_SPLIT_20261211_MOVES.items():
+            state['STEPS'][ident]['checks'] = list(move[3]['previousChecks'])
         for ident, move in ob._OPEN_SYNC_20261208_MOVES.items():
             state['STEPS'][ident]['checks'] = list(move[3]['previousChecks'])
         for ident, move in ob._FIRSTDAY_PREP_20261208_MOVES.items():
@@ -227,6 +229,28 @@ class EducationTests(unittest.TestCase):
         with self.store.connect() as db:
             self.assertEqual([tuple(r) for r in before], [tuple(r) for r in db.execute('SELECT id,body FROM metadata ORDER BY id')])
         self.assertEqual(moves, ob.KP_MOVES)
+
+    def test_new_work_hygiene_is_unchecked_and_unscheduled_in_home_and_detail_reads(self):
+        with self.store.connect() as db:
+            key = self.service.root(db)['learners'][self.learner['id']]['key']
+            room = projects.Rooms.read(db, key)
+            for move in ob._HYGIENE_SPLIT_20261211_MOVES.values():
+                for added in move[3]['addedSteps']:
+                    room['records'].pop(added, None)
+                    room['planDates'].pop(added, None)
+            projects.Rooms.write(db, key, room)
+            stored = copy.deepcopy(room)
+        for screen in ('full', 'home', 'learner'):
+            context = self.service.get(self.trainer, self.learner['id'], screen=screen)
+            fitted = context['learner']
+            for move in ob._HYGIENE_SPLIT_20261211_MOVES.values():
+                for added in move[3]['addedSteps']:
+                    self.assertFalse(any(fitted['records'][added]['teacher']))
+                    self.assertEqual(fitted['planDates'][added], dict(start=None, end=None, edited=False))
+            for ident, plan in stored['planDates'].items():
+                self.assertEqual(fitted['planDates'][ident], plan)
+        with self.store.connect() as db:
+            self.assertEqual(projects.Rooms.read(db, key), stored)
 
     def test_scoped_learner_reads_only_selected_record_and_preserves_every_record_field(self):
         full = self.service.get(self.trainer, self.learner['id'])
@@ -567,7 +591,7 @@ class EducationTests(unittest.TestCase):
             c2,h2,_=req('GET','/v1.js',cookie=False);self.assertEqual(req('GET','/v1.js',cookie=False,extra={'If-None-Match':h2['ETag']})[0],304)
             self.assertEqual(req('GET','/assets/PretendardVariable.woff2',cookie=False)[1]['Cache-Control'],'public, max-age=2592000')
             slice_=json.loads(b);self.assertEqual(len(slice_['units']),33)  # 서비스 4항목 이동 후 빈 4.5 단원 제거
-            steps=[s for u in slice_['units'] for s in u['steps']];self.assertEqual(len(steps),105)  # 내 고객 만들기 보류 교육 제외
+            steps=[s for u in slice_['units'] for s in u['steps']];self.assertEqual(len(steps),106)  # 보류 교육 제외·신규 근무 위생 1개 추가
             # 홈 필터(근무조·포지션): 분류표의 값만 쓰고, 공통 교육은 비어 있다
             fl=slice_['filters'];self.assertEqual(fl['shift'],['OP','MD','CL']);self.assertEqual(len(fl['position']),10)
             for s in steps:
@@ -1371,7 +1395,7 @@ class EducationTests(unittest.TestCase):
 
     def test_calendar_end_of_month_and_course_preservation(self):
         self.assertEqual(ob.month('2026-08-31',6),'2027-02-28')
-        self.assertEqual(len(ob.branch_steps('oncheon')),135)  # 내 고객 만들기만 현재 배정에서 제외; 과거 기록 보존.
+        self.assertEqual(len(ob.branch_steps('oncheon')),136)  # 내 고객 만들기만 현재 배정에서 제외; 과거 기록 보존.
         before=self.erp_snapshot();self.service.get(self.learner)
         self.assertEqual(self.erp_snapshot(),before)
 
