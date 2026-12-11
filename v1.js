@@ -12,7 +12,7 @@
   // 체크 일시(서버 UTC ISO) → '10.30 14:05'(한국 시각). 일시가 없던 예전 기록은 날짜만
   const whenLabel = (iso, day) => { const t = iso && new Date(iso); if (!t || isNaN(t)) return day ? day.slice(5).replace('-', '.') : '';
     const k = new Date(t.getTime() + 9 * 3600e3).toISOString(); return `${k.slice(5, 7)}.${k.slice(8, 10)} ${k.slice(11, 16)}`; };
-  const markLabel = (r, k) => [(r.teacherName || [])[k], whenLabel((r.teacherWhen || [])[k], r.teacherAt[k])].filter(Boolean).join(' · ');
+  const markLabel = (r, k) => [r.sharedCredit?.[k] ? `${r.sharedCredit[k].branchName} 교육 기록에서 승계` : '', (r.teacherName || [])[k], whenLabel((r.teacherWhen || [])[k], r.teacherAt[k])].filter(Boolean).join(' · ');
 
   let shownView = null, keepFocus = null, pickBranch = null;  // pickBranch: 지점을 고른 뒤 역할을 고르기 전
   let returnView = 'home';  // 항목 화면의 꺽쇠가 돌아갈 화면
@@ -1531,9 +1531,9 @@
     // 교육 내용 카드(번호는 왼쪽 그대로): 위 = 교육 체크 줄, 가운데 = 글, 아래 = 본문 펼치기.
     // 관리자: 체크 상자 + (체크하면) 체크한 관리자·일시. 교육생: 체크된 항목에만 체크한 관리자·일시
     const head = k => {
-      const on = Boolean(r.teacher[k]), who = on ? `<span class="v1-by" data-by="${k}">${esc(markLabel(r, k))}</span>` : `<span class="v1-by" data-by="${k}"></span>`;
+      const on = Boolean(r.teacher[k]), who = `<span class="v1-by" data-by="${k}">${esc(on ? markLabel(r, k) : r.sharedPending?.[k] || '')}</span>`;
       if (editMark) return `<div class="v1-khead"><label class="v1-kcheck"><input type="checkbox" data-mark="${k}" aria-label="${k + 1}번 교육 내용 체크" ${on ? 'checked' : ''}><span class="v1-box"></span></label>${who}</div>`;
-      return on ? `<div class="v1-khead v1-khead-ro">${who}</div>` : '';
+      return on || r.sharedPending?.[k] ? `<div class="v1-khead v1-khead-ro">${who}</div>` : '';
     };
     if (rqe && rqe.step === s.id && cloud.lmsLevel === 'admin') return rqeView(s, inlineSource);  // 11/16 수정 요청 중: 입력칸 화면
     const keyPoints = items.length ? `<ol class="v1-kp">${items.map((k, n) => {
@@ -1544,7 +1544,9 @@
     const refDocs = (s.refDocs || []).map(d => `<p class="v1-inline-file">원고 문서: ${esc(d.title)} (${esc(d.ref)}) · ${esc(d.file)}</p>`).join('');
     let status = '';
     const doneBy = r.completedByName || (r.trainedBy && r.trainedBy.name);
-    if (st === 'done') status = `<div class="v1-note ok">${dateLabel(r.done)} 완료${doneBy ? ' · ' + esc(doneBy) : ''}</div>`;
+    if (st === 'done') status = `<div class="v1-note ok">${dateLabel(r.done)} ${r.sharedDone ? '이수 승계' : '완료'}${doneBy ? ' · ' + esc(doneBy) : ''}</div>`;
+    const inherited = Object.keys(r.sharedCredit || {}).length;
+    const creditNotice = inherited ? `<p class="v1-muted">공통 기준 ${inherited}개를 기존 교육 기록에서 인정했습니다.${Object.keys(r.sharedPending || {}).length ? ' 장소·복장 기준은 해당 지점에서 재확인하세요.' : ''}</p>` : '';
     let actions = '';
     const trainer = mayConfirm() && cloud.target !== cloud.user.id;
     if (trainer && (st === 'ready' || st === 'practice')) {
@@ -1562,7 +1564,7 @@
       : '글을 누르면 근거 본문이 펼쳐져요.';
     return learnerBar() + `<section class="v1-card"><span class="v1-pill ${st}">${esc(STATUS[st])}</span> <span class="v1-muted">${esc(u.no || '')} ${esc(u.title)}</span>${rework}` +
       `<h2 style="margin-top:var(--spacing-12)">교육 목적</h2>${purpose}${toolGuideHTML(s)}${photos}` +
-      `${enrolNotice()}${status}</section>` +
+      `${enrolNotice()}${status}${creditNotice}</section>` +
       `<section class="v1-card"><h2>교육 내용</h2><p class="v1-muted">${guide}</p>${keyPoints}${refDocs}</section>` +
       memo +
       stepActions(s, actions);
